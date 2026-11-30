@@ -41,3 +41,49 @@ ironman.com is read (no results pages, athlete pages, course or aid-station page
 
 Every other ironman.com page, and T100 (t100triathlon.com), PTO (protriathletes.org) and every other site's results pages. fred links to
 them only. See `docs/NEWS.md`.
+
+## Crew likenesses (item 100)
+
+fred's Plan page shows five of "the crew" each day: cartoon drawings of real friends of Bluebird Multisport, drawn by the design chat
+(the fred world bundle, `FW.FRIENDS`). Only the drawings ship: no surname, team, home town or story. With Settings › fred world ›
+Show their names on (it is off unless a rider turns it on), each drawing has the person's first name under it. Every user of fred can
+see them.
+
+Each person below agreed to their drawing and their first name being shown to every user of fred. Mark confirmed each one's consent on
+Nov 30, 2026.
+
+| # | First name | Consent confirmed | What they agreed to |
+|---|---|---|---|
+| 0 | Ryan | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 1 | Dustin | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 2 | Chelsea | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 3 | Bobby | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 4 | Anne | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 5 | Heather | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 6 | Luke | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 7 | Mark | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 8 | Maria | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 9 | Rob | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 10 | Marc | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 11 | Katie | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 12 | Bentley | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 13 | John | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 14 | Steve | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 15 | Julia | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 16 | Chiara | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 17 | Rob | Nov 30, 2026 | their drawing and first name, shown to every user |
+| 18 | Paul | Nov 30, 2026 | their drawing and first name, shown to every user |
+
+\# is the friend's index in `FW.FRIENDS` and in the app's `CREW_NAMES` (index.html). Two friends are Rob (9 and 17); they never show on
+the same day.
+
+### How to withdraw
+
+Anyone in the crew can withdraw at any time by emailing Mark. Their drawing and first name are taken out in the next build of fred.
+
+### Where the code holds it
+
+- The drawings: the fred world bundle (`FW.friend`, `FW.FRIENDS`), inlined in index.html; the crew's daily five: `crewDay` and
+  `crewOf` in index.html (`tests/engine/crew.test.mjs`).
+- The first names: `CREW_NAMES` in index.html, shown only with Settings › fred world › Show their names on (`settings.crewNames`).
+- All of it: off with Settings › fred world › Show the crew (`settings.crewShow`).

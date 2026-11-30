@@ -13,8 +13,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style id="fwCss">
-/* fred world v8 start */
-/* fred world v8 (2026-11-17 14:45 EST): built by build-bundle.py. Reads three app motion tokens (--t-slow, --ease-out, --ease-spring); every colour is its own --fw-* art token. */
+/* fred world v9 start */
+/* fred world v9 (2026-11-20 17:38 EST): built by build-bundle.py. Reads three app motion tokens (--t-slow, --ease-out, --ease-spring); every colour is its own --fw-* art token. */
 
 /* ===== cast.css ===== */
 /* fred world: shared tokens + character rig (style guide §3.1, §3.5–3.6) */
@@ -225,7 +225,7 @@
 .fw-rm .fw-deco *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.fw-deco *{animation:none!important}}
 
-/* fred world v8 end */
+/* fred world v9 end */
 </style>
 <style>
 :root{
@@ -4632,6 +4632,7 @@ input.gsw:disabled{opacity:.5; cursor:not-allowed}
 #results .plan-bar,.plan-saved{position:fixed;left:0;right:0;bottom:var(--navh,0px);z-index:6;margin:0;padding:10px 16px 12px;background:var(--panel);border-top:1px solid var(--hairline);box-shadow:none}
 #view-plan:has(#planBar:not([hidden])){padding-bottom:calc(var(--pbh,140px) + 16px)} /* the page's end (the footer too) scrolls clear of the bar */
 #view-plan:has(#planSaved:not([hidden])){padding-bottom:60px}
+html:not(.dk):has(#view-plan.active #planSaved:not([hidden])){--pbsh:var(--psh,53px)} /* item 100 (kit step): while "Saved to Journal" shows on a phone, the pinned Crunch rides above it (--psh: its height, planSavedShow), never under it */
 .plan-saved{display:flex;align-items:center;justify-content:center;gap:2px;min-height:44px;padding:4px 16px;font:600 .9375rem/1.3 var(--font);color:var(--text)}
 .plan-saved[hidden]{display:none}
 .plan-saved button{min-height:44px;padding:0 6px;border:0;background:none;font:600 .9375rem/1 var(--font);color:var(--blue);cursor:pointer}
@@ -5598,8 +5599,8 @@ html.run-theme #view-plan{--bx-blue:var(--outline);--bx-teal:var(--outline);--bx
    no move at all, a still frame (sun and rays still, frost drawn, no drops, flakes or heat lines). Every gradient outside the year chart's
    edge fades is in this block ---------- */
 :root{--wx-fog:rgba(186,195,203,.62)} html.run-theme{--wx-fog:rgba(150,160,170,.26)}
-#results>.r-wx,#runResults>.r-wx{position:relative;isolation:isolate;overflow:hidden}
-#results>.r-wx[data-title]::before,#runResults>.r-wx[data-title]::before,.r-wx .rwx-main,.r-wx .rwx-note,.r-wx .rwx-tile>*{position:relative;z-index:3}
+#results>.r-wx,#runResults>.r-wx,#planSky{position:relative;isolation:isolate;overflow:hidden} /* q100: and the Plan's sky box */
+#results>.r-wx[data-title]::before,#runResults>.r-wx[data-title]::before,.r-wx .rwx-main,.r-wx .rwx-note,.r-wx .rwx-tile>*,.r-wx .pvs-l{position:relative;z-index:3}
 .rwx-tile{position:relative;background:var(--panel)}
 .rwx-scene{position:absolute;left:0;right:0;top:0;height:176px;z-index:0;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .rwx-fog{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
@@ -5617,11 +5618,11 @@ html.run-theme .rwx-bg{background:linear-gradient(180deg,color-mix(in srgb,var(-
    the letters' edges, where a rain cloud, frost or the heat sky held the title and the sub line under 4.5:1; with the edge every word keeps
    AA over every sky, light and dark. While a sky cross-fades out (data-sky-out, wxSkySet) its feather stays: going to a clear night, or
    from fog to another sky, the words would otherwise lose it while the old sky is still there */
-.r-wx:is([data-sky],[data-sky-out])[data-title]::before,.r-wx:is([data-sky],[data-sky-out]) .rwx-temp,.r-wx:is([data-sky],[data-sky-out]) .rwx-sub,.r-wx:is([data-sky=fog],[data-sky-out=fog]) .rwx-tile,.r-wx:is([data-sky=fog],[data-sky-out=fog]) .rwx-note{text-shadow:1px 0 0 var(--panel),-1px 0 0 var(--panel),0 1px 0 var(--panel),0 -1px 0 var(--panel),1px 1px 0 var(--panel),-1px 1px 0 var(--panel),1px -1px 0 var(--panel),-1px -1px 0 var(--panel),1.5px 0 0 var(--panel),-1.5px 0 0 var(--panel),0 1.5px 0 var(--panel),0 -1.5px 0 var(--panel),1.5px 1.5px 0 var(--panel),-1.5px 1.5px 0 var(--panel),1.5px -1.5px 0 var(--panel),-1.5px -1.5px 0 var(--panel),0 0 2px var(--panel),0 0 8px var(--panel),0 0 16px var(--panel),0 0 24px var(--panel)}
+.r-wx:is([data-sky],[data-sky-out])[data-title]::before,.r-wx:is([data-sky],[data-sky-out]) .rwx-temp,.r-wx:is([data-sky],[data-sky-out]) .rwx-sub,.r-wx:is([data-sky],[data-sky-out]) .pvs-l,.r-wx:is([data-sky=fog],[data-sky-out=fog]) .rwx-tile,.r-wx:is([data-sky=fog],[data-sky-out=fog]) .rwx-note{text-shadow:1px 0 0 var(--panel),-1px 0 0 var(--panel),0 1px 0 var(--panel),0 -1px 0 var(--panel),1px 1px 0 var(--panel),-1px 1px 0 var(--panel),1px -1px 0 var(--panel),-1px -1px 0 var(--panel),1.5px 0 0 var(--panel),-1.5px 0 0 var(--panel),0 1.5px 0 var(--panel),0 -1.5px 0 var(--panel),1.5px 1.5px 0 var(--panel),-1.5px 1.5px 0 var(--panel),1.5px -1.5px 0 var(--panel),-1.5px -1.5px 0 var(--panel),0 0 2px var(--panel),0 0 8px var(--panel),0 0 16px var(--panel),0 0 24px var(--panel)}
 /* graphite: the edge 2 px wide (rings at 1, 1.5 and 2 px, the last in 16 directions) over a copy of each letter. The grey sub line
    (#A1A1AA) is only 4.8:1 on the panel, so a white flake, the green leaf or a teal streak passing close to its letters held it under
    4.5:1 for a moment */
-html.run-theme .r-wx:is([data-sky],[data-sky-out])[data-title]::before,html.run-theme .r-wx:is([data-sky],[data-sky-out]) .rwx-temp,html.run-theme .r-wx:is([data-sky],[data-sky-out]) .rwx-sub,html.run-theme .r-wx:is([data-sky=fog],[data-sky-out=fog]) .rwx-tile,html.run-theme .r-wx:is([data-sky=fog],[data-sky-out=fog]) .rwx-note{text-shadow:1px 0 0 var(--panel),-1px 0 0 var(--panel),0 1px 0 var(--panel),0 -1px 0 var(--panel),1px 1px 0 var(--panel),-1px 1px 0 var(--panel),1px -1px 0 var(--panel),-1px -1px 0 var(--panel),1.5px 0 0 var(--panel),-1.5px 0 0 var(--panel),0 1.5px 0 var(--panel),0 -1.5px 0 var(--panel),1.5px 1.5px 0 var(--panel),-1.5px 1.5px 0 var(--panel),1.5px -1.5px 0 var(--panel),-1.5px -1.5px 0 var(--panel),2px 0 0 var(--panel),-2px 0 0 var(--panel),0 2px 0 var(--panel),0 -2px 0 var(--panel),2px 2px 0 var(--panel),-2px 2px 0 var(--panel),2px -2px 0 var(--panel),-2px -2px 0 var(--panel),2px 1px 0 var(--panel),-2px 1px 0 var(--panel),2px -1px 0 var(--panel),-2px -1px 0 var(--panel),1px 2px 0 var(--panel),-1px 2px 0 var(--panel),1px -2px 0 var(--panel),-1px -2px 0 var(--panel),0 0 0 var(--panel),0 0 2px var(--panel),0 0 8px var(--panel),0 0 16px var(--panel),0 0 24px var(--panel)}
+html.run-theme .r-wx:is([data-sky],[data-sky-out])[data-title]::before,html.run-theme .r-wx:is([data-sky],[data-sky-out]) .rwx-temp,html.run-theme .r-wx:is([data-sky],[data-sky-out]) .rwx-sub,html.run-theme .r-wx:is([data-sky],[data-sky-out]) .pvs-l,html.run-theme .r-wx:is([data-sky=fog],[data-sky-out=fog]) .rwx-tile,html.run-theme .r-wx:is([data-sky=fog],[data-sky-out=fog]) .rwx-note{text-shadow:1px 0 0 var(--panel),-1px 0 0 var(--panel),0 1px 0 var(--panel),0 -1px 0 var(--panel),1px 1px 0 var(--panel),-1px 1px 0 var(--panel),1px -1px 0 var(--panel),-1px -1px 0 var(--panel),1.5px 0 0 var(--panel),-1.5px 0 0 var(--panel),0 1.5px 0 var(--panel),0 -1.5px 0 var(--panel),1.5px 1.5px 0 var(--panel),-1.5px 1.5px 0 var(--panel),1.5px -1.5px 0 var(--panel),-1.5px -1.5px 0 var(--panel),2px 0 0 var(--panel),-2px 0 0 var(--panel),0 2px 0 var(--panel),0 -2px 0 var(--panel),2px 2px 0 var(--panel),-2px 2px 0 var(--panel),2px -2px 0 var(--panel),-2px -2px 0 var(--panel),2px 1px 0 var(--panel),-2px 1px 0 var(--panel),2px -1px 0 var(--panel),-2px -1px 0 var(--panel),1px 2px 0 var(--panel),-1px 2px 0 var(--panel),1px -2px 0 var(--panel),-1px -2px 0 var(--panel),0 0 0 var(--panel),0 0 2px var(--panel),0 0 8px var(--panel),0 0 16px var(--panel),0 0 24px var(--panel)}
 /* over a sky the arrow (no feather) gets a crisp edge in the panel colour, 2.25 px round its stroke (.rwx-arr-e, drawn under it): it keeps its
    3:1 (#8E8E93 on white, #A1A1AA on graphite) over every sky and anything passing behind it */
 .rwx-arr .rwx-arr-e{display:none} .r-wx:is([data-sky],[data-sky-out]) .rwx-arr .rwx-arr-e{display:inline;stroke:var(--panel);stroke-width:5.6}
@@ -5715,7 +5716,7 @@ html.run-theme .rwx-cl svg{opacity:.5;filter:brightness(.72)} /* dark: the cloud
 .rwx-layer.rwx-pre,.rwx-layer.rwx-out{opacity:0}
 /* print: paper has no sky, so no feather and no arrow edge either (each feather layer would print as one more copy of the word, in the PDF's
    text too, and graphite's as a dark smudge round it on white paper) */
-@media print{ .r-wx[data-title]::before,.r-wx .rwx-temp,.r-wx .rwx-sub,.r-wx .rwx-tile,.r-wx .rwx-note{text-shadow:none!important} .r-wx .rwx-arr .rwx-arr-e{display:none!important} .r-wx>.rwx-scene,.r-wx>.rwx-fog,.r-wx>.rwx-fred{display:none!important} }
+@media print{ .r-wx[data-title]::before,.r-wx .rwx-temp,.r-wx .rwx-sub,.r-wx .rwx-tile,.r-wx .rwx-note,.r-wx .pvs-l{text-shadow:none!important} .r-wx .rwx-arr .rwx-arr-e{display:none!important} .r-wx>.rwx-scene,.r-wx>.rwx-fog,.r-wx>.rwx-fred{display:none!important} }
 /* }} q87 sky */
 /* q98 fred {{ ---------- q98 (item 98, fred Nov 5): fred in the living sky, top right of both weather boxes (#rWeather, the run's #runWx;
    on the computer layout too, where the box is wider). His layer (.rwx-fred, a fwMount spot, wxFred) is his base box: the 200-unit body,
@@ -5749,9 +5750,40 @@ html.run-theme .rwx-cl svg{opacity:.5;filter:brightness(.72)} /* dark: the cloud
   .r-wx.wx-arm>.rwx-fred{display:none!important} .r-wx.wx-go>.rwx-fred{animation:rwx-fred-in 700ms var(--ease-out) backwards}
   .rwx-fred.rwx-x{transition:opacity 480ms var(--ease-out)!important}
 }
-@media print{ .r-wx .rwx-temps,.r-wx .rwx-sub{padding-right:0!important} .r-wx .rwx-main{min-height:0!important}
+@media print{ .r-wx .rwx-temps,.r-wx .rwx-sub,.r-wx .pvs-l{padding-right:0!important} .r-wx .rwx-main{min-height:0!important}
   .rwx-main.sub-wide.sub-room .rwx-sky{grid-row:1 / span 2} .rwx-main.sub-wide.sub-room .rwx-temps{align-self:end} .rwx-main.sub-wide.sub-room .rwx-sub{grid-column:2;margin-top:4px} } /* review: a sub-line under the square only for his room (wxFitRows: .sub-room) prints beside it, as on main */
 /* }} q98 fred */
+/* q100 front {{ ---------- q100 (item 100, fred Nov 5): the Plan's front page. The sky box (#planSky, between the ride ticket and
+   Settings): a plain Plan box (white, the 1.5 px outline, the panel radius; graphite on the run, its sky mixed in as item 98's run box),
+   at least tall enough for fred and never a fixed height. Its top is the forecast's sky (item 87's masked layer, wxSkySet: the rules
+   above name #planSky beside the weather boxes) with fred in it, always shown here: his room is kept beside the one line (time · place
+   · temperature, over the sky with the card's feather) by a float of his height, so the line wraps rather than run under him and the
+   rows below him have the box's width (no explanation line, item 76). The crew
+   (#planCrew, after the footer, on the page, no band): five friends at one body size: a slot is its friend's FW.box width at the
+   body's scale (--bw: friends 10, 12 and 17 are wider; --sw the five boxes' widths in bodies, so one row fills the column; --ch the
+   tallest box's height, so the names under them line up), at most 76 px a body (a tablet or a phone turned keeps a large phone's size,
+   the row centred, rather than friends twice fred's size). With names on, a slot is at least as wide as its name: at 150% and 200% text
+   the row wraps, nothing cut or on top of another. Not on the computer layout. The run's graphite: left out (provisional, Mark's call:
+   v9's crew outline and dark kit sink into #26262C; the bundle has no on-dark crew yet; this one rule is the switch). Print: no sky,
+   fred or crew (nor fred's room or height). Forced colours: the art out (item 97's spot rule), the box's edge kept, the sky out with it ---------- */
+#planSky{margin:0;min-height:calc(var(--wxf) * 1.3);padding:14px 16px;border:var(--ol) solid var(--chip-line);border-radius:var(--r-panel);background:var(--panel);color:var(--text)}
+#planSky[hidden]{display:none}
+#planSky .rwx-g{padding:0;border:0;border-radius:0;background:none}
+#planSky>.rwx-fred{display:block}
+#planSky .pvs-l{margin:0;font:700 var(--t-caps)/1.5 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--text-body);overflow-wrap:anywhere}
+#planSky .pvs-p{display:inline-block;max-width:100%}
+#planSky .pvs-l::before{content:'';float:right;width:calc(var(--wxf) * 1.21 - 10px);height:calc(var(--wxf) * 1.14 - 14px)} /* fred's room beside him only (his box's height from the top): the rows under him take the box's width, and a word too long for the room beside him goes under him whole rather than break ("INDIANAPO / LIS" at 320 px, 200% text) */
+#planSky .pvs-t{font:700 1.25rem/1 var(--font);letter-spacing:0;color:var(--text);white-space:nowrap}
+.crew{container-type:inline-size;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px;margin:10px 0 env(safe-area-inset-bottom,0px);padding:0;list-style:none} /* below it the home indicator's inset (34 px on a Face ID iPhone, the installed app): the tab bar grows by it (its padding), html's own inset padding is inside its 100% height and adds no scroll room, so without this the crew had 5 px at the end of the scroll and was always left out; only while it shows (hidden: display none, the page as main's) */
+.crew[hidden]{display:none}
+.crew-f{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;max-width:100%;margin:0;padding:0}
+.crew-a{position:relative;width:min(calc((100vw - 65px) * var(--bw,1) / var(--sw,5)), calc(76px * var(--bw,1)));width:min(calc((100cqw - 33px) * var(--bw,1) / var(--sw,5)), calc(76px * var(--bw,1)));aspect-ratio:var(--bw,1) / var(--ch,1.5);line-height:0}
+.crew-a>svg{position:absolute;left:0;top:0;display:block;width:100%;height:auto;overflow:visible}
+.crew-n{display:block;max-width:100%;margin:4px 0 0;font:600 .75rem/1.25 var(--font);color:var(--text-body);text-align:center;overflow-wrap:anywhere}
+html.dk #planCrew,html.run-theme #planCrew{display:none!important}
+@media print{ #planCrew{display:none!important} #planSky{min-height:0!important} #planSky .pvs-l::before{display:none} }
+@media (forced-colors:active){ #planSky>.rwx-scene,#planSky>.rwx-fog{display:none!important} #planCrew .crew-a{display:none!important} }
+/* }} q100 front */
 /* q88 volume colour {{ ---------- q88 (item 88, fred Oct 15): Volume's colour (PDF p.4, fred-motion-3.html › Volume). The season card is
    the hero (deep blue, fred's teal and green stripes at its right edge), This week (planned or not) the blue tile, 6-week avg the teal tile,
    Consistency the green tile, Hours per year teal; every other Volume box stays white (the off-season card keeps its teal tint). Every
@@ -6505,6 +6537,8 @@ if(/\/settings\/?(index\.html)?$/.test(location.pathname)) location.replace(loca
     <button type="button" class="pv-rrow run-only nut-only" id="aidRowBtn" aria-haspopup="dialog"><span class="pl-place">Water stops / aid</span><span class="pl-stops" id="aidRowV">None</span><span class="gr-c" aria-hidden="true"></span></button>
   </section>
 
+  <section class="r-wx pv-sky" id="planSky" aria-label="Ride forecast"></section><!-- q100 (item 100): the sky box: the forecast's sky, fred dressed for it, time · place · temperature (skyBoxRender); out after Crunch -->
+
   <!-- q31/q32: the BOTTLES card: fred decides | My bottles, and the plain water row (nothing is calculated here before Crunch) -->
   <section class="pv-card pv-sec pv-carry nut-only run-only" id="carryCard" aria-labelledby="carryH"><!-- q42: CARRY replaces Bottles for runs -->
     <div class="pv-chead"><h2 class="v-caps pv-h" id="carryH">Carry</h2><span class="pv-cnote">what you run with</span></div>
@@ -6668,6 +6702,7 @@ if(/\/settings\/?(index\.html)?$/.test(location.pathname)) location.replace(loca
   </div>
   <div class="plan-saved" id="planSaved" role="status" hidden><span>Saved to Journal ✓</span><span aria-hidden="true"> · </span><button type="button" id="planSavedView">View ›</button></div>
   <div class="fredfoot"><button class="footlink" data-science>Planning tool, not medical advice · <b>The science behind it →</b></button><button type="button" class="privlink" data-privacy hidden>Privacy</button></div>
+  <ul class="crew" id="planCrew" hidden></ul><!-- q100 (item 100): the crew, five friends a day after the footer, on the page (crewRender) -->
 </section>
 
 <!-- ================= SETTINGS (v3-8, spec p.11; q4-2): search + four collapsible groups (closed at first, remembered per device) of striped rows; every editor opens in the settings sheet ================= -->
@@ -6750,10 +6785,12 @@ if(/\/settings\/?(index\.html)?$/.test(location.pathname)) location.replace(loca
       <div class="prow" data-prow="training" hidden><button type="button" class="prow-h" id="prowBtn-training" data-sheet="training" aria-haspopup="dialog" data-kw="import history files"><span class="prow-l">Imported training</span><span class="prow-v" id="prowV-training"></span><span class="prow-chev" aria-hidden="true"></span></button></div>
     </div>
   </section>
-  <section class="pgroup sg-fw gs gs-blue sp-both" aria-labelledby="pgT-fw"><!-- item 97: fred world (items 100 and 101 add their switches here) -->
+  <section class="pgroup sg-fw gs gs-blue sp-both" aria-labelledby="pgT-fw"><!-- item 97: fred world (items 100 and 101 add their switches here; item 100: Show the crew, Show their names) -->
     <h2 class="peyebrow gs-h" id="pgH-fw"><span class="pg-t" id="pgT-fw">fred world</span></h2>
     <div class="pcard gs-b" id="pgB-fw">
       <div class="prow prow-sw" data-prow="worldmotion"><button type="button" class="prow-h gr-swb" id="prowBtn-worldmotion" aria-pressed="true" data-kw="fred world animate animation motion move moving characters still"><span class="prow-l">Animate the world</span><span class="gsw-k" aria-hidden="true"></span></button></div>
+      <div class="prow prow-sw" data-prow="crewshow"><button type="button" class="prow-h gr-swb" id="prowBtn-crewshow" aria-pressed="true" data-kw="fred world crew friends people characters front page plan"><span class="prow-l">Show the crew</span><span class="gsw-k" aria-hidden="true"></span></button></div>
+      <div class="prow prow-sw" data-prow="crewnames"><button type="button" class="prow-h gr-swb" id="prowBtn-crewnames" aria-pressed="false" data-kw="fred world crew friends names first names labels"><span class="prow-l">Show their names</span><span class="gsw-k" aria-hidden="true"></span></button></div>
     </div>
   </section>
   <section class="pgroup sg-acct gs gs-black sp-both" aria-labelledby="pgT-acct">
@@ -8082,8 +8119,8 @@ Then tell me: "Open fred, tap Volume, tap Import training history, and choose th
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script id="fwJs">
-/* fred world v8 start */
-/* fred world v8 (2026-11-17 14:45 EST): characters, the world scene and holiday looks for fred (fuel.bluebirdmultisport.com).
+/* fred world v9 start */
+/* fred world v9 (2026-11-20 17:38 EST): characters, the world scene and holiday looks for fred (fuel.bluebirdmultisport.com).
    Built by build-bundle.py from cast.js, world.js, holidays.js. Do not edit by hand: edit the sources and rebuild.
    One global: window.FW. Every function returns an SVG string; the art is decorative (aria-hidden).
    Classes, keyframes and custom properties all start with fw-. SVG ids are deterministic (a counter, or o.idp). */
@@ -8232,8 +8269,18 @@ function person(o={}){
   const hand=(x,y,deg=90)=>o.fingerless&&!o.gloves?`<circle cx="${x}" cy="${y}" r="11" fill="${f(skin)}" stroke="${INK}" stroke-width="5"/><g transform="translate(${x} ${y}) rotate(${deg})"><path d="M1 -10.9A11 11 0 0 0 1 10.9Z" fill="${f(o.fingerless)}" stroke="${INK}" stroke-width="4"/>${sil?'':`<path d="M-5 -8.5V8.5" stroke="#C9D1DA" stroke-width="4"/>`}</g>`
     :o.gloves?`<circle cx="${x}" cy="${y}" r="${o.mitts?13.5:11}" fill="${f(o.gloves)}" stroke="${INK}" stroke-width="5"/>${sil?'':`<path transform="translate(${x} ${y}) rotate(${deg})" d="${o.mitts?'M-7.5 -10.5V10.5':'M-5.5 -8.8V8.8'}" stroke="#C9D1DA" stroke-width="4"/>`}`
     :`<circle cx="${x}" cy="${y}" r="11" fill="${f(skin)}" stroke="${INK}" stroke-width="5"/>`;
-  /* the thermal jersey's cuff: a light band on the sleeve just before the hand (o.cuff), so it shows even when the sleeve matches arm warmers */
-  const cuff=(x,y,deg)=>o.cuff?`<g transform="translate(${x} ${y}) rotate(${deg})"><path d="M-17 -10.5V10.5" stroke="${INK}" stroke-width="10"/><path d="M-17 -10.5V10.5" stroke="${f(o.cuff)}" stroke-width="5"/></g>`:'';
+  /* the thermal jersey's cuff: a light band across the sleeve just before the hand (o.cuff), so it shows even when the sleeve
+     matches arm warmers. It is drawn as a short dash of the arm's own path at the sleeve's widths (26 ink, a hair inside its 27, and 19 cuff), so it
+     follows the arm's curve and never reaches past the sleeve's outline in any pose. Its centre sits 17 back from the hand. */
+  const cuff=p=>{
+    if(!o.cuff) return '';
+    const [x0,y0,qx,qy,x1,y1]=p.d.match(/-?[\d.]+/g).map(Number);
+    let L=0, px=x0, py=y0;
+    for(let i=1;i<=48;i++){ const s=i/48, u=1-s, x=u*u*x0+2*u*s*qx+s*s*x1, y=u*u*y0+2*u*s*qy+s*s*y1; L+=Math.hypot(x-px,y-py); px=x; py=y; }
+    const c=L-(17-Math.hypot(p.h[0]-x1,p.h[1]-y1)), r=v=>Math.round(v*10)/10;
+    const dash=(w,len,col)=>`<path d="${p.d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="butt" stroke-dasharray="0 ${r(c-len/2)} ${len} 999"/>`;
+    return dash(26,10,INK)+dash(19,5,f(o.cuff));
+  };
   const fing=(d,w=6)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w+7}"/><path d="${d}" fill="none" stroke="${f(skin)}" stroke-width="${w}"/>`;
   const knuck=(x,y)=>sil?'':`<path d="M${x} ${y}h7M${x} ${y+5}h7" stroke="${INK}" stroke-width="2.5" opacity=".7"/>`;
   /* right-arm poses; the left arm is the same pose mirrored */
@@ -8261,7 +8308,7 @@ function person(o={}){
     if(name==='wave'&&o.itemR==='bottle'&&side==='R') item=`<g stroke="${INK}" stroke-width="5"><rect x="167" y="80" width="22" height="40" rx="6" fill="${f(o.bottle||'var(--fw-green)')}" transform="rotate(12 178 120)"/>
       <rect x="171" y="70" width="14" height="12" rx="3" fill="${f('var(--fw-teal)')}" transform="rotate(12 178 120)"/></g>`;
     const [ex,ey]=p.d.trim().split(/[^\d.-]+/).filter(Boolean).map(Number).slice(-2), deg=Math.round(Math.atan2(p.h[1]-ey, p.h[0]-ex)*180/Math.PI);
-    const inner=part==='hand'?`${name!=='wheel'?item:''}${o.armSleeve?cuff(...p.h, deg):''}${hand(...p.h, deg)}${p.x||''}`:`${name==='wheel'?item:''}${limb(p.d,full||skin)}${full?'':limb(p.s,sleeve,21)}`;
+    const inner=part==='hand'?`${name!=='wheel'?item:''}${hand(...p.h, deg)}${p.x||''}`:`${name==='wheel'?item:''}${limb(p.d,full||skin)}${full?cuff(p):limb(p.s,sleeve,21)}`;
     const g=`<g class="${name==='wave'?'fw-ch-arm-f ':''}fw-ch-arm-${side==='L'?'l':'r'}" style="transform-origin:134px 166px">${inner}</g>`;
     return side==='L'?`<g transform="translate(200 0) scale(-1 1)">${g}</g>`:g;
   };
@@ -8329,11 +8376,11 @@ function person(o={}){
     ${hair.style==='long'?`<path d="M52 92C38 126 40 172 56 200H144C160 172 162 126 148 92Z" fill="${f(hair.c)}" stroke="${INK}" stroke-width="5"/>`:''}
     ${o.ride?'':`<g class="fw-ch-legs" stroke="${INK}" stroke-width="5">
       ${limb('M84 248V272',skin,legW)}${limb('M116 248V272',skin,legW)}
-      ${o.legC&&!o.longSocks?'':limb(o.longSocks?'M84 254V276':'M84 268V276',sock,legW)+limb(o.longSocks?'M116 254V276':'M116 268V276',sock,legW)}
-      ${/* leg wear: with long socks it stops flat at mid-shin (y 262) and the sock shows from there to the shoe */''}
-      ${o.legC?(o.longSocks?limb('M84 248V262',o.legC,legW,'butt')+limb('M116 248V262',o.legC,legW,'butt'):limb('M84 248V277',o.legC,legW)+limb('M116 248V277',o.legC,legW))+(sil?'':`<path d="${o.longSocks?'M90 256V260M122 256V260':'M90 256V272M122 256V272'}" stroke="#fff" stroke-width="2.5" opacity=".35"/>`):''}
-      ${/* knee warmers: a flat-ended band drawn after the socks and leg wear, so it shows over both */''}
-      ${o.knee?limb('M84 250V266',o.knee,legW+1,'butt')+limb('M116 250V266',o.knee,legW+1,'butt')+`<path d="M74 266H94M106 266H126" stroke="${INK}" stroke-width="2.5"/>`+(sil?'':`<path d="M76 262.5H92M108 262.5H124" stroke="#fff" stroke-width="2" opacity=".85"/>`):''}
+      ${(o.legC||o.boots||o.cover<=262)&&!o.longSocks?'':limb(o.longSocks?'M84 254V276':'M84 268V276',sock,legW)+limb(o.longSocks?'M116 254V276':'M116 268V276',sock,legW)}
+      ${/* leg wear: with long socks it stops flat at mid-shin (y 260) and the sock shows from there to the shoe */''}
+      ${o.legC?(o.longSocks?limb('M84 248V260',o.legC,legW,'butt')+limb('M116 248V260',o.legC,legW,'butt'):limb('M84 248V277',o.legC,legW)+limb('M116 248V277',o.legC,legW))+(sil?'':`<path d="${o.longSocks?'M90 254V257M122 254V257':'M90 256V272M122 256V272'}" stroke="#fff" stroke-width="2.5" opacity=".35"/>`):''}
+      ${/* knee warmers: a flat-ended band drawn after the socks and leg wear, so it shows over both; over wool socks it ends at y 263 so the sock shows below it */''}
+      ${o.knee?(kb=>limb(`M84 250V${kb}`,o.knee,legW+1,'butt')+limb(`M116 250V${kb}`,o.knee,legW+1,'butt')+`<path d="M74 ${kb}H94M106 ${kb}H126" stroke="${INK}" stroke-width="2.5"/>`+(sil?'':`<path d="M76 ${kb-3.5}H92M108 ${kb-3.5}H124" stroke="#fff" stroke-width="2" opacity=".85"/>`))(o.longSocks?263:266):''}
       ${/* shoe covers ('shoes') and overshoes: a cuff above the shoe in their own shape, over any sock or leg wear, with a light hem */''}
       ${o.cover?`<path d="M72 ${o.cover}H96V278H72ZM104 ${o.cover}H128V278H104Z" fill="${f(COVER)}" stroke-width="3"/>${sil||o.cover>262?'':`<path d="M75 ${o.cover+3.5}H93M107 ${o.cover+3.5}H125" stroke="#C9D1DA" stroke-width="2"/>`}`:''}
       <path d="M70 284C70 274 78 272 86 272H96V286H72Z" fill="${f(o.shoes||'#fff')}"/><path d="M130 284C130 274 122 272 114 272H104V286H128Z" fill="${f(o.shoes||'#fff')}"/>
@@ -8560,6 +8607,8 @@ function riderValid(r){
 }
 /* shoe covers and overshoes: slate, apart from the leg wear (#1E1E24, #14141A), the ink, toe covers and boots */
 const COVER='#4F6478';
+/* boots: brick red, more than 48 apart in a channel from the leg wear, the ink, toe covers, the slate covers and every skin */
+const BOOT='#B0343A';
 function riderBase(r){
   r=riderValid(r);
   return {skin:SKIN[r.skin]||SKIN.light, hair:{c:r.hair, style:r.hairStyle}, hat:{type:'road', c:r.helmet},
@@ -8589,7 +8638,7 @@ const OUTFIT_LOOK={
   'balaclava':o=>{o.balaclava='#1E1E24';}, 'gaiter':o=>{o.gaiter='#2ABCBB';},
   'socks-summer':o=>{o.socks='#fff';}, 'socks-wool':o=>{o.socks='#8E949A'; o.longSocks=true;},
   'toes':o=>{o.toes='#8E949A';}, 'shoes':o=>{o.shoes=COVER; o.cover=Math.min(o.cover||266,266);},
-  'overshoes':o=>{o.shoes=COVER; o.cover=262;}, 'boots':o=>{o.boots='#3A2F2A';}
+  'overshoes':o=>{o.shoes=COVER; o.cover=262;}, 'boots':o=>{o.boots=BOOT;}
 };
 function riderOutfit(rider, ids=[], extra={}){
   const o=riderBase(rider);
@@ -8909,9 +8958,9 @@ function komPhase(date = new Date()){
   return md <= KOM_SEASON.chaseEnd ? 'chase' : 'takeover';
 }
 
-window.FW = { version: '8', built: '2026-11-17 14:45 EST', bird, ashley, person, friend, FRIENDS, SKIN, birdWear, holidayWear, NOCAP, riderOutfit, riderAvatar, riderBase, RIDER_DEFAULT, RIDER_OPTIONS, RIDER_NAMES, OUTFIT_LOOK, scene, SEASONS, WX_WEAR, WX_KINDS, HOLIDAYS: GROUPS, DECO, SKY, kitty, bike, KOM_SEASON, komPhase, plain, box };
+window.FW = { version: '9', built: '2026-11-20 17:38 EST', bird, ashley, person, friend, FRIENDS, SKIN, birdWear, holidayWear, NOCAP, riderOutfit, riderAvatar, riderBase, RIDER_DEFAULT, RIDER_OPTIONS, RIDER_NAMES, OUTFIT_LOOK, scene, SEASONS, WX_WEAR, WX_KINDS, HOLIDAYS: GROUPS, DECO, SKY, kitty, bike, KOM_SEASON, komPhase, plain, box };
 })();
-/* fred world v8 end */
+/* fred world v9 end */
 </script>
 <script>
 (function(){
@@ -10393,7 +10442,7 @@ function copyText(text, okMsg){ // called straight from the tap: writeText first
    their names are also scrubbed from the text), birthday, recent places, barcodes, the journal, races, account and sync ids; item 92: the
    weigh-ins, the deficits (settings.volume) and the Profile weight (settings.weightLb, which the newest weigh-in sets); item 99: the rider's look
    (settings.rider, and the Closet card's strip that draws it). */
-const APP_BUILD='fred-shell-v123'; // = sw.js CACHE (the kit checks)
+const APP_BUILD='fred-shell-v124'; // = sw.js CACHE (the kit checks)
 const DBG_ERRS=[];
 window.addEventListener('error', e=>{ DBG_ERRS.push({t:new Date().toISOString(), msg:String(e.message||e.error||'error'), at:(e.filename||'').split('/').pop()+':'+(e.lineno||'')}); if(DBG_ERRS.length>20) DBG_ERRS.shift(); });
 window.addEventListener('unhandledrejection', e=>{ DBG_ERRS.push({t:new Date().toISOString(), msg:'promise: '+String(e.reason && (e.reason.message||e.reason))}); if(DBG_ERRS.length>20) DBG_ERRS.shift(); });
@@ -10564,6 +10613,7 @@ function goTo(view){
   window.scrollTo(0, back ? (lastY['view-'+view]||0) : 0);
   jfDraw(); if(view==='journal') Promise.resolve().then(jmArm); // r1016 (item 90): the compact bar follows the new page; the Journal's first view in an app open sweeps in (once the code that called goTo is done: a list opened from Plan or Settings shows no sweep and leaves it for later)
   if(view==='plan' && typeof wxAutoRefresh==='function') setTimeout(wxAutoRefresh); // q63: Results opens with a forecast under an hour old
+  if(view==='plan'){ skySoon(); crewSoon(); } /* q100: the sky box's forecast when Plan opens (throttled); the crew's five for today */
 }
 document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>goTo(b.dataset.view)));
 $('editProfileBtn').addEventListener('click',()=>goTo('profile'));
@@ -10773,7 +10823,7 @@ function renderProfileRows(){ setTimeout(()=>{ try{ setSportApply(); }catch(e){}
   set('libCount', fav ? `${all.length} · ${fav} ★` : `${all.length} products`);
   { const B=bikes(); set('prowV-bikes', B.length===1 ? `${B[0].name} · ${B[0].cages} cage${B[0].cages===1?'':'s'}` : B.length ? `${B.length} bikes` : 'None'); } // r1013: one Bikes row (its sheet lists them and adds one)
   set('prowV-caps', `${trim1(+settings.coldPct)} · ${trim1(+settings.modPct)} · ${trim1(+settings.hotPct)}%`); set('prowV-heat', `WBGT ${tempDisp(settings.wbgtCold)}° · ${tempDisp(settings.wbgtHot)}°`);
-  [['prowBtn-samerecipe','sameRecipe'],['prowBtn-heatadj','heatAdj'],['prowBtn-worldmotion','worldMotion']].forEach(([id,k])=>{ const b=$(id), on=k==='worldMotion' ? settings[k]!==false : !!settings[k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); fwGate(); /* item 97: on unless turned off; the gate follows the settings shown (a sync, a restore) */
+  [['prowBtn-samerecipe','sameRecipe'],['prowBtn-heatadj','heatAdj'],['prowBtn-worldmotion','worldMotion'],['prowBtn-crewshow','crewShow'],['prowBtn-crewnames','crewNames']].forEach(([id,k])=>{ const b=$(id), on=k==='worldMotion' || k==='crewShow' ? settings[k]!==false : k==='crewNames' ? settings[k]===true : !!settings[k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); fwGate(); crewSoon(); /* item 97: on unless turned off; the gate follows the settings shown (a sync, a restore); q100: the crew too (shown unless turned off, names only once chosen) */
   if(document.activeElement!==$('firstGel')) $('firstGel').value=firstGelMin();
   set('prowV-planfor', {nutrition:'Nutrition', clothing:'Clothing', both:'Nutrition & clothing'}[planMode()]);
   set('prowV-advanced', `${metric() ? 'Metric' : 'US'} · ${volNorm(settings.volume).weekStart==='sun' ? 'Sunday' : 'Monday'}`);
@@ -12134,6 +12184,82 @@ function wxTiles(w, i, durMin, rain, dp, idk='r'){
 // no forecast (offline, or the date too far out): the same card, the feels-like fred falls back on, no rows
 function wxCardNone(i){ return `<div class="rwx-g"><div class="rwx-main"><span class="rwx-sky">${wxIcon('therm', true)}</span><div class="rwx-read"><p class="rwx-temps"><span class="rwx-temp">${tempDisp(i.tempF)}°</span></p><p class="rwx-sub">Feels-like · no forecast</p></div></div></div>
       <p class="rwx-note">Couldn't get the forecast. Crunch again when you're online.</p>`; }
+/* ---------- q100 (item 100): the Plan's front page. The sky box (#planSky, between the ride ticket and Settings, both sports): the
+   forecast's sky for the ride the Plan has set, through the weather card's own parts (item 87's masked layer by wxSkySet, fred by wxFred
+   in item 98's looks, its loops by wxLoop), and one line of the app's words: time · place · temperature. Only a live forecast of this
+   ride draws a sky and a number: with no place the lookup finds, no forecast (a failed lookup, a saved one from the cache, typical
+   weather past ~10 days, one over an hour old) or offline, fred wears his cap (the bundle's clouds look: FW.bird with no wear) and the line is time · place.
+   The forecast is fetchWeather's, Crunch's own lookup (its key, its hour-old rule, its cache), asked quietly when Plan opens (the tab, the
+   app back in front, the Plan sheet closed on a changed ride, back online): one lookup at a time, none offline, and a ride whose lookup
+   failed is not asked again from here for 10 minutes (as wxAutoRefresh), so tab switches and a failing network make no storm; a failed
+   lookup from here takes nothing in (Crunch keeps main's own fallback on the saved forecast), and a Crunch tapped during the box's lookup
+   takes it over (fetchWeather: wxBusy). The box
+   keeps its own copy of each live forecast it saw this session (SKY_KEPT, by ride key), so a ride reset by Save or + New ride, or a day
+   the rider comes back to, keeps its sky and number until that forecast is an hour old (Crunch's rule), with no lookup. Offline the box
+   shows the cap even with a forecast in hand (100.2), and its sky again when the device is back online. After Crunch the box is
+   out (the weather card carries the forecast and fred: fred once on the page), so too on the computer layout whenever Results is shown
+   beside the Plan-a-ride column it sits in; a new ride (or results taken away) brings it back. ---------- */
+const SKY_RETRY=10*60e3, SKY_KEPT=new Map();
+function skyShown(){ const R=$('results'), N=$('runResults'); return !!(R && getComputedStyle(R).display!=='none') || !!(N && !N.hidden); } /* results up, either sport (computed: a scheduled ride's plan hides the ride's results on the computer layout) */
+function skyLive(R){ if(!R || navigator.onLine===false) return null; const w=wxLast; if(w && wxAccepted && wxKey===R.key && !w.stale && !w.typical && !wxOld()){ SKY_KEPT.set(R.key, w); return w; } return skyKept(R); } /* this ride's forecast, live (not the cache's saved one, not typical weather, under an hour old as Crunch's rule; offline: none) */
+function skyKept(R){ const w=SKY_KEPT.get(R.key); return w && Date.now()-(w.checkedAt||0)<=WX_MAX_AGE ? w : null; } /* the box's copy of a live forecast of this ride (Crunch's or its own; planReset and a day change drop the shared one), under an hour old */
+function skyBoxRender(){ const W=$('planSky'); if(!W) return; const out=skyShown(), R=wxReq(), w=skyLive(R); if(W.hidden!==out) W.hidden=out; if(out) return; /* (read while the results are up too: Crunch's forecast is kept for after Save) */
+  const sk=w ? wxSkyOf(w) : null, fk=w ? sk||'night' : 'clouds', st=R ? R.start : $('startTime').value||'',
+    day=R && /^(\d{4})-(\d{2})-(\d{2})$/.exec(R.date), city=s=>String(s||'').split(',')[0].trim();
+  let T=[]; if(day && /^\d{2}:\d{2}$/.test(st)){ const d=new Date(+day[1], +day[2]-1, +day[3], +st.slice(0,2), +st.slice(3)); T=[d.toLocaleDateString(undefined,{weekday:'short'}), d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}).replace(/\s/g, '\u00a0')].map(esc); } /* (the weekday, then 8:00 AM never split) */
+  const tp=w ? wxTempAt(w, w.startMin) : null, deg=w ? tempDisp(tp!=null ? tp : w.air) : null, pl=city(w ? w.place : shortPlace(wxPlace())), num=deg!=null ? `<b class="pvs-t">${deg}°</b>` : '', PW=pl ? pl.split(/\s+/).map(esc) : [];
+  const G=[T, PW].filter(g=>g.length), line=G.map((g,j)=>g.map((s,k)=>`<span class="pvs-p">${s}${k===g.length-1 && (j<G.length-1 || num) ? '\u00a0·' : ''}</span>`).join(' ')).join(' ')+(num ? (G.length ? ' ' : '')+num : ''); /* (the weekday, the time and each word of the place one piece: one too long for the room beside fred goes under him whole (the line's overflow-wrap:anywhere breaks only a piece wider than the box), a place of several words fills that room word by word; each dot inside the piece before it (Chrome breaks after an inline-block whatever follows), so the time is never broken ("8:00 A / M" at 47 px text) and no row starts with a dot) */
+  let g=W.querySelector(':scope>.rwx-g'); if(!g){ g=document.createElement('div'); g.className='rwx-g'; g.innerHTML='<p class="pvs-l" id="planSkyL"></p>'; W.append(g); }
+  if(sk) g.dataset.sky=sk; else delete g.dataset.sky; g.dataset.fred=fk; W.dataset.wx=w ? 'live' : 'none';
+  const P=g.firstElementChild; if(P._l!==line){ P._l=line; P.innerHTML=line; } /* against the last string written: innerHTML reads back its no-break spaces as &nbsp; (and esc's &#39; as '), so a render that changes nothing would replace the line (a selection on it, a screen reader's place, lost) */
+  wxDress(W, true); } /* in place: the same sky and look keep their layers and fred (no restart); another cross-fades as on the card */
+function skySync(){ const W=$('planSky'), o=skyShown(); if(W && W.hidden!==o) W.hidden=o; } /* the box out the moment results show (render, runCrunchResult, renderClothingOnly), before their scroll is measured: the observer's word comes after it, and WebKit has no scroll anchoring to put the results back under the header when the box above them goes */
+function skySoon(){ if(skySoon.t) return; skySoon.t=setTimeout(()=>{ skySoon.t=0; skyBoxFetch(); }, 0); }
+function skyBoxFetch(){ skyBoxRender(); const W=$('planSky'), T=skyBoxFetch.t||(skyBoxFetch.t={}); if(!W || W.hidden || skyBoxFetch.p) return;
+  if(!$('view-plan').classList.contains('active') || $('planSheet').classList.contains('open') || document.visibilityState==='hidden' || navigator.onLine===false) return; /* Plan open and showing; offline: no lookup */
+  const R=wxReq(); if(!R || R.ahead>10 || (wxAccepted && wxKey===R.key && !wxOld() && wxLast && !wxLast.stale && !wxLast.typical) || skyKept(R)) return; /* no ride, typical weather only, or Crunch's rule: a live forecast under an hour old is kept (the box's own copy too); a saved one Crunch fell back on is no live one here either (skyLive), so the box asks once its 10 minutes allow */
+  if(Date.now()-(T[R.key]||0)<SKY_RETRY) return; T[R.key]=Date.now();
+  skyBoxFetch.p=fetchWeather(true).catch(()=>false).then(ok=>{ skyBoxFetch.p=null; if(ok===null) delete T[R.key]; skySoon(); }); } /* a try overtaken (null: the ride changed, a Crunch took over) is no failed one: no 10 minutes for it; then the ride as it is now (changed meanwhile: its own lookup) */
+/* ---------- q100 (item 100): the crew (#planCrew, after the Plan's footer, on the page): five friends a day, by the local date alone
+   (the same five all day, on every device and reload): the five after the last day's in FW.FRIENDS' order, round the 19 (day d: friends
+   5d to 5d+4, mod 19), so each friend comes round every 3 or 4 days, never two days running, 5 days in 19; the two Robs (9 and 17) are 8
+   apart in that order, so never in one day's five. Each is a kept fwMount spot (its own id prefix; the bundle's fw-vm0 with --fw-d
+   offsets each bob without adding a loop: 5 bobs and 3 blinks at most, fred's busiest look in the box adds 7), moving 6-8 s when first
+   seen in an app open, then still (still under Reduce Motion and with Animate the world off). One body size: a slot is its friend's
+   FW.box width at the body's scale (10, 12 and 17 are wider). Names (Settings › fred world › Show their names, off unless chosen): the
+   first name under each friend, real text; off, no name anywhere (the list hidden from the accessibility tree too). Shown (Show the crew,
+   on unless turned off) only where it can sit at least 8 px clear of the tab bar (and a bar pinned over it) at the end of the scroll:
+   judged when the layout changes (a resize, a phone turned, the text size, a bar coming or going), never on a scroll; left out
+   otherwise. Not on the computer layout; not on the run's graphite (CSS, provisional). The first names are the app's (the bundle has the
+   drawings only), in FW.FRIENDS order. ---------- */
+const CREW_NAMES=['Ryan','Dustin','Chelsea','Bobby','Anne','Heather','Luke','Mark','Maria','Rob','Marc','Katie','Bentley','John','Steve','Julia','Chiara','Rob','Paul'];
+const CREW_ROOM=8; /* px clear of the tab bar at the end of the scroll */
+function crewDay(d=new Date()){ return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/864e5); } /* the local date as a day number (no clock time, no DST) */
+function crewOf(day){ const n=CREW_NAMES.length, s=((day*5)%n+n)%n; return [0,1,2,3,4].map(k=>(s+k)%n); }
+function crewRender(){ const U=$('planCrew'), F=window.FW; if(!U) return; const on=settings.crewShow!==false && !!(F && F.friend && F.FRIENDS && F.FRIENDS.length>=CREW_NAMES.length);
+  if(!on){ if(U.dataset.k){ U.querySelectorAll('.crew-a').forEach(a=>fwMount(a, '')); U.textContent=''; delete U.dataset.k; } U.hidden=true; return; } /* turned off: no art kept */
+  const ids=crewOf(crewDay()), k=ids.join(','), names=settings.crewNames===true;
+  if(U.dataset.k!==k){ U.querySelectorAll('.crew-a').forEach(a=>fwMount(a, '')); U.textContent=''; U.dataset.k=k; /* a new day: its five */
+    const B=ids.map(i=>F.box(F.friend(i))); U.style.setProperty('--sw', String(+(B.reduce((n,b)=>n+b.w, 0)/200).toFixed(4))); U.style.setProperty('--ch', String(+(Math.max(...B.map(b=>b.h))/200).toFixed(4)));
+    ids.forEach((i,j)=>{ const li=document.createElement('li'); li.className='crew-f'; li.dataset.i=i; li.style.setProperty('--bw', String(+(B[j].w/200).toFixed(4)));
+      const a=document.createElement('div'); a.className='crew-a'; a.style.setProperty('--fw-d', `-${(j*.6).toFixed(1)}s`); li.append(a); U.append(li); }); }
+  U.querySelectorAll('.crew-f').forEach(li=>{ const i=+li.dataset.i, a=li.querySelector('.crew-a'); fwMount(a, ()=>F.friend(i, {idp:'cw'+i+'-'}), 'crew:'+i, {cls:'fw-vm0'});
+    let n=li.querySelector('.crew-n'); if(names && !n){ n=document.createElement('span'); n.className='crew-n'; n.textContent=CREW_NAMES[i]; li.append(n); } else if(!names && n) n.remove(); });
+  if(names){ U.removeAttribute('aria-hidden'); U.setAttribute('aria-label', 'The crew'); } else { U.setAttribute('aria-hidden', 'true'); U.removeAttribute('aria-label'); }
+  U._on=true; crewFit(); }
+function crewFit(){ const U=$('planCrew'); if(!U || !U.dataset.k || settings.crewShow===false) return; U.hidden=false; const r=U.getBoundingClientRect(); if(!r.height) return; /* (Plan not shown, the computer layout, the run: nothing to judge) */
+  const H=innerHeight, end=r.bottom-(Math.max(0, document.scrollingElement.scrollHeight-H)-scrollY); let top=H; /* its bottom on the screen at the end of the scroll */
+  ['nav.tabs', '#planBar', '#planSaved'].forEach(s=>{ const e=document.querySelector(s), b=e && e.getClientRects().length && e.getBoundingClientRect(), cs=b && getComputedStyle(e).position; if(b && (cs==='fixed' || cs==='sticky') && b.top>H/2) top=Math.min(top, b.top); });
+  U.dataset.room=String(Math.round(top-end)); U.hidden=top-end<CREW_ROOM; }
+function crewSoon(){ if(crewSoon.t) return; crewSoon.t=setTimeout(()=>{ crewSoon.t=0; crewRender(); }, 0); } /* (after the code that changed settings: a sync, a restore, the boot pass) */
+/* the box out while results are shown (before a frame shows both freds: a MutationObserver's word comes before the next frame), back
+   when they go; the crew judged again whenever the layout under it changes (sizes only: a scroll changes none) */
+{ const mo=new MutationObserver(()=>{ skySync(); skySoon(); }); mo.observe($('results'), {attributes:true, attributeFilter:['style']}); mo.observe($('runResults'), {attributes:true, attributeFilter:['hidden']}); mo.observe($('view-plan'), {attributes:true, attributeFilter:['data-ride']}); }
+if('ResizeObserver' in window){ const ro=new ResizeObserver(roDefer(crewFit)); ['view-plan','planBar','planSaved'].forEach(id=>ro.observe($(id))); ro.observe(document.querySelector('nav.tabs')); }
+addEventListener('resize', ()=>{ crewFit(); skySoon(); }); /* (a phone turned or a window resized: the computer layout comes or goes) */
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible'){ skySoon(); crewSoon(); } }); /* the app back in front: a lookup if due, a new day's crew */
+addEventListener('online', skySoon); addEventListener('offline', skySoon); /* offline: the cap; online: the sky again (and a lookup if due) */
+onAppOpen(crewSoon); skySoon(); crewSoon();
 function renderWeather(r, mode){ // q87 (item 87): mode as render's; any but a fresh Crunch or an opened plan changes the shown card in place (wxPut)
   const W=$('rWeather'), M=$('rWxMore'); const i=r.i, w=wxLast, nut=!!r.b; // nut: a fuel result to explain (Clothing can draw this card from the inputs alone)
   const morph=mode!=='fresh' && mode!=='open' && W.getClientRects().length>0 && !!W.querySelector(':scope>.rwx-g');
@@ -12219,7 +12345,7 @@ function renderClothingOnly(mode){
   const i=readInputs(); if(planMode()!=='clothing' || !(i.durMin>0)) return false;
   lastResult=null; persistInputs(); planWearI=i; planBarOff=false;
   const R=$('results'); R.dataset.wearOnly='1'; staggerEnd(); // r1015 (item 86): boxes still waiting from the last Crunch land at once
-  renderWeather({i}, mode); renderWear(i); R.style.display='block'; if(!$('runResults').hidden) $('runResults').hidden=true; /* q98: never both sports' results, as in render */ updateSummaries(); planBarRender(); if(mode==='fresh' || mode==='open') staggerIn(R, {wx:mode==='fresh'}); // r1014 (item 85): the cards stagger in (no unused "pop" class); r1015 (item 86): each as it comes into view; q87: the weather gauges' entrance on a fresh Crunch
+  renderWeather({i}, mode); renderWear(i); R.style.display='block'; if(!$('runResults').hidden) $('runResults').hidden=true; /* q98: never both sports' results, as in render */ skySync(); /* q100 */ updateSummaries(); planBarRender(); if(mode==='fresh' || mode==='open') staggerIn(R, {wx:mode==='fresh'}); // r1014 (item 85): the cards stagger in (no unused "pop" class); r1015 (item 86): each as it comes into view; q87: the weather gauges' entrance on a fresh Crunch
   R.scrollIntoView({behavior:'auto',block:'start'});
   return true;
 }
@@ -12239,6 +12365,8 @@ function renderToday(){ durBtnRender(); planSetRender();
 function setSwitch(id, key){ $(id).addEventListener('click',()=>{ settings=Object.assign({}, settings, {[key]:!settings[key]}); save(KEYS.settings, settings); prowSoon(); persistInputs(); if(lastResult && !lastResult.stale && $('results').style.display!=='none') recrunchQuiet(); }); }
 setSwitch('prowBtn-samerecipe','sameRecipe'); setSwitch('prowBtn-heatadj','heatAdj');
 $('prowBtn-worldmotion').addEventListener('click',()=>{ settings=Object.assign({}, settings, {worldMotion:settings.worldMotion===false}); save(KEYS.settings, settings); fwGate(); prowSoon(); }); /* item 97: stored once changed (on unless false) */
+$('prowBtn-crewshow').addEventListener('click',()=>{ settings=Object.assign({}, settings, {crewShow:settings.crewShow===false}); save(KEYS.settings, settings); crewRender(); prowSoon(); }); /* q100: stored once changed, as worldMotion (no DEFAULT_SETTINGS entry: item 96 syncs it key by key) */
+$('prowBtn-crewnames').addEventListener('click',()=>{ settings=Object.assign({}, settings, {crewNames:settings.crewNames!==true}); save(KEYS.settings, settings); crewRender(); prowSoon(); });
 $('firstGel').addEventListener('change',()=>{ const v=Math.max(0, Math.round(+$('firstGel').value||0)); settings=Object.assign({}, settings, {firstGel:v}); save(KEYS.settings, settings); $('firstGel').value=v; prowSoon(); persistInputs(); });
 $('tgCaf').addEventListener('click',()=>{ if(lastResult && adjStale()) return; todayCaf = cafEffective() ? 'off' : 'on'; renderToday(); if(lastResult) recrunch(); else persistInputs(); }); // r1013: Adjust this ride › Caffeine
 ['durH','durM'].forEach(id=>$(id).addEventListener('change', renderToday));
@@ -12312,7 +12440,7 @@ function planLineText(){ const parts=[], rt=route, D=rt.mode==='distance';
   const place=($('wxLoc').value||'').trim().split(',')[0].trim(); if(place) parts.push(place);
   return parts.length ? 'Your plan: '+parts.join(' · ') : ''; }
 function planLineRender(){ const el=$('planLine'); if(!el) return; const t=planLineText(); el.textContent=t; el.hidden=!t; }
-function updateSummaries(){
+function updateSummaries(){ skySoon(); /* q100: the sky box follows the ride (its lookup waits for the Plan sheet to close) */
   const gel=lib.gels.find(g=>g.id===$('gelSel').value), pw=lib.powders.find(p=>p.id===$('powderSel').value);
   const salt=(lib.salts||[]).find(x=>x.id===$('saltSel').value); const oz = $('bottleSize').value==='custom' ? volIn($('customOz').value) : +$('bottleSize').value;
   const kv=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`, bike=defaultBike(), cm=cafSettings().mode;
@@ -14010,7 +14138,7 @@ function render(r, mode){ // r1014 (item 85): mode 'fresh' (a Crunch tap: the re
   $('rMath').innerHTML = mathSteps.map(([t,m,s],k)=>`<li><span class="ms-n">${k+1}</span><div><div class="ms-t">${t}</div><div class="ms-m">${m}</div>${s}</div></li>`).join('');
   // r1008 (item 67): the stages, the old steps behind "Show the full math" (r1010: its own Details row)
   { const ST=rideStages(r); $('rMathStages').innerHTML = ST ? mstHTML(ST) : ''; }
-  $('results').style.display='block'; if(!$('runResults').hidden) $('runResults').hidden=true; /* q98: never both sports' results (and two freds): the run's hidden, as runCrunchResult hides the ride's */ planBarRender(); hdrSubRender();
+  $('results').style.display='block'; if(!$('runResults').hidden) $('runResults').hidden=true; /* q98: never both sports' results (and two freds): the run's hidden, as runCrunchResult hides the ride's */ skySync(); /* q100 */ planBarRender(); hdrSubRender();
   if(mode==='fresh' || mode==='open') staggerIn($('results'), {bars:mode==='fresh', count:mode==='fresh' ? [...$('totGrid').querySelectorAll('tbody td b')] : null, wx:mode==='fresh'}); // r1014 (item 85), r1015 (item 86): each box plays as it comes into view; q87 (item 87): the weather gauges too, on a fresh Crunch
 }
 
@@ -14141,6 +14269,7 @@ function runApply(){ const run=sport()==='run', H=document.documentElement, onPl
   document.querySelectorAll('#intensity [data-int]').forEach(b=>{ const L=b.lastChild; const want=run ? RUN_EFF[b.dataset.int] : INT_NAME[b.dataset.int]; if(L && L.nodeType===3 && L.textContent!==want) L.textContent=want; });
   if(onPlan && $('hdrTitle')) $('hdrTitle').textContent = run ? 'Today’s run' : VIEW_TITLE.plan;
   const pv=$('pvPlanH'); if(pv) pv.textContent = run ? 'Plan a run' : 'Plan a ride';
+  const sk=$('planSky'); if(sk) sk.setAttribute('aria-label', run ? 'Run forecast' : 'Ride forecast'); /* q100: the sky box named for the session too (q47) */
   const w=run ? 'run' : 'ride', cn=document.querySelector('#nutH + .pv-cnote'); if(cn) cn.textContent=`tap to swap for this ${w}`; // q47: the session's own word
   planSetRender();
   if(window.__upc) upcRender(); durBtnRender();
@@ -14238,7 +14367,7 @@ function runCrunchResult(r, mode){ lastRun=r; staggerEnd(); $('results').style.d
   if(mode!=='fresh' && k>=0 && !el.hidden && old && old.parentElement===el && old.getClientRects().length){ /* q87 (item 87): any but a fresh Crunch keeps the shown weather box (its sky runs on) and changes its card in place; the boxes around it are new */
     [...el.childNodes].forEach(n=>{ if(n!==old) n.remove(); }); old.before(...N.slice(0, k)); old.after(...N.slice(k+1)); wxPut(old, nw.innerHTML, true); }
   else { const f=old && old.querySelector(':scope>.rwx-fred:not(.rwx-out)'); if(old) lvStop(old); el.replaceChildren(...N); if(nw){ if(f) nw.prepend(f); wxDress(nw, false); } } /* q98: fred carried into the new box (kept when his look is the same, as in the ride's box) */
-  el.hidden=false; dayFitRows(); wxFitRows(); if(mode==='fresh') staggerIn(el, {wx:true}); /* r1014 (item 85): a fresh Crunch staggers the run's boxes; q87: its weather gauges too */ if(!wxQuiet) el.scrollIntoView({behavior:'auto', block:'start'}); }
+  el.hidden=false; skySync(); /* q100 */ dayFitRows(); wxFitRows(); if(mode==='fresh') staggerIn(el, {wx:true}); /* r1014 (item 85): a fresh Crunch staggers the run's boxes; q87: its weather gauges too */ if(!wxQuiet) el.scrollIntoView({behavior:'auto', block:'start'}); }
 // q42: Settings › Cycling | Running (this device remembers the side; it opens on the current sport)
 const SETSP_KEY='bluebird.setSport.v1';
 function setSportView(){ let v=null; try{ v=localStorage.getItem(SETSP_KEY); }catch(e){} return v==='run' || v==='ride' ? v : sport(); }
@@ -14305,8 +14434,8 @@ async function nwsWBGT(lat, lon, d0, d1){
   // NDFD XML REST time-series for the 'wbgt' element; returns [{t:Date, f:°F}] or throws
   const iso=d=>d.toISOString().slice(0,19);
   const url='https://digital.weather.gov/xml/sample_products/browser_interface/ndfdXMLclient.php?lat='+lat+'&lon='+lon+'&product=time-series&begin='+iso(d0)+'&end='+iso(d1)+'&Unit=e&wbgt=wbgt';
-  const r=await fetch(url); if(!r.ok) throw new Error('NWS '+r.status);
-  const xml=new DOMParser().parseFromString(await r.text(),'application/xml');
+  const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(), 8000); /* q100: 8 s at most (as the place search), then the estimate: a slow weather.gov no longer sets how long a lookup takes (Crunch's or the sky box's) */
+  let xml; try{ const r=await fetch(url,{signal:ctl.signal}); if(!r.ok) throw new Error('NWS '+r.status); xml=new DOMParser().parseFromString(await r.text(),'application/xml'); } finally{ clearTimeout(tm); }
   const el=xml.querySelector('wbgt, [type="wet bulb globe temperature"], temperature[type="wet bulb globe temperature"]');
   if(!el) throw new Error('no wbgt element');
   const layoutKey=el.getAttribute('time-layout'); const layout=[...xml.querySelectorAll('time-layout')].find(l=>l.querySelector('layout-key') && l.querySelector('layout-key').textContent===layoutKey);
@@ -14525,23 +14654,36 @@ function wxRideHours(pts, startMin, durMin){ const P=(pts||[]).filter(p=>p.min!=
   const r1=x=>x==null ? null : Math.round(x*10)/10, out=[];
   for(let k=0;k*60<durMin-1e-9;k++){ const len=Math.min(60, durMin-k*60), mid=startMin+k*60+len/2; out.push({frac:len/60, f:r1(at(mid,'feel')), air:r1(at(mid,'temp')), dew:r1(at(mid,'dew')), w:r1(at(mid,'wbgtF'))}); } // q56: each hour's WBGT (its heat band)
   return {h:out, s:r1(at(startMin,'feel')), e:r1(at(startMin+durMin,'feel'))}; }
-async function fetchWeather(){
-  const q=wxPlace(), date=$('wxDate').value; const out=$('wxOut');
-  if(!q||!date) return false;
+/* q100 (item 100): the ride a lookup is for, as Crunch reads it (the Plan's place, date, start and length; null without one), shared by
+   Crunch and the Plan's sky box, so both find the same forecast under the same key */
+function wxReq(){ const q=wxPlace(), date=$('wxDate').value;
+  if(!q||!date) return null;
   const start=$('startTime').value||'08:00'; const i=readInputs();
   if(typeof sport==='function' && sport()==='run' && RUNP && RUNP.mode==='distance'){ const R=readRunInputs(); if(R.miles>0) i.durMin=Math.round(R.miles*(R.paceSec>0 ? R.paceSec : 510)/60); } // r1008: a distance run's own length (the Duration fields are the ride's)
-  if(!(i.durMin>0)) return false;
+  if(!(i.durMin>0)) return null;
   const pick=pickedPlace(); // a picked suggestion or "Use my location": its coordinates go straight to the forecast
-  const rest=[date,start,i.durMin].join('|'), key=q+'|'+rest+(pick?'|'+pick.lat+','+pick.lon:''); if(wxAccepted && wxKey===key && !wxOld()) return true; // q63: an hour-old forecast is looked up again
+  const rest=[date,start,i.durMin].join('|'); return {q, date, start, i, pick, rest, key:q+'|'+rest+(pick?'|'+pick.lat+','+pick.lon:''), ahead:Math.round((new Date(date+'T12:00:00')-new Date(todayISO()+'T12:00:00'))/864e5)}; }
+let wxBusy=null, wxLatest=null; /* q100: the lookup in flight ({key, p, quiet, fc, at}): a Crunch during the sky box's lookup of the same ride waits for it (no second request); wxLatest: the last one started */
+const WX_QUIET_MS=15e3, WX_WAIT_MS=4e3; /* q100: the box's lookup stops holding the box after 15 s (a hung network: the box may ask another ride; a late answer is still taken if no lookup started since and the ride is the same); a Crunch waits on one that has no forecast yet until 4 s pass with no answer (since the tap and since its last answer: hung), then takes a saved copy of the ride under an hour old if it has one (as main) or looks up itself, and on one that has it (only weather.gov's WBGT out, 8 s at most) until it ends */
+const wxHung=(b, t0)=>new Promise(r=>{ const k=()=>{ if(b.fc) return; const w=Math.max(t0, b.at)+WX_WAIT_MS-Date.now(); if(w>0) setTimeout(k, w); else r('late'); }; k(); }); /* q100 review round 6: a lookup still answering (2.5 s a request, say) is no hung one: dropped 4 s after the tap, its forecast half a second off, it made a second lookup (every request twice, 4 s slower than main) */
+async function fetchWeather(quiet){ const R=wxReq(); if(!R) return false; /* quiet: the sky box's lookup (item 100), no note under the form */
+  if(wxAccepted && wxKey===R.key && !wxOld() && !((quiet || (wxBusy && wxBusy.key===R.key)) && wxLast && (wxLast.stale || wxLast.typical))) return true; // q63: an hour-old forecast is looked up again
+  /* q100: a saved (or typical) copy in hand does not stop the box's lookup (it shows only a live one), and a Crunch during that lookup waits for it as for any other */
+  if(wxBusy && wxBusy.key===R.key){ const b=wxBusy, ok=await (quiet ? b.p : Promise.race([b.p, wxHung(b, Date.now())])).catch(()=>false); if(ok!=='late' && ((ok && wxKey===R.key) || quiet)) return ok;
+    if(ok!==null && wxAccepted && wxKey===R.key && !wxOld()){ if(wxBusy===b) wxBusy=null; wxLatest={key:R.key}; return true; } } /* q100 review round 6: hung or failed with a saved copy of this ride in hand: that copy, as main (a lookup of its own hung on a stalled signal until the browser gave up); the box's lookup overtaken, so its late answer writes nothing under these results. (with none: a Crunch looks up itself, and says so) */
+  const b=wxBusy=wxLatest={key:R.key, quiet, at:Date.now()}; b.p=wxLookup(R, quiet, b); try{ return await (quiet ? Promise.race([b.p, new Promise(r=>setTimeout(r, WX_QUIET_MS, false))]) : b.p); } finally{ if(wxBusy===b) wxBusy=null; } }
+async function wxLookup(R, quiet, own){ const {q, date, start, i, pick, rest, key}=R, out=quiet ? document.createElement('div') : $('wxOut'); /* (quiet: its notes go nowhere) */
+  const gone=()=>quiet && (wxLatest!==own || (wxReq()||{}).key!==key); /* q100: the box's lookup overtaken (the ride changed, or a lookup started since: a Crunch took over): it writes nothing (null) */
   out.style.display='block'; out.innerHTML='<div class="note info">Looking up the forecast…</div>';
   try{
-    const g=pick ? {lat:pick.lat, lon:pick.lon, name:shortPlace(pick.name)} : await geocode(q);
+    const g=pick ? {lat:pick.lat, lon:pick.lon, name:shortPlace(pick.name)} : await geocode(q); own.at=Date.now(); /* q100: an answer (a Crunch waiting on this lookup counts its 4 s from here) */
     const [sh,sm]=start.split(':').map(Number); const startMin=sh*60+sm, endMin=startMin+i.durMin;
     const d0=new Date(date+'T00:00:00'); const d1=new Date(d0); d1.setDate(d1.getDate()+ (endMin>=1440?1:0));
     const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
     const url='https://api.open-meteo.com/v1/forecast?latitude='+g.lat+'&longitude='+g.lon+'&hourly=apparent_temperature,temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,shortwave_radiation,direct_radiation,diffuse_radiation,direct_normal_irradiance,cloud_cover,precipitation_probability,weather_code,dew_point_2m,is_day,precipitation&temperature_unit=fahrenheit&precipitation_unit=inch&wind_speed_unit=mph&timezone=auto&start_date='+iso(d0)+'&end_date='+iso(d1);
     const ahead=Math.round((new Date(date+'T12:00:00')-new Date(todayISO()+'T12:00:00'))/864e5), typical=ahead>10; // q44: past ~10 days, typical weather for the date and place
     const j = typical ? await upcTypicalWx(g, d0, d1, iso) : await (async()=>{ const r=await fetch(url); const j=await r.json(); if(!r.ok||j.error) throw new Error(j.reason||'Forecast unavailable (max ~16 days ahead)'); return j; })();
+    own.fc=true; /* q100: the forecast is in (a Crunch waiting on this lookup now waits for its end: weather.gov's 8 s at most) */
     const H=j.hourly; const pts=[];
     H.time.forEach((t,k)=>{ const dt=new Date(t); const min=(dt.getDate()===d0.getDate()?0:1440)+dt.getHours()*60+dt.getMinutes(); if(min>=startMin-30 && min<=endMin+30) { const TaC=(H.temperature_2m[k]-32)*5/9, rh=H.relative_humidity_2m[k], u10=H.wind_speed_10m[k]*0.44704, u2=u10*0.67, S=H.shortwave_radiation[k]||0, Sdir=H.direct_radiation[k]||0, Sdif=H.diffuse_radiation[k]||0, dni=H.direct_normal_irradiance[k]||0; const cz = dni>0 ? Math.min(1, Sdir/dni) : 0.3;
         const wC=estimateWBGT(TaC, rh, u2, S, Sdir, Sdif, cz);
@@ -14564,14 +14706,14 @@ async function fetchWeather(){
     const b=bandWBGT(avgW); const bEnd=bandWBGT(wb[wb.length-1]);
     const drift = bEnd.name!==b.name ? ` It ends in the <b>${bEnd.name}</b> band, so the last hour runs ${bEnd.pct<b.pct?'hotter':'cooler'} than the plan assumes.` : '';
     const when=new Date(date+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
-    out.style.display='none';
+    if(gone()) return null; out.style.display='none';
     wxLast={place:g.name, when, startMin, endMin, minW, maxW, avgW, wbSource, cat:wbgtCategory(avgW), minF, maxF, avgF, air, rh, wind, gust:Math.max(...pts.map(p=>p.gust==null?0:p.gust)), wdir:meanDir(pts.map(p=>p.wdir).filter(x=>x!=null)), uv:Math.max(...pts.map(p=>p.uv==null?0:p.uv)), sun, cloud, rain:Math.max(...pts.map(p=>p.rain==null?0:p.rain)), band:b.name, pct:b.pct, bandEnd:bEnd.name, pts, ...wxSky(pts, startMin, endMin)};
     wxLast.typical=typical; wxLast.checkedAt=Date.now(); // q44
     { const R=pts.filter(p=>p.min>startMin && p.min-60<endMin && p.rain!=null); wxLast.rainRide=R.length ? Math.max(...R.map(p=>p.rain)) : wxLast.rain; } // review (item 66)
     out.innerHTML=`<div class="note info"><b>${esc(g.name)} · ${when} ${fmtMin(startMin)}–${fmtMin(endMin%1440)}</b><br><b>WBGT ${tempOut(minW)}–${tempOut(maxW)}, avg ${tempOut(avgW)}</b> (${wbSource}) — heat-stress category: <b>${wbgtCategory(avgW)}</b><br><span style="color:var(--muted)">Feels-like ${tempOut(minF)}–${tempOut(maxF)} (avg ${tempOut(avgF)}) · air ${tempOut(air)} · humidity ${f0(rh)}% · wind ${f0(wind)} mph · sun ${f0(sun)} W/m² · cloud ${f0(cloud)}%</span><br>→ <b>${b.name}</b> band by WBGT, bottles suggested ≤ <b>${b.pct}%</b>.${drift}</div>`;
     const hrs=wxRideHours(pts, startMin, i.durMin); wxLast.hrs=hrs; // q49: each ride hour's own feels-like
-    $('tempF').value=tempDisp(avgF); wxAccepted={wbgtF:avgW, cat:wbgtCategory(avgW), source:wbSource, minF, maxF, rain: avg(pts.map(p=>p.rain==null?0:p.rain)), hrs}; wxKey=key; if($('wxLoc').value.trim()) rememberPlace(pick||g); wxCachePut(key,{ts:Date.now(), wxAccepted, wxLast:Object.assign({},wxLast,{pts:undefined}), tempF:avgF, lat:g.lat, lon:g.lon}); return true;
-  }catch(e){
+    $('tempF').value=tempDisp(avgF); wxAccepted={wbgtF:avgW, cat:wbgtCategory(avgW), source:wbSource, minF, maxF, rain: avg(pts.map(p=>p.rain==null?0:p.rain)), hrs}; wxKey=key; if($('wxLoc').value.trim()) rememberPlace(pick||g); wxCachePut(key,{ts:Date.now(), wxAccepted, wxLast:Object.assign({},wxLast,{pts:undefined}), tempF:avgF, lat:g.lat, lon:g.lon}); if(quiet) skySoon(); /* q100: the box drawn (a late answer too) */ return true;
+  }catch(e){ if(gone()) return null; if(quiet) return false; /* q100: the box's failed lookup writes nothing: no saved copy taken in (the box never shows one), so Crunch looks up as main does, the cache its own fallback */
     const cached=wxCacheFind(key, q, rest, pick);
     if(cached){ wxAccepted=cached.wxAccepted; wxLast=Object.assign({},cached.wxLast,{stale:ago(cached.ts)}); wxKey=key; $('tempF').value=tempDisp(cached.tempF); out.style.display='none'; return true; }
     wxAccepted=null; wxKey=null; wxLast=null; out.style.display='block';
@@ -14743,7 +14885,10 @@ if('ResizeObserver' in window) new ResizeObserver(roDefer(()=>{ const h=$('planB
 let planSavedT=null, planSavedId=null;
 function planSavedShow(id){ planSavedId=id; const el=$('planSaved'); clearTimeout(planSavedT);
   if(dkOn()){ const c=($('planRideView')||$('view-plan')).getBoundingClientRect(); Object.assign(el.style, {left:Math.round(c.left)+'px', right:'auto', width:Math.round(c.width)+'px'}); } else Object.assign(el.style, {left:'', right:'', width:''});
-  el.hidden=false; planSavedT=setTimeout(()=>{ el.hidden=true; }, 5000); }
+  el.hidden=false; planSavedH(); planSavedT=setTimeout(()=>{ el.hidden=true; }, 5000); }
+/* item 100 (kit step): the strip's height as --psh, read as it shows (so its first frame has it) and when its size changes (text size): the pinned Crunch sits that far up while the strip shows */
+function planSavedH(){ const h=$('planSaved').getBoundingClientRect().height; if(h) document.documentElement.style.setProperty('--psh', Math.ceil(h)+'px'); }
+if('ResizeObserver' in window) new ResizeObserver(roDefer(planSavedH)).observe($('planSaved'));
 $('planSavedView').addEventListener('click',()=>{ $('planSaved').hidden=true; clearTimeout(planSavedT); if(planSavedId && typeof jhShow==='function') jhShow(planSavedId); else goTo('journal'); }); // r1013 (item 83): its group's list, the entry open
 // the record keys every journal entry has had (gel, pw, plan) from a full result, with the plan counts taken from the screen (legPlan)
 function jRecFromResult(r){
@@ -15921,7 +16066,7 @@ $('backupFile').addEventListener('change',ev=>{
 // restore a backup (d: the parsed file). Profile, closet, bikes and products are replaced; journal entries and races merge, newest edit wins.
 function restoreAll(d){
   const ms=v=>typeof v==='number' ? v : (Date.parse(v)||0), oldTombs=Object.assign({}, settings.bikeTombs);
-  const ph=settings.journalHeader; /* r1017 (item 91) */ const pm=settings.planMode, pb=settings.birthday, pg=settings.gender, pv=settings.volume, pn=settings.raceName, pw=settings.weightLb, pwa=settings.weightAt, pmb=settings.myBottles, pba=settings.bottleAsk, prd=riderOwn(settings); // an older backup without a mode / birthday / gender keeps this device's
+  const ph=settings.journalHeader; /* r1017 (item 91) */ const pm=settings.planMode, pb=settings.birthday, pg=settings.gender, pv=settings.volume, pn=settings.raceName, pw=settings.weightLb, pwa=settings.weightAt, pmb=settings.myBottles, pba=settings.bottleAsk, prd=riderOwn(settings), pcw={crewShow:settings.crewShow, crewNames:settings.crewNames}; // an older backup without a mode / birthday / gender (item 100: the crew switches) keeps this device's
   normalizeJournal(d.journal||[]).forEach(x=>{ if(!x || !x.id) return; const i=journal.findIndex(e=>e.id===x.id); if(i<0) journal.push(x); else if(ms(x.updatedAt)>ms(journal[i].updatedAt)) journal[i]=x; });
   journal.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   if(d.library){ lib=d.library; if(!lib.salts) lib.salts=JSON.parse(JSON.stringify(DEFAULT_SALTS)); if(!lib.bottles) lib.bottles=[]; mergeAddedProducts(); dropBrands(lib); fillForms(); fillRatios(); buildBottleOptions(); renderBottles(); } if(d.settings){ const ds={}; Object.keys(d.settings).forEach(k=>{ if(k!=='__proto__') ds[k]=d.settings[k]; }); settings=Object.assign({},DEFAULT_SETTINGS,ds); } /* item 99: a file's own "__proto__" key (JSON.parse makes one) is never copied: Object.assign would make it the settings' prototype, and every key it holds (a rider) would read as set without being stored */
@@ -15931,6 +16076,7 @@ function restoreAll(d){
   if(!(d.settings && 'raceName' in d.settings)){ if(pn) settings.raceName=pn; else delete settings.raceName; } else if(typeof settings.raceName!=='string') settings.raceName='';
   if(!(d.settings && 'birthday' in d.settings)) settings.birthday=pb; if(!(d.settings && 'gender' in d.settings)) settings.gender=pg;
   if(riderOwn(d.settings)==null){ if(prd) settings.rider=prd; else delete settings.rider; } riderSetNorm(settings); /* item 99: a backup without a rider (no key, or null: riderNorm's "no rider") keeps this device's (as birthday and gender); a tampered one draws the default */
+  Object.keys(pcw).forEach(k=>{ if(!(d.settings && k in d.settings)){ if(pcw[k]!==undefined) settings[k]=pcw[k]; else delete settings[k]; } }); /* item 100: a backup without the crew switches keeps this device's (no change, so nothing to sync) */
   if(typeof settings.birthday!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(settings.birthday)) settings.birthday=''; if(!['','female','male','nonbinary'].includes(settings.gender)) settings.gender='';
   if(d.settings){ // a bike you bring back is yours again: one that was deleted (here or in its own file) gets a new id, so no tombstone removes it
     const dead=Object.assign({}, oldTombs, d.settings.bikeTombs), ren={}; if(Object.keys(dead).length) settings.bikeTombs=dead;
