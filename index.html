@@ -5772,7 +5772,7 @@ html.run-theme .rwx-cl svg{opacity:.5;filter:brightness(.72)} /* dark: the cloud
 #planSky>.rwx-fred{display:block}
 #planSky .pvs-l{margin:0;font:700 var(--t-caps)/1.5 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--text-body);overflow-wrap:anywhere}
 #planSky .pvs-p{display:inline-block;max-width:100%}
-#planSky .pvs-l::before{content:'';float:right;width:calc(var(--wxf) * 1.21 - 10px);height:calc(var(--wxf) * 1.14 - 14px)} /* fred's room beside him only (his box's height from the top): the rows under him take the box's width, and a word too long for the room beside him goes under him whole rather than break ("INDIANAPO / LIS" at 320 px, 200% text) */
+#planSky .pvs-l::before{content:'';float:right;width:calc(var(--wxf) * 1.21 - 10px);height:calc(var(--wxf) * 1.14 - 17px)} /* fred's room beside him only (his box's height from the top): the rows under him take the box's width, and a word too long for the room beside him goes under him whole rather than break ("INDIANAPO / LIS" at 320 px, 200% text). q101: it ends 3 px above his feet: a row's letters start 4 px or more below its top (half-leading and the room over the capitals, at 100% text the least), so a row that starts within 3 px of his feet is clear of him and takes the box's width (at 375 px, 200% text, item 101's line started 0.3 px inside the old room: "Happy" alone beside him, "birthday" under) */
 #planSky .pvs-t{font:700 1.25rem/1 var(--font);letter-spacing:0;color:var(--text);white-space:nowrap}
 .crew{container-type:inline-size;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px;margin:10px 0 env(safe-area-inset-bottom,0px);padding:0;list-style:none} /* below it the home indicator's inset (34 px on a Face ID iPhone, the installed app): the tab bar grows by it (its padding), html's own inset padding is inside its 100% height and adds no scroll room, so without this the crew had 5 px at the end of the scroll and was always left out; only while it shows (hidden: display none, the page as main's) */
 .crew[hidden]{display:none}
@@ -5785,15 +5785,16 @@ html.dk #planCrew,html.run-theme #planCrew{display:none!important}
 @media (forced-colors:active){ #planSky>.rwx-scene,#planSky>.rwx-fog{display:none!important} #planCrew .crew-a{display:none!important} }
 /* }} q100 front */
 /* q101 holidays {{ ---------- q101 (item 101, fred Nov 5): the line naming the day of fred's look (holLine): real text, no explanation
-   (item 76). On the weather card (.rwx-hol, after the reading) it sits under fred, right-aligned under his body, and shows only where he
+   (item 76). On the weather card (.rwx-hol, after the reading) it sits under fred, right-aligned under his body, drawn up to his feet
+   (holCardFit: --hol-up, never over a word of the reading nor into him; the tiles follow it), and shows only where he
    does (item 98's cut: the same container query); in the sky box (#planSkyH, after the one line) it flows beside him in the room his float
    keeps, then under him at larger text, so the box's own line, its fit and its dots are untouched. Over a sky it takes the feather the
    other words have (light and graphite). Print: fred out, the line kept (left-aligned, no room); forced colours: the art out, the line
    in the system colours ---------- */
-.rwx-hol{display:none;margin:6px 0 0;padding-right:calc(var(--wxf) * .2);font:700 .9375rem/1.3 var(--font);color:var(--text);text-align:right;overflow-wrap:break-word}
+.rwx-hol{display:none;max-width:var(--hol-w, none);margin:calc(6px - var(--hol-up, 0px)) 0 0 auto;padding:0 calc(var(--wxf) * .2) var(--hol-dn, 0px) 0;font:700 .9375rem/1.3 var(--font);color:var(--text);text-align:right;overflow-wrap:break-word;text-wrap:balance}
 @container rwx (min-width:max(305px, calc(167px + 6.25rem))){ .r-wx[data-look] .rwx-hol{display:block} }
 #planSky .pvs-h{margin:6px 0 0;font:700 .9375rem/1.3 var(--font);color:var(--text);overflow-wrap:break-word}
-@media print{ .r-wx .rwx-hol{display:block!important;padding-right:0;text-align:left} }
+@media print{ .r-wx .rwx-hol{display:block!important;max-width:none;margin:6px 0 0!important;padding:0!important;text-align:left} }
 /* }} q101 holidays */
 /* q88 volume colour {{ ---------- q88 (item 88, fred Oct 15): Volume's colour (PDF p.4, fred-motion-3.html › Volume). The season card is
    the hero (deep blue, fred's teal and green stripes at its right edge), This week (planned or not) the blue tile, 6-week avg the teal tile,
@@ -12132,8 +12133,9 @@ function wxDress(W, morph){ const g=W.querySelector(':scope>.rwx-g'); wxSkySet(W
    DECO and sky are not used); a clear night keeps him still (item 98). The look's line names the day under fred on the card, beside him
    in the box (real text; the art stays aria-hidden). Settings › fred world: Holiday looks (off: no holiday, birthday or race look) and
    Cultural and religious holidays (off: no Hanukkah, Diwali, Lunar New Year or Eid; Memorial Day is civic and stays under Holiday looks
-   alone). Chosen again at midnight and at HOL_EVE (Hanukkah's eve) while the app is open, when it comes back to the front, at an app open
-   and when settings or races change; fred is mounted again only when the look changes (wxFred's key), so he moves only then. ---------- */
+   alone). Chosen again at midnight and at HOL_EVE (Hanukkah's eve) while the app is open (read each minute: a clock changed in front),
+   when it comes back to the front, at an app open and when settings or races change;
+   fred is mounted again only when the look changes (wxFred's key), so he moves only then. ---------- */
 /* the five-year table (2026-2031): the days no rule computes. Lunar New Year: the first day of the lunar year, China time (Hong Kong
    Observatory's conversion tables, timeanddate). Diwali: the main day (Lakshmi Puja), the US date (drikpanchang for New York and Los
    Angeles, timeanddate's US listing, AstroSage; a day before India's in 2027, 2030 and 2031). Hanukkah: its first day (hebcal,
@@ -12150,7 +12152,7 @@ const HOL_TABLE={'lunar-new-year':['2026-02-17','2027-02-06','2028-01-26','2029-
 const HOL_THRU='2031-12-31';
 const HOL_EVE=16; /* Hanukkah's look from 16:00 local the evening before its first day: a fixed hour (the app knows no place's sunset) before December sunset in nearly every US city (Boston 4:11 pm, Seattle 4:16 pm, New York 4:28 pm), so he is dressed by the first candle */
 const HOL_FAITH=['hanukkah','diwali','lunar-new-year','eid']; /* Cultural and religious holidays (Memorial Day is civic: not here) */
-const HOL_LINE={'new-year':'Happy New Year', valentines:'Happy Valentine’s Day', 'st-patricks':'Happy St. Patrick’s Day', spring:'Happy Easter', 'memorial-day':'Memorial Day', 'july-4':'Happy 4th of July', 'labor-day':'Happy Labor Day', halloween:'Happy Halloween', thanksgiving:'Happy Thanksgiving', winter:'Happy holidays', hanukkah:'Happy Hanukkah', diwali:'Happy Diwali', 'lunar-new-year':'Happy Lunar New Year', eid:'Eid Mubarak', 'running-day':'Global Running Day', 'bike-to-work':'Bike to Work Day', tour:'Tour de France', 'race-day':'Race day', birthday:'Happy birthday'}; /* titles only (item 76); Memorial Day quiet, no "Happy" */
+const HOL_LINE={'new-year':'Happy New Year', valentines:'Happy Valentine’s Day', 'st-patricks':'Happy St. Patrick’s Day', spring:'Happy spring', 'memorial-day':'Memorial Day', 'july-4':'Happy 4th of July', 'labor-day':'Happy Labor Day', halloween:'Happy Halloween', thanksgiving:'Happy Thanksgiving', winter:'Happy holidays', hanukkah:'Happy Hanukkah', diwali:'Happy Diwali', 'lunar-new-year':'Happy Lunar New Year', eid:'Eid Mubarak', 'running-day':'Global Running Day', 'bike-to-work':'Bike to Work Day', tour:'Tour de France', 'race-day':'Race day', birthday:'Happy birthday'}; /* titles only (item 76); Memorial Day quiet, no "Happy"; the Easter weekend's look says "Happy spring", as the design names it so it isn't religious (holidays.js), so Cultural and religious holidays off still greets no faith */
 const holI=t=>t.toISOString().slice(0,10), holD=(y,m,d)=>new Date(Date.UTC(y,m-1,d)), holAdd=(s,n)=>{ const t=new Date(s+'T00:00:00Z'); t.setUTCDate(t.getUTCDate()+n); return holI(t); }; /* calendar days in UTC: no clock time, no daylight saving */
 const holLeap=y=>y%4===0 && (y%100!==0 || y%400===0);
 function holNth(y, m, dow, n){ if(n>0){ const w=holD(y,m,1).getUTCDay(); return holI(holD(y, m, 1+(dow-w+7)%7+7*(n-1))); } const L=holD(y,m+1,0); return holI(holD(y, m, L.getUTCDate()-(L.getUTCDay()-dow+7)%7)); } /* the nth weekday dow (0 Sunday) of month m (1-12), n -1 the last */
@@ -12175,11 +12177,31 @@ function holNow(){ let R=[]; try{ R=races; }catch(e){} /* (before the Races code
 function holCur(){ if(!HOLC){ const L=holNow(); HOLC={k:L ? L.id : '', L}; holArm(); } return HOLC.L; }
 function holTick(){ const L=holNow(), k=L ? L.id : ''; holArm(); if(HOLC && HOLC.k===k) return; HOLC={k, L}; ['planSky','rWeather','runWx'].forEach(id=>{ const W=$(id); if(W && W.querySelector(':scope>.rwx-g')) wxFred(W, true); }); } /* a new look: each fred there dressed again (cross-fading with motion, as a forecast change); the same look: nothing */
 function holSoon(){ if(holSoon.t) return; holSoon.t=setTimeout(()=>{ holSoon.t=0; holTick(); }, 0); }
-function holArm(){ clearTimeout(holArm.t); const n=new Date(), h=n.getHours()>=HOL_EVE, a=new Date(n.getFullYear(), n.getMonth(), n.getDate()+(h ? 1 : 0), h ? 0 : HOL_EVE); holArm.t=setTimeout(holTick, Math.min(a-n+250, 864e5)); } /* the next midnight or HOL_EVE, whichever comes first (a device asleep: late, and the app back in front asks again) */
+function holArm(){ clearTimeout(holArm.t); const n=new Date(), h=n.getHours()>=HOL_EVE, a=new Date(n.getFullYear(), n.getMonth(), n.getDate()+(h ? 1 : 0), h ? 0 : HOL_EVE); holArm.t=setTimeout(holTick, Math.min(a-n+250, 6e4)); } /* the next midnight or HOL_EVE, whichever comes first, and at least once a minute: a clock or time zone changed with the app in front, or a timer late after sleep, moves no timer, so the date is read again each minute (holTick does nothing while the look is the same) */
 function holLine(W, g, L){ if(!g) return; const box=W.id==='planSky', t=L ? L.line : ''; let P=g.querySelector(box ? ':scope>.pvs-h' : ':scope>.rwx-hol');
   if(!t){ if(P) P.remove(); return; }
   if(!P){ P=document.createElement('p'); P.className=box ? 'pvs-h' : 'rwx-hol'; if(box) P.id='planSkyH'; const a=g.querySelector(box ? ':scope>.pvs-l' : ':scope>.rwx-main'); if(a) a.after(P); else g.append(P); }
-  if(P.textContent!==t) P.textContent=t; } /* the line naming the day: the box's beside fred under its own line, the card's under fred (also in wxCardHTML, so a render patches it in place) */
+  if(P.textContent!==t) P.textContent=t; if(!box) holCardFit(); } /* the line naming the day: the box's beside fred under its own line, the card's under fred (also in wxCardHTML, so a render patches it in place) */
+/* the card's line under fred's feet: in the flow after the reading (so the tiles follow it and a screen reader reads it after the
+   forecast), drawn up by --hol-up from there to the highest place at or under his feet (his box's bottom: --wxf * 1.14 from the card's
+   padding edge, read from the CSS, so it holds while the entrance keeps him out) where it meets no word or drawing of the reading (4 px
+   clear of each; the tiles still start under the reading). A line too wide for the room beside the temperatures there is narrowed (--hol-w: each width that clears a word of the
+   reading, widest first) so it wraps under him, right-aligned, no word split; failing that it stays whole as high as it can go. Measured
+   again with wxFitRows (a render, a resize, the text size) and when the look changes. The entrance moves the reading and the line together
+   (translateY): the line's own offset (ty) puts his feet in that frame */
+function holCardFit(){ document.querySelectorAll('.r-wx .rwx-hol').forEach(P=>{ const W=P.closest('.r-wx'), m=W && W.querySelector('.rwx-main'); if(!m || !P.getClientRects().length) return; /* (not laid out: its last fit kept until it is) */
+  ['--hol-up','--hol-w','--hol-dn'].forEach(k=>P.style.removeProperty(k));
+  const rs=n=>{ const r=document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()].filter(q=>q.width>1.5); }; /* (1.5: not a screen reader's 1 px text) */
+  const R=W.getBoundingClientRect(), Pr=P.getBoundingClientRect().right, ty=new DOMMatrixReadOnly(getComputedStyle(P).transform).m42, feet=R.top+W.clientTop+(parseFloat(getComputedStyle(W).getPropertyValue('--wxf'))||88)*1.14+ty+2, O=[];
+  const tw=document.createTreeWalker(m, NodeFilter.SHOW_TEXT); let n; while((n=tw.nextNode())) O.push(...rs(n)); m.querySelectorAll('svg').forEach(e=>O.push(e.getBoundingClientRect()));
+  const at=()=>{ const T=rs(P), t=P.firstChild; if(!T.length || !t) return null; const l=Math.min(...T.map(q=>q.left))-4, r=Math.max(...T.map(q=>q.right))+4, top=Math.min(...T.map(q=>q.top)), h=Math.max(...T.map(q=>q.bottom))-top, B=O.filter(q=>q.right>l && q.left<r && q.top<top);
+    const split=[...t.data.matchAll(/\S+/g)].some(w=>{ const g=document.createRange(); g.setStart(t, w.index); g.setEnd(t, w.index+w[0].length); return new Set([...g.getClientRects()].filter(q=>q.width>.5).map(q=>Math.round(q.top))).size>1; });
+    const y=[feet, ...B.map(q=>q.bottom+4)].filter(y=>y>=feet && y<top).sort((a,b)=>a-b).find(y=>B.every(q=>q.bottom+4<=y || q.top-4>=y+h)); return {up:y==null ? 0 : top-y, feet:y!=null && y<=feet+.5, split}; };
+  const nat=at(); if(!nat) return; let pick=nat.feet ? {w:0, up:nat.up} : null;
+  if(!pick) for(const w of [...new Set(O.filter(q=>q.bottom>feet).map(q=>Math.floor(Pr-q.right-8)))].filter(w=>w>0).sort((a,b)=>b-a)){ P.style.setProperty('--hol-w', w+'px'); const a=at(); if(a && a.feet && !a.split){ pick={w, up:a.up}; break; } }
+  P.style.removeProperty('--hol-w'); if(!pick) pick={w:0, up:nat.up};
+  if(pick.w) P.style.setProperty('--hol-w', pick.w+'px'); if(pick.up>.5) P.style.setProperty('--hol-up', pick.up.toFixed(1)+'px');
+  const dn=m.getBoundingClientRect().bottom-P.getBoundingClientRect().bottom; if(dn>.5) P.style.setProperty('--hol-dn', dn.toFixed(1)+'px'); }); } /* (drawn up beside the reading: padding to the reading's foot, so the tiles start under both, as without the line; padding: a margin would collapse into the tiles') */
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') holSoon(); }); onAppOpen(holSoon);
 /* q98 (item 98): fred in the living sky. His look is the card's (data-fred on .rwx-g: its sky, or night on a clear night; none without a
    forecast), FW.bird in the bundle's weather wear as it ships (FW.WX_WEAR: sun shades and spritz, heat shades and sweat, freeze beanie,
@@ -14016,7 +14038,7 @@ window.addEventListener('resize', ()=>{ clearTimeout(whyFit.t); whyFit.t=setTime
 function wxFitRows(){ document.querySelectorAll('.rwx-main').forEach(m=>{ const sub=m.querySelector('.rwx-sub'); if(!m.offsetWidth || !sub) return; m.classList.remove('sub-wide','sub-room'); // review: a sub-line that wraps beside the square runs across the card
     const wraps=()=>sub.getBoundingClientRect().height>parseFloat(getComputedStyle(sub).lineHeight)*1.5; if(!wraps()) return;
     m.classList.add('sub-m0'); const room=!wraps(); m.classList.remove('sub-m0'); /* q98: measured again without fred's room (.sub-m0, a class: no inline style written): .sub-room, under the square only for his room, goes back beside it on paper (print has no room), as main prints it */
-    m.classList.add('sub-wide'); if(room) m.classList.add('sub-room'); }); } // r1013: no rows to stack (the tiles)
+    m.classList.add('sub-wide'); if(room) m.classList.add('sub-room'); }); holCardFit(); /* q101: the day's line under fred, after the reading settles */ } // r1013: no rows to stack (the tiles)
 window.addEventListener('resize', ()=>{ clearTimeout(wxFitRows.t); wxFitRows.t=setTimeout(wxFitRows, 150); });
 // a row too narrow for its five columns (a small phone, larger text): the bottle and its recipe go under the time
 function dayFitRows(){ document.querySelectorAll('#rDayBody .dr-row:not(.dr-water), #runResults .dr-row:not(.dr-water)').forEach(row=>{ if(!row.offsetWidth) return; row.classList.remove('fit-col'); const b=row.querySelector('.dr-b'), tm=row.querySelector('.dr-tm b'), l1=row.querySelector('.dr-b b');

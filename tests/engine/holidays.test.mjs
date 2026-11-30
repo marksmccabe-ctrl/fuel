@@ -215,6 +215,11 @@ test('the looks are FW.HOLIDAYS entries: every id it names (Kona, the Indy 500 a
   assert.deepEqual(r.care.slice().sort(), ['diwali', 'eid', 'hanukkah', 'lunar-new-year', 'memorial-day']);
   assert.deepEqual(Object.keys(r.line).sort(), [...IDS, 'birthday', 'race-day'].sort());
   assert.equal(r.line['memorial-day'], 'Memorial Day');
+  /* each line word for word: titles only (item 76), the day named (Memorial Day quiet; the Easter weekend's look "Happy spring", as the
+     design names it so it greets no faith, with Cultural and religious holidays on or off) */
+  assert.deepEqual(r.line, { 'new-year': 'Happy New Year', valentines: 'Happy Valentine’s Day', 'st-patricks': 'Happy St. Patrick’s Day', spring: 'Happy spring', 'memorial-day': 'Memorial Day',
+    'july-4': 'Happy 4th of July', 'labor-day': 'Happy Labor Day', halloween: 'Happy Halloween', thanksgiving: 'Happy Thanksgiving', winter: 'Happy holidays', hanukkah: 'Happy Hanukkah', diwali: 'Happy Diwali',
+    'lunar-new-year': 'Happy Lunar New Year', eid: 'Eid Mubarak', 'running-day': 'Global Running Day', 'bike-to-work': 'Bike to Work Day', tour: 'Tour de France', 'race-day': 'Race day', birthday: 'Happy birthday' });
   assert.equal(r.ids.filter(i => /halloween/.test(i)).length, 1);
   for (const id of ['tour-mountains', 'kona', 'indy-500', 'milestone']) assert.ok(!(id in r.line), id + ' left out');
 });
