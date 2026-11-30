@@ -59,13 +59,28 @@ const M = [
   ['boxonly', 'looks', s => rep(s, 'L=k ? holCur() : null,', "L=k && W.id==='planSky' ? holCur() : null,")],
   // 101.5: the line
   ['happymem', 'line', s => rep(s, "'memorial-day':'Memorial Day',", "'memorial-day':'Happy Memorial Day',")],
+  /* build check round 1: the Easter weekend greets a faith ("Happy Easter", 3544779's line: with Cultural and religious holidays off too,
+     and on Holy Saturday); a line with an explanation, or naming another day, on a look no screen showed; the line there but unseen
+     (opacity 0); none in the box with no sky (no forecast, a clear night) */
+  ['easterline', 'dates,switch,line', s => rep(s, "spring:'Happy spring',", "spring:'Happy Easter',")],
+  ['thanksexplain', 'dates', s => rep(s, "thanksgiving:'Happy Thanksgiving',", "thanksgiving:'Happy Thanksgiving · eat, then ride it off',")],
+  ['newyearline', 'dates,looks', s => rep(s, "{'new-year':'Happy New Year',", "{'new-year':'Happy holidays',")],
+  ['lineinvisible', 'looks,line,theme', s => css(s, '#planSky .pvs-h,.r-wx .rwx-hol{opacity:0}')],
+  ['noskyline', 'looks', s => css(s, '#planSky:not([data-sky]) .pvs-h{display:none}')],
+  ['dbgcare', 'switch', s => rep(s, ",'rider','holidayCare'];", ",'rider'];")],
   ['linehidden', 'line', s => rep(s, "P=document.createElement('p'); P.className=box ? 'pvs-h' : 'rwx-hol';", "P=document.createElement('p'); P.setAttribute('aria-hidden','true'); P.className=box ? 'pvs-h' : 'rwx-hol';")],
   ['explain', 'line', s => rep(s, "diwali:'Happy Diwali',", "diwali:'Happy Diwali · fred lights a diya',")],
   ['cardnoline', 'looks,line', s => rep(s, '.r-wx[data-look] .rwx-hol{display:block}', '.r-wx[data-look] .rwx-hol{display:none}')],
   ['boxnoline', 'looks,line', s => css(s, '#planSky .pvs-h{display:none}')],
   // the date: midnight, Hanukkah's eve, the app back in front; fred drawn again only when the look changes
-  ['noarm', 'midnight', s => rep(s, 'holArm.t=setTimeout(holTick, Math.min(a-n+250, 864e5)); }', '}')],
+  ['noarm', 'midnight', s => rep(s, 'holArm.t=setTimeout(holTick, Math.min(a-n+250, 6e4)); }', '}')],
   ['novis', 'midnight', s => rep(s, "document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') holSoon(); }); onAppOpen(holSoon);", 'onAppOpen(holSoon);')],
+  /* build check round 1: the date read once per boundary from the old clock (a clock set back or forward with the app in front: up to 16 h
+     late), the timer armed once per load, the look taken from the planned ride's date */
+  ['dayarm', 'midnight', s => rep(s, 'Math.min(a-n+250, 6e4)', 'Math.min(a-n+250, 864e5)')],
+  ['armonce', 'midnight', s => rep(s, 'function holArm(){ clearTimeout(holArm.t);', 'function holArm(){ if(holArm.t) return;')],
+  ['ridedate', 'midnight', s => rep(s, 'return holAt(new Date(), {looks:settings.holidayLooks!==false,',
+    "const v=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(($('wxDate')||{}).value||''), n=new Date(), f=v && v[0]>todayISO(); return holAt(f ? new Date(+v[1], v[2]-1, +v[3], n.getHours(), n.getMinutes()) : n, {looks:settings.holidayLooks!==false,")],
   ['redraw', 'midnight,motion', s => rep(s, "if(HOLC && HOLC.k===k) return; HOLC={k, L}; ['planSky','rWeather','runWx'].forEach(id=>{ const W=$(id); if(W && W.querySelector(':scope>.rwx-g')) wxFred(W, true); }); }",
     "HOLC={k, L}; ['planSky','rWeather','runWx'].forEach(id=>{ const W=$(id); if(W && W.querySelector(':scope>.rwx-g')){ W.querySelectorAll(':scope>.rwx-fred').forEach(x=>{ fwMount(x, ''); x.remove(); }); wxFred(W, true); } }); }")],
   // 101.6: the switches
@@ -79,17 +94,25 @@ const M = [
   ['syncsoon2', 'sync,backup', s => rep(rep(s, 'fwGate(); crewSoon(); holSoon(); /* item 97:', 'fwGate(); crewSoon(); /* item 97:'), 'function renderRaces(){ holSoon(); /* q101: a race today is the race-day look */ ', 'function renderRaces(){ ')],
   ['oldbackup', 'backup', s => rep(s, ', holidayLooks:settings.holidayLooks, holidayCare:settings.holidayCare};', '};')],
   // print and forced colours
-  ['printline', 'media', s => rep(s, '@media print{ .r-wx .rwx-hol{display:block!important;padding-right:0;text-align:left} }', '@media print{ .r-wx .rwx-hol,#planSky .pvs-h{display:none!important} }')],
+  ['printline', 'media', s => rep(s, '@media print{ .r-wx .rwx-hol{display:block!important;max-width:none;margin:6px 0 0!important;padding:0!important;text-align:left} }', '@media print{ .r-wx .rwx-hol,#planSky .pvs-h{display:none!important} }')],
   ['printshadow', 'media', s => rep(s, '.r-wx .pvs-l,.r-wx .pvs-h,.r-wx .rwx-hol{text-shadow:none!important}', '.r-wx .pvs-l{text-shadow:none!important}')],
   ['forcedline', 'media', s => css(s, '@media (forced-colors:active){ #planSky .pvs-h,.r-wx .rwx-hol{display:none!important} }')],
   // the fit: 320 / 375 / 390 px at 150% and 200% text, the card
   ['linenowrap', 'fit', s => rep(s, '#planSky .pvs-h{margin:6px 0 0;', '#planSky .pvs-h{margin:6px 0 0;white-space:nowrap;')],
   ['lineunder', 'fit', s => rep(s, '#planSky .pvs-h{margin:6px 0 0;', '#planSky .pvs-h{margin:6px -96px 0 0;')],
-  ['cardall', 'fit', s => rep(s, '.rwx-hol{display:none;margin:6px 0 0;', '.rwx-hol{display:block;margin:6px 0 0;')],
-  ['cardup', 'fit', s => rep(s, '.rwx-hol{display:none;margin:6px 0 0;', '.rwx-hol{display:none;margin:-64px 0 0;')],
+  ['cardall', 'fit', s => rep(s, '.rwx-hol{display:none;max-width:', '.rwx-hol{display:block;max-width:')],
+  ['cardup', 'fit', s => rep(s, 'margin:calc(6px - var(--hol-up, 0px)) 0 0 auto;', 'margin:-64px 0 0 auto;')],
+  /* build check round 1: the box's room ends at his feet again (a row starting 0.3 px inside it: "Happy" alone beside him); the card's line
+     left under the reading (57-117 px below him), never narrowed to wrap under him, or drawn up with the tiles following it over the reading */
+  ['roomfull', 'fit', s => rep(s, 'height:calc(var(--wxf) * 1.14 - 17px)}', 'height:calc(var(--wxf) * 1.14 - 14px)}')],
+  ['cardlow', 'fit', s => rep(s, "if(pick.up>.5) P.style.setProperty('--hol-up', pick.up.toFixed(1)+'px');", '')],
+  ['cardwhole', 'fit', s => rep(s, 'if(!pick) for(const w of', 'if(false) for(const w of')],
+  ['tilesup', 'fit', s => rep(s, "if(dn>.5) P.style.setProperty('--hol-dn', dn.toFixed(1)+'px');", '')],
   // the run's graphite
   ['runfeather', 'theme', s => rep(s, ',html.run-theme .r-wx:is([data-sky],[data-sky-out]) .pvs-h,html.run-theme .r-wx:is([data-sky],[data-sky-out]) .rwx-hol', '')],
   ['rungrey', 'theme', s => css(s, 'html.run-theme #planSky .pvs-h,html.run-theme .rwx-hol{color:#5A5A64}')],
+  /* build check round 1: the ride's light loses the line's feather over a sky (graphite keeps it) */
+  ['lightfeather', 'theme', s => rep(s, '.r-wx:is([data-sky],[data-sky-out]) .pvs-l,.r-wx:is([data-sky],[data-sky-out]) .pvs-h,.r-wx:is([data-sky],[data-sky-out]) .rwx-hol,.r-wx:is([data-sky=fog]', '.r-wx:is([data-sky],[data-sky-out]) .pvs-l,.r-wx:is([data-sky=fog]')],
   // motion
   ['holstill', 'motion', s => rep(s, "{cls:'fw-bird', still:k==='night'}", "{cls:'fw-bird', still:true}")],
   // the computer layout

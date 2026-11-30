@@ -3178,3 +3178,77 @@
       column is too narrow for fred after Crunch. As items 98 and 100 decided; no new spot (at most once on screen).
     - Easter Saturday's line says "Happy Easter" (the Easter weekend look); Holy Saturday is not Easter itself. Mark may prefer the
       look on Sunday alone; the decision made it Saturday and Sunday.
+- Build check round 1 (Nov 30, Mac Studio; the acceptance checkers' 12 problems on 3544779). The worktree and the kit held an earlier,
+  interrupted attempt at this round (uncommitted); I reviewed it, kept it and finished it. First main was merged in (653d920: item 100
+  is on main as a2d78ab, which holds q100-front 3d094e5; only QUEUE.md, QUEUE_LOG.md, docs/LEGAL.md, data/ and CI changed, no conflict).
+  Cache stays v125, bundle v9 unchanged. Each problem, reproduced on 3544779 (probe101/r1/old.html, sha1 f99957e3: the new q101 on it
+  ends `FAIL 31`, every new check among them), then:
+  - 1 (real) "Happy Easter" with Cultural and religious holidays off, and on Holy Saturday. Decision, reversing the Build part's
+    "Happy Easter" (3544779): the line is "Happy spring" both days, with the switch on or off. Why: the design names the look Spring
+    so it isn't religious (holidays.js), ab36303 had that line, and a rider who turns cultural and religious looks off is then greeted
+    by no faith; "Happy spring" is true on the Saturday too, so no Sunday-only rule is needed. HOL_LINE.spring; the engine test now
+    asserts the whole HOL_LINE map. q101: switch has Easter Sunday and Saturday with the switch off (the spring look, "Happy spring");
+    dates compares HOL_LINE with the test's own LINES. Mutant easterline (FAIL 5).
+  - 2 (real) the box at 200% text: the line's first row caught the last 0.3 px of fred's float ("Happy" alone beside him, the box a
+    row taller). Fred's room (#planSky .pvs-l::before) now ends 3 px above his feet (calc(var(--wxf) * 1.14 - 17px)): a row's letters
+    start 4 px or more below its top, so a row starting within 3 px of his feet is clear of him and takes the box's width. q101 fit
+    adds 430 px, the Halloween, winter and birthday lines at 375/390 px x 150/200%, and a "short row" rule (a row ending short while
+    the next word fits: beside him the box less his room, under him the box's width). Mutant roomfull (FAIL 9). Item 100's fit rules
+    hold for its own line (q100 OK, below).
+  - 3 (real) the card's line sat under the reading, 27-117 px below fred. holCardFit (called by holLine on a card and by wxFitRows:
+    a render, a resize, the text size) keeps the line in the flow after the reading (the screen reader reads it after the forecast,
+    the tiles follow it) and draws it up (--hol-up) to the highest place at or under his feet where it meets no word or drawing of
+    the reading (4 px clear); a line too wide for the room beside the temperatures is narrowed (--hol-w, the widths that clear a word
+    of the reading, widest first) so it wraps under him, right-aligned, no word split (text-wrap balance); padding (--hol-dn) keeps
+    the tiles under the reading. Measured: 2 px under his feet at 375/390/430 px, 100% and 150% text (Halloween, winter, birthday;
+    Lunar New Year at 375/390/430 100% and 430 150%). Where no width both clears the big temperatures and keeps a word whole (at 150%:
+    Valentine's Day at 390 and 430 px, Lunar New Year at 390 px) it stays whole right under the reading, right-aligned (the old
+    place; q101 names these three). Item 98's cut (where fred shows) and the feather unchanged; print resets the offsets. Mutants
+    cardlow (FAIL 15), cardwhole (FAIL 9), tilesup (FAIL 5); cardall and cardup reworked to the new rule (FAIL 6, FAIL 15).
+  - 4 (real, not the app's) Thanksgiving reads as race day without its line: the app draws exactly what review.html draws (the
+    bundle's bib '26', the pie behind his tail); the day is told apart by its line "Happy Thanksgiving". A change to the art goes into
+    the bundle's sources (BUNDLE FIXES), so it is for Mark and the design chat (a Thanksgiving bib, e.g. "TROT" or a turkey mark, the
+    pie in front); nothing written to handoff, no app change.
+  - 5 (real) a clock change with the app in front left the wrong day's look up to 16 h. holArm now re-arms at the next midnight or
+    16:00 but at least once a minute (Math.min(a-n+250, 6e4)); holTick does nothing while the look is the same, so the check costs no
+    drawing. q101 midnight: on Playwright's clock (installed before the page loads), the clock set back a day and forward a day with
+    the app in front: the look follows within a minute. Mutant dayarm (FAIL 2); noarm reworked (FAIL 5).
+  - 6 (real) nothing checked the look follows today, not the planned ride's date. q101 midnight: Oct 30 with the plan's date set to
+    Oct 31 and then Nov 8 (back in front too, and on the card after Crunch): no look, no line; Halloween with the ride planned for
+    Nov 2: Halloween in the box and on the card. Mutant ridedate (FAIL 3).
+  - 7 (real) a timer armed once per load passed. q101 midnight: opened at 15:59:30 on Oct 30 on Playwright's clock, 16:00 passes (no
+    look), then midnight brings Halloween with no visibilitychange. Mutant armonce (FAIL 1).
+  - 8 (real) an invisible line (opacity 0) passed. spotOf's lineShown needs checkVisibility({opacityProperty, visibilityProperty});
+    theme adds the ride's light in the box and on the card: the line seen (opacity 1), 4.5:1 or more on the panel, and the feather
+    (20 shadows); graphite's checks need it seen too. Mutant lineinvisible (FAIL 30).
+  - 9 (real) the line was never checked with no forecast or on a clear night: both checks now need it shown, word for word. Mutant
+    noskyline (FAIL 2).
+  - 10 (real) 7 of 19 lines unchecked: q101 dates compares HOL_LINE with LINES word for word, looks checks the line text on the box
+    and the card; the engine test asserts the whole map. Mutants thanksexplain (FAIL 1), newyearline (FAIL 5).
+  - 11 (real) holidayCare in Copy for troubleshooting unchecked: q101 switch reads dbgDump() with holidayCare false: no key and no
+    mention, holidayLooks there. Mutant dbgcare (FAIL 1).
+  - 12 (real) the light feather unchecked: in the theme section above (20 shadows on .pvs-h and .rwx-hol over the rain sky). Mutant
+    lightfeather (FAIL 2).
+  - Runs (fred101 = 653d920 plus this round's app change, sha1 02554a0e; main's page fred/null.html is now main with item 100;
+    probe101/r1/runs.sh, logs and summary.txt in probe101/r1/runs/; one browser test at a time):
+    - q101 `OK: item 101: Holidays and the birthday look (252 checks)` (329 s), main second; on 3544779 `FAIL 31`.
+    - mut101: the 14 new mutants and the 4 reworked (noarm, printline, cardall, cardup) all FAIL (probe101/w/mut101.log); 77 mutants
+      in all, every patch builds on today's page (DRY=1).
+    - q100 on the item 101 page: with main's page (now holding item 100) second `FAIL 1`, only its main section ("no sky box and no
+      crew on main"), which item 100's merge made untrue on purpose: for item 101's kit step to settle in q100 (main now has them);
+      with main's page before item 100 (8c66750, probe101/r1/m99) second: see the next line.
+    - q100 with main's page before item 100 second (8c66750) `OK: item 100: Front page, the sky card and the crew (388 checks)` (536
+      s): item 100's behaviour holds, its line's fit with fred's room 3 px shorter included.
+    - q99 `OK (8650 checks)` (980 s); q98 a `OK (253 checks)`, b `OK (49 checks)`, c `OK (21 checks)`; q97 `OK (128 checks)`; motion
+      `OK ... Reduce Motion still on 17 screens ... (27 checks)`; smoke `OK (14 checks)`.
+    - npm test in wt-q101: 1842 tests, 1795 pass, 0 fail, 47 todo; holidays.test.mjs 13 pass (on 3544779's index.html it fails 1: the
+      line map).
+    - budgets `FAIL 21` (817 s): all 21 FAIL lines are "host busy ... not judged" (the Mac shared and in use), none on a limit; every
+      other rule passes on the 17 screens. Rerun alone on an idle Mac (the kit step).
+    - Contact sheet rebuilt (spring's line, the card's line under fred): `OK 19 looks, 76 PNGs` in handoff/item101-looks/ (the same 76
+      files and index.html, nothing else); its index loads 76 images, none broken.
+  - Committed: app c583cf5 on q101-holidays (after the merge 653d920), pushed; kit: q101.test.mjs (252 checks), mut101.mjs (77
+    mutants), this part and the HANDOFF row.
+  - Open: Thanksgiving's art (point 4) for Mark and the design chat; the Build part's Easter bullets ("Happy Easter", Mark may prefer
+    Sunday alone) are replaced by "Happy spring" on both days; q100's main section to be taught that main has item 100 (kit step);
+    budgets' frame verdict on an idle Mac; the sign-offs and dates to watch as in the Build part.

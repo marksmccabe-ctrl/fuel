@@ -20,24 +20,33 @@
 //   raceday  a race in Races dated today: race day; one tomorrow: none; a restored backup with a race today, the page open: race day
 //   looks    101.3: wherever fred appears (the box, the weather card, the run's box and card): fred wears the look (his drawing is FW.bird
 //            of the holiday's wear, and the Tour's colours), keyed per look (wx:hol:<id>), the sky still the forecast's (data-sky and its
-//            layer), the cap's place with no forecast, still on a clear night (wx:hol:<id>:n); fred at most once on screen
+//            layer), the cap's place with no forecast, still on a clear night (wx:hol:<id>:n), each with its line, word for word, seen
+//            (opacity and visibility too); fred at most once on screen
 //   line     101.5: the line names the day ("Happy Diwali", "Eid Mubarak", "Memorial Day": no "Happy"), real text in the accessibility
-//            tree inside the box's region, never inside the art (aria-hidden) and never as art; the box's other text is item 100's line
+//            tree inside the box's region, never inside the art (aria-hidden) and never as art; the box's other text is item 100's line;
+//            every look's line (HOL_LINE) word for word this file's (dates); the Easter weekend "Happy spring" (the design's name: no faith)
 //   midnight 101.3 (the date decision): the look changes at midnight with the app open (no reload, no tap), at 16:00 for Hanukkah's eve,
 //            and when the app comes back to the front on a new day; fred is drawn again only when the look changes (the same svg kept
-//            otherwise)
+//            otherwise); on the device's clock (Playwright's): open at 15:59:30, 16:00 then midnight pass with the app in front (the timer
+//            armed again each time), and the clock set back or forward a day with the app in front: the look follows within a minute; the
+//            date is today's, not the planned ride's (a ride planned for Halloween or Diwali shows no look the day before; one planned
+//            for Nov 2 on Halloween shows Halloween)
 //   switch   101.6: Settings › fred world › "Holiday looks" and "Cultural and religious holidays", after item 100's two rows, on, 44 px; not
 //            stored nor in DEFAULT_SETTINGS until tapped; Holiday looks off: no holiday, birthday or race look; Cultural and religious off:
-//            no Hanukkah, Diwali, Lunar New Year or Eid, Memorial Day stays; a reload keeps them
+//            no Hanukkah, Diwali, Lunar New Year or Eid, Memorial Day stays, the Easter weekend "Happy spring"; a reload keeps them;
+//            Copy for troubleshooting leaves holidayCare out (DBG_DROP_SET)
 //   sync     QA: two devices (q91's Firebase stand-in): each switch reaches the other as its own key with its own stamp, and the look follows
 //   backup   a backup carries the switches; one without them keeps this device's; one with them off turns them off
 //   media    print: the art hidden, the line kept (the box the line's and the day's line's height and its padding); forced colours: the art
 //            hidden, the box's edge kept, the line shown in the system's text colour
-//   fit      320 / 375 / 390 px at 150% and 200% text: item 100's fit rules still hold for its line (inside, beside fred clear of him, no
-//            word over two rows, no row beside him empty or short, no row starting with a dot) and the day's line is inside the box,
-//            its rows beside fred clear of him, no word over two rows, nothing cut, no sideways scroll; WebKit at 320 px / 200%; the card
-//            (where fred shows): the line under him, inside the card, above the tiles; where he does not (item 98's cut), no line
-//   theme    the run's graphite: the line light on the panel (4.5:1 or more on #34343C), with the feather other words have
+//   fit      320 / 375 / 390 / 430 px at 150% and 200% text: item 100's fit rules still hold for its line (inside, beside fred clear of
+//            him, no word over two rows, no row beside him empty or short, no row starting with a dot) and the day's line is inside the
+//            box, its rows beside fred clear of him, no word over two rows, no row short while the next word fits (beside him the room,
+//            under him the box's width), nothing cut, no sideways scroll; WebKit at 320 px / 200%; the card (where fred shows, 375 / 390
+//            / 430 px at 100% and 150%): the line under his feet (6 px), or for a line that cannot sit there whole right under the
+//            reading, meeting no word of the reading, inside the card, the tiles under both; where he does not (item 98's cut), no line
+//   theme    the ride's light and the run's graphite: the line seen (opacity 1) on the panel at 4.5:1 or more, with the feather other
+//            words have over the sky (20 shadows in light, 30 or more in graphite), in the box and on the card
 //   motion   round rule a: fred moves when first seen in a look, is still by 9.5 s, and moves again only when the look changes (at
 //            midnight); at most 30 running fred world animations with the busiest looks; still under Reduce Motion and with Animate the
 //            world off (the New Year's champagne too)
@@ -63,7 +72,7 @@ async function until(fn, ms = 15000, step = 100) { const t = Date.now(); let v; 
 const browser = await chromium.launch();
 
 // the hooked copy: some of the app's own state handed out (as q97-q100 do), and item 102's Kitty slot replaceable (the order section)
-const HOOK = "\nObject.defineProperty(window,'__q101',{configurable:true,get(){ return {FWM, holAt, holSpans, holEaster, holNth, HOL_TABLE, HOL_THRU, HOL_EVE, HOL_LINE, HOL_FAITH, backupData, DEFAULT_SETTINGS, KEYS, get settings(){ return settings; }, set kitty(f){ holKitty=f; }}; }});\n";
+const HOOK = "\nObject.defineProperty(window,'__q101',{configurable:true,get(){ return {FWM, holAt, holSpans, holEaster, holNth, HOL_TABLE, HOL_THRU, HOL_EVE, HOL_LINE, HOL_FAITH, backupData, dbgDump, DEFAULT_SETTINGS, KEYS, get settings(){ return settings; }, set kitty(f){ holKitty=f; }}; }});\n";
 function hooked(page, name) { const src = fs.readFileSync(page, 'utf8'), k = src.indexOf("\n'use strict';\n"); if (k < 0) throw new Error("no 'use strict' line in " + page);
   const f = path.join(path.dirname(page), name), at = k + "\n'use strict';".length; fs.writeFileSync(f, src.slice(0, at) + HOOK + src.slice(at)); return f; }
 const HOOKED = hooked(PAGE, 'q101-hook.html'), MADE = [HOOKED];
@@ -80,7 +89,7 @@ const J = v => JSON.stringify(v);
 const race = (date, id = 'kq' + date.replace(/-/g, '')) => ({ id, date, name: 'Kit Crit', type: 'sprint', location: 'Carmel, IN', createdAt: date + 'T18:00:00.000Z', updatedAt: date + 'T18:00:00.000Z' });
 const RACES = (...d) => ({ 'bluebird.races.v1': d.map(x => race(x)) });
 // the line each look names (titles only, item 76; Memorial Day quiet), worked out here
-const LINES = { 'new-year': 'Happy New Year', valentines: 'Happy Valentine’s Day', 'st-patricks': 'Happy St. Patrick’s Day', spring: 'Happy Easter', 'memorial-day': 'Memorial Day', 'july-4': 'Happy 4th of July',
+const LINES = { 'new-year': 'Happy New Year', valentines: 'Happy Valentine’s Day', 'st-patricks': 'Happy St. Patrick’s Day', spring: 'Happy spring', 'memorial-day': 'Memorial Day', 'july-4': 'Happy 4th of July',
   'labor-day': 'Happy Labor Day', halloween: 'Happy Halloween', thanksgiving: 'Happy Thanksgiving', winter: 'Happy holidays', hanukkah: 'Happy Hanukkah', diwali: 'Happy Diwali', 'lunar-new-year': 'Happy Lunar New Year',
   eid: 'Eid Mubarak', 'running-day': 'Global Running Day', 'bike-to-work': 'Bike to Work Day', tour: 'Tour de France', 'race-day': 'Race day', birthday: 'Happy birthday' };
 
@@ -94,7 +103,7 @@ const spotOf = (p, id) => p.evaluate(id => { const W = document.getElementById(i
   const L = id === 'planSky' ? document.getElementById('planSkyH') : W.querySelector('.rwx-hol'), layer = W.querySelector(':scope>.rwx-scene>.rwx-layer:not(.rwx-out)');
   return { look: W.dataset.look || '', fred: g ? g.dataset.fred : null, wx: W.dataset.wx || null, sky: W.dataset.sky || null, gsky: g && g.dataset.sky || null, layer: layer ? layer.dataset.k || 'on' : null, key: r ? r.k : null, still: r ? r.s : null,
     same: !!svg && !!want && nm(f.innerHTML) === nm(Object.assign(document.createElement('div'), { innerHTML: want }).innerHTML), drawn: !!svg && getComputedStyle(f).display !== 'none', on: !W.hidden && getComputedStyle(W).display !== 'none',
-    line: L ? L.textContent : null, lineShown: !!L && getComputedStyle(L).display !== 'none' && L.getClientRects().length > 0, lineInArt: !!L && !!L.closest('.rwx-fred,[aria-hidden="true"]'), artHidden: !!svg && svg.getAttribute('aria-hidden') === 'true',
+    line: L ? L.textContent : null, lineShown: !!L && getComputedStyle(L).display !== 'none' && L.getClientRects().length > 0 && (!L.checkVisibility || L.checkVisibility({ opacityProperty: true, visibilityProperty: true })), lineInArt: !!L && !!L.closest('.rwx-fred,[aria-hidden="true"]'), artHidden: !!svg && svg.getAttribute('aria-hidden') === 'true',
     artText: f ? f.textContent.trim() : '' }; }, id);
 const boxReady = (p, wx = 'live') => until(() => p.evaluate(wx => { const W = document.getElementById('planSky'); return !!W && W.dataset.wx === wx && !!W.querySelector(':scope>.rwx-fred:not(.rwx-out) svg'); }, wx), 20000);
 const lookIs = (p, id, look, ms = 15000) => until(async () => { const s = await spotOf(p, id); return s && s.look === look && s.drawn !== undefined && (look ? s.line === LINES[look] : s.line === null) && s; }, ms);
@@ -172,6 +181,8 @@ section('dates', async () => {
     return [f(prev(a), 15, 59), f(prev(a), 16, 0), f(b, 23, 59), f(next(b), 0, 0)]; }), ROWS.hanukkah);
   ok(eve.every(r => r[0] !== 'hanukkah' && r[1] === 'hanukkah' && r[2] === 'hanukkah' && r[3] !== 'hanukkah'), '101.1: Hanukkah from 16:00 the evening before its first day (not 15:59) through 23:59 on its eighth day (not the next day), every year', eve);
   ok(await p.evaluate(() => window.__q101.HOL_EVE) === 16, '101.1: the eve hour is 16:00 (HOL_EVE)');
+  { const HL = await p.evaluate(() => window.__q101.HOL_LINE), srt = o => J(Object.entries(o).sort((a, b) => a[0] < b[0] ? -1 : 1));
+    ok(srt(HL) === srt(LINES), '101.5: every look\'s line is this file\'s, word for word (titles only, item 76; Memorial Day quiet; the Easter weekend "Happy spring", the design\'s name, so it greets no faith)', Object.entries(HL).filter(([k, v]) => LINES[k] !== v)); }
   // the Computus over three centuries, the nth weekdays past the table
   const E = await p.evaluate(() => { const L = []; for (let y = 1900; y <= 2200; y++) L.push(window.__q101.holEaster(y)); return L; }), eb = [];
   for (let y = 1900; y <= 2200; y++) if (E[y - 1900] !== gauss(y)) eb.push(y + ' ' + E[y - 1900] + ' (' + gauss(y) + ')');
@@ -262,16 +273,16 @@ section('looks', async () => {
   // a care holiday, a fixed one and the Tour: the box, the card, the run's box and card; the sky the forecast's
   for (const [d, look, sky] of [['2026-11-08', 'diwali', 'rain'], ['2026-10-31', 'halloween', 'snow'], ['2027-07-10', 'tour', 'sun'], ['2026-12-31', 'new-year', 'sun']]) for (const sp of ['ride', 'run']) {
     const x = await openH(at(d), { query: '?sky=' + sky }), p = x.p; if (sp === 'run') await sport(p, 'run'); await boxReady(p); const B = await lookIs(p, 'planSky', look, 6000) || await spotOf(p, 'planSky');
-    ok(B.look === look && B.same && B.key === 'wx:hol:' + look && B.sky === sky && B.gsky === sky && B.fred === sky && !!B.layer && B.lineShown, '101.3: ' + look + ' on the ' + sp + '\'s box: fred in the look (FW.bird of its wear' + (look === 'tour' ? ' and colours' : '') + ', key wx:hol:' + look + '), the sky still the forecast\'s (' + sky + ', its layer), the line shown', B);
+    ok(B.look === look && B.same && B.key === 'wx:hol:' + look && B.sky === sky && B.gsky === sky && B.fred === sky && !!B.layer && B.lineShown && B.line === LINES[look], '101.3: ' + look + ' on the ' + sp + '\'s box: fred in the look (FW.bird of its wear' + (look === 'tour' ? ' and colours' : '') + ', key wx:hol:' + look + '), the sky still the forecast\'s (' + sky + ', its layer), the line "' + LINES[look] + '" shown', B);
     await crunch(p); await sleep(600); const cid = sp === 'run' ? 'runWx' : 'rWeather', K = await lookIs(p, cid, look, 6000) || await spotOf(p, cid);
-    ok(K.look === look && K.same && K.key === 'wx:hol:' + look && K.sky === sky && !!K.layer && K.lineShown && K.drawn, '101.3: ' + look + ' on the ' + sp + '\'s weather card (#' + cid + '): fred in the look, the sky the forecast\'s (' + sky + '), the line under him', K);
+    ok(K.look === look && K.same && K.key === 'wx:hol:' + look && K.sky === sky && !!K.layer && K.lineShown && K.line === LINES[look] && K.drawn, '101.3: ' + look + ' on the ' + sp + '\'s weather card (#' + cid + '): fred in the look, the sky the forecast\'s (' + sky + '), the line under him', K);
     const F = await freds(p); ok(F.length === 1 && F[0] === cid, '101.3: fred at most once on the page after Crunch (item 100\'s rule)', F);
     await x.close(); }
   // no forecast: the cap's place; a clear night: still
   { const x = await openH(at('2026-12-24'), { forecast: false }), p = x.p; await boxReady(p, 'none'); const B = await lookIs(p, 'planSky', 'winter', 6000) || await spotOf(p, 'planSky');
-    ok(B.look === 'winter' && B.same && B.key === 'wx:hol:winter' && !B.sky && B.fred === 'clouds', '101.3: no forecast: the winter look in the cap\'s place, no sky', B); await x.close(); }
+    ok(B.look === 'winter' && B.same && B.key === 'wx:hol:winter' && !B.sky && B.fred === 'clouds' && B.lineShown && B.line === LINES.winter, '101.3: no forecast: the winter look in the cap\'s place, no sky, its line "' + LINES.winter + '" shown', B); await x.close(); }
   { const x = await openH(at('2027-02-06')), p = x.p; await sheet(p, () => setField(p, '#startTime', '20:00')); await boxReady(p); await sleep(400); const B = await lookIs(p, 'planSky', 'lunar-new-year', 6000) || await spotOf(p, 'planSky');
-    ok(B.look === 'lunar-new-year' && B.same && B.key === 'wx:hol:lunar-new-year:n' && B.still === true && !B.sky && B.fred === 'night', '101.3: a clear night (8 pm): the look, still (as item 98\'s night), no sky', B); await x.close(); }
+    ok(B.look === 'lunar-new-year' && B.same && B.key === 'wx:hol:lunar-new-year:n' && B.still === true && !B.sky && B.fred === 'night' && B.lineShown && B.line === LINES['lunar-new-year'], '101.3: a clear night (8 pm): the look, still (as item 98\'s night), no sky, its line "' + LINES['lunar-new-year'] + '" shown', B); await x.close(); }
   // before Crunch fred is in the box only, with the look
   { const x = await openH(at('2026-11-08'), { query: '?sky=sun' }), p = x.p; await boxReady(p); await lookIs(p, 'planSky', 'diwali', 6000); const F = await freds(p);
     ok(J(F) === J(['planSky']), '101.3: before Crunch fred is in the box only (once on screen)', F); await x.close(); }
@@ -293,6 +304,27 @@ section('line', async () => {
 });
 
 section('midnight', async () => {
+  /* the device's clock (Playwright's, installed before the page loads: a timer keeps its elapsed time when the wall clock is set, as a real
+     clock or time-zone change, or a laptop asleep, leaves it) */
+  const openClock = async (t, o = {}) => { const x = await openH(null, Object.assign({ query: '?sky=sun', settle: 300 }, o)); await x.p.clock.install({ time: new Date(t) }); await reload(x.p); await sleep(800); return x; };
+  // the app in front from the afternoon: 16:00 passes (no look), then midnight (Halloween), with no visibilitychange: the timer is armed again after each
+  { const x = await openClock('2026-10-30T15:59:30-07:00'), p = x.p; await boxReady(p); const a = await spotOf(p, 'planSky');
+    await p.clock.fastForward(60e3); await sleep(800); const b = await spotOf(p, 'planSky'); await p.clock.fastForward('08:00:00'); const c = await lookIs(p, 'planSky', 'halloween', 8000), t = await p.evaluate(() => new Date().toString().slice(0, 24));
+    ok(a.look === '' && b.look === '' && !!c && c.same, '101 (date): open at 15:59:30 on Oct 30, the app in front: 16:00 passes (no look), then at midnight Halloween comes (no visibilitychange: the date is read again after each check; ' + t + ')', { a: a.look, b: b.look, c: c || await spotOf(p, 'planSky') }); await x.close(); }
+  // the clock set back a day, then forward a day, with the app in front (no visibilitychange): the look follows within a minute
+  for (const [t0, t1, l0, l1] of [['2026-10-31T10:00:00-07:00', '2026-10-30T10:00:00-07:00', 'halloween', ''], ['2026-10-30T10:00:00-07:00', '2026-10-31T10:00:00-07:00', '', 'halloween']]) {
+    const x = await openClock(t0), p = x.p; await boxReady(p); const a = await lookIs(p, 'planSky', l0, 6000);
+    await p.clock.setSystemTime(new Date(t1)); await p.clock.runFor(65e3); const b = await lookIs(p, 'planSky', l1, 6000), t = await p.evaluate(() => new Date().toString().slice(0, 24));
+    ok(!!a && !!b && b.same, '101 (date): the device clock set from ' + t0.slice(0, 10) + ' to ' + t1.slice(0, 10) + ' with the app in front: within a minute ' + (l1 || 'the weather look') + ', its line ' + (l1 ? '"' + LINES[l1] + '"' : 'gone') + ' (' + t + ')', { a: !!a, b: b || await spotOf(p, 'planSky') }); await x.close(); }
+  // the date is the device's today, not the planned ride's: a ride planned for Halloween or Diwali on Oct 30 shows no look; one planned
+  // for Nov 2 on Halloween shows Halloween (in the box, back in front, and on the card after Crunch)
+  { const x = await openH(at('2026-10-30'), { query: '?sky=sun' }), p = x.p; await boxReady(p); const R = [];
+    for (const d of ['2026-10-31', '2026-11-08']) { await sheet(p, () => setField(p, '#wxDate', d)); await boxReady(p).catch(() => null); await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await sleep(1500); R.push([d, await p.evaluate(() => document.getElementById('wxDate').value), await spotOf(p, 'planSky')]); }
+    await crunch(p); await sleep(700); const K = await spotOf(p, 'rWeather');
+    ok(R.every(([d, v, s]) => v === d && !!s && s.look === '' && s.line === null) && K.look === '' && K.line === null, '101 (the date decision): Oct 30 with the ride planned for Halloween, then for Diwali (Nov 8): no look, no line, in the box (back in front too) and on the card after Crunch', { R: R.map(([d, v, s]) => [d, v, s && s.look, s && s.line]), K: [K.look, K.line] }); await x.close(); }
+  { const x = await openH(at('2026-10-31'), { query: '?sky=sun' }), p = x.p; await boxReady(p); await sheet(p, () => setField(p, '#wxDate', '2026-11-02')); await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await sleep(1500);
+    const v = await p.evaluate(() => document.getElementById('wxDate').value), B = await lookIs(p, 'planSky', 'halloween', 6000) || await spotOf(p, 'planSky'); await crunch(p); await sleep(700); const K = await lookIs(p, 'rWeather', 'halloween', 6000) || await spotOf(p, 'rWeather');
+    ok(v === '2026-11-02' && B.look === 'halloween' && B.line === LINES.halloween && K.look === 'halloween' && K.line === LINES.halloween, '101 (the date decision): Halloween with the ride planned for Nov 2: Halloween in the box and on the card (today\'s look)', { v, B: [B.look, B.line], K: [K.look, K.line] }); await x.close(); }
   // the app open over midnight (Oct 30 to Halloween): the look comes with no reload and no tap, in the box, and on the card after Crunch
   { const x = await openH('2026-10-30T23:59:40-07:00', { query: '?sky=sun', settle: 300 }), p = x.p; await boxReady(p); const a = await spotOf(p, 'planSky');
     await p.evaluate(() => { window.__q101svg = document.querySelector('#planSky>.rwx-fred:not(.rwx-out) svg'); });
@@ -335,9 +367,14 @@ section('switch', async () => {
   ok(st2.holidayLooks === false && !!c && c.same, '101.6: Holiday looks tapped off: stored false, no look (the weather look)', { st: st2.holidayLooks, c: c || await spotOf(p, 'planSky') }); await x.close();
   for (const [d, o, look, what] of [['2026-10-31', { settings: { holidayLooks: false } }, '', 'Halloween'], ['2026-10-29', { settings: { holidayLooks: false, birthday: '1984-10-29' } }, '', 'the birthday'], ['2026-11-12', { settings: { holidayLooks: false }, storage: RACES('2026-11-12') }, '', 'a race day'],
     ['2026-05-25', { settings: { holidayCare: false } }, 'memorial-day', 'Memorial Day (civic, not cultural or religious)'], ['2026-12-06', { settings: { holidayCare: false } }, '', 'Hanukkah'], ['2027-02-06', { settings: { holidayCare: false } }, '', 'Lunar New Year'], ['2027-03-09', { settings: { holidayCare: false } }, '', 'Eid'],
-    ['2026-10-29', { settings: { holidayCare: false, birthday: '1984-10-29' } }, 'birthday', 'the birthday'], ['2026-12-24', { settings: { holidayCare: false } }, 'winter', 'the winter holidays']]) {
+    ['2026-10-29', { settings: { holidayCare: false, birthday: '1984-10-29' } }, 'birthday', 'the birthday'], ['2026-12-24', { settings: { holidayCare: false } }, 'winter', 'the winter holidays'],
+    ['2027-03-28', { settings: { holidayCare: false } }, 'spring', 'Easter Sunday (the spring look, "Happy spring": no faith greeted)'], ['2027-03-27', { settings: { holidayCare: false } }, 'spring', 'Easter Saturday ("Happy spring")']]) {
     const y = await openH(at(d), Object.assign({ query: '?sky=sun' }, o)), q = y.p; await boxReady(q); await sleep(400); const s2 = await lookIs(q, 'planSky', look, 6000) || await spotOf(q, 'planSky');
-    ok(s2.look === look && s2.same, '101.6: ' + (o.settings.holidayLooks === false ? 'Holiday looks off' : 'Cultural and religious holidays off') + ', ' + what + ': ' + (look || 'no look'), s2); await y.close(); }
+    ok(s2.look === look && s2.same && (look ? s2.lineShown && s2.line === LINES[look] : s2.line === null), '101.6: ' + (o.settings.holidayLooks === false ? 'Holiday looks off' : 'Cultural and religious holidays off') + ', ' + what + ': ' + (look ? look + ', its line "' + LINES[look] + '"' : 'no look, no line'), s2); await y.close(); }
+  // the decision (privacy): holidayCare stays out of Copy for troubleshooting (DBG_DROP_SET), as item 99's rider; holidayLooks goes in
+  { const y = await openH(at('2026-11-08'), { settings: { holidayCare: false, holidayLooks: false } }), d = await y.p.evaluate(() => window.__q101.dbgDump()); await y.close();
+    const j = JSON.parse((/```json\n([\s\S]*?)\n```/.exec(d) || [])[1] || '{}');
+    ok(!!j.settings && !('holidayCare' in j.settings) && !/holidayCare/.test(d) && j.settings.holidayLooks === false && Object.keys(j.settings).length > 10, 'the decision: Copy for troubleshooting leaves holidayCare out (DBG_DROP_SET: no key, no mention; it says something of the rider\'s beliefs), holidayLooks in', { keys: j.settings && Object.keys(j.settings).length, care: j.settings && j.settings.holidayCare, looks: j.settings && j.settings.holidayLooks }); }
 });
 
 section('sync', async () => {
@@ -425,36 +462,58 @@ section('fit', async () => {
   const holFit = p => p.evaluate(() => { const W = document.getElementById('planSky'), Wr = W.getBoundingClientRect(), H = document.getElementById('planSkyH'), f = W.querySelector(':scope>.rwx-fred').getBoundingClientRect(), bodyL = f.left + f.width * .12, rg = document.createRange(); rg.selectNodeContents(H);
     const T = [...rg.getClientRects()].filter(r => r.width > .5), beside = T.filter(r => (r.top + r.bottom) / 2 < f.bottom), split = []; const tw = document.createTreeWalker(H, NodeFilter.SHOW_TEXT); let n;
     while ((n = tw.nextNode())) { const re = /[^ \t\n]+/g; let m; while ((m = re.exec(n.data))) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); if (new Set([...r.getClientRects()].filter(q => q.width > .5).map(q => Math.round(q.top))).size > 1) split.push(m[0]); } }
-    return { text: H.textContent, rows: new Set(T.map(r => Math.round(r.top))).size, beside: beside.length, inside: T.every(r => r.left >= Wr.left - .5 && r.right <= Wr.right + .5 && r.top >= Wr.top && r.bottom <= Wr.bottom + .5), clear: beside.every(r => r.right <= bodyL + .5), split, cut: H.scrollWidth > H.clientWidth + 1, sx: document.documentElement.scrollWidth > innerWidth }; });
-  for (const [w, h] of [[320, 568], [375, 812], [390, 844]]) for (const sc of [1, 1.5, 2]) for (const [d, look] of [['2027-02-06', 'lunar-new-year'], ['2026-12-06', 'hanukkah'], ['2026-05-25', 'memorial-day']]) {
-    if (sc === 1 && look !== 'lunar-new-year') continue;
-    const x = await openH(at(d), { query: '?sky=rain', width: w, height: h, scale: sc }), p = x.p; await boxReady(p); await lookIs(p, 'planSky', look, 6000); await sleep(300);
+    /* a row that ends short while the next word would fit: beside fred (its letters' top, the text's own box, above his feet) the room is
+       the box less his room; under him, the box's width (so a row whose first fraction of a pixel meets his room still takes the width) */
+    const U = []; const t = H.firstChild; for (const m of t.data.matchAll(/\S+/g)) { const g = document.createRange(); g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); const Q = [...g.getClientRects()].filter(q => q.width > .5); if (Q.length) U.push({ w: m[0], l: Math.min(...Q.map(q => q.left)), r: Math.max(...Q.map(q => q.right)), t: Math.min(...Q.map(q => q.top)) }); }
+    const Rw = []; U.forEach(u => { const r = Rw.find(r => Math.abs(r.t - u.t) < 4); if (r) { r.u.push(u); r.t = Math.min(r.t, u.t); } else Rw.push({ t: u.t, u: [u] }); }); Rw.sort((a, b) => a.t - b.t);
+    const Hr = H.getBoundingClientRect(), roomW = parseFloat(getComputedStyle(document.getElementById('planSkyL'), '::before').width), sp = parseFloat(getComputedStyle(H).fontSize);
+    const short = Rw.slice(0, -1).map((r, k) => ({ r, nx: Rw[k + 1].u[0], end: Math.max(...r.u.map(u => u.r)) })).filter(({ r, nx, end }) => nx.r - nx.l + .4 * sp < (r.t < f.bottom ? Hr.right - roomW : Hr.right) - end).map(({ r, nx }) => r.u.map(u => u.w).join(' ') + ' | ' + nx.w);
+    return { text: H.textContent, rows: new Set(T.map(r => Math.round(r.top))).size, beside: beside.length, inside: T.every(r => r.left >= Wr.left - .5 && r.right <= Wr.right + .5 && r.top >= Wr.top && r.bottom <= Wr.bottom + .5), clear: beside.every(r => r.right <= bodyL + .5), split, short, cut: H.scrollWidth > H.clientWidth + 1, sx: document.documentElement.scrollWidth > innerWidth }; });
+  for (const [w, h] of [[320, 568], [375, 812], [390, 844], [430, 932]]) for (const sc of [1, 1.5, 2]) for (const [d, look, o] of [['2027-02-06', 'lunar-new-year'], ['2026-12-06', 'hanukkah'], ['2026-05-25', 'memorial-day'], ['2026-10-31', 'halloween'], ['2026-12-24', 'winter'], ['2026-11-12', 'birthday', { settings: { birthday: '1984-11-12' } }]]) {
+    if (sc === 1 && look !== 'lunar-new-year' || ['halloween', 'winter', 'birthday'].includes(look) && (w === 320 || sc === 1) || w === 430 && sc !== 2) continue;
+    const x = await openH(at(d), Object.assign({ query: '?sky=rain', width: w, height: h, scale: sc }, o)), p = x.p; await boxReady(p); await lookIs(p, 'planSky', look, 6000); await sleep(300);
     const g = await fitOf(p), k = await holFit(p), what = look + ', ' + w + ' px, ' + sc * 100 + '% text: ';
     ok(g.inside && g.clear && g.fred && !g.cut && !g.split.length && !g.short.length && !g.band && !g.dot, 'QA: ' + what + 'item 100\'s line still fits (inside the box, beside fred clear of him, no word over two rows, no row beside him empty or short, no row starting with a dot: ' + g.rows.join(' / ') + ')', g);
-    ok(k.inside && k.clear && !k.split.length && !k.cut && !k.sx && k.text === LINES[look], 'QA: ' + what + 'the day\'s line inside the box, ' + k.rows + ' row(s), ' + k.beside + ' beside fred and clear of him, no word over two rows, nothing cut, no sideways scroll', k);
+    ok(k.inside && k.clear && !k.split.length && !k.short.length && !k.cut && !k.sx && k.text === LINES[look], 'QA: ' + what + 'the day\'s line inside the box, ' + k.rows + ' row(s), ' + k.beside + ' beside fred and clear of him, no word over two rows, no row short while the next word fits (under him the box\'s width), nothing cut, no sideways scroll', k);
     await x.close(); }
   // WebKit (the iPhone's engine) at 320 px / 200%
   const wk = await webkit.launch();
   { const x = await openH(at('2027-02-06'), { browser: wk, query: '?sky=rain', width: 320, height: 568, scale: 2, noErrs: true }), p = x.p; await boxReady(p); await lookIs(p, 'planSky', 'lunar-new-year', 6000); await sleep(300); const g = await fitOf(p), k = await holFit(p);
     ok(g.inside && g.clear && !g.split.length && !g.dot && k.inside && k.clear && !k.split.length && !k.cut && !k.sx, 'QA: WebKit, 320 px, 200% text: both lines fit (item 100\'s rules, the day\'s line clear of fred)', { g, k }); await x.close(); ERRS.push(x.errors.filter(e => !/^console: Not allowed to load local resource: file:/.test(e))); }
   await wk.close();
-  // the card: the line under fred, inside the card, above the tiles, where he shows; none where item 98's cut leaves him out
-  for (const [w, h, sc] of [[390, 844, 1], [430, 932, 1], [430, 932, 1.5], [320, 568, 1], [390, 844, 2], [320, 568, 2]]) {
-    const x = await openH(at('2027-02-06'), { query: '?sky=rain', width: w, height: h, scale: sc }), p = x.p; await boxReady(p); await crunch(p); await sleep(700);
-    const c = await p.evaluate(() => { const W = document.getElementById('rWeather'), Wr = W.getBoundingClientRect(), f = W.querySelector(':scope>.rwx-fred'), H = W.querySelector('.rwx-hol'), t = W.querySelector('.rwx-tile'), shows = getComputedStyle(f).display !== 'none', hr = H.getBoundingClientRect();
-      const svg = f.querySelector('svg').getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(H); const T = [...rg.getClientRects()].filter(r => r.width > .5);
-      return { shows, line: getComputedStyle(H).display !== 'none', under: T.every(r => r.top >= f.getBoundingClientRect().bottom - 2), inside: T.every(r => r.left >= Wr.left && r.right <= Wr.right), above: hr.bottom <= t.getBoundingClientRect().top + .5, sx: document.documentElement.scrollWidth > innerWidth, fredB: Math.round(f.getBoundingClientRect().bottom), svgB: Math.round(svg.bottom), T: T.map(r => [Math.round(r.left), Math.round(r.top), Math.round(r.right)]) }; });
-    ok(c.shows ? c.line && c.under && c.inside && c.above && !c.sx : !c.line && !c.sx, 'QA: the card at ' + w + ' px, ' + sc * 100 + '% text: ' + (c.shows ? 'fred shows: the line under him, inside the card, above the tiles' : 'fred left out (item 98\'s cut): no line'), c);
+  // the card: the line under fred's feet (within 6 px of them), inside the card, meeting no word or drawing of the reading, the tiles under
+  // the reading and the line, where he shows; none where item 98's cut leaves him out. A line that cannot sit there (a word too wide for
+  // the room beside the big temperatures at 150%, and at its own width meeting them: Valentine's Day at 390 and 430 px, Lunar New Year at
+  // 390 px) stays whole, right under the reading (within 8 px of its last word)
+  const LOW = ['valentines 390 1.5', 'valentines 430 1.5', 'lunar-new-year 390 1.5'];
+  for (const [d, look] of [['2027-02-06', 'lunar-new-year'], ['2026-10-31', 'halloween'], ['2027-02-14', 'valentines']]) for (const [w, h, sc] of [[375, 812, 1], [390, 844, 1], [430, 932, 1], [375, 812, 1.5], [390, 844, 1.5], [430, 932, 1.5], [320, 568, 1], [390, 844, 2], [320, 568, 2]]) {
+    if (look !== 'lunar-new-year' && (w === 320 || sc === 2)) continue;
+    const x = await openH(at(d), { query: '?sky=rain', width: w, height: h, scale: sc }), p = x.p; await boxReady(p); await crunch(p); await sleep(700); await lookIs(p, 'rWeather', look, 6000);
+    const c = await p.evaluate(() => { const W = document.getElementById('rWeather'), Wr = W.getBoundingClientRect(), f = W.querySelector(':scope>.rwx-fred'), H = W.querySelector('.rwx-hol'), t = W.querySelector('.rwx-tile'), m = W.querySelector('.rwx-main'), shows = getComputedStyle(f).display !== 'none', hr = H.getBoundingClientRect();
+      const rs = n => { const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()].filter(q => q.width > 1.5); }, T = rs(H), O = []; const tw = document.createTreeWalker(m, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) O.push(...rs(n)); m.querySelectorAll('svg').forEach(e => O.push(e.getBoundingClientRect()));
+      const fb = f.getBoundingClientRect().bottom, top = T.length ? Math.min(...T.map(q => q.top)) : 0, tt = t.getBoundingClientRect().top, hit = T.filter(a => O.some(b => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0)).length;
+      return { shows, line: getComputedStyle(H).display !== 'none', under: T.every(r => r.top >= fb - 2), near: +(top - fb).toFixed(1), low: +(top - Math.max(...O.map(q => q.bottom))).toFixed(1), hit, inside: T.every(r => r.left >= Wr.left && r.right <= Wr.right), above: T.every(r => r.bottom <= tt + .5), tiles: tt >= m.getBoundingClientRect().bottom - .5,
+        sx: document.documentElement.scrollWidth > innerWidth, rows: T.map(r => [Math.round(r.left), Math.round(r.top), Math.round(r.right)]), fb: Math.round(fb) }; });
+    const low = LOW.includes(look + ' ' + w + ' ' + sc), what = 'QA: the card, ' + look + ', ' + w + ' px, ' + sc * 100 + '% text: ';
+    ok(c.shows ? c.line && c.under && c.inside && c.above && c.tiles && !c.hit && !c.sx && (low ? c.low >= 0 && c.low <= 8 : c.near >= 0 && c.near <= 6) : !c.line && !c.sx, what + (c.shows ? 'fred shows: the line ' + (low ? 'whole, right under the reading' : 'under his feet (' + c.near + ' px)') + ', meeting no word of the reading, inside the card, the tiles under both' : 'fred left out (item 98\'s cut): no line'), c);
     await x.close(); }
 });
 
 section('theme', async () => {
-  const x = await openH(at('2027-03-09'), { query: '?sky=rain', settings: { sport: 'run' } }), p = x.p; await boxReady(p); await lookIs(p, 'planSky', 'eid', 6000);
   const lum = c => { const v = (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number).map(x => x / 255).map(x => x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4)); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }, cr = (a, b) => { const A = lum(a), B = lum(b); return (Math.max(A, B) + .05) / (Math.min(A, B) + .05); };
-  const g = await p.evaluate(() => { const W = document.getElementById('planSky'), H = document.getElementById('planSkyH'), s = getComputedStyle(H); return { run: document.documentElement.classList.contains('run-theme'), color: s.color, bg: getComputedStyle(W).backgroundColor, shadow: s.textShadow }; });
-  ok(g.run && cr(g.color, g.bg) >= 4.5 && (g.shadow.match(/rgb\(/g) || []).length >= 30, 'theme: the run\'s graphite: the line ' + g.color + ' on the panel ' + g.bg + ' (' + cr(g.color, g.bg).toFixed(1) + ':1), with graphite\'s feather over the sky (its rings to 2 px: 30 or more shadows)', g);
+  // the ride's light: the line dark on the panel, seen (opacity 1, visible), with the light feather over the sky (8 rings of 1 px, 8 of
+  // 1.5 px and 4 glows: 20 shadows; item 87's, the other words'), in the box and on the card
+  const seen = (p, sel) => p.evaluate(sel => { const H = document.querySelector(sel), W = H && H.closest('.r-wx'), s = H && getComputedStyle(H); if (!H) return null;
+    return { color: s.color, bg: getComputedStyle(W).backgroundColor, shadow: s.textShadow, op: s.opacity, vis: H.checkVisibility({ opacityProperty: true, visibilityProperty: true }), sky: W.dataset.sky || null, run: document.documentElement.classList.contains('run-theme') }; }, sel);
+  { const x = await openH(at('2027-03-09'), { query: '?sky=rain' }), p = x.p; await boxReady(p); await lookIs(p, 'planSky', 'eid', 6000);
+    for (const [where, sel, id] of [['box', '#planSkyH', null], ['card', '#rWeather .rwx-hol', 'rWeather']]) { if (id) { await crunch(p); await sleep(600); await lookIs(p, id, 'eid', 6000); }
+      const g = await seen(p, sel), n = g ? (g.shadow.match(/rgb\(/g) || []).length : 0;
+      ok(!!g && !g.run && g.vis && g.op === '1' && cr(g.color, g.bg) >= 4.5 && n >= 20 && g.sky === 'rain', 'theme: the ride\'s light ' + where + ': the line ' + (g && g.color) + ' on the panel ' + (g && g.bg) + ' (' + (g ? cr(g.color, g.bg).toFixed(1) : '?') + ':1), seen (opacity 1), with the feather over the sky (' + n + ' shadows, 20 or more)', g); } await x.close(); }
+  const x = await openH(at('2027-03-09'), { query: '?sky=rain', settings: { sport: 'run' } }), p = x.p; await boxReady(p); await lookIs(p, 'planSky', 'eid', 6000);
+  const g = await p.evaluate(() => { const W = document.getElementById('planSky'), H = document.getElementById('planSkyH'), s = getComputedStyle(H); return { run: document.documentElement.classList.contains('run-theme'), color: s.color, bg: getComputedStyle(W).backgroundColor, shadow: s.textShadow, vis: H.checkVisibility({ opacityProperty: true, visibilityProperty: true }) }; });
+  ok(g.run && g.vis && cr(g.color, g.bg) >= 4.5 && (g.shadow.match(/rgb\(/g) || []).length >= 30, 'theme: the run\'s graphite: the line ' + g.color + ' on the panel ' + g.bg + ' (' + cr(g.color, g.bg).toFixed(1) + ':1), with graphite\'s feather over the sky (its rings to 2 px: 30 or more shadows)', g);
   await crunch(p); await sleep(600); await lookIs(p, 'runWx', 'eid', 6000);
-  const k = await p.evaluate(() => { const W = document.getElementById('runWx'), H = W.querySelector('.rwx-hol'), s = getComputedStyle(H); return { color: s.color, bg: getComputedStyle(W).backgroundColor, shadow: s.textShadow, shown: s.display !== 'none' }; });
+  const k = await p.evaluate(() => { const W = document.getElementById('runWx'), H = W.querySelector('.rwx-hol'), s = getComputedStyle(H); return { color: s.color, bg: getComputedStyle(W).backgroundColor, shadow: s.textShadow, shown: s.display !== 'none' && H.checkVisibility({ opacityProperty: true, visibilityProperty: true }) }; });
   ok(k.shown && cr(k.color, k.bg) >= 4.5 && (k.shadow.match(/rgb\(/g) || []).length >= 30, 'theme: the run\'s card: the line ' + k.color + ' on ' + k.bg + ' (' + cr(k.color, k.bg).toFixed(1) + ':1), with the feather', k);
   await x.close();
 });
