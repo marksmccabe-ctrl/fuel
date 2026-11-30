@@ -744,7 +744,7 @@ section('self', async () => {
   const y = await at('rain', false, { width: 390 }, m4), a = await room(y.p, false, false), b = await room(y.p, false, true); await y.close();
   ok(roomBad(a) || roomBad(b, true), 'self: no padding for the reading: a word runs under fred (room fails)', { a, b });
   // a key that is not the look: every re-render draws him anew
-  const m5 = mutate('key', s => s.replace("key='wx:'+k,", "key='wx:'+k+Math.random(),"));
+  const m5 = mutate('key', s => s.replace(/key='wx:'\+(k|id),/, (m, v) => "key='wx:'+" + v + "+Math.random(),")); /* item 101 keys a holiday look on its own: key='wx:'+id */
   const r5 = await keepRun(m5);
   ok(keepOk(r5).some(([c]) => !c), 'self: a key that is not the look (a new one each render) fails keep', { mid: r5.mid.same, after: r5.after.same, fresh: r5.fresh.same });
   // a fade longer than the old spot's 520 ms (cut off with a jump), and the room dropped while the old fred fades out
