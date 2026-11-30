@@ -233,7 +233,9 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   removed, motion 169 (56 checks), budgets 161 (all with fred world art: the box and crew sit in #view-plan on every screen), q91 324,
   q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388. No exemption in the kit step; the plan-saved KNOWN_ON_MAIN
   entry (main's cover at 150%/200%) is not seen on item 100's page and goes when item 100 merges. On main's page the 16 print
-  `skipped (needs ...)`.
+  `skipped (needs ...)`. Merged Nov 30 (main a2d78ab, v124): fred/null.html is now main with item 100 (sha b066bd39), so the 16 screens
+  run on main from here on; the plan-saved KNOWN_ON_MAIN entry is to come out (item 101's kit step). CI runs on ubuntu-24.04 (f880fab)
+  until Playwright moves to 1.61 or later.
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with

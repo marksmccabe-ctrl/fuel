@@ -2984,7 +2984,13 @@
       mutants and the KNOWN_ON_MAIN entry's why (fa97979), all before this run, so it is the end-to-end run after the last change.
   - mut100, every mutant once on the final page (fred100 = q100-front 784e9b2, v124, sha1 b066bd39; Nov 23): all 114 FAIL (4902 s;
     probe100/kit/w/mut100.log, per-mutant logs probe100/kit/mut100-<name>/), every patch applied to today's text, none needed work.
-
+- Merge (Nov 30): Mark gave the crew's consent for all 19 ("Everyone is good to go") and accepted v9's brick red boots ("Red boots
+  are fine"). docs/LEGAL.md "Crew likenesses" (0392f19) lists the 19 first names by FW.FRIENDS index, each confirmed by Mark on
+  2026-11-30, what they agreed to (their drawing and first name, shown to every user), how to withdraw (an email to Mark; out in the
+  next build) and where the code holds it; first names only, as the app shows them. The crew on the run's graphite stays left out
+  (provisional, one CSS rule) until an on-dark crew comes or Mark chooses a band. Logged (3d094e5) and merged (main a2d78ab, v124):
+  the merge differs from q100-front 3d094e5 only by main's own commits (the news data and Mark's CI fix f880fab); npm test 1782
+  pass, 0 fail on main.
 
 ## Item 101 · Holidays and the birthday look (cache v125)
 - Build (item 101's build step, Mac Studio, 2026-11-23/24; q101-holidays in wt-q101 from q100-front 784e9b2, stacked: it merges after
