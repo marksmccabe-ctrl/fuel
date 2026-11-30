@@ -133,7 +133,8 @@ Laptop timings: a review took 25–60 min, a full kit run ~75 min. Item 94 is Ma
   Playwright 1.56.1 has no Chromium, so nothing had deployed since Nov 12): answer-sheet, pages-mode and deploy green, the live site
   v123 at 20:58Z. Mark: the crew's consent given for all 19 ("Everyone is good to go"), v9's red boots accepted ("Red boots are
   fine"; FROM-APP-CHAT-8 point 1 dropped). Item 100 logged (docs/LEGAL.md "Crew likenesses" 0392f19, log 3d094e5) and merged (main
-  a2d78ab, v124); fred/null.html is main with item 100 (sha b066bd39, the same page as fred100's).
+  a2d78ab, v124; answer-sheet, pages-mode and deploy green, live v124 at 21:00Z); fred/null.html is main with item 100 (sha
+  b066bd39, the same page as fred100's).
 - **Next: item 101's build, review and kit step on `q101-holidays`** (stacked on q100-front; merge main into it now that item 100 is
   on main), then 102 (KOM Kitty: on main by Jan 1, or it waits a season), 103-106. Item 94 waits for its text.
   Later: 102 must not pass self-animating wrappers (fw-peek, fw-chase-*) as o.cls; 103 crops FW.scene ([200,560,440,226] on
