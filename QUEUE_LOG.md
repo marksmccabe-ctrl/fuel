@@ -5107,3 +5107,156 @@ Source: the owner in chat.
   may carry its own forecast); q97 allows item 99's spots; q98's main section skips once main has wxFred; motion's batch rule and
   its self-test. `tools/runkit.sh` with items 91–93 and 95–99's tests (Mac Studio): 18 steps OK.
 - **Answer sheet:** 1,777 pass, 0 fail (new `tests/engine/rider.test.mjs`, 14 tests). Full kit passes. Cache v123.
+
+## 100 · Front page: the sky card and the crew (fred, Nov 5)
+- **Bundle:** built on the design chat's v9 (built 2026-11-20 17:38 EST), taken as this item's first step (11a8d56) and checked on
+  its own before use (`probe100/verify-bundle7.json`: rebuilt from its sources byte for byte, time stamp aside;
+  test-build-checks.py 76 of 76 and test-bundle.js pass; every drawing outside the rider's five changes byte-identical to v8),
+  inlined with `scripts/fw-inline.mjs`, never by hand (index.html without the two blocks is byte-identical to main's). v9 changes
+  the rider alone: boots #B0343A (v8 #3A2F2A), no white base sock under boots or overshoes without wool socks, leg wear with wool
+  socks ending at y 260 (was 262) and the knee band at 263, the thermal jersey's cuff two dashes on the arm. q97, q98 and q99 ask
+  v9 or later; q99 holds each block by its sha1, and its own colour for boots is #B0343A.
+- **Item 99's strip on v9:** the five ACCEPTED_V8 cases now read far above SHOW (least at Chromium 2x, changed / own px, v8 ->
+  v9): (1) boots over leg wear, no wool socks, 192 / 18 -> 962 / 648; (2) leg wear above boots 70 / 26 -> 168 / 116; (3) above
+  overshoes 110 / 42 -> 204 / 144; (4) wool socks under knee warmers 92 / 50 -> 328 / 154; (5) wool socks over leg wear above shoe
+  covers, Chromium 3x, 260 / 148 -> 436 / 292. Entries 1-5 went by the rule (an otherwise green q99, not a dump run, printing each
+  "now shows" and "never under SHOW" on every screen of its width: `OK (8647 checks)`); entry 6, the dark gloves on deep brown
+  skin, is the same in v9 and stays with its v8 widths and floors. The retired entries stay in q99 as FORMER_V8 (never a floor):
+  each case is measured on every screen, item and skin and judged against SHOW (dropped outright, they went unmeasured on Safari
+  and 3x: mut99's v8c2-wksock passed). Two v9 check rounds found three more q99 gaps (low, no app change), each closed by a check
+  and a mutant shown to fail: fair skin's leg wear above boots unjudged on Safari and 3x (v9c1-wkfair); wool socks over bare shins
+  above boots reading 180 on v9, the band's edge (V8_NEAR: the 43 lists and items item 99 measured on Safari and 3x on v8 are
+  measured there whatever they read; v9c2-wksockboots); nothing holding the thermal jersey's cuff to its sleeve (now 200 drawings
+  per engine, every pose; v9c2-cuffwide). mut99: 158 mutants, each fails.
+- **The box:** `section#planSky` right after the ride ticket (before Settings on a ride, before the Carry box and Settings on a
+  run), named "Ride forecast" or, on a run, "Run forecast". A plain Plan box (white, the Settings box's 1.5 px outline,
+  var(--r-panel); on the run, item 98's run box: the panel #34343C with the sky mixed in, light words), at least 114 px tall,
+  never a fixed height. Its parts are the weather card's: item 87's masked sky (wxSkySet) and fred in item 98's looks (wxFred; a
+  clear night his vest, still), dressed in place by wxDress (the same look keeps its layers; another cross-fades). fred shows at
+  every width (item 98's 305 px cut was sized for the card's big number); a float of his size keeps the room beside him, and the
+  rows under him take the box's width. The line, "Thu 8:00 AM · Carmel · 61°" in the caps style: the ride's weekday and start, the
+  place's first part, the forecast's temperature at the start (the weather card's first number, in the units shown); no
+  explanation line (item 76). The weekday, the time and each word of the place are inline-block pieces with each dot inside the
+  piece before it (Chrome breaks after an inline-block whatever follows), so a word too long for the room beside fred goes under
+  him whole ("INDIANAPOLIS" at 320 px, 150%), a place of several words fills the room word by word, the time is never split
+  ("8:00 A / M" at a 47 px iPhone Larger Text root) and no row starts with a dot. Only a live forecast of this ride draws a sky
+  and a number; with no place the lookup finds, no forecast, a saved copy, typical weather (11 or more days out), one over an hour
+  old, or offline, fred wears his cap (FW.bird with no wear), no sky, and the line is time · place.
+- **After Crunch:** skySync takes the box out the moment results show (render, runCrunchResult, renderClothingOnly), before their
+  scroll is measured, and a MutationObserver catches every other path before the next frame, so fred is once on the page in every
+  frame; results gone (a new ride, the sport changed) bring it back. With the observer alone (round 4), WebKit, which has no
+  scroll anchoring, landed a Crunch 118 px past the results' top; it lands 13 px under the header now, as main. On the computer
+  layout the box sits under the ticket in the Plan-a-ride column and is out whenever Results shows beside it.
+- **The forecast:** wxReq (new) is the ride a lookup is for, taken out of fetchWeather unchanged, so Crunch and the box share one
+  key; fetchWeather(quiet) is Crunch's own lookup with a quiet mode for the box (no note under the form). The box asks when Plan
+  opens (boot, the Plan tab, the app back in front, the Plan sheet closed on a changed ride, results gone, a resize, back online);
+  never with the sheet open, offline, with results shown, for typical weather or with a live forecast under an hour old (Crunch's
+  rule); a ride tried from the box is not tried from there again for 10 minutes (wxAutoRefresh's interval), so tab switches and a
+  failing network make no storm, and a Crunch after it makes no request. The box keeps a copy of each live forecast it sees in a
+  session (by ride key, under an hour old), so Save to Journal, + New ride and a day changed and back keep the sky with no
+  request. A Crunch during the box's lookup of the same ride takes it over (one request of each kind). A box lookup writes nothing
+  when overtaken (the ride changed, or another lookup started since) or when it fails (no saved copy taken in: Crunch keeps main's
+  own fallback on the cache); it stops holding the box after 15 s, and a late answer for the same ride is still drawn. Two changes
+  from main: weather.gov's WBGT gives up after 8 s (an AbortController, as the place search) and the estimate main uses whenever
+  weather.gov fails stands in, for Crunch too (main has no limit: a slow weather.gov held Crunch 18 s on the checkers' probe); and
+  a Crunch with a saved copy of the ride under an hour old, tapped while the box's lookup is stalled, waits up to 4 s before it
+  shows that copy (main: at once). The 4 s count from the tap and from that lookup's last answer: a lookup still answering is
+  followed to its end, one that has its forecast is waited for (8 s at most), and with no saved copy a Crunch on a hung one then
+  looks up itself.
+- **The crew:** `ul#planCrew` after the Plan's footer ("Planning tool, not medical advice · The science behind it →" and Privacy,
+  both kept), on the page background, no band. Five a day from the local date alone (day d: friends 5d to 5d+4 round FW.FRIENDS'
+  19; the day is Date.UTC of the local date, so no clock time and no daylight saving): the same five all day on every reload and
+  device, nothing stored; each friend 5 days in 19, every 3 or 4 days, never two days running; the two Robs (9 and 17) are 8
+  apart, so never on one day. One body size: a slot is its friend's FW.box width at the body's scale (friends 10, 12 and 17 are
+  241, 212 and 212 units against 200), at most 76 px a body (a tablet or a phone turned: 76 px, Rob 80.5, the crew 115 px tall; it
+  was 129 px a friend), the row centred, the svgs top-aligned so feet and names line up. Each friend is a kept fwMount spot (key
+  crew:<i>, ids cw<i>-) with the bundle's fw-vm0 and --fw-d (-0.6 s a slot): the bobs offset without a new loop, a blink for
+  friends 1, 2 and 13; moving 6-8 s when first seen in an app open, then still; still under Reduce Motion and with Animate the
+  world off. At most 5 bobs and 3 blinks, and fred's busiest look adds 7, well inside the budgets step's 30 running loops (the
+  most on the new screens: 13). Turned off, no art is kept. Names: CREW_NAMES in the app (the bundle ships the drawings only),
+  first names only in FW.FRIENDS order, checked against cast.js's 19: Ryan, Dustin, Chelsea, Bobby, Anne, Heather, Luke, Mark,
+  Maria, Rob, Marc, Katie, Bentley, John, Steve, Julia, Chiara, Rob, Paul. On, each name under its friend as real text, the list
+  labelled "The crew", the art aria-hidden, a slot at least its name's width and the row free to wrap (flex-wrap: it wraps only
+  when the five run out of room, so it rests on the screen's width and that day's names; at 320 px, 150% and 200% text, two rows;
+  at 430 px and 150%, one); off, no name element and the list aria-hidden. The room (crewFit): the crew's bottom at the end of the
+  scroll against the top of the tab bar or a bar pinned over it (#planBar, #planSaved); under 8 px it is left out; judged when the
+  layout changes, never on a scroll; 33-46 px at 320-430 px wide and 100-200% text. On a Face ID iPhone used as the installed app
+  the tab bar grows by the home indicator's 34 px and the crew read 5 px, always left out (round 4); its bottom margin is now
+  env(safe-area-inset-bottom), 35-39 px clear. Not on the computer layout. On the run's graphite the crew is left out
+  for now (provisional): v9's ink #1C2440 and dark kit sink into #26262C, a --fw-ink override turns the faces light, and the
+  bundle has no on-dark option; one CSS rule is the switch (`html.dk #planCrew,html.run-theme #planCrew{display:none!important}`:
+  take `html.run-theme #planCrew` out to show it).
+- **Settings and data:** Settings › fred world (item 97's group) gains Show the crew (on) and Show their names (off) after Animate
+  the world, drawn the same way. settings.crewShow and settings.crewNames are stored only once tapped (no DEFAULT_SETTINGS
+  entries, as worldMotion and the rider) and synced key by key by item 96's code unchanged. Back up carries them and Restore takes
+  a file's own values; a backup without them keeps this device's (as the rider, birthday and gender; nothing changes, so nothing
+  is stamped or synced). Like worldMotion, neither is in the privacy note's "What's stored" or DBG_DROP_SET.
+- **Elsewhere:** print leaves out the sky, fred and the crew, and fred's room, the line's feather and the box's minimum height
+  (the box prints as its line, 52 px). Forced colours: item 97's spot rule hides fred and the crew; the box's sky and fog go too,
+  the box keeps its edge. The "Saved to Journal ✓ · View ›" strip (kit step): with the box back after a save, Plan was long enough
+  that the pinned Crunch sat on the tab bar under the strip, 11 of its 56 px showing at 100% text from 320 to 390 px (28 at 430),
+  a tap at its centre landing on the strip. While the strip shows on a phone the pinned Crunch now rides above it (--pbsh, a hook
+  since q31 never set, takes the strip's height, read as it shows and when its size changes), at every text size and through any
+  scroll, back on the tab bar after; this ends main's own cover at 150% and 200% too (layout's KNOWN_ON_MAIN plan-saved entry
+  stays for main's page until this merges).
+- **Review:** two build check rounds, then review rounds 3-7: 50 problems (19, 13, 9, 3, 2, 3, 1), each reproduced first, all real
+  and fixed; 20 in the app, 30 in q100. App fixes: the box keeping a live forecast through Save, + New ride and a day and back, a
+  late or hung box lookup writing and holding nothing, the ride changed mid-lookup, offline as the cap, fred's room only beside
+  him, an old backup keeping the crew switches (round 1); the place word by word, each dot held to its word, the crew's 76 px cap,
+  print without fred's height, the box's failed lookup taking nothing in, weather.gov's 8 s and a Crunch taking over a box lookup
+  that has its forecast (2); a saved forecast no live one for the box, "Run forecast", the line no longer rewritten on every
+  render (a selection on it lost) (3); the box out before the results' scroll, the crew's room for the home indicator (4); the
+  weekday and time their own pieces past 200% text (5); a Crunch following a box lookup still answering (4.5 s, one request of
+  each kind; it was 9.4 s with every request twice, main 5.4 s) and taking a saved copy after 4 s on a hung one (6); none in 7.
+  Most q100 gaps were closed by a check and a mutant shown to fail: the names switch read only where the HTML's own aria-pressed
+  gave the answer, the crew list's accessibility tree read only at load, the box never checked in metric, no lookup asked by the
+  app coming back or the signal coming back alone. Not all agreed: one of round 3's three reviewers read the spec's "same hour-old
+  rule as Crunch" as covering the saved copy (fixed, as round 2 had counted the same symptom); round 5's time split was medium to
+  the reviewers, low to the skeptics; one skeptic of three refuted each of round 6's app findings (the price of the 4 s rule;
+  round 3's recorded change); round 7's was a test gap to all three skeptics. Kept against the checkers' wording in round 2: the
+  4 s wait only for a hung lookup, a late answer kept when nothing took over, the place's last dot inside its last word.
+- **Kit step:** the whole kit on db59e7a, KIT_ITEMS unset: `kit: OK: 19 steps passed, 0 item tests skipped (10052 s)` on the first
+  run. The build's 14 screens were each checked again on a screenshot (with names, "Chiara, Rob, Paul, Ryan, Dustin"; 36-40 px of
+  room); two added, plan-sky-rain-320-200 and plan-sky-run-320-200 (at 200% on a 320 px screen the line takes four rows, the last
+  over the box's lower sky, which no audit had judged). Not added: the box in metric, the home indicator's inset (the kit's open()
+  has none) and text past 200%; q100 holds each. The skeptic found one problem, real and item 100's: the Saved strip over Crunch
+  (Elsewhere), which the layout audit cannot see (it skips a target none of whose five sample points a hit test finds uncovered)
+  and the step's own note had wrongly called main's. Fixed in the app (784e9b2) and held by q100's new saved section (every frame
+  of the strip's first second, a scroll through the page, back on the tab bar after; 16 phone sizes, two in WebKit, and the
+  computer layout), its 4 mutants failing. The whole kit again: `kit: OK: 19 steps passed, 0 item tests skipped (10127 s)`. No
+  exemption, no audit rule change.
+- **Design chat:** `~/Dropbox/00_T/handoff/FROM-APP-CHAT-8.md` (Nov 22) reports v9 checked (all six of -7's points in, five of the
+  app's six v8 exceptions dropped) and says two points need a v10 before this item ships: (1) boots that are not red and still
+  clear 48 in a channel from the tights, leg warmers, ink, covers and every skin, at least 120 / 40 px on every skin (a warm brown
+  or tan around #B07A3A, or a dark boot with a light cuff); (2) an on-dark crew, say friend(i, {onDark: true}): a light keyline
+  outside the outer ink at least 48 from #26262C, nothing else changed (at the crew's size 25-65% of each friend's pixels sit
+  within 48 of the graphite page, 1-22% on the light one). To ride along: (3) the one-row grey line between the tights and the
+  overshoe cuff with wool socks; (4) three build-check gaps also in v8; (5) test-bundle.js always exits 0, and its cuff checks
+  look for v8's markup; (6) HANDOFF.md tidy-ups; (7) for the record, person() alone in the reach pose paints past x 200, on the
+  sleeve.
+- **Mark's decisions (Nov 30):** the crew's consent: everyone agreed ("Everyone is good to go"); docs/LEGAL.md "Crew likenesses"
+  (this item's branch) lists the 19 first names by FW.FRIENDS index, each confirmed by Mark on 2026-11-30, what they agreed to (their
+  drawing and first name, shown to every user of fred) and how to withdraw (an email to Mark; removed in the next build). The boots:
+  v9's brick red #B0343A is within 48 a channel of the app's warning red --red #C4162A (20 / 30 / 16), against the rule "Red is
+  warnings only"; Mark accepts it ("Red boots are fine"), so FROM-APP-CHAT-8's point 1 is dropped; no app change. The crew on the
+  run's graphite: left out for now (provisional), until an on-dark crew comes from the design chat (point 2) or Mark chooses a band.
+- **Left:** whether worldMotion should also survive an old backup as the crew switches do (a one-line follow-up for
+  Mark). A box lookup slower than 4 s a request still counts as hung for a waiting Crunch, as decided. The contrast audit's own
+  "is the text painted" step (q100's painted checks hold the box's line); the layout audit still skips a target covered at all
+  five sample points (q100 holds the strip's case). For the design chat: the grey line above the overshoe cuff (point 3), the
+  build checks and HANDOFF.md (4-6). ACCEPTED_V8 entry 6 (the gloves, unchanged in v9).
+- **Not changed (main too):** on the computer layout the "Saved to Journal" strip after a save is a 32 px sliver at the window's
+  left edge (planSavedShow sizes it to #planRideView, hidden then); with results up at 320 px and 200% text, scrolled back up to
+  the form, the fixed Save bar covers the pinned Crunch (the same --pbsh hook could lift it). Neither is in a kit screen.
+- **Not checked on a device:** VoiceOver on the names list (Chromium's accessibility tree has list "The crew" holding the five
+  names); a real phone's text size (the kit's sizes, and round 5's 40-53 px, are a root font size); the home indicator's inset on
+  a real iPhone (Chromium's safe-area override); Safari on an iPhone or a Mac (Playwright's WebKit for the landing after Crunch,
+  the line's fit and the strip); a real weather.gov; two real devices on Firestore (the kit's stand-in).
+- **Kit:** new `kit2/q100/q100.test.mjs` (388 checks, about 9 min; 114 at the build; `FAIL 26` on main's page) and
+  `q100/mut100.mjs` (114 mutated pages, each fails: 40 at the build, 40 from the check rounds, 30 from the review rounds, 4 from
+  the kit step); 16 screens in `lib/screens.mjs` (`needs: '#planSky'` or `'#planCrew'`, skipped on main; a screen may carry its
+  own route); q97 allows item 100's spots and expects the group's three rows; q98's 'once' takes the box's fred as the only one
+  with no results up; budgets' self-tests and layout's rule for a sticky bar not stuck learned the front page; q99 on v9
+  (FORMER_V8, V8_NEAR, the cuff). `tools/runkit.sh` runs the item tests in item order, with items 91–93 and 95–100's tests (Mac
+  Studio): 19 steps OK.
+- **Answer sheet:** 1,782 pass, 0 fail (new `tests/engine/crew.test.mjs`, 5 tests). Full kit passes. Cache v124.
