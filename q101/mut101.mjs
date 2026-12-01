@@ -105,7 +105,7 @@ const M = [
   /* build check round 1: the box's room ends at his feet again (a row starting 0.3 px inside it: "Happy" alone beside him); the card's line
      left under the reading (57-117 px below him), never narrowed to wrap under him, or drawn up with the tiles following it over the reading */
   ['roomfull', 'fit', s => rep(s, 'height:calc(var(--wxf) * 1.14 - 17px)}', 'height:calc(var(--wxf) * 1.14 - 14px)}')],
-  ['cardlow', 'card', s => rep(s, "if(pick.up>.5) P.style.setProperty('--hol-up', pick.up.toFixed(1)+'px');", '')],
+  ['cardlow', 'card', s => rep(s, "if(Math.abs(pick.up)>.5) P.style.setProperty('--hol-up', pick.up.toFixed(1)+'px');", '')],
   ['cardwhole', 'card', s => rep(s, '.filter(w=>w>0).sort((a,b)=>b-a)]){ if(w) P.style', '.filter(w=>!w).sort((a,b)=>b-a)]){ if(w) P.style')],
   ['tilesup', 'card', s => rep(s, "if(dn>.5) P.style.setProperty('--hol-dn', dn.toFixed(1)+'px');", '')],
   /* build check round 2: the line 4 px from a word of the reading sideways ("by 10:30 Memorial Day" on one row); the name split by a
@@ -142,6 +142,14 @@ const M = [
   ['fallunder', 'card', s => rep(s, 'if(!pick && sub){ const b=best(obs(sub)); if(b){', 'if(!pick && sub){ const b=best(obs(sub)); if(b && b.feet){')],
   ['cardfca', 'media', s => css(s, '.r-wx .rwx-hol{forced-color-adjust:none}')],
   ['cardfcaall', 'media', s => css(s, '#rWeather,#runWx{forced-color-adjust:none}')],
+  /* review round 4: WebKit only (the app's own @supports test for iPhone Dynamic Type): the card's line left at its 6px margin, not drawn
+     up to fred's feet (build check round 1's problem 3: "Happy Diwali" 64 px under him at 390 px, 17 px text); the box's line inline,
+     split around fred at 150% (round 2's problem 3: "Happy Lunar New" beside him, "Year" under him). Chromium unchanged */
+  ['wkcardlow', 'webkit', s => css(s, '@supports (font:-apple-system-body){ .r-wx .rwx-hol{margin-top:6px!important} }')],
+  ['wkboxsplit', 'webkit', s => css(s, '@supports (font:-apple-system-body){ #planSky .pvs-h>span{display:inline} }')],
+  /* review round 4: the line left where it falls when the reading is shorter than fred (51e26c3: at the Mac's 13 px text it rose 2.3 px into
+     his feet, on the computer layout and at 430 px, every look) */
+  ['feetover', 'webkit,card', s => rep(rep(s, 'const y=top<feet ? feet : [feet, ...B', 'const y=[feet, ...B'), "if(Math.abs(pick.up)>.5) P.style", "if(pick.up>.5) P.style")],
   // the run's graphite
   ['runfeather', 'theme', s => rep(s, ',html.run-theme .r-wx:is([data-sky],[data-sky-out]) .pvs-h,html.run-theme .r-wx:is([data-sky],[data-sky-out]) .rwx-hol', '')],
   ['rungrey', 'theme', s => css(s, 'html.run-theme #planSky .pvs-h,html.run-theme .rwx-hol{color:#5A5A64}')],
