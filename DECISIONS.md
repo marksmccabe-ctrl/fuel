@@ -3448,3 +3448,57 @@
   - Open: the finding was real. Not checked in WebKit: the 19 and 21 px roots (the reviewers' wider matrix, 324 cases, all passing on
     51e26c3 with 83 under the temperatures) and the iPhone's smallest 14 px; Chromium below 13 px (a browser's "small" default) not
     measured. The sign-offs, Thanksgiving's art and the dates to watch as before.
+- Review round 5 (Dec 1, Mac Studio; the reviewers on 7ae53c1: 2 confirmed findings, one app bug (perf lens) and one test gap (tests
+  lens)). The worktree and the kit were clean (no interrupted attempt). Cache stays v125, bundle v9 unchanged.
+  - 1 (real, app) On a page Chrome's or Edge's Translate rewrote, holCardFit threw on every fit. The page is `lang="en"` with no
+    `translate="no"`, so a rider whose browser speaks another language is offered "Translate this page"; Translate puts each text
+    node in two `<font style="vertical-align: inherit;">`, and `at` read `P.firstChild.data` (an element there: "Cannot read properties
+    of undefined (reading 'matchAll')"). holCardFit had already cleared --hol-up, --hol-w, --hol-dn and the band, so the line fell from
+    fred's feet to under the reading (2 to 56.9 px at 390 px, 2 to 13 px at 720 and 1440 px), and fitAll (try/finally, no catch)
+    stopped at wxFitRows every time: fitOne, mstFit, mxFit and whlFit never ran while the line was laid out, and each fit pushed
+    another TypeError into DBG_ERRS. Reproduced on fred101 (sha1 6e4a7cbe) with the finder's probe (probe101/rv5-perf/p4-translate-shot.mjs:
+    5 errors, the line's style emptied); main and Holiday looks off show none. Fix (app, cbdae43): `at` reads the words of every text
+    node under the line (a SHOW_TEXT TreeWalker, one Range per word in its own node; no words: none split), and each card's fit runs in
+    try/catch that puts back the line's inline style and the band it had before and logs the error (console.error, as syncFire does),
+    so one failing card keeps its last fit and never stops fitAll's later fits. Not `translate="no"`: the line is real text a
+    translated page should translate. The probe after: 0 errors, the line 2 px under his feet translated and after a resize, at 390 and
+    1440 px. q101: a `translate` section (390 x 844 and 1440 x 900, Diwali after Crunch): every text node of #results wrapped as
+    Translate does, the line "Feliz Diwali", a `.row` planted with a stale `fit-col` (fitOne takes it off when it runs), a resize and
+    back: no page or console error on that page, the line under cardRule at his feet before and after, the row refitted. cardOf reads
+    the line's words from every text node too. Mutants: trfirst (`at` on the first child again, the catch kept: logged, FAIL 3),
+    trthrow (7ae53c1's `at` and no catch: FAIL 3).
+  - 2 (real, a test gap) q101 never checked the box after it changed from one holiday look to another with the page open: every box
+    check opened a fresh page or went between a look and none (which removes #planSkyH and builds it anew), so holLine's in-place
+    update never ran for the box; the card's shiftDays loops did change look to look but never asked for fred's drawing (s.same).
+    Reproduced: the reviewers' boxstale (the box's span built only when the line is empty) kept "Happy birthday" on Halloween, "Tour de
+    France" on the 4th of July, "Happy holidays" at Hanukkah's eve, and "Happy Hanukkah" (shown and read) after Cultural and religious
+    holidays was tapped off on Dec 25 2027; q101 as it was passed it (`OK (360 checks)`). The app is right (no app change). Fix (kit):
+    midnight: the box changed in place (the same #planSkyH element, marked before and asked after) from the birthday (Oct 30) to
+    Halloween at midnight, from winter to Hanukkah at 16:00 on Dec 24 2027, and from the Tour to the 4th of July (Jul 3 2027, back in
+    front the next day): the new day's words, the old ones neither shown nor in the box's accessibility snapshot, fred drawn in the
+    new look; switch: Dec 25 2027, Cultural and religious holidays tapped off then on with the page open: the same element winter,
+    "Happy holidays" (no "Hanukkah" in the snapshot), then Hanukkah, fred drawn in each; card and webkit: each look reached in place by
+    shiftDays requires fred's drawing (s.same) where he shows. Mutant boxstale (midnight,switch) FAIL 4.
+  - Runs (fred101 = cbdae43, sha1 20b4dbd0; probe101/rv5/runs.sh, logs and summary.txt in
+    probe101/rv5/runs/; one at a time):
+    - q101 `OK: item 101: Holidays and the birthday look (366 checks)` (709 s), main second; syntax: every inline script of index.html
+      parses (probe101/rv3-fix/syn.mjs `OK 5 inline scripts parse`), q101.test.mjs and mut101.mjs node --check.
+    - mut101 (probe101/w/mut101.log, 3668 s): the 3 new trfirst FAIL 3, trthrow FAIL 3, boxstale FAIL 4; again, as each patches
+      holCardFit or runs the card loops now asking for s.same: cardup FAIL 38, cardlow FAIL 38, cardwhole FAIL 24, tilesup FAIL 35,
+      subgap FAIL 13, namesplit FAIL 28, fitonce FAIL 34, runfit FAIL 8, noband FAIL 29, noty FAIL 2, holnarrow FAIL 2, tempgap0
+      FAIL 11, fall100 FAIL 11, fallunder FAIL 20, wkcardlow FAIL 15, feetover FAIL 7. 105 mutants, every one builds on cbdae43
+      (DRY=1); the other 86 untouched and not run again.
+    - q100 `OK (388 checks)`; q99 `OK (8650 checks)`; q98 a `OK (253 checks)`, b `OK (49 checks)`, c `OK (21 checks)`; q97 `OK (128
+      checks)`; motion `OK ... (27 checks)`; smoke `OK (14 checks)`; contrast `OK: contrast AA on 17 screens ... (60 checks)`; layout
+      320 and 390 `OK`; inventory `OK: inventory nothing removed (7 checks)`; npm test 1842 tests, 1795 pass, 0 fail, 47 todo.
+    - budgets: three runs with the host busy only (the owner's Spotify renderer at about 110% CPU): `FAIL 18`, `FAIL 13`, `FAIL 8`,
+      every failure a host busy line (the third judged 11 of 17 screens, costliest 2.45 ms a frame), no other rule failing; the fourth,
+      the host quieter, `OK: fred world budgets: 17 screens ... (62 checks)`: all 17 judged, costliest 1.47 ms a frame (4 ms allowed),
+      nodes at most 589, at most 16 animations running, the slowest insert 15.3 ms at 6x (50 allowed). Logs budgets-1..3.log and
+      budgets.log.
+  - Committed: app cbdae43 on q101-holidays (part 1), pushed; kit 94d390e (q101.test.mjs 366 checks, mut101.mjs 105 mutants), then
+    this part and the HANDOFF row. No part 2: no run needed a fix.
+  - Open: both findings were real. The catch in holCardFit has no mutant of its own (taking it out alone changes nothing while `at`
+    holds; trthrow takes both out). Translate was simulated (headless Chromium cannot run it): the wrapping as Chrome does it, the
+    line's words changed; a real translated page in Chrome or Edge not tried. Looks unchanged (contact sheet kept). The sign-offs,
+    Thanksgiving's art and the dates to watch as before.
