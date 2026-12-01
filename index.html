@@ -12207,7 +12207,7 @@ function holCardFit(){ document.querySelectorAll('.r-wx .rwx-hol').forEach(P=>{ 
   const at=O=>{ const T=rs(P), t=P.firstChild; if(!T.length || !t) return null; const l=Math.min(...T.map(q=>q.left)), r=Math.max(...T.map(q=>q.right)), top=Math.min(...T.map(q=>q.top)), h=Math.max(...T.map(q=>q.bottom))-top, B=O.filter(q=>q.right>l && q.left<r && q.top<top);
     const U=[...t.data.matchAll(/\S+/g)].map(w=>{ const g=document.createRange(); g.setStart(t, w.index); g.setEnd(t, w.index+w[0].length); const Q=[...new Set([...g.getClientRects()].filter(q=>q.width>.5).map(q=>Math.round(q.top)))]; return {w:w[0], t:Q[0], n:Q.length}; }), rows=new Set(U.map(u=>u.t)).size;
     const split=U.some(u=>u.n>1) || rows>2 || rows===2 && !(U[0].w==='Happy' && U[1].t!==U[0].t); /* the day's name kept together: one row, or "Happy" over the name (never "Happy 4th / of July", "Global / Running / Day") */
-    const y=[feet, ...B.map(q=>q.bottom+4)].filter(y=>y>=feet && y<top).sort((a,b)=>a-b).find(y=>B.every(q=>q.bottom+4<=y || q.top-4>=y+h)); return {y, h, up:y==null ? 0 : top-y, feet:y!=null && y<=feet+.5, split}; };
+    const y=top<feet ? feet : [feet, ...B.map(q=>q.bottom+4)].filter(y=>y>=feet && y<top).sort((a,b)=>a-b).find(y=>B.every(q=>q.bottom+4<=y || q.top-4>=y+h)); return {y, h, up:y==null ? 0 : top-y, feet:y!=null && y<=feet+.5, split}; }; /* (a reading shorter than fred, the Mac's 13 px text: the line where it falls rose into his feet, so it goes down to them, up below 0; review round 4) */
   /* the highest place for the line among these obstacles: at its own width, then each width that clears a word of the reading (widest
      first), the day's name whole; stops at his feet (no place higher) */
   const best=O=>{ let b=null; for(const w of [0, ...[...new Set(O.filter(q=>q.bottom>feet).map(q=>Math.floor(Pr-q.right-4)))].filter(w=>w>0).sort((a,b)=>b-a)]){ if(w) P.style.setProperty('--hol-w', w+'px'); else P.style.removeProperty('--hol-w');
@@ -12219,7 +12219,7 @@ function holCardFit(){ document.querySelectorAll('.r-wx .rwx-hol').forEach(P=>{ 
   if(!pick && sub){ const b=best(obs(sub)); if(b){ if(b.w) P.style.setProperty('--hol-w', b.w+'px'); const S=rs(sub), st=Math.min(...S.map(q=>q.top)), sb=Math.max(...S.map(q=>q.bottom)), band=sb+4<=b.y ? 0 : b.y+b.h+6-st;
     if(band>.5) sub.style.setProperty('--hol-band', band.toFixed(1)+'px'); const a=at(obs()); if(a && a.y!=null && !a.split && a.y<=b.y+1) pick={w:b.w, up:a.up}; else { sub.style.removeProperty('--hol-band'); P.style.removeProperty('--hol-w'); } } }
   if(!pick) pick={w:0, up:nat.up};
-  if(pick.w) P.style.setProperty('--hol-w', pick.w+'px'); if(pick.up>.5) P.style.setProperty('--hol-up', pick.up.toFixed(1)+'px');
+  if(pick.w) P.style.setProperty('--hol-w', pick.w+'px'); if(Math.abs(pick.up)>.5) P.style.setProperty('--hol-up', pick.up.toFixed(1)+'px');
   /* on two rows ("Happy" over the name) its box taken in to its widest row (fit-content stops at the width it wraps at: a box --hol-w wide
      reached over a word of the reading beside "Happy", where a tap, a selection or a screen reader's finger met the line); kept only when
      every word stays where it was */
