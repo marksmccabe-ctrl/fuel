@@ -5790,8 +5790,10 @@ html.dk #planCrew,html.run-theme #planCrew{display:none!important}
    does (item 98's cut: the same container query); in the sky box (#planSkyH, after the one line) it sits whole beside him in the room his float
    keeps, or whole under him when it does not fit there (one piece: never split around him), so the box's own line, its fit and its dots are untouched. Over a sky it takes the feather the
    other words have (light and graphite). Print: fred out, the line kept (left-aligned, no room); forced colours: the art out, the line
-   in the system colours ---------- */
-.rwx-hol{display:none;max-width:var(--hol-w, none);margin:calc(6px - var(--hol-up, 0px)) 0 0 auto;padding:0 calc(var(--wxf) * .2) var(--hol-dn, 0px) 0;font:700 .9375rem/1.3 var(--font);color:var(--text);text-align:right;overflow-wrap:break-word;text-wrap:balance}
+   in the system colours. The card's line box hugs its words (fit-content; the room down to the reading's foot in its bottom margin, 12px
+   the tiles' own, which it collapses with): drawn up beside the reading, a full-width box padded down to its foot lay over the forecast's
+   words, so a tap, a selection or a screen reader's finger there met "Happy Diwali" (review round 3) ---------- */
+.rwx-hol{display:none;width:fit-content;max-width:var(--hol-w, none);margin:calc(6px - var(--hol-up, 0px)) 0 calc(12px + var(--hol-dn, 0px)) auto;padding:0 calc(var(--wxf) * .2) 0 0;font:700 .9375rem/1.3 var(--font);color:var(--text);text-align:right;overflow-wrap:break-word;text-wrap:balance}
 @container rwx (min-width:max(305px, calc(167px + 6.25rem))){ .r-wx[data-look] .rwx-hol{display:block} }
 #planSky .pvs-h{margin:6px 0 0;font:700 .9375rem/1.3 var(--font);color:var(--text);overflow-wrap:break-word} #planSky .pvs-h>span{display:inline-block;max-width:100%} /* one piece, as the box's own line's (.pvs-p): beside fred whole or under him whole, never "Happy" beside him and the name under him */
 .r-wx[data-look] .rwx-sub{padding-top:var(--hol-band, 0px)} /* the band: the sub-line under the line when they would share a row (holCardFit) */
@@ -10457,7 +10459,8 @@ function copyText(text, okMsg){ // called straight from the tap: writeText first
    their names are also scrubbed from the text), birthday, recent places, barcodes, the journal, races, account and sync ids; item 92: the
    weigh-ins, the deficits (settings.volume) and the Profile weight (settings.weightLb, which the newest weigh-in sets); item 99: the rider's look
    (settings.rider, and the Closet card's strip that draws it); item 101: Cultural and religious holidays (settings.holidayCare: says
-   something of the rider's beliefs, and no plan reads it). */
+   something of the rider's beliefs, and no plan reads it), and the weather card's day line and fred's art out of the screen text (with the
+   copy's date they would give the birthday, a race today, or the care switch: the line there or not on a care holiday). */
 const APP_BUILD='fred-shell-v125'; // = sw.js CACHE (the kit checks)
 const DBG_ERRS=[];
 window.addEventListener('error', e=>{ DBG_ERRS.push({t:new Date().toISOString(), msg:String(e.message||e.error||'error'), at:(e.filename||'').split('/').pop()+':'+(e.lineno||'')}); if(DBG_ERRS.length>20) DBG_ERRS.shift(); });
@@ -10488,7 +10491,7 @@ function dbgScrub(text){ let t=text; dbgHealthWords().forEach(wd=>{ t=t.split(wd
 // the screen as text: a copy of Results laid out off screen (so innerText keeps its lines), every fold and Details row open, without the
 // Medications note and the stack's pre-ride caffeine line
 function dbgScreenText(){ const R=$('results'); if(!R) return ''; const c=R.cloneNode(true);
-  c.querySelectorAll('#rDbg, #planBar, #shareWrap, #rRider, script, style').forEach(e=>e.remove()); /* item 99: not the rider's strip */
+  c.querySelectorAll('#rDbg, #planBar, #shareWrap, #rRider, .rwx-hol, .r-wx>.rwx-fred, script, style').forEach(e=>e.remove()); /* item 99: not the rider's strip; item 101: not the day's line nor fred's art (the line names the birthday or a race today, or by being there or not the Cultural and religious holidays switch; the race-day and Thanksgiving art draws a bib "26" innerText reads) */
   c.querySelectorAll('#totGrid b[data-mo-live]').forEach(b=>{ const s=b.nextElementSibling; if(s && s.classList.contains('loc-sr')){ b.textContent=s.textContent; s.remove(); } b.removeAttribute('style'); }); // Ride totals held at 0 or counting: their real numbers, in their own cells (the table keeps its rows)
   c.querySelectorAll('#rNotes > *').forEach(e=>{ if(/Medication/i.test(e.textContent)) e.remove(); });
   [...c.querySelectorAll('*')].filter(e=>/your stack/i.test(e.textContent) && ![...e.children].some(k=>/your stack/i.test(k.textContent))).forEach(e=>e.remove());
@@ -12217,7 +12220,12 @@ function holCardFit(){ document.querySelectorAll('.r-wx .rwx-hol').forEach(P=>{ 
     if(band>.5) sub.style.setProperty('--hol-band', band.toFixed(1)+'px'); const a=at(obs()); if(a && a.y!=null && !a.split && a.y<=b.y+1) pick={w:b.w, up:a.up}; else { sub.style.removeProperty('--hol-band'); P.style.removeProperty('--hol-w'); } } }
   if(!pick) pick={w:0, up:nat.up};
   if(pick.w) P.style.setProperty('--hol-w', pick.w+'px'); if(pick.up>.5) P.style.setProperty('--hol-up', pick.up.toFixed(1)+'px');
-  const dn=m.getBoundingClientRect().bottom-P.getBoundingClientRect().bottom; if(dn>.5) P.style.setProperty('--hol-dn', dn.toFixed(1)+'px'); }); } /* (drawn up beside the reading: padding to the reading's foot, so the tiles start under both, as without the line; padding: a margin would collapse into the tiles') */
+  /* on two rows ("Happy" over the name) its box taken in to its widest row (fit-content stops at the width it wraps at: a box --hol-w wide
+     reached over a word of the reading beside "Happy", where a tap, a selection or a screen reader's finger met the line); kept only when
+     every word stays where it was */
+  { const T=rs(P), wd=()=>rs(P).map(q=>Math.round(q.left)+' '+Math.round(q.top)).join(); if(new Set(T.map(q=>Math.round(q.top))).size>1){ const was=wd(), w=Math.ceil(Pr-Math.min(...T.map(q=>q.left)))+1;
+    if(!pick.w || w<pick.w){ P.style.setProperty('--hol-w', w+'px'); if(wd()!==was){ if(pick.w) P.style.setProperty('--hol-w', pick.w+'px'); else P.style.removeProperty('--hol-w'); } } } }
+  const dn=m.getBoundingClientRect().bottom-P.getBoundingClientRect().bottom; if(dn>.5) P.style.setProperty('--hol-dn', dn.toFixed(1)+'px'); }); } /* (drawn up beside the reading: its bottom margin reaches the reading's foot, so the tiles start under both, as without the line; a margin, not padding, so its box covers no word of the reading; 12px more, as the tiles' margin collapses into it) */
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') holSoon(); }); onAppOpen(holSoon);
 /* q98 (item 98): fred in the living sky. His look is the card's (data-fred on .rwx-g: its sky, or night on a clear night; none without a
    forecast), FW.bird in the bundle's weather wear as it ships (FW.WX_WEAR: sun shades and spritz, heat shades and sweat, freeze beanie,
