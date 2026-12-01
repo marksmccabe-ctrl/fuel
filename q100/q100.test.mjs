@@ -97,7 +97,8 @@
 //            fred left empty or short of a word that would fit there, and no row starts with a dot; review round 5, past 200% (Larger Text
 //            AX3-AX5: 40, 47, 53 px roots) at 320 px (and 375 px / 53 px), 8:00 and 12:30, Chromium and WebKit: the time on one row with its
 //            dot, never broken inside, no row starting with a dot, the rows beside fred clear of him
-//   main     (with [main null.html]) main has no box and no crew
+//   main     (with [main null.html]) main before item 100 has no box and no crew; main with it (a2d78ab on, v124) has all of it: the box
+//            live with fred and its line, the day's five drawn, the crew switches there (on, names off)
 // Q100_ONLY=section,section runs some sections.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -872,8 +873,14 @@ section('fit', async () => {
 section('main', async () => {
   if (!MAIN) { console.log('  note: no main page given: the main check is skipped'); return; }
   const x = await open(MAIN, { athlete: 'A', browser, now: NOW, route: WX }), p = x.p;
-  const m = await p.evaluate(() => ({ box: !!document.getElementById('planSky'), crew: !!document.getElementById('planCrew') }));
-  ok(!m.box && !m.crew, 'main: no sky box and no crew on main (their screens skip there)', m);
+  const m = await p.evaluate(() => ({ box: !!document.getElementById('planSky'), crew: !!document.getElementById('planCrew'), build: (/fred-shell-v(\d+)/.exec(document.documentElement.innerHTML) || [])[1] }));
+  if (!m.box && !m.crew) ok(true, 'main: no sky box and no crew on main (before item 100: their screens skip there)', m);
+  else { /* item 100 on main (merged as a2d78ab, v124, Nov 30 2026; item 101's kit step): main has all of it, not a part: the box live with
+       fred and its one line, the day's five of the crew drawn, Settings › fred world's two switches (the crew on, names off) */
+    await ready(p, 'live'); await sleep(500);
+    const b = await p.evaluate(() => { const W = document.getElementById('planSky'), L = document.getElementById('planSkyL'), f = W.querySelector(':scope>.rwx-fred:not(.rwx-out) svg'); return { on: !W.hidden && getComputedStyle(W).display !== 'none', line: L ? L.textContent : null, fred: !!f && getComputedStyle(f).display !== 'none' }; });
+    const c = await crewOf(p), want = fiveOf(2026, 10, 29); await toSettings(p); const s = await swOf(p);
+    ok(m.box && m.crew && +m.build >= 124 && b.on && b.fred && LINE.test(b.line || '') && c.on && J(c.ids) === J(want) && c.art === 5 && s.crewshow === 'true on' && s.crewnames === 'false off', 'main: item 100 merged (v' + m.build + '): the sky box live with fred and its line ("' + b.line + '"), the day\'s five of the crew drawn, Settings › fred world\'s two switches there (Show the crew on, Show their names off: the defaults)', { m, b, c: { on: c.on, ids: c.ids, art: c.art }, want, s }); }
   await x.close();
 });
 

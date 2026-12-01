@@ -3252,3 +3252,88 @@
   - Open: Thanksgiving's art (point 4) for Mark and the design chat; the Build part's Easter bullets ("Happy Easter", Mark may prefer
     Sunday alone) are replaced by "Happy spring" on both days; q100's main section to be taught that main has item 100 (kit step);
     budgets' frame verdict on an idle Mac; the sign-offs and dates to watch as in the Build part.
+- Build check round 2 (Nov 30, Mac Studio; the acceptance checkers' 10 problems on c583cf5). The worktree and the kit were clean (only
+  the worktree's untracked node_modules link); the probe101/check-mut-* folders are the checkers' own mutants. Cache stays v125, bundle
+  v9 unchanged. The old build is c583cf5's page, kept as probe101/r2/old/null.html (sha1 02554a0e). Each problem reproduced first
+  (probe101/r2: rep.sh and rep.log for 4-9, cardlong.mjs and boxsplit.mjs for 1-3), then:
+  - 1 (real) the card's line shared the sub-line's row 5-10 px after its last letter ("… by 10:30 Memorial Day", a "Partly cloudy"
+    forecast at 414-430 px). Reproduced: 5.5 px (Memorial Day) and 10 px (Diwali) at 430 px. holCardFit now keeps the line 1.6em (24 px
+    at 100%) sideways from a word of the reading near its own size (the sub-line: under 1.5x the line's font size); the big temperatures,
+    read apart by their size, and the drawings keep 4 px (1.6em from "70°" too would have sent common cases, Halloween at 375 px, off
+    his feet for no reading gain). Where the sub-line is what stands in the way, it now moves down under the line (the band, below)
+    instead of the line going under the sub-line. q101 card: every card case measures the least sideways gap to a word of the
+    sub-line's size on a shared row: 1.5em or more (cardRule), on the kit's "Sunny" forecast, "Partly cloudy" (cloud 45, a new
+    `cloud` option of the kit's wxHourly) at 375/390/414/428/430 px, three-digit temperatures and both; light and the run's graphite.
+    Mutant subgap (the clearance back to 4 px).
+  - 2 (real) with 100°+ forecasts the line fell back 115-118 px under fred in many more cases than the three named, and narrowed widths
+    split the day's name ("Happy 4th / of July", "Global / Running / Day"). Two changes:
+    - The day's name is kept together: a width is taken only when the line is one row, or "Happy" over the name (two rows, nothing
+      else broken). Narrowing below that is never chosen.
+    - The band: when no place at his feet clears the reading, holCardFit looks for the highest place that clears the temperatures and
+      drawings alone (at his feet unless the temperatures wrap and reach below them), and moves the sub-line down under the line there
+      (`--hol-band` on .rwx-sub, its padding-top, `.r-wx[data-look] .rwx-sub`; padding so item 98's sub-line measure is unchanged: wxFitRows
+      clears the band before it measures, holCardFit sets it again; holLine clears it with the line; print resets it). Kept only when
+      the line then sits there meeting nothing; failing that the old place (whole, as high as it goes).
+    - Measured (q101 card, 630 cases: 18 looks x 35 pages, 4 forecasts, 375-430 px, 100% and 150%, ride and run): 126 where item 98's
+      cut leaves fred out (320 px, 375 px at 150%, 390 px at 200%: no line, as before), 504 with him: 377 at his feet (all 2 px; 137 of
+      them "Happy" over the name), 127 not, each one where the big temperatures wrap and reach below his
+      feet (375 and 390 px at 100%; 390 and 430 px at 150%) and the line, its name whole, does not fit beside them. There it sits 4 px
+      under the temperatures (31.5 px under his feet at 100%, 83 px at 150%; was 115-118 px under the whole reading), the sub-line under
+      it. All 127 are listed in q101 (FALL, by forecast, width and text size), and q101 fails on any unlisted one. The least gap to the
+      sub-line on a shared row is now 24.8 px (was 5.5).
+    - Mutants namesplit (the old word-only rule), noband (no band), cardwhole reworked (no narrowed widths).
+  - 3 (real) the box at 150% text split a two- or three-word line around fred ("Happy / Thanksgiving", "Happy Lunar New / Year"),
+    12 px taller than with the line under him whole. The box's line is now one piece (`#planSky .pvs-h>span{display:inline-block;
+    max-width:100%}`, as item 100's .pvs-p): beside him whole, or whole under him (wrapping only at the box's width). Chosen for every
+    size, 320 px at 100% included, where it costs 18 px (115 -> 132.8 px for Lunar New Year and Valentine's Day): "Happy Lunar New" beside
+    him with "Year" under him reads as two pieces, and one rule is simpler than a box-height condition. q101 fit: the day's line is
+    "whole" (beside him all of it or none), with Valentine's Day and Thanksgiving added and 320 px at 150% for every line (62 box
+    cases); holFit reads the words' rects only (not the piece's own box). Mutant boxsplit.
+  - 4 (real, a test gap) print's offsets: q101 media now freezes the screen fit (the line's --hol-up/-w/-dn and the band copied onto an
+    !important print rule: a real print runs no script), prints, and needs the line under the reading, meeting no word, no negative
+    margin, no padding, no narrowed width and no band on the sub-line. Mutants printoffsets (the checkers' patch) and bandprint (the band
+    kept on paper).
+  - 5 (real, a test gap) measured once: q101 card adds Halloween after Crunch then 375 -> 430 px, 430 -> 375 px, text 150% -> 100%,
+    100% -> 150%, and the run's card 375 -> 430 px, each under cardRule before and after. Mutant fitonce.
+  - 6 (real, a test gap) #runWx never placed: the card matrix runs the run's card on graphite (cloudy 414/428/430 px at 100%; the kit's
+    forecast 375 px, 430 px at 100% and 150%), all 18 lines. Mutant runfit.
+  - 7 (real, a test gap) midnight on the run: q101 midnight opens the run at 23:59:40 on Oct 30, Crunch, and needs Halloween on #runWx
+    with its line by midnight, no tap, no reload. Mutant tickrun.
+  - 8 (real, a test gap) motion: q101 card taps Crunch for real with motion on (375 px 100%, 430 px 150%), waits for the entrance to
+    land (the line's transform back to none) and applies cardRule. Mutant noty.
+  - 9 (real, a test gap) alpha: q101 theme composites the line's colour alpha and its opacity over the panel before the ratio (light box
+    and card, graphite box and card). Mutant faintline.
+  - 10 (real, the kit's) q100's main section: when main has item 100 (#planSky or #planCrew), q100 now needs all of it there: the box
+    live with fred and its line, the day's five of the crew drawn, Settings › fred world's two switches there at their defaults (Show
+    the crew on, Show their names off), APP_BUILD v124 or later; a main before item 100 still needs none of it. Shown: with main's page
+    (a2d78ab) second `OK (2 checks)`, with main 8c66750's (probe101/r1/m99) `OK (2 checks)` (the old branch), with main less its "Show
+    the crew" row (probe101/r2/mainmut) `FAIL 1`.
+  - Also seen, not item 101's: with "Partly cloudy" and 100°+ at 390 px, 150% text, item 98's sub-line ends with "10:30" alone on its
+    row on a plain day too (probe101/r2/shots/n-plain-390-150-hotcloudy.png); the band moves it down whole, unchanged.
+  - Runs (fred101 = d257d2e, sha1 20751bbd, matching mknull's build of the commit; main's page fred/null.html is a2d78ab with item 100;
+    probe101/r2/runs.sh and after.sh, logs and summary.txt in probe101/r2/runs/; one browser test at a time):
+    - q101 `OK: item 101: Holidays and the birthday look (322 checks)` (542 s), main second; on c583cf5 (probe101/r2/old) `FAIL 46`:
+      the box split around fred (12), the card on every forecast (28 pages, and the list of cases off his feet), the resize
+      checks (5); the print, midnight-run, motion and alpha checks pass there (test gaps, shown by their mutants).
+    - mut101 (probe101/w/mut101.log): the 11 new mutants subgap FAIL 13, namesplit FAIL 28, boxsplit FAIL 12, fitonce FAIL 34, runfit
+      FAIL 8, noty FAIL 2, noband FAIL 21, printoffsets FAIL 1, bandprint FAIL 1, tickrun FAIL 1, faintline FAIL 4; the ones moved to
+      the card section or reworked: cardall FAIL 7, cardup FAIL 36, cardlow FAIL 36, cardwhole FAIL 24, tilesup FAIL 35, printline FAIL 3
+      (its patch now ends at the rule, the print line holding the band's reset too). 88 mutants in all, every one builds on d257d2e
+      (DRY=1); the other 71 untouched and not run again.
+    - q100 with main's page second `OK: item 100: Front page, the sky card and the crew (388 checks)` (539 s).
+    - q99 `OK (8650 checks)` (972 s); q98 a `OK (253 checks)`, b `OK (49 checks)`, c `OK (21 checks)`; q97 `OK (128 checks)`; motion
+      `OK ... Reduce Motion still on 17 screens ... (27 checks)`; smoke `OK (14 checks)`; contrast `OK: contrast AA on 17 screens ... (60
+      checks)`; layout 320 and 390 `OK`; inventory `OK: inventory nothing removed (7 checks)`.
+    - budgets `OK: fred world budgets: 17 screens ... 4 ms a frame (host reference 1.09-1.32 ms, quiet at most 1.8) and 50 ms an insert
+      at 6x ... (62 checks)` (364 s): the frame verdict the Build part and round 1 lacked (the Mac quiet this time).
+    - npm test in wt-q101: 1842 tests, 1795 pass, 0 fail, 47 todo; holidays.test.mjs 13 pass.
+    - Contact sheet rebuilt (the box's line one piece, the card's line at fred's feet with the band): `OK 19 looks, 76 PNGs` in
+      handoff/item101-looks/ (the same 76 files and index.html, nothing else; the index names 76 images, all present, 19 sections).
+  - Committed: app d257d2e on q101-holidays, pushed; kit: q101.test.mjs (322 checks: the card section split from fit; Q101_DUMP writes
+    the card's measurements), mut101.mjs (88 mutants, 1800 s each), q100.test.mjs (main), lib/screens.mjs (wxHourly's cloud option),
+    this part and the HANDOFF row.
+  - Open: none of the 10 problems was unreal. Thanksgiving's art (round 1, point 4) still for Mark and the design chat. Where the big
+    temperatures wrap below fred's feet (127 listed cases, mostly 150% text or three-digit temperatures at 375-390 px), the line sits
+    under the temperatures, 31.5 px (100%) or 83 px (150%) under his feet: no closer place keeps the name whole. The box at 320 px,
+    100% text is 18 px taller on the two longest lines (the line whole under fred). The review rounds and the kit step (runkit) are
+    next; the sign-offs and dates to watch as in the Build part.

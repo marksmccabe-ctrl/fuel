@@ -94,20 +94,37 @@ const M = [
   ['syncsoon2', 'sync,backup', s => rep(rep(s, 'fwGate(); crewSoon(); holSoon(); /* item 97:', 'fwGate(); crewSoon(); /* item 97:'), 'function renderRaces(){ holSoon(); /* q101: a race today is the race-day look */ ', 'function renderRaces(){ ')],
   ['oldbackup', 'backup', s => rep(s, ', holidayLooks:settings.holidayLooks, holidayCare:settings.holidayCare};', '};')],
   // print and forced colours
-  ['printline', 'media', s => rep(s, '@media print{ .r-wx .rwx-hol{display:block!important;max-width:none;margin:6px 0 0!important;padding:0!important;text-align:left} }', '@media print{ .r-wx .rwx-hol,#planSky .pvs-h{display:none!important} }')],
+  ['printline', 'media', s => rep(s, '@media print{ .r-wx .rwx-hol{display:block!important;max-width:none;margin:6px 0 0!important;padding:0!important;text-align:left}', '@media print{ .r-wx .rwx-hol,#planSky .pvs-h{display:none!important}')],
   ['printshadow', 'media', s => rep(s, '.r-wx .pvs-l,.r-wx .pvs-h,.r-wx .rwx-hol{text-shadow:none!important}', '.r-wx .pvs-l{text-shadow:none!important}')],
   ['forcedline', 'media', s => css(s, '@media (forced-colors:active){ #planSky .pvs-h,.r-wx .rwx-hol{display:none!important} }')],
-  // the fit: 320 / 375 / 390 px at 150% and 200% text, the card
+  // the fit: 320 / 375 / 390 px at 150% and 200% text (the box: fit), the card (card: split from fit in build check round 2)
   ['linenowrap', 'fit', s => rep(s, '#planSky .pvs-h{margin:6px 0 0;', '#planSky .pvs-h{margin:6px 0 0;white-space:nowrap;')],
   ['lineunder', 'fit', s => rep(s, '#planSky .pvs-h{margin:6px 0 0;', '#planSky .pvs-h{margin:6px -96px 0 0;')],
-  ['cardall', 'fit', s => rep(s, '.rwx-hol{display:none;max-width:', '.rwx-hol{display:block;max-width:')],
-  ['cardup', 'fit', s => rep(s, 'margin:calc(6px - var(--hol-up, 0px)) 0 0 auto;', 'margin:-64px 0 0 auto;')],
+  ['cardall', 'card', s => rep(s, '.rwx-hol{display:none;max-width:', '.rwx-hol{display:block;max-width:')],
+  ['cardup', 'card', s => rep(s, 'margin:calc(6px - var(--hol-up, 0px)) 0 0 auto;', 'margin:-64px 0 0 auto;')],
   /* build check round 1: the box's room ends at his feet again (a row starting 0.3 px inside it: "Happy" alone beside him); the card's line
      left under the reading (57-117 px below him), never narrowed to wrap under him, or drawn up with the tiles following it over the reading */
   ['roomfull', 'fit', s => rep(s, 'height:calc(var(--wxf) * 1.14 - 17px)}', 'height:calc(var(--wxf) * 1.14 - 14px)}')],
-  ['cardlow', 'fit', s => rep(s, "if(pick.up>.5) P.style.setProperty('--hol-up', pick.up.toFixed(1)+'px');", '')],
-  ['cardwhole', 'fit', s => rep(s, 'if(!pick) for(const w of', 'if(false) for(const w of')],
-  ['tilesup', 'fit', s => rep(s, "if(dn>.5) P.style.setProperty('--hol-dn', dn.toFixed(1)+'px');", '')],
+  ['cardlow', 'card', s => rep(s, "if(pick.up>.5) P.style.setProperty('--hol-up', pick.up.toFixed(1)+'px');", '')],
+  ['cardwhole', 'card', s => rep(s, '.filter(w=>w>0).sort((a,b)=>b-a)]){ if(w) P.style', '.filter(w=>!w).sort((a,b)=>b-a)]){ if(w) P.style')],
+  ['tilesup', 'card', s => rep(s, "if(dn>.5) P.style.setProperty('--hol-dn', dn.toFixed(1)+'px');", '')],
+  /* build check round 2: the line 4 px from a word of the reading sideways ("by 10:30 Memorial Day" on one row); the name split by a
+     narrowed width ("Happy 4th / of July"); the box's line split around fred ("Happy Lunar New / Year"); placed once, never again on a
+     resize or a text-size change; the run's card never placed; placed without the entrance's own offset (with motion, 6-8 px into his feet) */
+  ['subgap', 'card', s => rep(s, '<fs*1.5 ? fs*1.6 : 4;', '<fs*1.5 ? 4 : 4;')],
+  ['namesplit', 'card', s => rep(s, "const split=U.some(u=>u.n>1) || rows>2 || rows===2 && !(U[0].w==='Happy' && U[1].t!==U[0].t);", 'const split=U.some(u=>u.n>1);')],
+  ['boxsplit', 'fit', s => rep(s, '#planSky .pvs-h>span{display:inline-block;max-width:100%}', '#planSky .pvs-h>span{}')],
+  ['fitonce', 'card', s => rep(s, "if(!m || !P.getClientRects().length) return; /* (not laid out: its last fit kept until it is) */", "if(!m || !P.getClientRects().length || P.style.getPropertyValue('--hol-up') || P.style.getPropertyValue('--hol-w')) return; /* (not laid out: its last fit kept until it is) */")],
+  ['runfit', 'card', s => rep(s, "function holCardFit(){ document.querySelectorAll('.r-wx .rwx-hol')", "function holCardFit(){ document.querySelectorAll('#rWeather .rwx-hol')")],
+  /* build check round 2: no band (the line under the sub-line, 20-30 px below fred, where the sub-line is in the way); the band kept on paper */
+  ['noband', 'card', s => rep(s, 'if(!pick && sub){ const b=best(obs(sub));', 'if(false && sub){ const b=best(obs(sub));')],
+  ['bandprint', 'media', s => rep(s, ' .r-wx .rwx-sub{padding-top:0!important} }', ' }')],
+  ['noty', 'card', s => rep(s, '*1.14+ty+2, fs=', '*1.14+2, fs=')],
+  /* build check round 2: print keeps the screen's offsets (the line drawn up over "70°"); midnight leaves the run's card in yesterday's
+     look; the line drawn at 30% alpha (about 2:1) */
+  ['printoffsets', 'media', s => rep(s, '@media print{ .r-wx .rwx-hol{display:block!important;max-width:none;margin:6px 0 0!important;padding:0!important;text-align:left}', '@media print{ .r-wx .rwx-hol{display:block!important}')],
+  ['tickrun', 'midnight', s => rep(s, "HOLC={k, L}; ['planSky','rWeather','runWx'].forEach(", "HOLC={k, L}; ['planSky','rWeather'].forEach(")],
+  ['faintline', 'theme', s => css(s, '#planSky .pvs-h,.r-wx .rwx-hol{color:rgba(29,29,31,.3)} html.run-theme #planSky .pvs-h,html.run-theme .r-wx .rwx-hol{color:rgba(245,245,247,.3)}')],
   // the run's graphite
   ['runfeather', 'theme', s => rep(s, ',html.run-theme .r-wx:is([data-sky],[data-sky-out]) .pvs-h,html.run-theme .r-wx:is([data-sky],[data-sky-out]) .rwx-hol', '')],
   ['rungrey', 'theme', s => css(s, 'html.run-theme #planSky .pvs-h,html.run-theme .rwx-hol{color:#5A5A64}')],
@@ -125,7 +142,7 @@ for (const [name, only, f] of M) {
   let t; try { t = f(src); } catch (e) { fs.appendFileSync(out, name + ': BUILD ' + e.message + '\n'); console.log(name, 'BUILD', e.message); continue; }
   fs.writeFileSync(path.join(dir, 'null.html'), t); fs.writeFileSync(path.join(dir, 'sw.js'), sw);
   if (process.env.DRY) { console.log(name, 'built'); continue; }
-  let log = ''; try { log = execFileSync('perl', ['../tools/timeout.pl', '900', process.execPath, 'q101.test.mjs', path.join(dir, 'null.html'), MAIN], { cwd: KIT, env: Object.assign({}, process.env, { Q101_ONLY: only }), encoding: 'utf8', maxBuffer: 64e6 }); } catch (e) { log = (e.stdout || '') + (e.stderr || ''); }
+  let log = ''; try { log = execFileSync('perl', ['../tools/timeout.pl', '1800', process.execPath, 'q101.test.mjs', path.join(dir, 'null.html'), MAIN], { cwd: KIT, env: Object.assign({}, process.env, { Q101_ONLY: only }), encoding: 'utf8', maxBuffer: 64e6 }); } catch (e) { log = (e.stdout || '') + (e.stderr || ''); }
   fs.writeFileSync(path.join(dir, 'q101.log'), log);
   const last = log.trim().split('\n').pop(), fails = log.split('\n').filter(l => /^\s+FAIL /.test(l)).map(l => l.trim().slice(0, 160));
   const line = name + ' (' + only + '): ' + last + (fails.length ? ' | ' + fails.slice(0, 2).join(' | ') : '');
