@@ -3337,3 +3337,71 @@
     under the temperatures, 31.5 px (100%) or 83 px (150%) under his feet: no closer place keeps the name whole. The box at 320 px,
     100% text is 18 px taller on the two longest lines (the line whole under fred). The review rounds and the kit step (runkit) are
     next; the sign-offs and dates to watch as in the Build part.
+- Review round 3 (Dec 1, Mac Studio; the reviewers on d257d2e: 7 confirmed findings, 2 in the app (state, a11y; the two Copy for
+  troubleshooting findings are one bug), 4 test gaps in q101 (tests lens)). The worktree and the kit were clean (no interrupted attempt).
+  Each reproduced first: the app's two with the reviewers' probes and as mutants that copy d257d2e's code exactly (dbgline: its
+  dbgScreenText; holbox: its .rwx-hol rule), the test gaps with the reviewers' own patches (noz, tempgap0, fall100, cardfca: each
+  `OK` on d257d2e's q101, probe101/rv3-tests/logs and rv3-verify). Cache stays v125, bundle v9 unchanged, no look or line drawn
+  differently (below), so the contact sheet is not rebuilt.
+  - 1 (real; findings 1 and 2) Copy for troubleshooting's screen text carried the weather card's day line: dbgScreenText clones
+    #results and laid out at 390 px the clone kept p.rwx-hol, so with the copy's date in its first line it gave the birthday's month and
+    day ("Happy birthday", at 320 px too, where item 98's cut hides it on screen), a race today ("Race day") and, on a care holiday, the
+    Cultural and religious holidays switch by the line being there or not ("Happy Hanukkah"), the value item 101 put in DBG_DROP_SET.
+    Also the race-day (and Thanksgiving) art's bib, an SVG text "26" in the aria-hidden .rwx-fred, which innerText reads. Fix: the clone
+    drops `.rwx-hol, .r-wx>.rwx-fred` with #rRider (item 99's precedent); the privacy note above dbgDump says so. Main's own "Race day:
+    <race> ..." in Why these numbers was there before item 101 and stays. q101 switch: after Crunch, "What Results shows" the same with
+    the look as without it (Holiday looks off; Hanukkah: care on against off) on the birthday at 390 and 320 px, a race today and
+    Hanukkah, no HOL_LINE text in it and no line "26". Mutants dbgline (d257d2e's list) FAIL 4, dbgart (the line dropped, the art kept:
+    "26") FAIL 1.
+  - 2 (real; finding 3) the card's line box lay over the forecast: a full-width block (max-width none) drawn up by its negative margin
+    and padded down to the reading's foot, stacked over .rwx-main (z 3, later), so elementFromPoint on "70°" or "Sunny ..." gave
+    p.rwx-hol; a double-click selected "Happy" (WebKit) or nothing (Chromium), and VoiceOver's touch exploration (WebKit's hit test)
+    met "Happy Diwali" there. Fix: `.rwx-hol{width:fit-content}` (margin-left auto keeps it right-aligned, --hol-w still caps it), the
+    room to the reading's foot moved from its padding to its bottom margin (`calc(12px + var(--hol-dn))`: the tiles' 12px margin
+    collapses into it, so the tiles start where they did); and, as fit-content stops at the width a wrapped line wraps at, a two-row
+    line ("Happy" over the name) has --hol-w taken in to its widest row (kept only when every word stays where it was), so its box is
+    no wider than its words (the first try without this left one word of the sub-line under the box at 390 px, 150%: mutant
+    holnarrow). Rather than a span with pointer-events (WebKit's accessibility hit test may not honour pointer-events), the box itself
+    covers no word. Drawn the same: on all 630 card cases near, low, rise, gap, the rows and their words are d257d2e's (only --hol-w
+    tighter on 131); the finders' hit probe now 0 of 28 cases in Chromium and in WebKit (probe101/rv3-fix/hit-*.log; was 18 and 15).
+    q101 card: each reading word's centre hits the reading, never the line (cover), and the line's own words hit the line (own), in
+    cardRule (630 cases) and on six WebKit cards (Diwali 390/100 and 430/150, Halloween 375 and cloudy 430, the birthday hot 390, the
+    run's Diwali 390). Mutants holbox (d257d2e's rule) FAIL 37, holwide (no fit-content) FAIL 20, holnarrow FAIL 2.
+  - 3 (real, a test gap; finding 4) the line under the sky passed: with .pvs-h/.rwx-hol out of the words layer (z 3) the box's line was
+    not painted at all and the card's faded to 1.7:1 under the fog, and q101 (`OK 322`) and the contrast audit (covered text dropped)
+    passed. q101 theme now paints it (q100's painted() method): every element taking pointer events, the first element at each row
+    (its centre and a fifth in from each end; fred aside) is the line; each row shot with its glyphs and with them transparent (no
+    feather): the changed pixels against the same pixels without the line, the brightest 5% at 4.5:1 or more; light box 15.4:1 and card
+    17.9:1, graphite box 7.2:1 and card 9.4:1. Mutant noz FAIL 4 (box: the fog on top, 0 pixels drawn; card: .rwx-temps on top, 1.8 and
+    2.2:1). The contrast audit's covered-text rule left as it is (item 100's decision: its own run on main).
+  - 4 (real, a test gap; finding 5) the 4 px from the big temperatures and the drawings was unchecked ("104°Happy holidays" passed).
+    cardOf measures tgap (each row of the line to the text 1.5em or larger and the reading's svgs: sideways on a shared row, up or down
+    in shared columns); cardRule needs 3.5 px or more (sub-pixel rounding; least on the page 4.0). Mutant tempgap0 FAIL 11 (0.1 px).
+  - 5 (real, a test gap; finding 6) the listed cases (FALL) only needed 0-10 px under whatever lay above, the sub-line too, so the line
+    under the whole reading passed. cardRule now measures riseT (under the big temperatures and drawings above it, 0-10 px) and
+    subBelow (every row of the sub-line under the line: the band); all 127 listed cases riseT 4, subBelow. Mutants fall100 (the band
+    dropped at 100% text) FAIL 11 (riseT 25.9, the sub-line above), fallunder (at every size) FAIL 20. The finding's "a screen reader
+    reads it after the sub-line" holds for both (the line is after .rwx-main in the DOM); the place is what changed.
+  - 6 (real, a test gap; finding 7) forced colours read only the card's line's display. q101 media now reads it in light and dark: not
+    forced-color-adjust none, no feather, CanvasText (a probe span's), not the card's background. Mutants cardfca (the line) FAIL 2 and
+    cardfcaall (#rWeather and #runWx) FAIL 2.
+  - Runs (fred101 = 51e26c3, sha1 cacd589d; probe101/rv3/runs.sh, logs and summary.txt in probe101/rv3/runs/; one at a time):
+    - q101 `OK: item 101: Holidays and the birthday look (337 checks)` (570 s), main second; syntax: every inline script of index.html
+      parses (probe101/rv3-fix/syn.mjs `OK 5 inline scripts parse`), sw.js, q101.test.mjs and mut101.mjs node --check.
+    - mut101 (probe101/w/mut101.log, 3833 s): the 11 new dbgline FAIL 4, dbgart FAIL 1, holbox FAIL 37, holwide FAIL 20, holnarrow
+      FAIL 2, noz FAIL 4, tempgap0 FAIL 11, fall100 FAIL 11, fallunder FAIL 20, cardfca FAIL 2, cardfcaall FAIL 2; again on the
+      new CSS and fit: cardall FAIL 7, cardup FAIL 36 (both patches moved to the new rule), cardlow FAIL 36, cardwhole FAIL 24,
+      tilesup FAIL 35, subgap FAIL 13, namesplit FAIL 28, fitonce FAIL 34, runfit FAIL 8, noband FAIL 29, noty FAIL 2. 99 mutants
+      in all, every one builds on 51e26c3 (DRY=1); the other 77 untouched and not run again.
+    - q100 `OK (388 checks)`; q99 `OK (8650 checks)`; q98 a `OK (253 checks)`, b `OK (49 checks)`, c `OK (21 checks)`; q97 `OK (128
+      checks)`; motion `OK ... (27 checks)`; smoke `OK (14 checks)`; contrast `OK: contrast AA on 17 screens ... (60 checks)`; layout
+      320 and 390 `OK`; inventory `OK: inventory nothing removed (7 checks)`; npm test 1842 tests, 1795 pass, 0 fail, 47 todo.
+    - budgets: no clean verdict, the host busy only (the owner's Spotify renderer at about 145% CPU; the host reference 1.8-2.3 ms a
+      frame at 6x against quiet at most 1.8): four runs `FAIL 21`, `FAIL 3`, `FAIL 21`, `FAIL 21`, every failure a host busy line, no
+      other rule failing; the second judged 14 of 17 screens, costliest 2.09 ms a frame (4 ms allowed), and passed every other rule
+      (nodes at most 589, at most 16 animations running, nothing off screen or hidden). The change touches no animation or node count.
+      To repeat on an idle Mac.
+  - Committed: app 51e26c3 on q101-holidays (part 1), pushed; kit db6bf37 (q101.test.mjs 337 checks, mut101.mjs 99 mutants), then
+    this part and the HANDOFF row. No part 2: no run needed a fix (budgets as above: the host busy only).
+  - Open: none of the 7 findings was unreal. The contrast audit still drops covered text (item 100's deferral); q101 theme holds the
+    line meanwhile. The sign-offs, Thanksgiving's art and the dates to watch as before.
