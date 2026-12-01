@@ -159,6 +159,16 @@ const M = [
   ['holstill', 'motion', s => rep(s, "{cls:'fw-bird', still:k==='night'}", "{cls:'fw-bird', still:true}")],
   // the computer layout
   ['deskline', 'desk', s => css(s, 'html.dk #planSky .pvs-h,html.dk .rwx-hol{display:none!important}')],
+  /* review round 5: holCardFit's `at` reading the line's first child as its text (7ae53c1): on a page Chrome's Translate rewrote (the
+     words in <font>) it threw on every fit, logged now and the last fit kept (trfirst), or, without the catch, the line off fred's feet
+     and fitAll's later fits never run (trthrow: 7ae53c1 as it was); the box's line given its words only when empty (a look changed in
+     place kept the old day's: "Happy Hanukkah" with Cultural and religious holidays tapped off, "Happy birthday" on Halloween) */
+  ['trfirst', 'translate', s => rep(s, 'const U=[], tw=document.createTreeWalker(P, NodeFilter.SHOW_TEXT); for(let t; (t=tw.nextNode());) [...t.data', 'const U=[]; for(const t of [P.firstChild]) [...t.data')],
+  ['trthrow', 'translate', s => rep(rep(rep(s, 'const U=[], tw=document.createTreeWalker(P, NodeFilter.SHOW_TEXT); for(let t; (t=tw.nextNode());) [...t.data', 'const U=[]; for(const t of [P.firstChild]) [...t.data'),
+    "sub.style.getPropertyValue('--hol-band')]; try{ /*", "sub.style.getPropertyValue('--hol-band')]; { /*"),
+    "  }catch(e){ P.style.cssText=kept[0]; if(sub){ if(kept[1]) sub.style.setProperty('--hol-band', kept[1]); else sub.style.removeProperty('--hol-band'); } console.error(e); } }); }", '  } }); }')],
+  ['boxstale', 'midnight,switch', s => rep(s, "if(P.textContent!==t){ if(box){ const s=document.createElement('span'); s.textContent=t; P.replaceChildren(s); } else P.textContent=t; }",
+    "if(P.textContent!==t){ if(box){ if(!P.firstChild){ const s=document.createElement('span'); s.textContent=t; P.replaceChildren(s); } } else P.textContent=t; }")],
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut101.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 for (const [name, only, f] of M) {

@@ -30,12 +30,16 @@
 //            otherwise); on the device's clock (Playwright's): open at 15:59:30, 16:00 then midnight pass with the app in front (the timer
 //            armed again each time), and the clock set back or forward a day with the app in front: the look follows within a minute; the
 //            date is today's, not the planned ride's (a ride planned for Halloween or Diwali shows no look the day before; one planned
-//            for Nov 2 on Halloween shows Halloween); the run open over midnight: its card (#runWx) dressed too
+//            for Nov 2 on Halloween shows Halloween); the run open over midnight: its card (#runWx) dressed too; the box changed in place
+//            from look to look (review round 5: the birthday to Halloween at midnight, winter to Hanukkah at 16:00, the Tour to the 4th
+//            of July): the same line element, the new day's words, fred drawn in the new look
 //   switch   101.6: Settings › fred world › "Holiday looks" and "Cultural and religious holidays", after item 100's two rows, on, 44 px; not
 //            stored nor in DEFAULT_SETTINGS until tapped; Holiday looks off: no holiday, birthday or race look; Cultural and religious off:
 //            no Hanukkah, Diwali, Lunar New Year or Eid, Memorial Day stays, the Easter weekend "Happy spring"; a reload keeps them;
 //            Copy for troubleshooting leaves holidayCare out (DBG_DROP_SET), and its screen text after Crunch is the same with the look as
-//            without it (the birthday, at 390 and 320 px; a race today; Hanukkah with Cultural and religious on and off: no day's line, no art text)
+//            without it (the birthday, at 390 and 320 px; a race today; Hanukkah with Cultural and religious on and off: no day's line, no art text);
+//            review round 5: on Dec 25 2027 the care switch off then on with the page open: the box in place winter "Happy holidays"
+//            (no "Happy Hanukkah" left, shown or read), then Hanukkah
 //   sync     QA: two devices (q91's Firebase stand-in): each switch reaches the other as its own key with its own stamp, and the look follows
 //   backup   a backup carries the switches; one without them keeps this device's; one with them off turns them off
 //   media    print: the art hidden, the line kept (the box the line's and the day's line's height and its padding); forced colours (light
@@ -53,12 +57,15 @@
 //            clear of a word of the sub-line's size on a shared row, 4 px (3.5) from the big temperatures and the drawings; the day's name
 //            whole (one row, or "Happy" over it); meeting nothing, inside, the tiles under both; its box over no word of the reading (hit
 //            test: each word's centre the reading's, the line's own words the line's); where he does not
-//            show (item 98's cut), no line; measured again after a resize and a text-size change, and with motion after the entrance
+//            show (item 98's cut), no line; measured again after a resize and a text-size change, and with motion after the entrance;
+//            fred drawn in each look as the day moves on in place (review round 5; webkit too)
 //   webkit   review round 4: WebKit (the iPhone's engine) under the same rules, by the root it measured (scale 1 is the Mac's 13 px,
 //            17/16 the iPhone's default 17 px): the box at 320 px / 200%, 375 and 390 px at 150%, 375 and 390 px at 17 px and 430 px at
 //            150% (Lunar New Year, Valentine's Day), item 100's line and the day's line under the fit section's rules (whole, no row
 //            short); the card and the run's card under cardRule, every look, at 17 px (375 / 390 / 393 / 402 / 430 px; the hot and cloudy
 //            forecasts at 390 and 430), 24 px (375 / 390 / 430) and 13 px (430, 1440), FALL_WK the cases WebKit puts under the temperatures
+//   translate review round 5: a page Chrome's Translate rewrote (each text node of the results in two <font>, the line in another
+//            language; 390 and 1440 px): after a resize no error, the card's line at fred's feet, fitAll's later fits still run
 //   theme    the ride's light and the run's graphite: the line seen (opacity 1) on the panel at 4.5:1 or more as drawn (its colour's alpha
 //            and opacity composited over the panel), with the feather other
 //            words have over the sky (20 shadows in light, 30 or more in graphite), in the box and on the card; painted: the line the first
@@ -124,6 +131,8 @@ const spotOf = (p, id) => p.evaluate(id => { const W = document.getElementById(i
     artText: f ? f.textContent.trim() : '' }; }, id);
 const boxReady = (p, wx = 'live') => until(() => p.evaluate(wx => { const W = document.getElementById('planSky'); return !!W && W.dataset.wx === wx && !!W.querySelector(':scope>.rwx-fred:not(.rwx-out) svg'); }, wx), 20000);
 const lookIs = (p, id, look, ms = 15000) => until(async () => { const s = await spotOf(p, id); return s && s.look === look && s.drawn !== undefined && (look ? s.line === LINES[look] : s.line === null) && s; }, ms);
+/* review round 5: the box's line marked, then asked whether it is the same element (holLine changed it in place, not anew) */
+const tagH = p => p.evaluate(() => { const h = document.getElementById('planSkyH'); if (h) h.__q101 = 1; return !!h; }), sameH = p => p.evaluate(() => { const h = document.getElementById('planSkyH'); return !!h && h.__q101 === 1; });
 const freds = p => p.evaluate(() => [...document.querySelectorAll('.rwx-fred')].filter(f => !f.classList.contains('rwx-out') && f.getClientRects().length && f.querySelector('svg') && getComputedStyle(f).display !== 'none').map(f => f.parentElement.id));
 /* a weather card's line as it stands (#rWeather, or the run's #runWx): where fred's feet are (near: its first row's top less his box's
    bottom), how far under the reading (low), whether it meets a word or drawing of the reading (hit), the least sideways gap to a word of
@@ -136,7 +145,8 @@ const cardOf = (p, id = 'rWeather') => p.evaluate(id => { const W = document.get
   const rs = n => { const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()].filter(q => q.width > 1.5); }, T = rs(H), Wd = [], O = []; const tw = document.createTreeWalker(m, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { const small = parseFloat(getComputedStyle(n.parentElement).fontSize) < 1.5 * parseFloat(getComputedStyle(H).fontSize); Wd.push(...rs(n).map(q => Object.assign(q.toJSON(), { small }))); } O.push(...Wd); m.querySelectorAll('svg').forEach(e => O.push(e.getBoundingClientRect()));
   const fb = f.getBoundingClientRect().bottom, top = Math.min(...T.map(q => q.top)), tt = t.getBoundingClientRect().top, hit = T.filter(a => O.some(b => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0)).length;
   const em = parseFloat(getComputedStyle(H).fontSize), gaps = T.flatMap(a => Wd.filter(b => b.small && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4).map(b => Math.max(b.left - a.right, a.left - b.right)));
-  const tn = H.firstChild, U = [...tn.data.matchAll(/\S+/g)].map(w => { const g = document.createRange(); g.setStart(tn, w.index); g.setEnd(tn, w.index + w[0].length); const Q = [...new Set([...g.getClientRects()].filter(q => q.width > .5).map(q => Math.round(q.top)))]; return { w: w[0], t: Q[0], n: Q.length }; }), rows = [...new Set(U.map(u => u.t))];
+  const U = [], hw = document.createTreeWalker(H, NodeFilter.SHOW_TEXT); for (let tn; (tn = hw.nextNode());) [...tn.data.matchAll(/\S+/g)].forEach(w => { const g = document.createRange(); g.setStart(tn, w.index); g.setEnd(tn, w.index + w[0].length); const Q = [...new Set([...g.getClientRects()].filter(q => q.width > .5).map(q => Math.round(q.top)))]; U.push({ w: w[0], t: Q[0], n: Q.length }); }); /* (every text node: a translated page, review round 5) */
+  const rows = [...new Set(U.map(u => u.t))];
   const l = Math.min(...T.map(q => q.left)) - 4, r = Math.max(...T.map(q => q.right)) + 4, A = O.filter(q => q.bottom <= top + 1 && q.right > l && q.left < r);
   /* review round 3: the big temperatures and the drawings 4 px clear (tgap: sideways on a shared row, up or down where they share columns);
      in a listed case, how far under the temperatures and drawings above it (riseT) and the sub-line all under it (subBelow: the band); the
@@ -396,6 +406,17 @@ section('midnight', async () => {
   // Hanukkah's eve at 16:00 with the app open
   { const x = await openH('2026-12-04T15:59:45-08:00', { query: '?sky=snow', settle: 300 }), p = x.p; await boxReady(p); const a = await spotOf(p, 'planSky'); const b = await lookIs(p, 'planSky', 'hanukkah', 30000);
     ok(a.look === '' && !!b && b.same, '101.1: Dec 4 2026, 15:59:45, the app open: no look, then Hanukkah at 16:00 (its eve)', { a: a.look, b: b || await spotOf(p, 'planSky') }); await x.close(); }
+  /* review round 5: the box changed in place from one look to another (holLine's own update: the same #planSkyH, its words the new day's;
+     every check above went between a look and none, which builds the line anew, so a line keeping the old day's words passed): the
+     birthday then Halloween at midnight, the winter holidays then Hanukkah at 16:00 (Dec 24 2027), the Tour then the 4th of July back in
+     front the next day (2027) */
+  for (const [t0, o, l0, l1, step, what] of [['2026-10-30T23:59:40-07:00', { settings: { birthday: '1984-10-30' } }, 'birthday', 'halloween', null, 'the birthday (Oct 30) open at 23:59:40, Halloween at midnight'],
+    ['2027-12-24T15:59:45-08:00', {}, 'winter', 'hanukkah', null, 'Dec 24 2027 open at 15:59:45, the winter holidays then Hanukkah at 16:00 (its eve)'],
+    [at('2027-07-03'), {}, 'tour', 'july-4', p => shiftDays(p, 1), 'Jul 3 2027 (the Tour), back in front the next day, the 4th of July']]) {
+    const x = await openH(t0, Object.assign({ query: '?sky=sun', settle: 300 }, o)), p = x.p; await boxReady(p); const a = await lookIs(p, 'planSky', l0, 6000), tg = await tagH(p);
+    if (step) await step(p); const b = await lookIs(p, 'planSky', l1, 30000), same = await sameH(p), aria = await p.locator('#planSky').ariaSnapshot().catch(() => '');
+    ok(!!a && a.same && tg && !!b && b.same && same && aria.includes(LINES[l1]) && !aria.includes(LINES[l0]), 'review round 5: the box changed in place, ' + what + ': the same line (#planSkyH) now "' + LINES[l1] + '", not "' + LINES[l0] + '" (shown or read), fred drawn in the new look', { a: a && [a.look, a.line, a.same], tg, b: b || await spotOf(p, 'planSky'), same, aria });
+    await x.close(); }
   // back in front on a new day; the same day back in front, Journal and back: fred kept (the same svg)
   { const x = await openH(at('2026-10-30'), { query: '?sky=sun' }), p = x.p; await boxReady(p); await p.evaluate(() => { window.__q101svg = document.querySelector('#planSky>.rwx-fred:not(.rwx-out) svg'); });
     await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await tab(p, 'journal'); await tab(p, 'plan'); await sleep(600);
@@ -426,6 +447,14 @@ section('switch', async () => {
   // Holiday looks off: no look at all
   await toSettings(p); await p.click('#prowBtn-holidaylooks'); await settle(p, 150); const st2 = await p.evaluate(() => JSON.parse(localStorage.getItem('bluebird.settings.v2'))); await tab(p, 'plan'); const c = await lookIs(p, 'planSky', '', 6000);
   ok(st2.holidayLooks === false && !!c && c.same, '101.6: Holiday looks tapped off: stored false, no look (the weather look)', { st: st2.holidayLooks, c: c || await spotOf(p, 'planSky') }); await x.close();
+  /* review round 5: Dec 25 2027 (Hanukkah's first day, in the winter holidays), Cultural and religious holidays tapped off then on with the
+     page open: the box changed in place (the same #planSkyH) to the winter look, "Happy holidays" (no "Happy Hanukkah" left there, shown
+     or read), then Hanukkah again */
+  { const y = await openH(at('2027-12-25'), { query: '?sky=sun' }), q = y.p; await boxReady(q); const a0 = await lookIs(q, 'planSky', 'hanukkah', 6000), tg = await tagH(q);
+    await toSettings(q); await q.click('#prowBtn-holidaycare'); await settle(q, 150); await tab(q, 'plan'); const b0 = await lookIs(q, 'planSky', 'winter', 6000), sb = await sameH(q), ab = await q.locator('#planSky').ariaSnapshot().catch(() => '');
+    await toSettings(q); await q.click('#prowBtn-holidaycare'); await settle(q, 150); await tab(q, 'plan'); const c0 = await lookIs(q, 'planSky', 'hanukkah', 6000), sc = await sameH(q);
+    ok(!!a0 && a0.same && tg && !!b0 && b0.same && sb && ab.includes(LINES.winter) && !/Hanukkah/.test(ab) && !!c0 && c0.same && sc, 'review round 5: Dec 25 2027, Cultural and religious holidays tapped off then on with the page open: the box in place (the same line) the winter look, "Happy holidays" (no "Happy Hanukkah" left, shown or read), then Hanukkah again, fred drawn in each', { a: a0 && [a0.look, a0.line], tg, b: b0 || await spotOf(q, 'planSky'), sb, ab, c: c0 || await spotOf(q, 'planSky'), sc });
+    await y.close(); }
   for (const [d, o, look, what] of [['2026-10-31', { settings: { holidayLooks: false } }, '', 'Halloween'], ['2026-10-29', { settings: { holidayLooks: false, birthday: '1984-10-29' } }, '', 'the birthday'], ['2026-11-12', { settings: { holidayLooks: false }, storage: RACES('2026-11-12') }, '', 'a race day'],
     ['2026-05-25', { settings: { holidayCare: false } }, 'memorial-day', 'Memorial Day (civic, not cultural or religious)'], ['2026-12-06', { settings: { holidayCare: false } }, '', 'Hanukkah'], ['2027-02-06', { settings: { holidayCare: false } }, '', 'Lunar New Year'], ['2027-03-09', { settings: { holidayCare: false } }, '', 'Eid'],
     ['2026-10-29', { settings: { holidayCare: false, birthday: '1984-10-29' } }, 'birthday', 'the birthday'], ['2026-12-24', { settings: { holidayCare: false } }, 'winter', 'the winter holidays'],
@@ -614,8 +643,8 @@ section('card', async () => {
     for (const [look, d] of DAYS) { const n = Math.round((Date.parse(d) - Date.parse(cur)) / 864e5); cur = d; if (n) await shiftDays(p, n);
       const s = await lookIs(p, id, look, 8000); await sleep(150); const c = await cardOf(p, id), k = key(fc, look, w, sc, run);
       if (c && c.shows) shows++; if (c && c.line && c.shows && !atFeet(c)) fell.push(k); if (process.env.Q101_DUMP) fs.appendFileSync(process.env.Q101_DUMP, J(Object.assign({ k }, c)) + '\n');
-      if (!s || !cardRule(c, FALL.has(k))) bad.push(Object.assign({ look }, c)); }
-    ok(!bad.length, 'QA: the ' + (run ? 'run\'s card (graphite)' : 'card') + ', the ' + fc + ' forecast (' + (await p.evaluate(id => (document.querySelector('#' + id + ' .rwx-sub') || {}).textContent, id)) + '), ' + w + ' px, ' + (sc === 13 / 16 ? '13 px root' : sc * 100 + '% text') + ': ' + (shows ? 'every look\'s line (' + DAYS.length + ') under fred\'s feet or, where listed (the temperatures reaching below his feet), whole right under them, the sub-line moved under it; 1.5em clear of a word of the sub-line on a shared row, the day\'s name whole, meeting nothing, the tiles under both' : 'fred left out (item 98\'s cut): no line, ' + DAYS.length + ' looks'), bad);
+      if (!s || !cardRule(c, FALL.has(k)) || c.shows && !s.same) bad.push(Object.assign({ look, same: s && s.same }, c)); }
+    ok(!bad.length, 'QA: the ' + (run ? 'run\'s card (graphite)' : 'card') + ', the ' + fc + ' forecast (' + (await p.evaluate(id => (document.querySelector('#' + id + ' .rwx-sub') || {}).textContent, id)) + '), ' + w + ' px, ' + (sc === 13 / 16 ? '13 px root' : sc * 100 + '% text') + ': ' + (shows ? 'every look (' + DAYS.length + ', each the day moved on in place: fred drawn in it) with its line under fred\'s feet or, where listed (the temperatures reaching below his feet), whole right under them, the sub-line moved under it; 1.5em clear of a word of the sub-line on a shared row, the day\'s name whole, meeting nothing, the tiles under both' : 'fred left out (item 98\'s cut): no line, ' + DAYS.length + ' looks'), bad);
     await x.close(); }
   console.log('  note: the card\'s line not at fred\'s feet (the temperatures reach below them: under them): ' + (fell.length ? fell.join(', ') : 'none'));
   ok(fell.every(k => FALL.has(k)), 'QA: the card: every case with the line not at fred\'s feet is one listed (FALL; ' + fell.length + ')', fell.filter(k => !FALL.has(k)));
@@ -668,12 +697,32 @@ section('webkit', async () => {
     for (const [look, d] of DAYS) { const n = Math.round((Date.parse(d) - Date.parse(cur)) / 864e5); cur = d; if (n) await shiftDays(p, n);
       const s = await lookIs(p, id, look, 8000); await sleep(150); const c = await cardOf(p, id), k = key(root, fc, look, w, run);
       if (c && c.shows) shows++; if (c && c.line && c.shows && !atFeet(c)) fell.push(k); if (process.env.Q101_DUMP) fs.appendFileSync(process.env.Q101_DUMP, J(Object.assign({ k }, c)) + '\n');
-      if (!s || !cardRule(c, FALL_WK.has(k))) bad.push(Object.assign({ look }, c)); }
-    ok(!bad.length, 'QA: WebKit, the ' + (run ? 'run\'s card' : 'card') + ', the ' + fc + ' forecast, ' + w + ' px, ' + root + ' root: ' + (shows ? 'every look\'s line (' + DAYS.length + ') under fred\'s feet or, where listed, whole right under the temperatures, the sub-line under it; 1.5em clear of the sub-line, the name whole, meeting nothing, its box over no word of the reading (hit test), its own words reachable' : 'fred left out (item 98\'s cut): no line, ' + DAYS.length + ' looks'), bad);
+      if (!s || !cardRule(c, FALL_WK.has(k)) || c.shows && !s.same) bad.push(Object.assign({ look, same: s && s.same }, c)); }
+    ok(!bad.length, 'QA: WebKit, the ' + (run ? 'run\'s card' : 'card') + ', the ' + fc + ' forecast, ' + w + ' px, ' + root + ' root: ' + (shows ? 'every look (' + DAYS.length + ', each the day moved on in place: fred drawn in it) with its line under fred\'s feet or, where listed, whole right under the temperatures, the sub-line under it; 1.5em clear of the sub-line, the name whole, meeting nothing, its box over no word of the reading (hit test), its own words reachable' : 'fred left out (item 98\'s cut): no line, ' + DAYS.length + ' looks'), bad);
     await x.close(); ERRS.push(x.errors.filter(e => !/^console: Not allowed to load local resource: file:/.test(e))); }
   console.log('  note: WebKit, the card\'s line not at fred\'s feet (under the temperatures): ' + (fell.length ? fell.join(', ') : 'none'));
   ok(fell.every(k => FALL_WK.has(k)), 'QA: WebKit, the card: every case with the line not at fred\'s feet is one listed (FALL_WK; ' + fell.length + ')', fell.filter(k => !FALL_WK.has(k)));
   await wk.close();
+});
+
+section('translate', async () => {
+  /* review round 5: a page Chrome or Edge translated (the page is lang="en" with no translate="no": a rider whose browser speaks another
+     language is offered "Translate this page") holds each text node in two <font style="vertical-align: inherit;">, the line's words in
+     another language. holCardFit read P.firstChild.data: an element there threw on every fit (7ae53c1: the line dropped from fred's
+     feet to under the reading, 56.9 px at 390 px, and fitAll stopped at wxFitRows, so fitOne, mstFit, mxFit and whlFit never ran, a
+     TypeError each time). Here, after Crunch on Diwali: every text node of #results wrapped as Translate does ("Feliz Diwali"), a FIT_SEL
+     row planted with a stale fit class (fitOne takes it off when it runs), the page resized and back: no page or console error (a fit
+     that fails is logged), the line under cardRule at his feet, the row refitted */
+  for (const [w, h] of [[390, 844], [1440, 900]]) {
+    const x = await openH(at('2026-11-08'), { query: '?sky=sun', width: w, height: h }), p = x.p; await boxReady(p).catch(() => null); await crunch(p); await sleep(700);
+    const s = await lookIs(p, 'rWeather', 'diwali', 6000), a = await cardOf(p), n0 = x.errors.length;
+    await p.evaluate(() => { const R = document.getElementById('results'), tw = document.createTreeWalker(R, NodeFilter.SHOW_TEXT), T = []; let n; while ((n = tw.nextNode())) if (n.data.trim() && !n.parentElement.closest('svg,style,script')) T.push(n);
+      T.forEach(t => { const f = document.createElement('font'), g = document.createElement('font'); f.style.verticalAlign = g.style.verticalAlign = 'inherit'; g.textContent = t.parentElement.closest('.rwx-hol') ? 'Feliz Diwali' : t.data; f.append(g); t.replaceWith(f); });
+      const r = document.createElement('div'); r.className = 'row fit-col'; r.id = 'q101fit'; r.textContent = 'x'; R.append(r); });
+    await sleep(400); await p.setViewportSize({ width: w - 10, height: h }); await sleep(600); await p.setViewportSize({ width: w, height: h }); await sleep(1200);
+    const b = await cardOf(p), fit = await p.evaluate(() => { const r = document.getElementById('q101fit'); return r ? r.className : null; }), errs = x.errors.slice(n0);
+    ok(!!s && cardRule(a, false) && atFeet(a) && !!b && b.text === 'Feliz Diwali' && cardRule(b, false) && atFeet(b) && !errs.length && fit === 'row', 'review round 5: a page Translate rewrote (every text node of the results in <font>, the line "Feliz Diwali"), ' + w + ' px, after a resize: no error, the line still at fred\'s feet (' + (a && a.near) + ' then ' + (b && b.near) + ' px, meeting nothing), every later fit still run (a stale fit class taken off)', { a: a && [a.near, a.vars], b, fit, errs: errs.slice(0, 3) });
+    await x.close(); }
 });
 
 section('theme', async () => {
