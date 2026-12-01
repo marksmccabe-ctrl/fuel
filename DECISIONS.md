@@ -3405,3 +3405,46 @@
     this part and the HANDOFF row. No part 2: no run needed a fix (budgets as above: the host busy only).
   - Open: none of the 7 findings was unreal. The contrast audit still drops covered text (item 100's deferral); q101 theme holds the
     line meanwhile. The sign-offs, Thanksgiving's art and the dates to watch as before.
+- Review round 4 (Dec 1, Mac Studio; the reviewers on 51e26c3: 1 confirmed finding, a test gap in q101 (tests lens)). The worktree and
+  the kit were clean (no interrupted attempt). Cache stays v125, bundle v9 unchanged.
+  - 1 (real, a test gap; and the app fix it turned up) q101 never held the line's place on WebKit, the iPhone's engine: its six WebKit
+    cards checked only the hit test (cover, own), never cardRule, and its one WebKit box (320 px / 200%) had no `whole` and no `short`;
+    and WebKit at scale 1 is not "100%": open() sets no root there, so the app's `-apple-system-body` gives the Mac's 13 px (no case in
+    either engine ran at the iPhone's 17 px). Reproduced on the reviewers' mutants with q101 as it was (both `OK 337`): the card's line
+    left at its 6px margin in WebKit only (`@supports (font:-apple-system-body)`, the app's own Dynamic Type test) sat 63.7 px under
+    fred at 390 px / 17 px (build check round 1's problem 3); the box's line inline under the same test split around him at 375 and
+    390 px / 150% ("Happy Lunar New" beside him, "Year" under: round 2's problem 3); at 320 / 200% it stays whole, so that size alone
+    cannot catch it. Fix (kit): a `webkit` section (the two old WebKit blocks moved into it; fitOf, holFit, FC and DAYS now top level):
+    the box (Lunar New Year, Valentine's Day) at 320/200, 375 and 390 px at 150% and 17 px, 430/150 under the fit section's rules,
+    whole and short included; the card and the run's card under cardRule, every look, at 17 px (375 / 390 / 393 / 402 / 430 px, the
+    hot forecast at 390, the cloudy at 430, the run's at 390), 24 px (375: item 98's cut, no line; 390, 430, the run's 390) and 13 px;
+    each case labelled by the root it measured. FALL_WK lists the 48 cases WebKit puts right under the temperatures (riseT 4, the
+    sub-line under it: 22 at 17 px, 26 at 24 px; keyed `wk<root> <forecast> <look> <w>[ run]`), and every case off fred's feet must be
+    listed. Running WebKit at 13 px showed the app's own bug: where the reading is shorter than fred (the Mac's 13 px, at 430 px and on
+    the computer layout at 1440 and 1600 px, every look, ride and run) holCardFit left the line where it fell, 2.3 px into his feet
+    (Chromium at a 13 px root 1.6 px; at 14 px and up it falls below them). Fix (app, 7ae53c1): in holCardFit's `at`, a line above his
+    feet goes down to them (`y=feet`, up below 0) and --hol-up is set when `Math.abs(pick.up)>.5` (margin-top 6px minus it); now 2 px
+    under his feet there, --hol-up -4.3px; it acts only where the line falls above his feet (the 630 Chromium cases pass as before,
+    FALL 127; at the contact sheet's 430 px and 16 px text the line falls below them and is drawn up: not rebuilt). q101: the webkit section's 13 px cards (430, 1440, the run's
+    430) and Chromium's card at a 13 px root (430, 1440: labelled "13 px root"); q101 `OK (360 checks)`. Mutants: wkcardlow (WebKit only, the 6px margin) FAIL 15, wkboxsplit (WebKit only, inline) FAIL 4 (375 and
+    390 px at 150%, both looks), feetover (51e26c3's `at` and setter) FAIL 7 (Chromium and WebKit 13 px cards, both FALL lists);
+    cardlow moved to the new setter line. 102 mutants, every one builds on 7ae53c1 (DRY=1).
+  - Runs (fred101 = 7ae53c1, sha1 6e4a7cbe; probe101/rv4/runs.sh, logs and summary.txt in probe101/rv4/runs/; one at a time):
+    - q101 `OK: item 101: Holidays and the birthday look (360 checks)` (661 s), main second; syntax: every inline script of index.html
+      parses (probe101/rv3-fix/syn.mjs `OK 5 inline scripts parse`), sw.js, q101.test.mjs and mut101.mjs node --check.
+    - mut101 (probe101/w/mut101.log, 3546 s): the 3 new wkcardlow FAIL 15, wkboxsplit FAIL 4, feetover FAIL 7; again, as each patches
+      holCardFit or its card: cardlow FAIL 38, cardup FAIL 38, cardwhole FAIL 24, tilesup FAIL 35, subgap FAIL 13, namesplit FAIL 28,
+      fitonce FAIL 34, runfit FAIL 8, noband FAIL 29, noty FAIL 2, holnarrow FAIL 2, tempgap0 FAIL 11, fall100 FAIL 11, fallunder
+      FAIL 20; the other 85 untouched and not run again.
+    - q100 `OK (388 checks)`; q99 `OK (8650 checks)`; q98 a `OK (253 checks)`, b `OK (49 checks)`, c `OK (21 checks)`; q97 `OK (128
+      checks)`; motion `OK ... (27 checks)`; smoke `OK (14 checks)`; contrast `OK: contrast AA on 17 screens ... (60 checks)`; layout
+      320 and 390 `OK`; inventory `OK: inventory nothing removed (7 checks)`; npm test 1842 tests, 1795 pass, 0 fail, 47 todo.
+    - budgets: the host busy only (the owner's Spotify renderer at about 110% CPU): `FAIL 4`, `FAIL 21`, `FAIL 21`. The first judged all
+      17 screens, costliest 2.3 ms a frame (4 ms allowed), nodes at most 589, at most 16 animations running, no insert over 50 ms; its
+      four failures the self-tests' host busy lines (the walk's own self-test "a gap under each rule (the host busy: the screen pushed
+      the reference up)"); the other two every failure a host busy line, no other rule failing. To repeat on an idle Mac.
+  - Committed: app 7ae53c1 on q101-holidays (part 1), pushed; kit b65f385 (q101.test.mjs 360 checks, mut101.mjs 102 mutants), then
+    this part and the HANDOFF row. No part 2: no run needed a fix.
+  - Open: the finding was real. Not checked in WebKit: the 19 and 21 px roots (the reviewers' wider matrix, 324 cases, all passing on
+    51e26c3 with 83 under the temperatures) and the iPhone's smallest 14 px; Chromium below 13 px (a browser's "small" default) not
+    measured. The sign-offs, Thanksgiving's art and the dates to watch as before.
