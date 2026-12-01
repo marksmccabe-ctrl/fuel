@@ -5787,14 +5787,15 @@ html.dk #planCrew,html.run-theme #planCrew{display:none!important}
 /* q101 holidays {{ ---------- q101 (item 101, fred Nov 5): the line naming the day of fred's look (holLine): real text, no explanation
    (item 76). On the weather card (.rwx-hol, after the reading) it sits under fred, right-aligned under his body, drawn up to his feet
    (holCardFit: --hol-up, never over a word of the reading nor into him; the tiles follow it), and shows only where he
-   does (item 98's cut: the same container query); in the sky box (#planSkyH, after the one line) it flows beside him in the room his float
-   keeps, then under him at larger text, so the box's own line, its fit and its dots are untouched. Over a sky it takes the feather the
+   does (item 98's cut: the same container query); in the sky box (#planSkyH, after the one line) it sits whole beside him in the room his float
+   keeps, or whole under him when it does not fit there (one piece: never split around him), so the box's own line, its fit and its dots are untouched. Over a sky it takes the feather the
    other words have (light and graphite). Print: fred out, the line kept (left-aligned, no room); forced colours: the art out, the line
    in the system colours ---------- */
 .rwx-hol{display:none;max-width:var(--hol-w, none);margin:calc(6px - var(--hol-up, 0px)) 0 0 auto;padding:0 calc(var(--wxf) * .2) var(--hol-dn, 0px) 0;font:700 .9375rem/1.3 var(--font);color:var(--text);text-align:right;overflow-wrap:break-word;text-wrap:balance}
 @container rwx (min-width:max(305px, calc(167px + 6.25rem))){ .r-wx[data-look] .rwx-hol{display:block} }
-#planSky .pvs-h{margin:6px 0 0;font:700 .9375rem/1.3 var(--font);color:var(--text);overflow-wrap:break-word}
-@media print{ .r-wx .rwx-hol{display:block!important;max-width:none;margin:6px 0 0!important;padding:0!important;text-align:left} }
+#planSky .pvs-h{margin:6px 0 0;font:700 .9375rem/1.3 var(--font);color:var(--text);overflow-wrap:break-word} #planSky .pvs-h>span{display:inline-block;max-width:100%} /* one piece, as the box's own line's (.pvs-p): beside fred whole or under him whole, never "Happy" beside him and the name under him */
+.r-wx[data-look] .rwx-sub{padding-top:var(--hol-band, 0px)} /* the band: the sub-line under the line when they would share a row (holCardFit) */
+@media print{ .r-wx .rwx-hol{display:block!important;max-width:none;margin:6px 0 0!important;padding:0!important;text-align:left} .r-wx .rwx-sub{padding-top:0!important} }
 /* }} q101 holidays */
 /* q88 volume colour {{ ---------- q88 (item 88, fred Oct 15): Volume's colour (PDF p.4, fred-motion-3.html › Volume). The season card is
    the hero (deep blue, fred's teal and green stripes at its right edge), This week (planned or not) the blue tile, 6-week avg the teal tile,
@@ -12179,27 +12180,42 @@ function holTick(){ const L=holNow(), k=L ? L.id : ''; holArm(); if(HOLC && HOLC
 function holSoon(){ if(holSoon.t) return; holSoon.t=setTimeout(()=>{ holSoon.t=0; holTick(); }, 0); }
 function holArm(){ clearTimeout(holArm.t); const n=new Date(), h=n.getHours()>=HOL_EVE, a=new Date(n.getFullYear(), n.getMonth(), n.getDate()+(h ? 1 : 0), h ? 0 : HOL_EVE); holArm.t=setTimeout(holTick, Math.min(a-n+250, 6e4)); } /* the next midnight or HOL_EVE, whichever comes first, and at least once a minute: a clock or time zone changed with the app in front, or a timer late after sleep, moves no timer, so the date is read again each minute (holTick does nothing while the look is the same) */
 function holLine(W, g, L){ if(!g) return; const box=W.id==='planSky', t=L ? L.line : ''; let P=g.querySelector(box ? ':scope>.pvs-h' : ':scope>.rwx-hol');
-  if(!t){ if(P) P.remove(); return; }
+  if(!t){ if(P) P.remove(); const s=!box && g.querySelector('.rwx-sub'); if(s) s.style.removeProperty('--hol-band'); return; }
   if(!P){ P=document.createElement('p'); P.className=box ? 'pvs-h' : 'rwx-hol'; if(box) P.id='planSkyH'; const a=g.querySelector(box ? ':scope>.pvs-l' : ':scope>.rwx-main'); if(a) a.after(P); else g.append(P); }
-  if(P.textContent!==t) P.textContent=t; if(!box) holCardFit(); } /* the line naming the day: the box's beside fred under its own line, the card's under fred (also in wxCardHTML, so a render patches it in place) */
+  if(P.textContent!==t){ if(box){ const s=document.createElement('span'); s.textContent=t; P.replaceChildren(s); } else P.textContent=t; } if(!box) holCardFit(); } /* the line naming the day: the box's beside fred under its own line, the card's under fred (also in wxCardHTML, so a render patches it in place) */
 /* the card's line under fred's feet: in the flow after the reading (so the tiles follow it and a screen reader reads it after the
    forecast), drawn up by --hol-up from there to the highest place at or under his feet (his box's bottom: --wxf * 1.14 from the card's
    padding edge, read from the CSS, so it holds while the entrance keeps him out) where it meets no word or drawing of the reading (4 px
-   clear of each; the tiles still start under the reading). A line too wide for the room beside the temperatures there is narrowed (--hol-w: each width that clears a word of the
-   reading, widest first) so it wraps under him, right-aligned, no word split; failing that it stays whole as high as it can go. Measured
+   clear above and below; sideways 1.6em from a word of about its size, 4 px from the big temperatures or a drawing; the tiles still
+   start under the reading). A line too wide for
+   the room beside the temperatures there is narrowed (--hol-w: each width that clears a word of the reading, widest first) so it wraps
+   under him, right-aligned, the day's name whole ("Happy" may go over it, nothing else breaks); failing that, when the sub-line is what
+   is in the way, the sub-line moves down under the line (the band); failing that it stays whole as high as it can go. Measured
    again with wxFitRows (a render, a resize, the text size) and when the look changes. The entrance moves the reading and the line together
    (translateY): the line's own offset (ty) puts his feet in that frame */
 function holCardFit(){ document.querySelectorAll('.r-wx .rwx-hol').forEach(P=>{ const W=P.closest('.r-wx'), m=W && W.querySelector('.rwx-main'); if(!m || !P.getClientRects().length) return; /* (not laid out: its last fit kept until it is) */
-  ['--hol-up','--hol-w','--hol-dn'].forEach(k=>P.style.removeProperty(k));
+  const sub=m.querySelector('.rwx-sub'); ['--hol-up','--hol-w','--hol-dn'].forEach(k=>P.style.removeProperty(k)); if(sub) sub.style.removeProperty('--hol-band');
   const rs=n=>{ const r=document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()].filter(q=>q.width>1.5); }; /* (1.5: not a screen reader's 1 px text) */
-  const R=W.getBoundingClientRect(), Pr=P.getBoundingClientRect().right, ty=new DOMMatrixReadOnly(getComputedStyle(P).transform).m42, feet=R.top+W.clientTop+(parseFloat(getComputedStyle(W).getPropertyValue('--wxf'))||88)*1.14+ty+2, O=[];
-  const tw=document.createTreeWalker(m, NodeFilter.SHOW_TEXT); let n; while((n=tw.nextNode())) O.push(...rs(n)); m.querySelectorAll('svg').forEach(e=>O.push(e.getBoundingClientRect()));
-  const at=()=>{ const T=rs(P), t=P.firstChild; if(!T.length || !t) return null; const l=Math.min(...T.map(q=>q.left))-4, r=Math.max(...T.map(q=>q.right))+4, top=Math.min(...T.map(q=>q.top)), h=Math.max(...T.map(q=>q.bottom))-top, B=O.filter(q=>q.right>l && q.left<r && q.top<top);
-    const split=[...t.data.matchAll(/\S+/g)].some(w=>{ const g=document.createRange(); g.setStart(t, w.index); g.setEnd(t, w.index+w[0].length); return new Set([...g.getClientRects()].filter(q=>q.width>.5).map(q=>Math.round(q.top))).size>1; });
-    const y=[feet, ...B.map(q=>q.bottom+4)].filter(y=>y>=feet && y<top).sort((a,b)=>a-b).find(y=>B.every(q=>q.bottom+4<=y || q.top-4>=y+h)); return {up:y==null ? 0 : top-y, feet:y!=null && y<=feet+.5, split}; };
-  const nat=at(); if(!nat) return; let pick=nat.feet ? {w:0, up:nat.up} : null;
-  if(!pick) for(const w of [...new Set(O.filter(q=>q.bottom>feet).map(q=>Math.floor(Pr-q.right-8)))].filter(w=>w>0).sort((a,b)=>b-a)){ P.style.setProperty('--hol-w', w+'px'); const a=at(); if(a && a.feet && !a.split){ pick={w, up:a.up}; break; } }
-  P.style.removeProperty('--hol-w'); if(!pick) pick={w:0, up:nat.up};
+  const R=W.getBoundingClientRect(), Pr=P.getBoundingClientRect().right, ty=new DOMMatrixReadOnly(getComputedStyle(P).transform).m42, feet=R.top+W.clientTop+(parseFloat(getComputedStyle(W).getPropertyValue('--wxf'))||88)*1.14+ty+2, fs=parseFloat(getComputedStyle(P).fontSize);
+  const obs=no=>{ const O=[], X=(q, x)=>O.push({left:q.left-x, right:q.right+x, top:q.top, bottom:q.bottom}), tw=document.createTreeWalker(m, NodeFilter.SHOW_TEXT); let n;
+    while((n=tw.nextNode())) if(!no || !no.contains(n)){ const x=parseFloat(getComputedStyle(n.parentElement).fontSize)<fs*1.5 ? fs*1.6 : 4; rs(n).forEach(q=>X(q, x)); } m.querySelectorAll('svg').forEach(e=>X(e.getBoundingClientRect(), 4)); return O; };
+  /* sideways: a word of the reading near the line's own size (the sub-line) 1.6em away (24 px at 100%: a word space on its row reads as
+     one sentence, "by 10:30 Memorial Day"); the big temperatures (read apart by their size) and a drawing 4 px */
+  const at=O=>{ const T=rs(P), t=P.firstChild; if(!T.length || !t) return null; const l=Math.min(...T.map(q=>q.left)), r=Math.max(...T.map(q=>q.right)), top=Math.min(...T.map(q=>q.top)), h=Math.max(...T.map(q=>q.bottom))-top, B=O.filter(q=>q.right>l && q.left<r && q.top<top);
+    const U=[...t.data.matchAll(/\S+/g)].map(w=>{ const g=document.createRange(); g.setStart(t, w.index); g.setEnd(t, w.index+w[0].length); const Q=[...new Set([...g.getClientRects()].filter(q=>q.width>.5).map(q=>Math.round(q.top)))]; return {w:w[0], t:Q[0], n:Q.length}; }), rows=new Set(U.map(u=>u.t)).size;
+    const split=U.some(u=>u.n>1) || rows>2 || rows===2 && !(U[0].w==='Happy' && U[1].t!==U[0].t); /* the day's name kept together: one row, or "Happy" over the name (never "Happy 4th / of July", "Global / Running / Day") */
+    const y=[feet, ...B.map(q=>q.bottom+4)].filter(y=>y>=feet && y<top).sort((a,b)=>a-b).find(y=>B.every(q=>q.bottom+4<=y || q.top-4>=y+h)); return {y, h, up:y==null ? 0 : top-y, feet:y!=null && y<=feet+.5, split}; };
+  /* the highest place for the line among these obstacles: at its own width, then each width that clears a word of the reading (widest
+     first), the day's name whole; stops at his feet (no place higher) */
+  const best=O=>{ let b=null; for(const w of [0, ...[...new Set(O.filter(q=>q.bottom>feet).map(q=>Math.floor(Pr-q.right-4)))].filter(w=>w>0).sort((a,b)=>b-a)]){ if(w) P.style.setProperty('--hol-w', w+'px'); else P.style.removeProperty('--hol-w');
+    const a=at(O); if(a && a.y!=null && !a.split && (!b || a.y<b.y-.5)) b=Object.assign({w}, a); if(b && b.feet) break; } P.style.removeProperty('--hol-w'); return b; };
+  const nat=at(obs()); if(!nat) return; let pick=best(obs()); if(pick && !pick.feet) pick=null;
+  /* no place at his feet beside the sub-line: the band. The highest place clearing the temperatures and drawings alone (at his feet
+     unless they reach below them), and the sub-line moved down under the line (--hol-band: its padding-top) when they would share a row;
+     kept only when the line is then there with nothing met. Failing that it stays whole as high as it can go (right under the reading) */
+  if(!pick && sub){ const b=best(obs(sub)); if(b){ if(b.w) P.style.setProperty('--hol-w', b.w+'px'); const S=rs(sub), st=Math.min(...S.map(q=>q.top)), sb=Math.max(...S.map(q=>q.bottom)), band=sb+4<=b.y ? 0 : b.y+b.h+6-st;
+    if(band>.5) sub.style.setProperty('--hol-band', band.toFixed(1)+'px'); const a=at(obs()); if(a && a.y!=null && !a.split && a.y<=b.y+1) pick={w:b.w, up:a.up}; else { sub.style.removeProperty('--hol-band'); P.style.removeProperty('--hol-w'); } } }
+  if(!pick) pick={w:0, up:nat.up};
   if(pick.w) P.style.setProperty('--hol-w', pick.w+'px'); if(pick.up>.5) P.style.setProperty('--hol-up', pick.up.toFixed(1)+'px');
   const dn=m.getBoundingClientRect().bottom-P.getBoundingClientRect().bottom; if(dn>.5) P.style.setProperty('--hol-dn', dn.toFixed(1)+'px'); }); } /* (drawn up beside the reading: padding to the reading's foot, so the tiles start under both, as without the line; padding: a margin would collapse into the tiles') */
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') holSoon(); }); onAppOpen(holSoon);
@@ -14035,7 +14051,7 @@ function wyBkFit(){ document.querySelectorAll('#rWhy .wy-bk').forEach(bk=>{ cons
 window.addEventListener('resize', ()=>{ clearTimeout(whyFit.t); whyFit.t=setTimeout(whyFit, 150); });
 // r1008 (item 66): the weather card's sub-line runs across the card when it wraps beside the sky's square (r1013, item 79: the rows it once
 // laid out are gauge tiles now)
-function wxFitRows(){ document.querySelectorAll('.rwx-main').forEach(m=>{ const sub=m.querySelector('.rwx-sub'); if(!m.offsetWidth || !sub) return; m.classList.remove('sub-wide','sub-room'); // review: a sub-line that wraps beside the square runs across the card
+function wxFitRows(){ document.querySelectorAll('.rwx-main').forEach(m=>{ const sub=m.querySelector('.rwx-sub'); if(!m.offsetWidth || !sub) return; m.classList.remove('sub-wide','sub-room'); sub.style.removeProperty('--hol-band'); /* q101: measured without the line's band (holCardFit, below, sets it again) */ // review: a sub-line that wraps beside the square runs across the card
     const wraps=()=>sub.getBoundingClientRect().height>parseFloat(getComputedStyle(sub).lineHeight)*1.5; if(!wraps()) return;
     m.classList.add('sub-m0'); const room=!wraps(); m.classList.remove('sub-m0'); /* q98: measured again without fred's room (.sub-m0, a class: no inline style written): .sub-room, under the square only for his room, goes back beside it on paper (print has no room), as main prints it */
     m.classList.add('sub-wide'); if(room) m.classList.add('sub-room'); }); holCardFit(); /* q101: the day's line under fred, after the reading settles */ } // r1013: no rows to stack (the tiles)
