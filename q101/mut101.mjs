@@ -102,7 +102,9 @@ const M = [
   ['lineunder', 'fit', s => rep(s, '#planSky .pvs-h{margin:6px 0 0;', '#planSky .pvs-h{margin:6px -96px 0 0;')],
   ['cardall', 'card', s => rep(s, '.rwx-hol{display:none;width:fit-content;', '.rwx-hol{display:block;width:fit-content;')],
   ['cardup', 'card', s => rep(s, 'margin:calc(6px - var(--hol-up, 0px)) 0 calc(12px + var(--hol-dn, 0px)) auto;', 'margin:-64px 0 calc(12px + var(--hol-dn, 0px)) auto;')],
-  /* build check round 1: the box's room ends at his feet again (a row starting 0.3 px inside it: "Happy" alone beside him); the card's line
+  /* build check round 1: the box's room ends at his feet again (a row starting 0.3 px inside it: "Happy" alone beside him; since d257d2e's
+     one-piece line it can't split, so the piece is pushed down to his feet instead: 3 px, or 0.31 px where it started inside the room's
+     last 3 px, at 29 of fit's cases; it passed the kit step's full run until fit checked where the line starts); the card's line
      left under the reading (57-117 px below him), never narrowed to wrap under him, or drawn up with the tiles following it over the reading */
   ['roomfull', 'fit', s => rep(s, 'height:calc(var(--wxf) * 1.14 - 17px)}', 'height:calc(var(--wxf) * 1.14 - 14px)}')],
   ['cardlow', 'card', s => rep(s, "if(Math.abs(pick.up)>.5) P.style.setProperty('--hol-up', pick.up.toFixed(1)+'px');", '')],

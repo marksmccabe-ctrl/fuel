@@ -3541,6 +3541,20 @@
     frame judged on 69, costliest 1.52 ms on plan-hol-winter-card, the host reference 1.05-1.75 ms, the slowest insert 25.1 ms at 6x
     on plan-avatar-rider; the new screen 578 FW nodes, 0.63 ms a frame; its only "host busy" lines are self-tests' own); q91 324, q92
     285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 366.
+  - mut101, every mutant once on the final page (fred101 = cbdae43, v125, sha1 20b4dbd0; main fred/null.html a2d78ab; Dec 1, nothing
+    else running; probe101/kit/mutall.sh, MUT_BASE=probe101/kit: probe101/kit/w/mut101.log, per-mutant logs
+    probe101/kit/mut101-<name>/): 105 mutants, every patch applies to today's text (DRY=1 first), 104 FAIL on the first run (7370 s).
+    One passed: roomfull (fred's room down to his feet again, -14px) `OK (125 checks)`, untouched since build check round 1 and not
+    rerun after d257d2e made the box's line one piece (boxsplit's inline-block), which can't be split around him any more. Reproduced
+    (probe101/kit/roomfull/, probe.mjs on both pages): no row of either line moves (fit's 96 cases; a sweep of 320-440 px x
+    100/125/150/175/200% text showed only a passing redraw of item 100's line, on both pages alike); the piece, when too wide for the
+    room beside him, is pushed down to the room's end, so it sits 3 px lower (14 of fit's cases), or 0.31 px lower where it started
+    inside the room's last 3 px (15 cases at 200%, the window build check round 1 found), and the box grows 0-3 px. Fixed in q101 (no
+    loosening): holFit also measures where the piece starts, and fit checks each case: where the flow puts it (6 px under the reading)
+    or, pushed, at the room's end, 3 px above his feet, no lower (`up`, `drop` in its detail). The real page: drop 0 at all 62 fit cases
+    and at all 1316 probe cases (fit's 8 looks at its sizes; 4 of them every 2 px from 320 to 440 px at the 5 text sizes). roomfull
+    rerun: `FAIL 29`; q101 on the real page `OK: item 101: Holidays and the birthday look (428 checks)` (711 s; 62 more than the runkit
+    above). mut101.mjs's comment on roomfull says so.
   - No app change (the worktree stays at cbdae43, cache v125), no exemption added; one KNOWN_ON_MAIN entry removed; one screen added.
   - Open (unchanged, not this step's): the sign-offs before shipping (someone who celebrates reviews the Hanukkah, Diwali, Eid and
     Lunar New Year looks; Mark confirms Memorial Day's quiet line); Thanksgiving's art reads as race day without its line (the

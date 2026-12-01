@@ -49,7 +49,8 @@
 //   fit      320 / 375 / 390 / 430 px at 150% and 200% text: item 100's fit rules still hold for its line (inside, beside fred clear of
 //            him, no word over two rows, no row beside him empty or short, no row starting with a dot) and the day's line is inside the
 //            box, its rows beside fred clear of him, no word over two rows, no row short while the next word fits (beside him the room,
-//            under him the box's width), whole (beside him all of it or none: never split around him), nothing cut, no sideways scroll
+//            under him the box's width), whole (beside him all of it or none: never split around him), nothing cut, no sideways scroll,
+//            and where the flow puts it or, too wide for the room beside him, at the room's end 3 px above his feet, no lower (kit step)
 //   card     the card and the run's card (cardRule): every look's line on four forecasts (the kit's "Sunny"
 //            61° → 70°, "Partly cloudy", 100° → 104°, both), 375 / 390 / 414 / 428 / 430 px at 100% and 150%, and a 13 px root (430 px and
 //            1440 px: a reading shorter than fred, the line moved down to his feet, never into them): under his feet (0-6 px), or
@@ -587,7 +588,12 @@ const holFit = p => p.evaluate(() => { const W = document.getElementById('planSk
   const Hr = H.getBoundingClientRect(), roomW = parseFloat(getComputedStyle(document.getElementById('planSkyL'), '::before').width), sp = parseFloat(getComputedStyle(H).fontSize);
   const short = Rw.slice(0, -1).map((r, k) => ({ r, nx: Rw[k + 1].u[0], end: Math.max(...r.u.map(u => u.r)) })).filter(({ r, nx, end }) => nx.r - nx.l + .4 * sp < (r.t < f.bottom ? Hr.right - roomW : Hr.right) - end).map(({ r, nx }) => r.u.map(u => u.w).join(' ') + ' | ' + nx.w);
   /* whole: beside fred all of it or none of it (never "Happy" beside him and the name under him) */
-  return { text: H.textContent, rows: new Set(T.map(r => Math.round(r.top))).size, beside: beside.length, whole: !beside.length || beside.length === T.length, inside: T.every(r => r.left >= Wr.left - .5 && r.right <= Wr.right + .5 && r.top >= Wr.top && r.bottom <= Wr.bottom + .5), clear: beside.every(r => r.right <= bodyL + .5), split, short, cut: H.scrollWidth > H.clientWidth + 1, sx: document.documentElement.scrollWidth > innerWidth }; });
+  /* where the line starts (the kit step, Dec 1: the mutant roomfull, fred's room down to his feet, passed once the line became one piece in
+     d257d2e): the piece (its span) where the flow puts it, the top of the line's box (6 px under the reading), or, too wide for the room
+     beside him, pushed down to the room's end, 3 px above his feet (a row starting within 3 px of his feet takes the box's width, build
+     check round 1). up: the piece below the line's top; drop: below the room's end, when pushed (0 when not) */
+  const S = H.firstElementChild || H, St = S.getBoundingClientRect().top, up = St - Hr.top, drop = up > .25 ? St - (f.bottom - 3) : 0;
+  return { text: H.textContent, rows: new Set(T.map(r => Math.round(r.top))).size, beside: beside.length, whole: !beside.length || beside.length === T.length, inside: T.every(r => r.left >= Wr.left - .5 && r.right <= Wr.right + .5 && r.top >= Wr.top && r.bottom <= Wr.bottom + .5), clear: beside.every(r => r.right <= bodyL + .5), split, short, cut: H.scrollWidth > H.clientWidth + 1, sx: document.documentElement.scrollWidth > innerWidth, up: +up.toFixed(2), drop: +drop.toFixed(2) }; });
 
 section('fit', async () => {
   for (const [w, h] of [[320, 568], [375, 812], [390, 844], [430, 932]]) for (const sc of [1, 1.5, 2]) for (const [d, look, o] of [['2027-02-06', 'lunar-new-year'], ['2027-02-14', 'valentines'], ['2026-12-06', 'hanukkah'], ['2026-05-25', 'memorial-day'], ['2026-10-31', 'halloween'], ['2026-12-24', 'winter'], ['2026-11-26', 'thanksgiving'], ['2026-11-12', 'birthday', { settings: { birthday: '1984-11-12' } }]]) {
@@ -596,6 +602,7 @@ section('fit', async () => {
     const g = await fitOf(p), k = await holFit(p), what = look + ', ' + w + ' px, ' + sc * 100 + '% text: ';
     ok(g.inside && g.clear && g.fred && !g.cut && !g.split.length && !g.short.length && !g.band && !g.dot, 'QA: ' + what + 'item 100\'s line still fits (inside the box, beside fred clear of him, no word over two rows, no row beside him empty or short, no row starting with a dot: ' + g.rows.join(' / ') + ')', g);
     ok(k.inside && k.clear && k.whole && !k.split.length && !k.short.length && !k.cut && !k.sx && k.text === LINES[look], 'QA: ' + what + 'the day\'s line inside the box, ' + k.rows + ' row(s), ' + k.beside + ' beside fred and clear of him (whole: beside him all of it or none), no word over two rows, no row short while the next word fits (under him the box\'s width), nothing cut, no sideways scroll', k);
+    ok(k.drop <= .25, 'QA: ' + what + 'the day\'s line where the flow puts it (6 px under the reading) or, too wide for the room beside fred, at the room\'s end, 3 px above his feet, no lower (' + k.up + ' px below the flow, ' + k.drop + ' px below the room\'s end)', { up: k.up, drop: k.drop });
     await x.close(); }
 });
 
