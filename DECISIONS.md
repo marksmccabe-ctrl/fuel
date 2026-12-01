@@ -3502,3 +3502,48 @@
     holds; trthrow takes both out). Translate was simulated (headless Chromium cannot run it): the wrapping as Chrome does it, the
     line's words changed; a real translated page in Chrome or Edge not tried. Looks unchanged (contact sheet kept). The sign-offs,
     Thanksgiving's art and the dates to watch as before.
+- Review round 6 found nothing; the review ended at cbdae43.
+- Kit step (Dec 1, Mac Studio; q101-holidays cbdae43, v125). The kit and the worktree were clean (only the worktree's untracked
+  node_modules link): no interrupted attempt. The page rebuilt from cbdae43 with mknull.sh (fred101/null.html, sha1 20b4dbd0, the same
+  as review round 5's). Scratch: kit101/.
+  - Screens: the build's 17 (kit d18f2e6, needs '#prowBtn-holidaylooks', each its own clock) shot again on this page as the audits open
+    them (kit101/shots.mjs, kit101/shots/, the state each printed): plan-hol-diwali and -card (sun: the diya, "Happy Diwali" beside
+    him in the box, 2 px under his feet on the card), -birthday and -card (rain: the party hat and cake, Thu Oct 29), -halloween and
+    -card (rain: the ghost), -race-day-run and -run-card (the run's graphite, sun: the bib "26", "Race day" in #runWx), -winter and
+    -card (snow: the hat and sweater, "Happy holidays"), -winter-none (no forecast: no temperature, the cap's place), -memorial-day
+    (sun: the small flag, "Memorial Day", no "Happy"), -lunar-new-year-night (8:00 PM: no sky, the lantern), -hanukkah-320-200 (snow)
+    and -eid-run-320-200 (graphite, rain: the line under fred at 200%), desktop-plan-hol (1280 x 800: the box under the ticket) and
+    desktop-plan-hol-results (1440 x 900: the card beside the plan, "Happy" over "Diwali" at his feet). Each shows what its name says.
+    A probe of the five card screens at the layout audit's 12 sizes (kit101/cardstates.mjs): the line at his feet (2 px at 100%, 1 px
+    at 150%), one row or "Happy" over the name (at 150% for most looks, and Halloween at 430 px 100%), no line where item 98's cut leaves fred out
+    (320 px, 375 px at 150%, 200% text); never the band (the sub-line moved down under the line) and never the place under the big
+    temperatures, the two states build check round 2 added after the screens were written. Added plan-hol-lunar-new-year-card (Feb 6
+    2027 10:00, sun, the ride's card): the line 4 px under the temperatures with the band at 375 and 390 px, 100% (31.5 px under his
+    feet) and at 390 and 430 px, 150% (82.4 px; q101's FALL), at his feet with the band at 430 px, 100% (2 px); shot at 390 px: "Happy
+    Lunar New Year" right under "70°", "Sunny · warming to 70° by 10:30" under it. The screen's comment names the 100% widths and 430
+    px at 150%; 390 px at 150% is FALL too (as measured here). Not added: the Mac's 13 px root (the audits open Chromium at 100/150/200%
+    of 16 px; q101's webkit section and Chromium's 13 px root cases hold it), the translated page (a simulated rewrite, q101's
+    translate section: not a state the app opens) and the line box hugging its words (every card screen shows it). On main's page all
+    18 print `skipped (needs #prowBtn-holidaylooks)` (kit101/shots.mjs on fred/null.html: `OK 0`). run() already skips a screen whose
+    needs is absent (item 91's).
+  - layout's KNOWN_ON_MAIN entry for plan-saved (#calcBtn + #planSavedView at 150%/200%) is out: item 100's fix is on main (a2d78ab;
+    origin/main 35d6678 changed only data/ironman.json since). `LAYOUT_ONLY='^plan-saved$'` at 320/375/390/430 px x 100/150/200% without
+    it: `OK ... (4 checks)`, "0 known on main" at every width, on this page and on main's (fred/null.html, a2d78ab, sha1 b066bd39).
+    Measured (kit101/saved.mjs), the same on both pages at every width and text size: Crunch ends 8 px above the strip, no overlap (430
+    px 150%: Crunch 666-722, strip 730-783; the entry's figures were Crunch 710-766 under the strip 730-783). The whole kit run below
+    printed no note for it. RESUME.md's line that promised it now says it came out.
+  - runkit (KIT_ITEMS unset, KIT_MAIN default fred/null.html = main a2d78ab; kit at ae5dca5's code, the run started after both changes
+    above and nothing but these notes changed after it; log folder logs/runkit-20261201-120015-35768): `kit: OK: 20 steps passed, 0
+    item tests skipped (11497 s)`, every line OK on the first run: answer 1795 pass, 0 fail; smoke 14; contrast 179 screens (4 known on
+    main, 384 checks); layout 166 screens (482 opened) at 320/375/430 and 179 (521) at 390, no new failures (its per-width notes of
+    unseen KNOWN_ON_MAIN entries are main's, as on item 100's run: settings-gels, pRaceName, neTitleIn, pRatio); inventory nothing
+    removed; motion 187 screens (56 checks); budgets OK on the first run (179 screens, all with fred world art, every one walked, the
+    frame judged on 69, costliest 1.52 ms on plan-hol-winter-card, the host reference 1.05-1.75 ms, the slowest insert 25.1 ms at 6x
+    on plan-avatar-rider; the new screen 578 FW nodes, 0.63 ms a frame; its only "host busy" lines are self-tests' own); q91 324, q92
+    285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 366.
+  - No app change (the worktree stays at cbdae43, cache v125), no exemption added; one KNOWN_ON_MAIN entry removed; one screen added.
+  - Open (unchanged, not this step's): the sign-offs before shipping (someone who celebrates reviews the Hanukkah, Diwali, Eid and
+    Lunar New Year looks; Mark confirms Memorial Day's quiet line); Thanksgiving's art reads as race day without its line (the
+    bundle's, for the design chat); the dates chosen on purpose (Diwali's US date, Eid from 2027 a forecast, Lunar New Year in China
+    time, the Tour 2029-2031 by the pattern); q101's FALL and FALL_WK lists are decisions (build check round 2, review round 4); main's
+    own bugs in HANDOFF.md's open items. Next: log item 101 and merge it after the sign-offs.
