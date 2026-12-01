@@ -100,8 +100,8 @@ const M = [
   // the fit: 320 / 375 / 390 px at 150% and 200% text (the box: fit), the card (card: split from fit in build check round 2)
   ['linenowrap', 'fit', s => rep(s, '#planSky .pvs-h{margin:6px 0 0;', '#planSky .pvs-h{margin:6px 0 0;white-space:nowrap;')],
   ['lineunder', 'fit', s => rep(s, '#planSky .pvs-h{margin:6px 0 0;', '#planSky .pvs-h{margin:6px -96px 0 0;')],
-  ['cardall', 'card', s => rep(s, '.rwx-hol{display:none;max-width:', '.rwx-hol{display:block;max-width:')],
-  ['cardup', 'card', s => rep(s, 'margin:calc(6px - var(--hol-up, 0px)) 0 0 auto;', 'margin:-64px 0 0 auto;')],
+  ['cardall', 'card', s => rep(s, '.rwx-hol{display:none;width:fit-content;', '.rwx-hol{display:block;width:fit-content;')],
+  ['cardup', 'card', s => rep(s, 'margin:calc(6px - var(--hol-up, 0px)) 0 calc(12px + var(--hol-dn, 0px)) auto;', 'margin:-64px 0 calc(12px + var(--hol-dn, 0px)) auto;')],
   /* build check round 1: the box's room ends at his feet again (a row starting 0.3 px inside it: "Happy" alone beside him); the card's line
      left under the reading (57-117 px below him), never narrowed to wrap under him, or drawn up with the tiles following it over the reading */
   ['roomfull', 'fit', s => rep(s, 'height:calc(var(--wxf) * 1.14 - 17px)}', 'height:calc(var(--wxf) * 1.14 - 14px)}')],
@@ -125,6 +125,23 @@ const M = [
   ['printoffsets', 'media', s => rep(s, '@media print{ .r-wx .rwx-hol{display:block!important;max-width:none;margin:6px 0 0!important;padding:0!important;text-align:left}', '@media print{ .r-wx .rwx-hol{display:block!important}')],
   ['tickrun', 'midnight', s => rep(s, "HOLC={k, L}; ['planSky','rWeather','runWx'].forEach(", "HOLC={k, L}; ['planSky','rWeather'].forEach(")],
   ['faintline', 'theme', s => css(s, '#planSky .pvs-h,.r-wx .rwx-hol{color:rgba(29,29,31,.3)} html.run-theme #planSky .pvs-h,html.run-theme .r-wx .rwx-hol{color:rgba(245,245,247,.3)}')],
+  /* review round 3: Copy for troubleshooting's screen text with the day's line and fred's art (d257d2e: "Happy birthday", "Race day",
+     "Happy Hanukkah" there or not by the care switch); the art alone (the race-day bib "26"); the line's box full width and padded down
+     over the reading (d257d2e's CSS: a word of the forecast hits "Happy Diwali"), full width alone, or on two rows as wide as --hol-w
+     (fit-content stops there: a word beside "Happy" under its box); the line out of the words layer (under the sky and the
+     fog); the big temperatures 0 px from the line; the band dropped in the listed cases (at 100% text, and at every size: the line under
+     the whole reading); forced colours: the card's line in its own colour (the line, and the whole card) */
+  ['dbgline', 'switch', s => rep(s, "'#rDbg, #planBar, #shareWrap, #rRider, .rwx-hol, .r-wx>.rwx-fred, script, style'", "'#rDbg, #planBar, #shareWrap, #rRider, script, style'")],
+  ['dbgart', 'switch', s => rep(s, "#rRider, .rwx-hol, .r-wx>.rwx-fred, script", "#rRider, .rwx-hol, script")],
+  ['holbox', 'card', s => rep(s, '.rwx-hol{display:none;width:fit-content;max-width:var(--hol-w, none);margin:calc(6px - var(--hol-up, 0px)) 0 calc(12px + var(--hol-dn, 0px)) auto;padding:0 calc(var(--wxf) * .2) 0 0;', '.rwx-hol{display:none;max-width:var(--hol-w, none);margin:calc(6px - var(--hol-up, 0px)) 0 0 auto;padding:0 calc(var(--wxf) * .2) var(--hol-dn, 0px) 0;')],
+  ['holwide', 'card', s => rep(s, '.rwx-hol{display:none;width:fit-content;', '.rwx-hol{display:none;')],
+  ['holnarrow', 'card', s => rep(s, 'if(!pick.w || w<pick.w){ P.style.setProperty(', 'if(false){ P.style.setProperty(')],
+  ['noz', 'theme', s => rep(s, '.r-wx .rwx-tile>*,.r-wx .pvs-l,.r-wx .pvs-h,.r-wx .rwx-hol{position:relative;z-index:3}', '.r-wx .rwx-tile>*,.r-wx .pvs-l{position:relative;z-index:3}')],
+  ['tempgap0', 'card', s => rep(rep(s, '<fs*1.5 ? fs*1.6 : 4;', '<fs*1.5 ? fs*1.6 : 0;'), "m.querySelectorAll('svg').forEach(e=>X(e.getBoundingClientRect(), 4)); return O; };", "m.querySelectorAll('svg').forEach(e=>X(e.getBoundingClientRect(), 0)); return O; };")],
+  ['fall100', 'card', s => rep(s, 'if(!pick && sub){ const b=best(obs(sub)); if(b){', 'if(!pick && sub){ const b=best(obs(sub)); if(b && (b.feet || fs>20)){')],
+  ['fallunder', 'card', s => rep(s, 'if(!pick && sub){ const b=best(obs(sub)); if(b){', 'if(!pick && sub){ const b=best(obs(sub)); if(b && b.feet){')],
+  ['cardfca', 'media', s => css(s, '.r-wx .rwx-hol{forced-color-adjust:none}')],
+  ['cardfcaall', 'media', s => css(s, '#rWeather,#runWx{forced-color-adjust:none}')],
   // the run's graphite
   ['runfeather', 'theme', s => rep(s, ',html.run-theme .r-wx:is([data-sky],[data-sky-out]) .pvs-h,html.run-theme .r-wx:is([data-sky],[data-sky-out]) .rwx-hol', '')],
   ['rungrey', 'theme', s => css(s, 'html.run-theme #planSky .pvs-h,html.run-theme .rwx-hol{color:#5A5A64}')],
