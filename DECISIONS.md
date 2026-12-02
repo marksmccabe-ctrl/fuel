@@ -3825,3 +3825,73 @@
     wxFred. Not changed this round (outside the eight problems, and the rule can only be judged on a quiet host): the fixes named in the
     build step stand (Permanent Marker loaded before Kitty's first mount, or Kitty's mount a frame after the box's render); a decision for
     review or the kit step. Everything else open after round 1 stands.
+- Review round 3 (Mac Studio, 2026-12-02; the reviewers' seven confirmed findings on afd2a54; app 43ef7df, cache v126 kept, bundle v9
+  unchanged, q101-holidays still cbdae43 on origin; fred102 = 43ef7df, sha1 94e9040e; kit 7b337d3; probe102/rv3/, its runs.sh from
+  probe102/r2/runs.sh, logs and summary.txt in rv3/runs/, probes fitp.mjs, ink.mjs, fy.mjs there).
+  - All seven reproduced and real: two app fixes, one logged as the decided limit (with the kit's bound), four kit gaps. Each new or
+    tightened check fails on its mutant (mut102: 10 new, 86 in all; probe102/w/mut102.log under "review round 3").
+    1. The birthday's party hat on the peeking fred met the season line (low): reproduced in WebKit at the Mac's own 13 px root
+       (probe102/rv3/fitp.mjs, q102's fitOf / fitRule read unchanged): the birthday's takeover at 1280 and 1440 px "planSkyK a row meets
+       the peeking fred (462 > 455)", at 430 px with 15 px text 421 > 415. Cause: FW.box raises the party-hat drawing .15 of his spot above
+       it (--fy -0.15; in the season only the birthday's look does: probe102/rv3/fy.mjs), the band kept the rows clear of his spot only.
+       Fixed (43ef7df): wxFred sets --kfy on #planSky (min(0, FW.box's y / 200)) when it makes the takeover's fred, removes it outside the
+       takeover; the band is calc(var(--kp) * (.7 - var(--kfy, 0)) - 10px): 9 px more on the birthday, nothing on any other day (box 130.9
+       px at 1280 / 13 px, was 121.9). The same cases then failed only "a row meets Kitty" (also on a plain Feb 2 at 13 px): the one-row line
+       ends at item 100's room's edge (1132), which lies 4.5 px inside Kitty's spot (1130) exactly as it lies inside fred's on a plain day,
+       where item 100's and 101's rules judge the row against his body (12% in); Kitty's ink starts 12.3 px in (his whiskers; ink.mjs).
+       My decision: q102's Kitty row rule reads his ink (the painted shapes, not the rim layers) 2 px clear, with the room itself now
+       pinned to item 100's size (4. below), rather than widen item 100's room or move Kitty off fred's place (both decided). q102 webkit
+       adds the Mac's own 13 px (no override) at 1280, 1440, 390 and 430 px and 430 px at 15 px with the birthday's takeover, and 1280 and
+       430 px at 13 px on a plain takeover and the chase (17 cases). Mutant hatband (the old band) `FAIL 5`.
+    2. The old fred cross-faded in his old place at a phase change (low): reproduced (motion on after a tap: Jan 4 -> 5 the chasing fred
+       at full opacity over the takeover's Kitty, Jan 1 -> 2 New Year's fred over the season line and the new fred). Fixed (43ef7df):
+       wxFred cross-fades only in place (every spot there, current or fading, in the new fred's place: fred's corner, kom:c, kom:t), so a
+       phase change swaps him at once as Kitty's spot already does; a look inside a phase (Lunar New Year in the takeover, the birthday in
+       the chase) and everything outside the season keep item 98's cross-fade. q102 midnight: motion on, Shift pressed first, every frame
+       read from the change: Jan 1 -> 2, Jan 4 -> 5, Mar 6 -> 7 at midnight with the app in front and back in front the next day, no fading
+       fred whose place is not the new fred's; Feb 5 -> 6 (Lunar New Year) still cross-fades in place (31 frames). Mutant xfade (the old
+       fade) `FAIL 6`.
+    3. The takeover past the screen at 320 px / 200% with a place of several words (low): reproduced (Lunar New Year with Rancho Santa
+       Margarita, Fort Lauderdale or Truth or Consequences: 399.7 px from Kitty's top to the box's foot in 377; at 106° 435.7). No type step
+       wins those rows back: they are item 100's line's own (each word of the place a piece, two more rows beside Kitty), and the season
+       line already steps. My decision, for Mark: the decided limit, logged here and in the .pvs-k comment (43ef7df: the guarantee holds
+       with a place of one word; with several words at 320 px / 200% and a day line the box passes the space by those rows). q102 fit adds
+       15 cases: Rancho Santa Margarita and Fort Lauderdale at 320 px with 150% and 200% text on Lunar New Year, the birthday's takeover
+       and race day, Truth or Consequences and a three-digit reading (106°) at 200%: every rule; Kitty and fred on the screen together
+       wherever they fit (all 150% cases, the birthday and race day at 200%); where they do not (Lunar New Year at 200%: 22.7 px past with
+       the line 36 px taller than with Carmel, at 106° 58.7 past with 72; the birthday at 106°: 28.7 with 72) the overrun no more than
+       item 100's line grew, measured in the same page with Carmel first. Mutant longband (24 px more band only with a place of two words
+       or more) `FAIL 4`.
+    4. The season line's type never read (medium): reproduced (kpx, rem to px, passed). fitRule now requires #planSkyK's computed size
+       no larger than the day line's (root x .9375) and no smaller than the step needs (min of that and (innerWidth - 66) / 8.9), and equal
+       to #planSkyH's wherever the step does not bind; in every fit, desk and webkit case. Mutants kpx `FAIL 73`, kstep12 (/ 12) `FAIL 37`.
+    5. The speed lines only counted (medium): reproduced (speedwhite, speedahead passed). q102 drawn (the chase: light sun, graphite
+       snow) and webkit (every chase case): each line in the box's own ink (--text-body as #planSky resolves it), shown, opacity .5 or
+       more, its right end at most 15% into Kitty's spot, inside his spot's height, left of fred's spot; drawn also shoots each line shown
+       and hidden: the changed pixels' top quarter 4.45-4.55:1 light, 5.17-5.98:1 graphite (3:1 required); fitRule reads each line's right
+       and foot too. Mutants speedwhite (1.05:1) `FAIL 6`, speedahead `FAIL 6`.
+    6. Item 100's room in the season never measured (low): reproduced (chasepad, roomwide passed). fitRule now applies the pieces' "none
+       short" rule to item 100's line too (its .pvs-p and the temperature, a <b>: a taller piece on the same row overlaps by half; its
+       line box raised by the big temperature counts against the room it would rise into; a space .4em, q100's), requires in the chase
+       #planSkyL's padding-right 0 and its content as wide as .rwx-g's, and in the takeover the room beside Kitty item 100's own (wxf x
+       1.21 - 10 by wxf x 1.14 - 17). Mutants chasepad `FAIL 25`, roomwide `FAIL 49`.
+    7. The Holiday looks row's search words unchecked (low): reproduced (kwgone passed). q102 switch: the row's data-kw is item 101's
+       page's and " kom kitty cat season" word for word; Settings search for kitty, kom and KOM Kitty shows that row alone of the two
+       holiday rows and no "No settings match", cat and season show it, item 101's halloween still does. Mutant kwgone `FAIL 2`.
+  - Mutants whose source text the fix changed, rerun: noband (taught the new band) `FAIL 43`, dayline `FAIL 14`, nightmove `FAIL 2`,
+    chasenight `FAIL 1`; fitRule changed, so the 12 older mutants fit guards were rerun too, each
+    still FAIL: peekunder 51, kittyleft 51, bikebig 27, kittyclip 51, bikeclip 27, dotstart 71, marsplit 1, piecesinline 40, nochaseband
+    29, chaseroom 25, nostep 6, runband 12 (rv3/runs/mut102-1.log and mut102.log).
+  - Contact sheet redrawn (the birthday's takeover 9 px taller): probe102/looks/make.mjs `OK 6 rows, 28 PNGs` in Dropbox
+    00_T/handoff/item102-kitty/.
+  - Runs (fred102 43ef7df, main second; one browser test at a time): q102 `OK: item 102: KOM Kitty season (336 checks)` (494 s; 300
+    before this round); q101 `OK (428 checks)`; q100 `OK (388 checks)`; q99 `OK (8650 checks)`; q98 a `OK (253 checks)`, b `OK (49
+    checks)`, c `OK (21 checks)`; q97 `OK (128 checks)`; motion `OK (27 checks)`; smoke `OK (14 checks)`; contrast `OK ... 14 screens
+    ... (54 checks)`; layout 320 and 390 `OK`; inventory `OK: inventory nothing removed (7 checks)`; npm test 1848 tests, 1801 pass, 0
+    fail, 47 todo; budgets (alone, three runs): 1 `FAIL 17`, every one a host busy line (reference 1.8-2.2 ms, load about 3), 2 `FAIL 3`,
+    the three self-tests host busy only (every screen judged: costliest frame 1.38 ms), 3 `OK: fred world budgets: 14 screens ... (host
+    reference 1.11-1.32 ms ...) (62 checks)`: at most 677 FW nodes, 24 running animations, costliest frame 1.48 ms at 6x, slowest fwMount
+    insert 41.9 ms (plan-kom-takeover-birthday; 40-47 over the three runs, 50 allowed).
+  - Open: for Mark, the limit at 320 px / 200% with a place of several words (3. above), beside round 1's line step; the insert margin
+    (41.9 ms quiet) as after round 2; everything else open after round 2 stands. Not checked: a real iPhone or Mac Safari (WebKit in
+    Playwright only).
