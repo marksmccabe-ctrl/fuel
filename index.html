@@ -5812,7 +5812,12 @@ html.dk #planCrew,html.run-theme #planCrew{display:none!important}
    the box's own ink. Print: the art out, no band (the lines' height); forced colours: the art out (item 97's spot rule), no band, the
    box's edge and the lines kept ---------- */
 #planSky{--kp:calc(var(--wxf) * .68);--kb:min(calc(var(--wxf) * 1.4), calc((100% - 32px) * .46))}
-#planSky .pvs-k{margin:6px 0 0;font:700 .9375rem/1.3 var(--font);color:var(--text);overflow-wrap:break-word} #planSky .pvs-k>span{display:inline-block;max-width:100%}
+#planSky .pvs-k{margin:6px 0 0;font:700 .9375rem/1.3 var(--font);font-size:min(.9375rem, calc((100vw - 66px) / 8.9));color:var(--text);overflow-wrap:break-word} #planSky .pvs-k>span{display:inline-block;max-width:100%}
+/* (.pvs-k's font-size: the longer piece, "KOM Kitty season ·", is 8.75 em at 22 px and up; on a phone the words are the screen less 66 px
+   wide (the page's gutters, the box's padding and edges): below 8.9 em of that (320 px at 200% text: 28.4 px, not 30) the line steps down
+   rather than break that piece over two rows, so the takeover on Lunar New Year, the birthday or race day keeps Kitty and the peeking fred
+   on the screen together between the header and the Crunch bar (build check round 1); never binds on wider screens or the computer layout.
+   A container query would need .rwx-g contained, which holds item 100's room inside it and grows the box) */
 #planSky>.rwx-kom{position:absolute;z-index:2;pointer-events:none}
 #planSky>.rwx-kom[data-k=takeover]{top:calc(var(--wxf) * .14);right:calc(var(--wxf) * .33);width:var(--wxf);height:var(--wxf)}
 #planSky>.rwx-kom[data-k=takeover]>svg{position:absolute;display:block;left:0;top:0;width:100%;height:auto;overflow:visible}
