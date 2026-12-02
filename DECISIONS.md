@@ -3764,3 +3764,64 @@
   - Open: the insert margin: 40.8 ms on a quiet host, just over the "about 40" the build step named; the fix it named (Permanent
     Marker loaded before Kitty's first mount, or the mount a frame later) is still not done, the rule passing; for Mark: the line's step
     at 320 px with large text (28.5 px against the day line's 30).
+- Build check round 2 (Mac Studio, 2026-12-02; the acceptance checkers' eight problems on afd2a54; no app change: app afd2a54, cache
+  v126, bundle v9 unchanged, q101-holidays still cbdae43; fred102 = afd2a54, sha1 2be7d9f5; probe102/r2/, its runs.sh from
+  probe102/r1/runs.sh, logs and summary.txt in r2/runs/ and r2/logs/).
+  - All eight reproduced and real: each a gap in q102, the app right in every case (the item's page passes each new check). Reproduced
+    by running round 1's q102 (b59904a's, copied to probe102/r2/old/) on the checkers' own mutant pages (probe102/check-mut-t2*) with the
+    sections that should have guarded them: every one `OK` (r2/logs/repro.txt). Each is now in mut102 under the checkers' name, its page
+    byte for byte the checkers' (76 mutants in all), and each fails the new q102 (probe102/w/mut102.log). No check was loosened.
+    1. The season by the ride's date unchecked (medium): q102 midnight now plans the ride through the plan sheet (#wxDate) and reads the
+       box after the sheet and again after visibilitychange: Jan 1 with the ride on Jan 3 and on Feb 2 (none; New Year's look), Jan 4 with
+       it on Jan 6 (the chase stays), Mar 5 with it on Mar 8 (the takeover stays), Mar 7 with it on Mar 5, a past date (none). Mutant
+       ridedate (holNow's K from a future #wxDate) `FAIL 4`.
+    2. The fit never on the run's graphite (medium): q102 fit adds the run: the takeover and Lunar New Year at 320 / 100, 150, 200%, 375
+       / 150, 390 / 150 and 430 / 200, the chase at 320 / 200 and 390 / 150, the birthday's chase at 320 / 200 (15 cases, 59 in all), each
+       also checked to be open as the run (or the ride). Mutant runband (the takeover's band gone on the run) `FAIL 12`.
+    3. The still pose after the settle with motion on unchecked (medium): q102 motion reads the pose after each watch with motion on (the
+       chase, the takeover, the birthday's chase when first seen; midnight into Jan 5 and into Lunar New Year after the settle): every
+       wrapper (.fw-chase-kitty, .fw-chase-fred, .fw-peek) and its svg with no transform, translate, rotate or scale, no spot .fwm-go;
+       the takeover's fred 45-85% above the bottom edge (70%, 69% on Lunar New Year: drawn's measure); each bike's drawing at its spot's
+       left and width, pulled up 7.8% of it, Kitty's left of fred's. The same pose is now required under Reduce Motion and with Animate the
+       world off. Mutant settle (fred tucked 64% lower once his move ends) `FAIL 3`.
+    4. Item 100's line and the day's line in the season unguarded (medium): q102 line now inks #planSkyL and #planSkyH (AA on the panel,
+       the feather, painted on top, the glyphs 4.5:1 against what is under them) on Lunar New Year over clouds and the birthday's chase over
+       snow (light), the birthday's takeover over rain and Lunar New Year over fog (graphite). Measured: item 100's line 8.37-10.54:1
+       light, 4.68 and 5.44:1 on graphite (rain, fog: item 100's own feather, inside AA but the thinnest margin in the box); the day's line
+       15.2-15.3:1 light, 5.46-7.33:1 graphite. q102 media now reads every line (#planSkyL, H, K) in print (shown, visible, opaque, a
+       height, no feather) and in forced colours light and dark (CanvasText, forced-color-adjust kept), both phases, the ride, the run and
+       the computer layout, each with the birthday's line. Mutants daylineaa `FAIL 4`, printlines `FAIL 6`, fclines `FAIL 12`. (q101's
+       theme and media still run on its Kitty-less copy: item 101's own rules stay item 101's; the season's days are q102's.)
+    5. The season line on the computer layout read for its text only (low): q102 desk now needs it shown, AA on the panel and its ink
+       (glyphs 4.5:1, painted on top), both phases at 1280 x 800. Mutant deskline (the line in the panel's colour) `FAIL 2`.
+    6. Titles only (item 76) unchecked (low): q102 screen (every QA day), order (every overlap) and desk now require the box's words,
+       every text node shown outside the art's svgs and the region's accessibility snapshot, to be item 100's line, the day's line and the
+       season's and nothing more (spaces aside). Mutant explain2 (an explanation under the line in the chase, out of print) `FAIL 2`.
+    7. The clear night only in the takeover, with Reduce Motion (low): q102 drawn now opens both phases with motion on at 430 px and moves
+       the ride to 8 pm: both keys end ':n', both spots still (FWM s), and no spot .fwm-go for 3 s after the change. The day's fred
+       fading out (.rwx-out) is left out of that count: item 98's cross-fade lets him end his move as he goes, on item 101's page the
+       same (probe102/r2/night.mjs: 5 samples of the old spot moving while it fades, on both pages). Mutant chasenight `FAIL 1`.
+    8. No other spot checked on Plan, Settings and Volume only (low): q102 once now opens every tab in turn (Plan, Journal, Volume, Races,
+       News, Settings) on the kit screens volume-season (phone) and desktop-volume (computer layout; both with Strava connected, so Volume
+       is there), on Jan 3 and Feb 2: no .fw-kitty-svg, .fw-bike-svg, .rwx-kom, .kom-sl, chase wrapper or [data-kom] anywhere in the
+       document outside #planSky, shown or hidden; in the box one Kitty spot and its one drawing (two bikes in the chase). Mutant
+       elsewhere (Kitty in the Races view) `FAIL 4`.
+  - Kit: q102's ink helpers moved out of line to the file's top (desk uses them); new helpers sheet, setField (q101's), wordsOf,
+    titlesOnly, rest and atRest; the header lists the new checks.
+  - No drawing changed, so the contact sheet was not redrawn.
+  - Runs (fred102 afd2a54, main second; one browser test at a time): q102 `OK: item 102: KOM Kitty season (300 checks)` (401 s; 222
+    before this round); q101 `OK (428 checks)`; q100 `OK (388 checks)`; q99 `OK (8650 checks)`; q98 a `OK (253 checks)`, b `OK (49
+    checks)`, c `OK (21 checks)`; q97 `OK (128 checks)`; motion `OK (27 checks)`; smoke `OK (14 checks)`; contrast `OK ... 14 screens
+    ... (54 checks)`; layout 320 and 390 `OK`; inventory `OK: inventory nothing removed (7 checks)`; npm test 1848 tests, 1801 pass, 0
+    fail, 47 todo; mut102's 10 new mutants all FAIL (probe102/w/mut102.log); the 66 earlier ones not rerun (no app change, their pages
+    as round 1's, and q102 only gained checks).
+    budgets (alone, eight runs, 07:24-09:14): never OK, the host busy in every run (the Mac's own Spotify renderer at 108-157% CPU, load
+    3-5; the reference at the start 1.8-2.29 ms against the quiet 1.8), every failure a host busy line but one: try 5 (reference 2.14-2.29,
+    the busiest) read plan-kom-chase-birthday's fred spot at 50.7 ms at 6x (budget 50; the build 43 ms, wxFred's work before his call,
+    with Kitty's whole mount in it). The other seven: slowest insert 44.6-48.7 ms at 6x, at most 677 FW nodes, 24 running animations
+    (r2/runs/budgets-busy1, busy2, try3-8.log). No frame verdict this round.
+  - Open: budgets needs a quiet host to end OK (the gate, not the item), and the insert margin is now the thinnest rule: 40.8 ms quiet in
+    round 1, 44.6-50.7 busy here, always plan-kom-chase(-birthday) and the takeovers, always fred's spot after Kitty's in the same
+    wxFred. Not changed this round (outside the eight problems, and the rule can only be judged on a quiet host): the fixes named in the
+    build step stand (Permanent Marker loaded before Kitty's first mount, or Kitty's mount a frame after the box's render); a decision for
+    review or the kit step. Everything else open after round 1 stands.

@@ -15,6 +15,7 @@ const KAT = "const k=holKitty(t, o); if(k) return k;\n";
 const RACE = "  const mem=holNth(y,5,1,-1); if((o.races||[]).some(r=>r && r.date===iso) && !(holAdd(mem,-2)<=iso && iso<=mem)) return look('race-day');";
 const OTH = "  const oth=on.filter(s=>!H.get(s.id).care).sort(by)[0]; return oth ? look(oth.id) : null; }";
 const PH = "ph=o && o.looks!==false && F && F.komPhase && t instanceof Date ? F.komPhase(t) : ''";
+const KL1 = "function komLine(g, K){ if(!g) return; let P=g.querySelector(':scope>.pvs-k'); if(!K){ if(P) P.remove(); return; }";
 const KS = "function komSpot(W, K, still){ const F=window.FW, id=K ? K.phase : '', S=[...W.querySelectorAll(':scope>.rwx-kom')];";
 const M = [
   ['cache', 'cache', s => rep(s, "const APP_BUILD='fred-shell-v126';", "const APP_BUILD='fred-shell-v125';")],
@@ -101,6 +102,26 @@ const M = [
   // the season line's step down at narrow widths with large text undone: on Lunar New Year at 320 px / 200% the takeover is taller than
   // the space between the header and the Crunch bar (Kitty and fred never on the screen together)
   ['nostep', 'fit', s => rep(s, 'font-size:min(.9375rem, calc((100vw - 66px) / 8.9));', '')],
+  // build check round 2 (each passed q102 before that round's checks; the acceptance checkers' own mutants): the season read from the
+  // planned ride's date (#wxDate, a future one), today's otherwise
+  ['ridedate', 'midnight', s => rep(s, 'L=holAt(t, o), K=holKitty(t, o);', "L=holAt(t, o), K=holKitty((()=>{ const m=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(($('wxDate')||{}).value||''); return m && m[0]>todayISO() ? new Date(+m[1], +m[2]-1, +m[3], 12) : t; })(), o);")],
+  // the takeover's band gone on the run's graphite only (the rows run into the peeking fred there)
+  ['runband', 'fit', s => css(s, 'html.run-theme #planSky[data-kom=takeover] .rwx-g{padding-bottom:0}')],
+  // with motion on, fred tucked below the edge once his move ends (Reduce Motion and the switch unchanged)
+  ['settle', 'motion', s => css(s, 'html.fw-anim #planSky>.rwx-fred.fwm:not(.fwm-go)>.fw-peek{transform:translateY(64%)}')],
+  // item 100's line and the day's line in the season: a grey day line; both left out of print; both a fixed grey in forced colours
+  ['daylineaa', 'line', s => css(s, '#planSky[data-kom] .pvs-h{color:#A9A9B2}')],
+  ['printlines', 'media', s => css(s, '@media print{ #planSky[data-kom] :is(.pvs-l,.pvs-h){display:none!important} }')],
+  ['fclines', 'media', s => css(s, '@media (forced-colors:active){ #planSky[data-kom] :is(.pvs-l,.pvs-h){forced-color-adjust:none;color:#8E8E93} }')],
+  // the season line in the panel's own colour on the computer layout (its text and place unchanged)
+  ['deskline', 'desk', s => css(s, 'html.dk #planSky .pvs-k{color:var(--panel)}')],
+  // an explanation under the season line in the chase (left out of print)
+  ['explain2', 'screen', s => css(rep(s, KL1, KL1.replace('if(!K){ if(P) P.remove(); return; }', "{ const X=g.querySelector(':scope>.pvs-x'); if(X && !(K && K.phase==='chase')) X.remove(); } if(!K){ if(P) P.remove(); return; } if(K.phase==='chase') queueMicrotask(()=>{ const Q=g.querySelector(':scope>.pvs-k'); if(Q && !g.querySelector(':scope>.pvs-x')) Q.insertAdjacentHTML('afterend', '<div class=\"pvs-x\">Kitty is right behind fred. From Jan 5 he takes the box.</div>'); });")),
+    '#planSky .pvs-x{margin:4px 0 0;font:400 .8125rem/1.3 var(--font);color:var(--text);position:relative;z-index:3} @media print{ #planSky .pvs-x{display:none} }')],
+  // Kitty mounted moving on a clear night in the chase (the takeover unchanged)
+  ['chasenight', 'drawn', s => rep(s, "komSpot(W, K, k==='night');", "komSpot(W, K, k==='night' && !!K && K.phase!=='chase');")],
+  // Kitty drawn in the Races view too while the season is on
+  ['elsewhere', 'once', s => rep(s, 'if(!K || !F) return;', "if(!K || !F) return; { const v=document.getElementById('view-races'); if(v && !v.querySelector(':scope>.kom-x')) v.insertAdjacentHTML('afterbegin', '<div class=\"kom-x\" aria-hidden=\"true\" style=\"width:88px;margin:8px auto 0\">'+F.kitty({take:K.look})+'</div>'); }")],
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut102.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 for (const [name, only, f] of M) {
