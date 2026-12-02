@@ -1,0 +1,99 @@
+// item 102's mutants: each a copy of the item page with one change, in <BASE>/mut102-<name>/ (null.html and sw.js); q102 runs the sections
+// that guard it (Q102_ONLY) and must end FAIL. node mut102.mjs [name,name]  -> <BASE>/w/mut102.log (one line per mutant)
+// MUT_SRC (default fred102/null.html, q102-kitty) and MUT_BASE (default probe102) override the paths (the Mac Studio's fuel-work folders).
+// DRY=1 only builds them.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+const SRC = process.env.MUT_SRC || '/Users/markmccabe/code/fuel-work/fred102/null.html', BASE = process.env.MUT_BASE || '/Users/markmccabe/code/fuel-work/probe102';
+const KIT = path.dirname(new URL(import.meta.url).pathname), MAIN = process.env.MUT_MAIN || '/Users/markmccabe/code/fuel-work/fred/null.html';
+const src = fs.readFileSync(SRC, 'utf8'), sw = fs.readFileSync(path.join(path.dirname(SRC), 'sw.js'), 'utf8');
+const rep = (s, a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error('mutant: ' + JSON.stringify(a.slice(0, 80)) + ' found ' + n + ' times'); return s.replace(a, () => b); };
+const css = (s, rules) => rep(s, '/* }} q102 kitty */', rules + '\n/* }} q102 kitty */');
+const KLINE = "const KOM_LINE=['KOM Kitty season\\u00a0·', 'fred is back Mar\\u00a07'];";
+const KAT = "const k=holKitty(t, o); if(k) return k;\n";
+const RACE = "  const mem=holNth(y,5,1,-1); if((o.races||[]).some(r=>r && r.date===iso) && !(holAdd(mem,-2)<=iso && iso<=mem)) return look('race-day');";
+const OTH = "  const oth=on.filter(s=>!H.get(s.id).care).sort(by)[0]; return oth ? look(oth.id) : null; }";
+const PH = "ph=o && o.looks!==false && F && F.komPhase && t instanceof Date ? F.komPhase(t) : ''";
+const M = [
+  ['cache', 'cache', s => rep(s, "const APP_BUILD='fred-shell-v126';", "const APP_BUILD='fred-shell-v125';")],
+  // 102.3: the icon swapped at run time in the season
+  ['iconswap', 'icon', s => rep(s, 'function komSpot(W, K, still){ ', "function komSpot(W, K, still){ if(K){ const l=document.querySelector('link[rel~=\"icon\"],link[rel=\"apple-touch-icon\"]'); if(l) l.setAttribute('href', 'data:,'); } ")],
+  // 102.1: the season's dates
+  ['nokitty', 'dates,screen', s => rep(s, 'return ph ? {id:', 'return false ? {id:')],
+  ['leap', 'dates,screen', s => rep(s, PH, "ph=o && o.looks!==false && F && F.komPhase && t instanceof Date && !(t.getMonth()===1 && t.getDate()===29) ? F.komPhase(t) : ''")],
+  ['utc', 'dates,midnight', s => rep(s, PH, "ph=o && o.looks!==false && F && F.komPhase && t instanceof Date ? F.komPhase(new Date(t.getTime()+t.getTimezoneOffset()*6e4)) : ''")],
+  ['nochase', 'dates,screen', s => rep(s, "phase:ph, look:", "phase:ph==='chase' ? 'takeover' : ph, look:")],
+  // 102.4: Kitty's tier
+  ['kombelow', 'dates', s => rep(rep(s, KAT, ''), OTH, "  const oth=on.filter(s=>!H.get(s.id).care).sort(by)[0]; if(oth) return look(oth.id); { const k=holKitty(t, o); if(k) return k; } return null; }")],
+  ['komabove', 'order', s => rep(rep(s, KAT, ''), RACE, "  { const k=holKitty(t, o); if(k) return k; }\n" + RACE)],
+  ['komcard', 'screen,once', s => rep(s, 'L:L && !L.kom ? L : null, K}; }', 'L, K}; }')],
+  ['komcardart', 'screen,once', s => rep(s, "K=k && W.id==='planSky' ? holKom() : null", 'K=k ? holKom() : null')],
+  ['holdrop', 'order', s => rep(s, "K=k && W.id==='planSky' ? holKom() : null", "K=k && W.id==='planSky' && !L ? holKom() : null")],
+  ['peeklook', 'order', s => rep(s, "F.bird(Object.assign({wear:wear||['bare'], champ:L && L.champ, mood:'worried', cast:false}, L && L.col))", "F.bird({wear:['bare'], mood:'worried', cast:false})")],
+  ['bikelook', 'order', s => rep(s, "F.bike({rider:'fred', mood:'worried', wear:wear||[]})", "F.bike({rider:'fred', mood:'worried'})")],
+  ['dayline', 'order', s => rep(s, "  if(W.id==='planSky'){ if(K) W.dataset.kom=K.phase;", "  if(W.id==='planSky' && K) holLine(W, g, null); if(W.id==='planSky'){ if(K) W.dataset.kom=K.phase;")],
+  // 102.5: the switches
+  ['komoff', 'switch,dates', s => rep(s, PH, "ph=o && F && F.komPhase && t instanceof Date ? F.komPhase(t) : ''")],
+  ['komcare', 'switch', s => rep(s, PH, "ph=o && o.looks!==false && o.care!==false && F && F.komPhase && t instanceof Date ? F.komPhase(t) : ''")],
+  // midnight: the box's key without the phase (Jan 4 to Jan 5 never redrawn)
+  ['noarm', 'midnight,motion', s => rep(s, "return {k:(L && !L.kom ? L.id : '')+'|'+(K ? K.phase : ''),", "return {k:(L && !L.kom ? L.id : '')+'|'+(K ? 'kom' : ''),")],
+  // 102.1: the drawings and their places
+  ['nopeek', 'drawn', s => rep(s, '()=>`<div class="fw-peek">${F.bird(', '()=>`<div class="kom-pk">${F.bird(')],
+  ['peekcap', 'drawn', s => rep(s, "wear:wear||['bare'], champ:L && L.champ", "wear:wear||[], champ:L && L.champ")],
+  ['peekhappy', 'drawn', s => rep(s, "champ:L && L.champ, mood:'worried', cast:false}", "champ:L && L.champ, cast:false}")],
+  ['chasefred', 'drawn', s => rep(s, "F.bike({rider:'fred', mood:'worried', wear:wear||[]})", "F.bike({rider:'fred', wear:wear||[]})")],
+  ['kittychalk', 'drawn', s => rep(s, '()=>F.kitty({take:K.look})', "()=>F.kitty({take:'chalk'})")],
+  ['kittybike', 'drawn', s => rep(s, "F.bike({rider:'kitty', frame:'#9FD4E0', take:K.look})", "F.bike({rider:'kitty', take:K.look})")],
+  ['nospeed', 'drawn', s => rep(s, '[30, 46, 62].map(', '[].map(')],
+  ['peekdown', 'drawn', s => css(s, '#planSky>.rwx-fred[data-k^="kom:t"]{bottom:calc(var(--kp) * -1.05)}')],
+  ['peekup', 'drawn', s => css(s, '#planSky>.rwx-fred[data-k^="kom:t"]{bottom:0}')],
+  ['peekunder', 'drawn,fit', s => css(s, '#planSky>.rwx-fred[data-k^="kom:t"]{right:calc(var(--wxf) * .5)}')],
+  ['kittyleft', 'drawn,fit', s => css(s, '#planSky>.rwx-kom[data-k=takeover]{right:auto;left:16px}')],
+  ['chaseorder', 'drawn', s => css(s, '#planSky>.rwx-kom[data-k=chase]{right:16px} #planSky>.rwx-fred[data-k^="kom:c"]{right:calc(16px + var(--kb) * 1.043)}')],
+  ['bikebig', 'drawn,fit', s => css(s, '#planSky{--kb:min(calc(var(--wxf) * 2), calc((100% - 32px) * .49))}')],
+  ['skygone', 'drawn', s => css(s, '#planSky[data-kom]>.rwx-scene{display:none}')],
+  ['nightmove', 'drawn', s => rep(s, "komSpot(W, K, k==='night');", 'komSpot(W, K, false);')],
+  // 102.2: the line
+  ['linetext', 'dates,line', s => rep(s, KLINE, "const KOM_LINE=['KOM Kitty season\\u00a0·', 'fred returns Mar\\u00a07'];")],
+  ['segword', 'dates,line,wording', s => rep(s, KLINE, "const KOM_LINE=['KOM Kitty segment season\\u00a0·', 'fred is back Mar\\u00a07'];")],
+  ['dotstart', 'dates,fit', s => rep(s, KLINE, "const KOM_LINE=['KOM Kitty season', '·\\u00a0fred is back Mar\\u00a07'];")],
+  ['marsplit', 'dates,fit', s => rep(s, KLINE, "const KOM_LINE=['KOM Kitty season\\u00a0·', 'fred is back Mar 7'];")],
+  ['lineart', 'line', s => rep(s, "P=document.createElement('p'); P.className='pvs-k'; P.id='planSkyK';", "P=document.createElement('p'); P.className='pvs-k'; P.id='planSkyK'; P.setAttribute('aria-hidden', 'true');")],
+  ['linegrey', 'line', s => css(s, '#planSky .pvs-k{color:#A9A9B2}')],
+  ['nofeather', 'line', s => rep(s, '.r-wx:is([data-sky],[data-sky-out]) .pvs-h,.r-wx:is([data-sky],[data-sky-out]) .pvs-k,', '.r-wx:is([data-sky],[data-sky-out]) .pvs-h,')],
+  ['lineunder', 'line', s => rep(s, '.r-wx .pvs-l,.r-wx .pvs-h,.r-wx .pvs-k,.r-wx .rwx-hol{position:relative;z-index:3}', '.r-wx .pvs-l,.r-wx .pvs-h,.r-wx .rwx-hol{position:relative;z-index:3}')],
+  ['piecesinline', 'fit,webkit', s => css(s, '#planSky .pvs-k>span{display:inline}')],
+  ['noband', 'fit', s => rep(s, '#planSky[data-kom=takeover] .rwx-g{padding-bottom:calc(var(--kp) * .7 - 10px)}', '#planSky[data-kom=takeover] .rwx-g{padding-bottom:0}')],
+  ['nochaseband', 'fit,webkit', s => rep(s, '#planSky[data-kom=chase] .rwx-g{padding-bottom:calc(min(calc(var(--wxf) * 1.4), 46%) * .81 + 10px)}', '#planSky[data-kom=chase] .rwx-g{padding-bottom:calc(min(calc(var(--wxf) * 1.4), 46%) * .4)}')],
+  ['chaseroom', 'fit', s => rep(s, '#planSky[data-kom=chase] .pvs-l::before{display:none}\n', '')],
+  // motion
+  ['peekcls', 'motion', s => rep(s, "o=L || K ? {cls:ch ? '' : 'fw-bird', still:k==='night'}", "o=L || K ? {cls:ch ? '' : 'fw-bird fw-peek', still:k==='night'}")],
+  ['chasecls', 'motion', s => rep(s, "'kom:'+id+(still ? ':n' : ''), {still}); }", "'kom:'+id+(still ? ':n' : ''), {still, cls:K.phase==='chase' ? 'fw-chase-kitty' : ''}); }")],
+  ['kittyrekey', 'motion', s => rep(s, "'kom:'+id+(still ? ':n' : ''), {still}); }", "'kom:'+id+(still ? ':n' : '')+(holCur() ? ':'+holCur().id : ''), {still}); }")],
+  ['kittystill', 'motion', s => rep(s, "'kom:'+id+(still ? ':n' : ''), {still}); }", "'kom:'+id+(still ? ':n' : ''), {still:true}); }")],
+  ['manylines', 'motion', s => rep(s, '[30, 46, 62].map(', 'Array.from({length:14}, (_, i)=>8+i*6).map(')],
+  // print and forced colours
+  ['printart', 'media', s => rep(s, '.r-wx>.rwx-fred,.r-wx>.rwx-kom{display:none!important}', '.r-wx>.rwx-fred{display:none!important}')],
+  ['printband', 'media', s => rep(s, '@media print{ #planSky .rwx-g{padding-bottom:0!important} }', '')],
+  ['fcband', 'media', s => rep(s, '@media (forced-colors:active){ #planSky .rwx-g{padding-bottom:0!important} }', '')],
+  ['fcline', 'media', s => css(s, '@media (forced-colors:active){ #planSky .pvs-k{forced-color-adjust:none;color:#555} }')],
+  // the computer layout
+  ['deskhide', 'desk', s => css(s, 'html.dk #planSky>.rwx-kom{display:none!important}')],
+  // Copy for troubleshooting, the Strava badges
+  ['dbgbox', 'copy', s => rep(s, "function dbgScreenText(){ const R=$('results'); if(!R) return ''; const c=R.cloneNode(true);", "function dbgScreenText(){ const R=$('results'); if(!R) return ''; const c=R.cloneNode(true); { const B=$('planSky'); if(B) c.append(B.cloneNode(true)); }")],
+  ['stravanear', 'once', s => rep(s, "if(!P){ P=document.createElement('p'); P.className='pvs-k'; P.id='planSkyK'; g.append(P); }", "if(!P){ P=document.createElement('p'); P.className='pvs-k'; P.id='planSkyK'; g.append(P); P.insertAdjacentHTML('afterend', '<span class=\"pwrd-strava\"><img src=\"assets/strava/powered-by-strava.svg\" alt=\"Powered by Strava\" width=\"148\" height=\"15\"></span>'); }")],
+];
+const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut102.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
+for (const [name, only, f] of M) {
+  if (pick.length && !pick.includes(name)) continue;
+  const dir = path.join(BASE, 'mut102-' + name); fs.mkdirSync(dir, { recursive: true });
+  let t; try { t = f(src); } catch (e) { fs.appendFileSync(out, name + ': BUILD ' + e.message + '\n'); console.log(name, 'BUILD', e.message); continue; }
+  fs.writeFileSync(path.join(dir, 'null.html'), t); fs.writeFileSync(path.join(dir, 'sw.js'), sw);
+  if (process.env.DRY) { console.log(name, 'built'); continue; }
+  let log = ''; try { log = execFileSync('perl', ['../tools/timeout.pl', '1800', process.execPath, 'q102.test.mjs', path.join(dir, 'null.html'), MAIN], { cwd: KIT, env: Object.assign({}, process.env, { Q102_ONLY: only }), encoding: 'utf8', maxBuffer: 64e6 }); } catch (e) { log = (e.stdout || '') + (e.stderr || ''); }
+  fs.writeFileSync(path.join(dir, 'q102.log'), log);
+  const last = log.trim().split('\n').pop(), fails = log.split('\n').filter(l => /^\s+FAIL /.test(l)).map(l => l.trim().slice(0, 160));
+  const line = name + ' (' + only + '): ' + last + (fails.length ? ' | ' + fails.slice(0, 2).join(' | ') : '');
+  fs.appendFileSync(out, line + '\n'); console.log(line);
+}

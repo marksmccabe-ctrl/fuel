@@ -77,6 +77,8 @@
 //            world off (the New Year's champagne too)
 //   desk     the computer layout: the look in the box (1280 x 800), and on the card beside the plan after Crunch (1440 x 900), one fred
 //   main     (with [main null.html]) main has no holiday rows and no look; item 100's page (Q101_PREV, default ../../fred100/null.html) too
+//   (item 102's page: dates and overlap read holAt with the real KOM Kitty season, 'kom' Jan 2 - Mar 6 over the other holidays; the
+//   screen sections open a copy with Kitty's slot empty, so item 101's own box and card rules hold on the season's days; q102 the rest)
 // Q101_ONLY=section,section runs some sections. Q101_DUMP=<file> appends the card section's measurements there (one JSON line a case).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -101,14 +103,20 @@ const HOOK = "\nObject.defineProperty(window,'__q101',{configurable:true,get(){ 
 function hooked(page, name) { const src = fs.readFileSync(page, 'utf8'), k = src.indexOf("\n'use strict';\n"); if (k < 0) throw new Error("no 'use strict' line in " + page);
   const f = path.join(path.dirname(page), name), at = k + "\n'use strict';".length; fs.writeFileSync(f, src.slice(0, at) + HOOK + src.slice(at)); return f; }
 const HOOKED = hooked(PAGE, 'q101-hook.html'), MADE = [HOOKED];
-const SYNCED = (() => { const g = HOOKED.replace(/\.html$/, '-sync.html'); fs.writeFileSync(g, syncPageSource(fs.readFileSync(HOOKED, 'utf8'))); MADE.push(g); return g; })();
+/* item 102 (KOM Kitty season, Jan 2 - Mar 6) fills Kitty's slot. On its page (KOM) the dates and overlap sections read holAt with the
+   real season (want() gives 'kom' in it: over the other holidays, under the care ones, the birthday and race day), and every screen
+   section opens a copy with Kitty's slot empty from the first line (HOOKED_NK: holKitty null), so item 101's own box and card rules are
+   still held on the days the season covers (Lunar New Year, Valentine's Day, Eid in 2028-2031); q102 holds the season's screens */
+const KOM = /\nfunction holKitty\(t, o\)\{ (?!return null;)/.test(SRC);
+const HOOKED_NK = !KOM ? HOOKED : (() => { const g = HOOKED.replace(/\.html$/, '-nk.html'), s = fs.readFileSync(HOOKED, 'utf8'), k = s.indexOf(HOOK) + HOOK.length; fs.writeFileSync(g, s.slice(0, k) + 'holKitty=function(){ return null; };\n' + s.slice(k)); MADE.push(g); return g; })();
+const SYNCED = (() => { const g = HOOKED.replace(/\.html$/, '-sync.html'); fs.writeFileSync(g, syncPageSource(fs.readFileSync(HOOKED_NK, 'utf8'))); MADE.push(g); return g; })();
 
 const WX = weatherRouteFor();
 /* a local time in Los Angeles (open()'s zone) as an instant: day d at h:mi there, daylight saving or not */
 const LA = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
 function at(d, h = 10, mi = 0) { const [y, m, dd] = d.split('-').map(Number), W = Date.UTC(y, m - 1, dd, h, mi); let t = W;
   for (let i = 0; i < 3; i++) { const P = Object.fromEntries(LA.formatToParts(new Date(t)).map(x => [x.type, x.value])); t += W - Date.UTC(+P.year, +P.month - 1, +P.day, +P.hour, +P.minute); } return new Date(t).toISOString(); }
-const openH = (now, o = {}) => open(o.file || HOOKED, Object.assign({ athlete: 'A', browser, motion: false, repo: REPO, now, settle: 800 }, o, {
+const openH = (now, o = {}) => open(o.file || HOOKED_NK, Object.assign({ athlete: 'A', browser, motion: false, repo: REPO, now, settle: 800 }, o, {
   route: (r, u) => (o.route && o.route(r, u)) || (o.forecast === false ? null : WX(r, u)) })).then(x => { if (!o.noErrs) ERRS.push(x.errors); x.p.on('dialog', d => d.accept()); return x; });
 const J = v => JSON.stringify(v);
 const race = (date, id = 'kq' + date.replace(/-/g, '')) => ({ id, date, name: 'Kit Crit', type: 'sprint', location: 'Carmel, IN', createdAt: date + 'T18:00:00.000Z', updatedAt: date + 'T18:00:00.000Z' });
@@ -209,6 +217,7 @@ function want(d, h, o = {}) { if (o.looks === false) return '';
   if (bd && (bd[1] === md || (bd[1] === '02-29' && md === '02-28' && !leap))) return 'birthday';
   const mem = nth(y, 5, 1, -1); if ((o.races || []).includes(d) && !(add(mem, -2) <= d && d <= mem)) return 'race-day';
   if (o.kitty) return 'kitty';
+  if (KOM && o.kom !== false && md >= '01-02' && md <= '03-06') return 'kom'; /* item 102's season (its page): Valentine's Day never shows */
   const x = on.filter(s => !CARE.includes(s.id)).sort(by)[0]; return x ? x.id : ''; }
 // every overlap 2026-2031 the table gives (two holidays on a day, or Hanukkah's eve on a holiday from 16:00), and the look the order gives
 const OVERLAPS = [['2026-07-04', 'july-4+tour', 'july-4'], ['2027-07-04', 'july-4+tour', 'july-4'], ['2027-12-24', 'winter (Hanukkah from 16:00)', 'winter, hanukkah from 16:00'], ['2027-12-25', 'winter+hanukkah', 'hanukkah'], ['2027-12-26', 'winter+hanukkah', 'hanukkah'],
@@ -227,7 +236,7 @@ section('cache', async () => {
 });
 
 section('dates', async () => {
-  const x = await openH(at('2026-10-29'), { settle: 300 }), p = x.p;
+  const x = await openH(at('2026-10-29'), { settle: 300, file: HOOKED }), p = x.p; /* (the real Kitty slot: item 102's season on its page) */
   ORDER = await p.evaluate(() => FW.HOLIDAYS.flatMap(g => g[1]).map(h => h.id));
   ok(['new-year', 'valentines', 'st-patricks', 'spring', 'memorial-day', 'july-4', 'labor-day', 'halloween', 'thanksgiving', 'winter', 'hanukkah', 'diwali', 'lunar-new-year', 'eid', 'running-day', 'bike-to-work', 'tour', 'race-day', 'birthday'].every(i => ORDER.includes(i)) && ORDER.filter(i => /halloween/.test(i)).length === 1,
     '101.1: FW.HOLIDAYS names every id the item uses (one Halloween)', ORDER);
@@ -272,7 +281,7 @@ section('overlap', async () => {
   if (!ORDER.length) { const x = await openH(at('2026-10-29'), { settle: 300 }); ORDER = await x.p.evaluate(() => FW.HOLIDAYS.flatMap(g => g[1]).map(h => h.id)); await x.close(); }
   const found = []; for (let d = '2026-01-01'; d <= '2031-12-31'; d = add(d, 1)) { const on = onAt(d, 12), eve = onAt(d, 16).length > on.length; if (on.length > 1 || (eve && on.length)) found.push(d); }
   ok(J(found) === J(OVERLAPS.map(r => r[0])), 'QA: every overlap 2026-2031 (' + found.length + ' days) is the list here: ' + OVERLAPS.map(r => r[0] + ' ' + r[1] + ': ' + r[2]).join('; '), found);
-  const x = await openH(at('2026-10-29'), { settle: 300 }), p = x.p;
+  const x = await openH(at('2026-10-29'), { settle: 300, file: HOOKED }), p = x.p;
   const got = await p.evaluate(D => D.map(([d, h]) => { const [y, m, dd] = d.split('-').map(Number), L = window.__q101.holAt(new Date(y, m - 1, dd, h, 30), { looks: true, care: true }); return L ? L.id : ''; }), OVERLAPS.flatMap(([d]) => [[d, 12], [d, 16]]));
   const wantL = OVERLAPS.flatMap(([d, , r]) => /from 16:00/.test(r) ? [r.split(',')[0], 'hanukkah'] : [r, r]);
   ok(J(got) === J(wantL), '101.2, QA: each overlap resolved by the order, at 12:30 and 16:30 (care > other; the shorter span: the 4th of July over the Tour; Hanukkah over the winter holidays and New Year\'s, from 16:00 its eve; Eid over Valentine\'s Day)', { got, want: wantL });

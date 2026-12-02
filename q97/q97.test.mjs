@@ -113,7 +113,10 @@ const LATER = [{ item: 98, has: /\nfunction wxFred\(/, spots: ['.rwx-fred'], fns
   // item 100: the Plan's sky box (its fred is wxFred's, item 98's) and the crew after the footer (crewRender mounts five friends)
   { item: 100, has: /\nfunction crewRender\(/, spots: ['#planSky', '#planCrew'], fns: ['crewRender'] },
   // item 101: the holiday looks (no spot of its own: fred's spots are items 98 and 100's, wxFred dresses him); holAt reads FW.HOLIDAYS
-  { item: 101, has: /\nfunction holAt\(/, spots: [], fns: ['holAt'] }].filter(l => l.has.test(SRC));
+  { item: 101, has: /\nfunction holAt\(/, spots: [], fns: ['holAt'] },
+  // item 102: KOM Kitty season in the sky box: Kitty's own spot (.rwx-kom, komSpot mounts him; fred's chase and peek are wxFred's, item 98's
+  // spot); holKitty reads FW.komPhase and FW.KOM_SEASON
+  { item: 102, has: /\nfunction komSpot\(/, spots: ['.rwx-kom'], fns: ['holKitty', 'komSpot'] }].filter(l => l.has.test(SRC));
 const LATER_SPOTS = LATER.flatMap(l => l.spots), LATER_FNS = LATER.flatMap(l => l.fns);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function until(fn, ms = 15000, step = 100) { const t = Date.now(); let v; while (Date.now() - t < ms) { try { v = await fn(); } catch (e) { v = null; } if (v) return v; await sleep(step); } return v; }

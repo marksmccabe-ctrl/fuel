@@ -1,0 +1,432 @@
+// node q102.test.mjs <null.html> [main null.html]   (cd into this folder first) -- item 102: KOM Kitty season.
+// Every numbered point, QA line and decision (DECISIONS.md "Item 102", Build):
+//   cache    sw.js CACHE = APP_BUILD, v126 or later; fred world v9 or later with FW.kitty, FW.bike, FW.komPhase and KOM_SEASON (look cheeky)
+//   icon     102.3: no app-icon change: manifest.webmanifest and the icon files as at item 101 (git, Q102_BASE), the page's icon and manifest
+//            links the same as item 101's page, and the same on a season day as on a plain one (nothing swaps them at run time)
+//   dates    102.1, QA: the season by the local date now (this file's own calendar: chase Jan 2-4, takeover Jan 5 - Mar 6, Feb 29 inside
+//            it, nothing else), every day 2026-2032 at 0:00, 12:00 and 23:59, through the app's holKitty and holAt; 102.4: its tier is
+//            item 101's slot (care > birthday > race day > KOM Kitty > other holidays > the weather look): Valentine's Day never shows
+//   screen   QA: a test clock on Jan 1, 2, 4, 5, Feb 14, Mar 6 and 7 (2027) and Feb 29 and Mar 6 2028 (a leap year): the box in its phase
+//            (or none), the line, the weather card after Crunch never Kitty (fred in the weather look, no day line on Valentine's Day)
+//   midnight QA, the date decision: midnight passing with the app open (no reload, no tap, no visibilitychange) into Jan 2 (the chase),
+//            Jan 5 (the takeover) and Mar 7 (back to normal), on Playwright's clock; and the app coming back to the front on those days
+//   drawn    102.1: the chase as review.html draws it (FW.bike: Kitty's light-blue frame and cheeky take, creeping up behind fred worried on
+//            his own bike, three speed lines trailing him; Kitty behind, fred ahead at the box's right, the same size and ground), the
+//            takeover (FW.kitty cheeky in fred's place; fred FW.bird bare-headed and worried, no shadow, peeking from the box's bottom
+//            edge: his lower part below it, his head above it, left of Kitty); the sky still the forecast's (its layer), item 100's line
+//            kept word for word; the art aria-hidden; the still pose (Reduce Motion) at rest (no wrapper moved)
+//   once     fred at most once on screen (the chasing or peeking fred is fred), Kitty only in the box: never on the weather card (#rWeather,
+//            the run's #runWx: weather look after Crunch, ride and run), nowhere else on the page; never beside the Strava badges (the
+//            badges' screens with a season clock: Settings › Strava, Volume, the computer layout's Volume: badges shown, no box, no
+//            Kitty; the Plan on a phone and the computer layout: Kitty, no badge)
+//   line     102.2: "KOM Kitty season · fred is back Mar 7" word for word, real text in the box's region (its accessibility snapshot),
+//            never in the art, in both phases; contrast AA as drawn on every sky (sun, rain, snow, fog, a clear night), light and the
+//            run's graphite, and painted on top (the first thing at each row, its glyphs 4.5:1 against what is under them); the feather
+//   fit      320 / 375 / 390 / 430 px at 100 / 150 / 200% text, both phases, with a day's line too: item 100's and 101's box rules hold
+//            (inside the box, no word over two rows, no row starting with a dot, the day's line whole), the season line's pieces each
+//            whole and none short (a piece that fits on a row is on it), every row clear of Kitty and fred (beside Kitty left of him,
+//            above the peeking fred, above the chase), the art inside the box, no sideways scroll
+//   order    102.4: on a care holiday (Lunar New Year, 2027-02-06), the birthday (chase and takeover) and race day inside the season the
+//            box shows the season and fred wears that day's look, its line too; the card the day's look; on Valentine's Day (inside the
+//            season) Kitty's tier: no Valentine's look anywhere, the card the weather look
+//   switch   102.5: Holiday looks off: no Kitty anywhere (the box as item 100's), on Jan 3 and Feb 2, and tapped off then on with the page
+//            open; Cultural and religious holidays off: Kitty still (Lunar New Year: the takeover, fred bare-headed, no day line)
+//   motion   round rule a: the season's characters move when first seen (Kitty and fred), are still by 9.5 s, do not move again on a
+//            re-render or the app back in front the same day (drawings kept), move again when what they show changes (midnight into
+//            Jan 5: both; into Lunar New Year: fred, not Kitty); still under Reduce Motion and with Animate the world off (at rest:
+//            the creep, flee and peek wrappers' transform none); no spot carries a self-animating wrapper (fw-chase-*, fw-peek,
+//            fw-speed-l) as its own class: each is inside its drawing; at most 30 running fred world animations (the crew moving too,
+//            the birthday's flame)
+//   media    print: the art hidden, the lines kept, the box the lines' height and its padding (no band); forced colours (light and
+//            dark): the art hidden, the box's edge kept, the lines in the system's colours, no band
+//   desk     the computer layout (1280 x 800): the box under the ticket in each phase, one fred, no badge; 1440 x 900 after Crunch: the box
+//            out, the card in the weather look, no Kitty
+//   copy     Copy for troubleshooting: the season's line never in it (the box is not in the copied screen text), on Feb 2 after Crunch
+//   wording  102.3: no Strava, segment or Zwift wording in the item's lines of index.html (git diff, Q102_BASE) nor in the box's text
+//   webkit   WebKit (the iPhone's engine): both phases at 320 px / 200% and 390 px / 17 px: drawn, the fit rules, no errors
+//   main     (with [main null.html]) main and item 101's page (Q102_PREV, default ../../fred101/null.html): no Kitty, no season line, Jan 3
+//            and Feb 2
+// Q102_ONLY=section,section runs some sections.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { chromium, webkit } from 'playwright';
+import { checker, open, reload } from '../lib/open.mjs';
+import { crunch, settle, openScreen, screens, tab, weatherRouteFor } from '../lib/screens.mjs';
+
+const PAGE = path.resolve(process.argv[2] || '../../fred102/null.html'), MAIN = process.argv[3] ? path.resolve(process.argv[3]) : null;
+const ONLY = (process.env.Q102_ONLY || '').split(',').filter(Boolean);
+const HERE = path.dirname(new URL(import.meta.url).pathname);
+const REPO = process.env.Q102_REPO || path.resolve(HERE, '../../wt-q102');
+const BASE = process.env.Q102_BASE || 'cbdae43';
+const PREV = process.env.Q102_PREV === undefined ? path.resolve(HERE, '../../fred101/null.html') : process.env.Q102_PREV;
+const C = checker('q102 '), ok = C.ok, ERRS = [];
+const SRC = fs.readFileSync(PAGE, 'utf8');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function until(fn, ms = 15000, step = 100) { const t = Date.now(); let v; while (Date.now() - t < ms) { try { v = await fn(); } catch (e) { v = null; } if (v) return v; await sleep(step); } return v; }
+const J = v => JSON.stringify(v);
+const browser = await chromium.launch();
+
+// the hooked copy: some of the app's own state handed out (as q97-q101 do)
+const HOOK = "\nObject.defineProperty(window,'__q102',{configurable:true,get(){ return {FWM, holAt, holKitty, KOM_LINE, dbgDump, get settings(){ return settings; }}; }});\n";
+function hooked(page, name) { const src = fs.readFileSync(page, 'utf8'), k = src.indexOf("\n'use strict';\n"); if (k < 0) throw new Error("no 'use strict' line in " + page);
+  const f = path.join(path.dirname(page), name), at = k + "\n'use strict';".length; fs.writeFileSync(f, src.slice(0, at) + HOOK + src.slice(at)); return f; }
+const HOOKED = hooked(PAGE, 'q102-hook.html'), MADE = [HOOKED];
+
+const WX = weatherRouteFor();
+/* a local time in Los Angeles (open()'s zone) as an instant: day d at h:mi there */
+const LA = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+function at(d, h = 10, mi = 0, s = 0) { const [y, m, dd] = d.split('-').map(Number), W = Date.UTC(y, m - 1, dd, h, mi, s); let t = W;
+  for (let i = 0; i < 3; i++) { const P = Object.fromEntries(LA.formatToParts(new Date(t)).map(x => [x.type, x.value])); t += W - Date.UTC(+P.year, +P.month - 1, +P.day, +P.hour, +P.minute, +P.second); } return new Date(t).toISOString(); }
+const openH = (now, o = {}) => open(o.file || HOOKED, Object.assign({ athlete: 'A', browser, motion: false, repo: REPO, now, settle: 800, query: '?sky=sun' }, o, {
+  route: (r, u) => (o.route && o.route(r, u)) || (o.forecast === false ? null : WX(r, u)) })).then(x => { if (!o.noErrs) ERRS.push(x.errors); x.p.on('dialog', d => d.accept()); return x; });
+const race = (date, id = 'kq' + date.replace(/-/g, '')) => ({ id, date, name: 'Kit Crit', type: 'sprint', location: 'Carmel, IN', createdAt: date + 'T18:00:00.000Z', updatedAt: date + 'T18:00:00.000Z' });
+const RACES = (...d) => ({ 'bluebird.races.v1': d.map(x => race(x)) });
+const LINE = 'KOM Kitty season · fred is back Mar 7';
+const DAYLINE = { 'lunar-new-year': 'Happy Lunar New Year', birthday: 'Happy birthday', 'race-day': 'Race day', eid: 'Eid Mubarak' };
+/* this file's own season: the local month and day */
+const phase = d => { const md = d.slice(5); return md >= '01-02' && md <= '01-04' ? 'chase' : md >= '01-05' && md <= '03-06' ? 'takeover' : ''; };
+const add = (s, n) => { const t = new Date(s + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+
+/* the box as it stands: its phase, fred's look, the sky, Kitty's and fred's spots (each drawing against what the item draws, ids aside),
+   the lines; and the card(s) */
+const boxOf = p => p.evaluate(() => { const W = document.getElementById('planSky'), Q = window.__q102; if (!W) return null;
+  const nm = s => String(s).replace(/\b(fw-[a-z]+)\d+/g, '$1#').replace(/\bid="[^"]*"/g, 'id').replace(/url\(#[^)]*\)/g, 'url(#)').replace(/href="#[^"]*"/g, 'href');
+  const same = (el, html) => !!el && nm(el.innerHTML) === nm(Object.assign(document.createElement('div'), { innerHTML: html }).innerHTML);
+  const H = W.dataset.look ? FW.HOLIDAYS.flatMap(x => x[1]).find(h => h.id === W.dataset.look) : null, g = W.querySelector(':scope>.rwx-g');
+  const K = [...W.querySelectorAll(':scope>.rwx-kom')], k = K[0], f = W.querySelector(':scope>.rwx-fred:not(.rwx-out)'), rk = k && Q.FWM.get(k), rf = f && Q.FWM.get(f), kom = W.dataset.kom || '';
+  let kd = false, fd = false;
+  if (kom === 'chase') { const wk = k && k.querySelector(':scope>.fw-chase-kitty'), wf = f && f.querySelector(':scope>.fw-chase-fred');
+    kd = same(wk, FW.bike({ rider: 'kitty', frame: '#9FD4E0', take: 'cheeky' })) && k.querySelectorAll(':scope>i.fw-speed-l').length === 3 && k.children.length === 4;
+    fd = same(wf, FW.bike({ rider: 'fred', mood: 'worried', wear: H ? H.wear.slice() : [] })) && f.children.length === 1; }
+  if (kom === 'takeover') { const wf = f && f.querySelector(':scope>.fw-peek');
+    kd = same(k, FW.kitty({ take: 'cheeky' }));
+    fd = same(wf, FW.bird(Object.assign({ wear: H ? H.wear.slice() : ['bare'], champ: H && H.champ, mood: 'worried', cast: false }, H && H.col))) && f.children.length === 1; }
+  const txt = id => { const e = document.getElementById(id); return e ? e.textContent.replace(/ /g, ' ') : null; };
+  const shown = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none' && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+  const layer = W.querySelector(':scope>.rwx-scene>.rwx-layer:not(.rwx-out)');
+  return { kom, look: W.dataset.look || '', on: !W.hidden && getComputedStyle(W).display !== 'none', wx: W.dataset.wx || null, sky: g && g.dataset.sky || null, layer: layer ? layer.dataset.k || 'on' : null, nk: K.length,
+    kk: rk ? rk.k : null, kc: rk ? rk.c : null, ks: rk ? rk.s : null, fk: rf ? rf.k : null, fc: rf ? rf.c : null, fs: rf ? rf.s : null, kd, fd, kDrawn: !!k && !!k.querySelector('svg'), fDrawn: !!f && !!f.querySelector('svg'),
+    L: txt('planSkyL'), H: txt('planSkyH'), K: txt('planSkyK'), Kshown: shown(document.getElementById('planSkyK')), Hshown: shown(document.getElementById('planSkyH')),
+    Kart: !!document.getElementById('planSkyK') && !!document.getElementById('planSkyK').closest('[aria-hidden="true"],.rwx-fred,.rwx-kom'), artHidden: [k, f].every(x => !x || x.getAttribute('aria-hidden') === 'true') };
+});
+const cardOf = (p, id) => p.evaluate(id => { const W = document.getElementById(id); if (!W) return null; const g = W.querySelector(':scope>.rwx-g'), f = W.querySelector(':scope>.rwx-fred:not(.rwx-out)');
+  const nm = s => String(s).replace(/\b(fw-[a-z]+)\d+/g, '$1#').replace(/\bid="[^"]*"/g, 'id').replace(/url\(#[^)]*\)/g, 'url(#)').replace(/href="#[^"]*"/g, 'href');
+  const H = W.dataset.look ? FW.HOLIDAYS.flatMap(x => x[1]).find(h => h.id === W.dataset.look) : null, want = H ? FW.bird(Object.assign({ wear: H.wear.slice(), champ: H.champ }, H.col || {})) : g && FW.WX_WEAR[g.dataset.fred] ? FW.bird({ wear: FW.WX_WEAR[g.dataset.fred] }) : null;
+  const L = W.querySelector('.rwx-hol');
+  return { look: W.dataset.look || '', fred: g ? g.dataset.fred : null, same: !!f && !!want && nm(f.innerHTML) === nm(Object.assign(document.createElement('div'), { innerHTML: want }).innerHTML), kitty: W.querySelectorAll('.rwx-kom,.fw-kitty-svg,.fw-bike-svg,.fw-peek').length, kom: W.dataset.kom || '', line: L ? L.textContent : null }; }, id);
+const boxReady = (p, kom, look = '', ms = 20000) => until(async () => { const b = await boxOf(p); return b && b.on && b.wx === 'live' && b.kom === kom && b.look === look && (kom ? b.kDrawn && b.fDrawn && b.K === LINE : b.nk === 0 && b.fDrawn && b.K === null) && b; }, ms);
+const freds = p => p.evaluate(() => [...document.querySelectorAll('.rwx-fred')].filter(f => !f.classList.contains('rwx-out') && f.getClientRects().length && f.querySelector('svg') && getComputedStyle(f).display !== 'none' && getComputedStyle(f.closest('.r-wx') || f).display !== 'none').map(f => f.parentElement.id));
+const kitties = p => p.evaluate(() => [...document.querySelectorAll('.fw-kitty-svg,.fw-bike-svg,.rwx-kom')].filter(e => e.getClientRects().length && !e.closest('[hidden]')).map(e => (e.closest('[id]') || {}).id || '?'));
+const sport = async (p, s) => { await p.click('#sportBtn'); await p.click('#sportMenu [data-sport=' + s + ']'); await until(() => p.evaluate(s => document.documentElement.classList.contains('run-theme') === (s === 'run'), s)); await settle(p, 300); };
+const shiftDays = (p, n) => p.evaluate(n => { const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [D.now() + n * 864e5])); } static now() { return D.now() + n * 864e5; } }; document.dispatchEvent(new Event('visibilitychange')); }, n);
+async function toSettings(p) { await p.click('#syncHdrIn:visible, #syncHdr:visible, #sbAcct:visible'); await until(() => p.evaluate(() => document.getElementById('view-profile').classList.contains('active'))); await settle(p, 150); }
+
+/* the box's fit: each line's words (from every text node) and rows; the art's rects; the room beside Kitty (item 100's float) */
+const fitOf = p => p.evaluate(() => { const W = document.getElementById('planSky'), cs = getComputedStyle(W), R = W.getBoundingClientRect();
+  const pad = { l: R.left + W.clientLeft, r: R.left + W.clientLeft + W.clientWidth, t: R.top + W.clientTop, b: R.top + W.clientTop + W.clientHeight };
+  const box = { l: pad.l + parseFloat(cs.paddingLeft), r: pad.r - parseFloat(cs.paddingRight), t: pad.t + parseFloat(cs.paddingTop), b: pad.b - parseFloat(cs.paddingBottom) };
+  const rr = r => ({ l: +r.left.toFixed(1), r: +r.right.toFixed(1), t: +r.top.toFixed(1), b: +r.bottom.toFixed(1) });
+  const words = el => { const U = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let t; (t = tw.nextNode());) [...t.data.matchAll(/[^\s ]+/g)].forEach(w => { const g = document.createRange(); g.setStart(t, w.index); g.setEnd(t, w.index + w[0].length); const Q = [...g.getClientRects()].filter(q => q.width > .5);
+    U.push({ w: w[0], n: new Set(Q.map(q => Math.round(q.top))).size, r: Q.length ? rr({ left: Math.min(...Q.map(q => q.left)), right: Math.max(...Q.map(q => q.right)), top: Math.min(...Q.map(q => q.top)), bottom: Math.max(...Q.map(q => q.bottom)) }) : null, piece: t.parentElement.tagName === 'SPAN' ? [...t.parentElement.parentElement.children].indexOf(t.parentElement) : -1 }); }); return U; };
+  const rowsOf = U => { const M = new Map(); U.filter(u => u.r).forEach(u => { const k = Math.round(u.r.t); if (!M.has(k)) M.set(k, []); M.get(k).push(u); });
+    return [...M.values()].map(V => ({ first: V[0].w, l: Math.min(...V.map(v => v.r.l)), r: Math.max(...V.map(v => v.r.r)), t: Math.min(...V.map(v => v.r.t)), b: Math.max(...V.map(v => v.r.b)), pieces: [...new Set(V.map(v => v.piece))] })); };
+  const L = {}; for (const id of ['planSkyL', 'planSkyH', 'planSkyK']) { const e = document.getElementById(id); if (e) { const U = words(e); L[id] = { U, rows: rowsOf(U), pieces: [...e.querySelectorAll(':scope>span')].map(s => { const Q = [...s.getClientRects()]; return { rows: new Set([...(() => { const g = document.createRange(); g.selectNodeContents(s); return g.getClientRects(); })()].filter(q => q.width > .5).map(q => Math.round(q.top))).size, w: s.getBoundingClientRect().width, t: s.getBoundingClientRect().top }; }) }; } }
+  const Lp = document.getElementById('planSkyL'), bf = getComputedStyle(Lp, '::before'), room = bf.display !== 'none' && bf.float !== 'none' ? { w: parseFloat(bf.width), b: Lp.getBoundingClientRect().top + parseFloat(bf.height) } : null;
+  const k = W.querySelector(':scope>.rwx-kom'), f = W.querySelector(':scope>.rwx-fred:not(.rwx-out)'), ksvg = k && [...k.querySelectorAll('svg')], fsvg = f && f.querySelector('svg');
+  const sl = k ? [...k.querySelectorAll('.fw-speed-l')].map(e => rr(e.getBoundingClientRect())) : [];
+  return { box, pad, kom: W.dataset.kom || '', L, room, space: parseFloat(getComputedStyle(document.getElementById('planSkyK') || Lp).fontSize) * .3, kitty: k ? rr(k.getBoundingClientRect()) : null, kart: ksvg && ksvg.length ? rr(ksvg[0].getBoundingClientRect()) : null, fred: f ? rr(f.getBoundingClientRect()) : null, fart: fsvg ? rr(fsvg.getBoundingClientRect()) : null, sl,
+    sx: document.scrollingElement.scrollWidth > innerWidth + 1, h: +R.height.toFixed(1), wxf: parseFloat(getComputedStyle(W).getPropertyValue('--wxf')) || 88 };
+});
+/* the rules (fit): every word inside the box and on one row; no row starts with a dot; item 101's day line whole; the season line's
+   pieces whole and none short (the next piece fits on the row it would follow: it would be there); every row clear of the art */
+function fitRule(F) { const bad = [], pb = F.pad.b, avail = row => F.room && row.t < F.room.b - .5 ? F.box.r - F.room.w : F.box.r;
+  for (const [id, L] of Object.entries(F.L)) {
+    L.U.forEach(u => { if (!u.r) bad.push(id + ' "' + u.w + '" not laid out'); else { if (u.n > 1) bad.push(id + ' "' + u.w + '" over ' + u.n + ' rows'); if (u.r.l < F.box.l - .5 || u.r.r > F.box.r + .5 || u.r.b > F.box.b + 1 || u.r.t < F.pad.t) bad.push(id + ' "' + u.w + '" outside the box ' + J(u.r)); /* (the big temperature's line box may rise into the top padding: inside the panel) */ } });
+    L.rows.forEach(r => { if (/^·/.test(r.first)) bad.push(id + ' a row starts with a dot'); if (r.r > avail(r) + .5) bad.push(id + ' a row runs into the room beside the art (' + r.r + ' > ' + avail(r) + ')');
+      if (F.kom === 'takeover' && F.kitty && r.t < F.kitty.b - 3 && r.r > F.kitty.l - 2) bad.push(id + ' a row meets Kitty'); /* (item 100's room beside him ends 3 px above his box's foot, as item 101 set it for fred: a row's letters start 4 px or more under its top) */
+      if (F.kom === 'takeover' && F.fred && r.r > F.fred.l && r.l < F.fred.r && r.b > F.fred.t - 2) bad.push(id + ' a row meets the peeking fred (' + r.b + ' > ' + (F.fred.t - 2) + ')');
+      if (F.kom === 'chase' && F.kitty && r.b > Math.min(F.kitty.t, F.fred.t) - 4) bad.push(id + ' a row meets the chase (' + r.b + ' > ' + (Math.min(F.kitty.t, F.fred.t) - 4) + ')'); });
+    if (id !== 'planSkyL') L.pieces.forEach((s, j) => { if (s.rows > 1 && s.w < F.box.r - F.box.l - 1) bad.push(id + ' piece ' + j + ' split over ' + s.rows + ' rows');
+      const nx = L.pieces[j + 1]; if (nx && Math.round(nx.t) !== Math.round(s.t)) { const row = L.rows.find(r => r.pieces.includes(j)); if (row && avail(row) - row.r - F.space > nx.w + 1) bad.push(id + ' piece ' + (j + 1) + ' wrapped though it fits beside piece ' + j + ' (' + (avail(row) - row.r).toFixed(1) + ' px left, it is ' + nx.w.toFixed(1) + ')'); } });
+  }
+  if (F.kom === 'takeover') { if (!F.kitty || F.kitty.t < F.pad.t - .5 || F.kitty.r > F.pad.r + .5 || F.kitty.b > pb) bad.push('Kitty outside the box ' + J(F.kitty));
+    if (!F.fred || !(F.fred.t < pb && F.fred.b > pb)) bad.push('fred not across the bottom edge ' + J(F.fred)); if (F.fred && F.kitty && F.fred.r > F.kitty.l + .5) bad.push('fred under Kitty'); }
+  if (F.kom === 'chase') { if (!F.kitty || !F.fred || F.kitty.r > F.fred.l || Math.abs(F.kitty.b - F.fred.b) > 1 || F.fred.r > F.pad.r + .5 || F.kitty.l < F.pad.l - .5 || F.fred.b > pb) bad.push('the bikes ' + J([F.kitty, F.fred]));
+    F.sl.forEach(s => { if (s.l < F.pad.l - .5 || s.t < F.pad.t) bad.push('a speed line outside the box ' + J(s)); }); }
+  if (F.kom === 'chase' && F.room) bad.push('item 100\'s room kept beside the art in the chase (the rows take the box\'s width over the strip)');
+  if (F.sx) bad.push('sideways scroll');
+  return bad; }
+
+const sections = [];
+const section = (n, f) => sections.push([n, f]);
+
+section('cache', async () => {
+  const swf = fs.readFileSync(path.join(path.dirname(PAGE), 'sw.js'), 'utf8');
+  const b = (SRC.match(/const APP_BUILD='([^']+)'/) || [])[1], c = (swf.match(/const CACHE = '([^']+)'/) || [])[1];
+  ok(!!b && b === c && +(b.match(/v(\d+)$/) || [])[1] >= 126, 'cache: APP_BUILD = sw.js CACHE, v126 or later', { b, c });
+  const x = await openH(at('2026-10-29'), { settle: 300 }), p = x.p;
+  const v = await p.evaluate(() => ({ ver: +FW.version, fns: ['kitty', 'bike', 'bird', 'komPhase', 'box'].every(k => typeof FW[k] === 'function'), season: FW.KOM_SEASON }));
+  ok(v.ver >= 9 && v.fns && J(v.season) === J({ start: '01-02', chaseEnd: '01-04', end: '03-06', look: 'cheeky' }), 'cache: fred world v9 or later with FW.kitty, bike, bird, komPhase; KOM_SEASON Jan 2 / Jan 4 / Mar 6, cheeky', v);
+  await x.close();
+});
+
+section('icon', async () => {
+  let diff = null; try { diff = execFileSync('git', ['-C', REPO, 'diff', '--name-only', BASE, 'HEAD', '--', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'assets/icons', 'favicon.ico', 'apple-touch-icon.png'], { encoding: 'utf8' }).trim(); } catch (e) { diff = 'git: ' + e.message.split('\n')[0]; }
+  ok(diff === '', '102.3: no app-icon change: manifest.webmanifest and the icon files as at ' + BASE + ' (item 101)', diff);
+  const links = s => (s.match(/<link\b[^>]*\brel="(?:[^"]*icon[^"]*|manifest)"[^>]*>/g) || []).join('\n');
+  const prev = PREV && fs.existsSync(PREV) ? fs.readFileSync(PREV, 'utf8') : null;
+  ok(!!links(SRC) && (!prev || links(SRC) === links(prev)), '102.3: the page\'s icon and manifest links are item 101\'s', links(SRC).slice(0, 300));
+  const hrefs = p => p.evaluate(() => [...document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"],link[rel="manifest"],meta[name="theme-color"]')].map(l => (l.getAttribute('href') || l.getAttribute('content')) + ' ' + (l.getAttribute('media') || '')));
+  const a = await openH(at('2026-10-29')), A = await hrefs(a.p); await a.close();
+  for (const d of ['2027-01-03', '2027-02-02']) { const x = await openH(at(d)); await boxReady(x.p, phase(d)); const B = await hrefs(x.p);
+    ok(J(A) === J(B) && A.length > 0, '102.3: on ' + d + ' (' + phase(d) + ') the icon, manifest and theme colour are the same as on a plain day (nothing swaps them)', { A, B }); await x.close(); }
+});
+
+section('dates', async () => {
+  const x = await openH(at('2026-10-29'), { settle: 300 }), p = x.p;
+  const days = []; for (let d = '2026-01-01'; d <= '2032-12-31'; d = add(d, 1)) days.push(d);
+  const got = await p.evaluate(D => { const Q = window.__q102, out = []; for (const d of D) for (const [h, mi] of [[0, 0], [12, 0], [23, 59]]) { const [y, m, dd] = d.split('-').map(Number), t = new Date(y, m - 1, dd, h, mi), K = Q.holKitty(t, { looks: true, care: true }), L = Q.holAt(t, { looks: true, care: true }); out.push([K ? K.phase : '', L ? L.id : '']); } return out; }, days);
+  const bad = []; let k = 0; for (const d of days) for (const hh of ['0:00', '12:00', '23:59']) { const [ph, id] = got[k++], w = phase(d); if (ph !== w) bad.push(d + ' ' + hh + ' ' + (ph || 'none') + ' (want ' + (w || 'none') + ')'); if (w && !['kom', 'lunar-new-year', 'eid'].includes(id)) bad.push(d + ' ' + hh + ' holAt ' + id); if (!w && id === 'kom') bad.push(d + ' kom out of season'); }
+  ok(!bad.length, '102.1, QA: every day 2026-2032 at 0:00, 12:00 and 23:59 (' + days.length * 3 + ' times): the season is this file\'s (chase Jan 2-4, takeover Jan 5 - Mar 6, Feb 29 in 2028 and 2032 inside it, nothing else); inside it holAt gives Kitty but on Lunar New Year and Eid (care holidays)', bad.slice(0, 12));
+  const vd = await p.evaluate(() => { const Q = window.__q102; return [2026, 2027, 2028, 2029, 2030, 2031, 2032].map(y => { const L = Q.holAt(new Date(y, 1, 14, 12), { looks: true, care: true }); return L ? L.id : ''; }); });
+  ok(J(vd) === J(['kom', 'kom', 'kom', 'eid', 'kom', 'kom', 'kom']), '102.4: Valentine\'s Day is inside the season every year and never its look (Kitty\'s tier; 2029 Eid, a care holiday)', vd);
+  const qa = await p.evaluate(() => { const Q = window.__q102, f = (y, m, d, h = 12, mi = 0) => { const K = Q.holKitty(new Date(y, m - 1, d, h, mi), { looks: true }); return K ? K.phase : ''; };
+    return [f(2027, 1, 1, 23, 59), f(2027, 1, 2, 0, 0), f(2027, 1, 4, 23, 59), f(2027, 1, 5, 0, 0), f(2027, 2, 14), f(2027, 3, 6, 23, 59), f(2027, 3, 7, 0, 0), f(2028, 2, 29), f(2028, 3, 6), f(2028, 3, 7), f(2027, 2, 28), f(2027, 3, 1)]; });
+  ok(J(qa) === J(['', 'chase', 'chase', 'takeover', 'takeover', 'takeover', '', 'takeover', 'takeover', '', 'takeover', 'takeover']), 'QA: Jan 1 23:59 none, Jan 2 0:00 chase, Jan 4 23:59 chase, Jan 5 0:00 takeover, Feb 14, Mar 6 23:59 takeover, Mar 7 0:00 none; 2028 (leap): Feb 29 and Mar 6 takeover, Mar 7 none', qa);
+  const off = await p.evaluate(() => { const Q = window.__q102, t = new Date(2027, 1, 2, 12); return [Q.holKitty(t, { looks: false }), Q.holAt(t, { looks: false, care: true }), Q.holKitty(t, { looks: true, care: false }) && Q.holKitty(t, { looks: true, care: false }).phase, Q.holKitty(new Date(NaN), { looks: true }), Q.holKitty('2027-02-02', { looks: true })]; });
+  ok(J(off) === J([null, null, 'takeover', null, null]), '102.5: Holiday looks off: no season (holAt returns before Kitty\'s slot); Cultural and religious holidays off: the season stays; no season (and no throw) for an invalid date or a string', off);
+  const ln = await p.evaluate(() => { const Q = window.__q102, K = Q.holKitty(new Date(2027, 1, 2, 12), { looks: true }); return { line: K.line.replace(/ /g, ' '), look: K.look, pieces: Q.KOM_LINE }; });
+  ok(ln.line === LINE && ln.look === 'cheeky' && ln.pieces.length === 2 && / ·$/.test(ln.pieces[0]) && /Mar 7$/.test(ln.pieces[1]), '102.2: the season\'s line, word for word, in two pieces (the dot with the piece before it, "Mar 7" never split); Kitty cheeky (KOM_SEASON.look)', ln);
+  await x.close();
+});
+
+section('screen', async () => {
+  for (const [d, h] of [['2027-01-01', 10], ['2027-01-02', 10], ['2027-01-04', 10], ['2027-01-05', 10], ['2027-02-14', 10], ['2027-03-06', 10], ['2027-03-07', 10], ['2028-02-29', 10], ['2028-03-06', 10], ['2028-03-07', 10]]) {
+    const ph = phase(d), ny = d.slice(5) === '01-01', x = await openH(at(d, h)), p = x.p, B = await boxReady(p, ph, ny ? 'new-year' : '') || await boxOf(p); /* (Jan 1: item 101's New Year's look, the day before the season) */
+    ok(B.kom === ph && (ph ? B.kDrawn && B.fDrawn && B.kd && B.fd && B.K === LINE && B.Kshown : B.nk === 0 && B.K === null && B.fk && /^wx:/.test(B.fk) && !/kom/.test(B.fk)) && B.H === (ny ? 'Happy New Year' : null), 'QA: ' + d + ': the box ' + (ph ? 'in the ' + ph + ', the line "' + LINE + '"' : 'with no Kitty and no season line, fred in ' + (ny ? 'New Year\'s look (item 101)' : 'the weather look (item 100\'s box)')) + (d.slice(5) === '02-14' ? ' (no Valentine\'s look or line)' : ''), B);
+    await crunch(p); await sleep(500); const K = await cardOf(p, 'rWeather'), F = await freds(p), T = await kitties(p);
+    ok(!!K && K.look === (ny ? 'new-year' : '') && K.line === (ny ? 'Happy New Year' : null) && K.same && K.kitty === 0 && J(F) === J(['rWeather']) && !T.length, 'QA: ' + d + ' after Crunch: the weather card keeps fred ' + (ny ? 'in New Year\'s look' : 'in the weather look (no day line)') + ', no Kitty, one fred, no Kitty on the page', { K, F, T });
+    await x.close(); }
+});
+
+section('midnight', async () => {
+  /* the device's clock (Playwright's, installed before the page loads): midnight passes with the app in front, no visibilitychange */
+  const openClock = async (t, o = {}) => { const x = await openH(null, Object.assign({ settle: 300 }, o)); await x.p.clock.install({ time: new Date(t) }); await reload(x.p); await sleep(800); return x; };
+  for (const [d0, k0, k1] of [['2027-01-01', '', 'chase'], ['2027-01-04', 'chase', 'takeover'], ['2027-03-06', 'takeover', '']]) {
+    const x = await openClock(at(d0, 23, 59, 30)), p = x.p; const a = await boxReady(p, k0, '', 15000) || await boxOf(p); await p.evaluate(() => { window.__q102tag = document.getElementById('planSkyL'); });
+    await p.clock.fastForward(60e3); const b = await boxReady(p, k1, '', 15000) || await boxOf(p), t = await p.evaluate(() => new Date().toString().slice(0, 24)), kept = await p.evaluate(() => document.getElementById('planSkyL') === window.__q102tag);
+    ok(a.kom === k0 && !!b && b.kom === k1 && (k1 ? b.kd && b.fd && b.K === LINE : b.nk === 0 && b.K === null) && kept, 'QA (midnight): open at 23:59:30 on ' + d0 + ', the app in front: ' + (k0 || 'no season') + ', then at midnight ' + (k1 || 'back to normal') + ' with no reload, no tap (the box changed in place; ' + t + ')', { a: [a.kom, a.K], b });
+    await x.close(); }
+  // the app back in front on the new day (the date read again on visibilitychange)
+  for (const [d0, k0, k1] of [['2027-01-01', '', 'chase'], ['2027-01-04', 'chase', 'takeover'], ['2027-03-06', 'takeover', '']]) {
+    const x = await openH(at(d0, 21)), p = x.p; const a = await boxReady(p, k0) || await boxOf(p); await shiftDays(p, 1); const b = await boxReady(p, k1, '', 8000) || await boxOf(p);
+    ok(a.kom === k0 && b.kom === k1 && (k1 ? b.kd && b.fd && b.K === LINE : b.nk === 0 && b.K === null), 'QA: ' + d0 + ' 21:00, back in front the next day: ' + (k1 || 'back to normal'), { a: [a.kom], b }); await x.close(); }
+  // the run open over midnight into the takeover: its box changes too
+  { const x = await openH(at('2027-01-04', 23, 59, 45), { settings: { sport: 'run' } }), p = x.p; const a = await boxReady(p, 'chase') || await boxOf(p); const b = await boxReady(p, 'takeover', '', 30000) || await boxOf(p), run = await p.evaluate(() => document.documentElement.classList.contains('run-theme'));
+    ok(run && a.kom === 'chase' && b.kom === 'takeover' && b.kd && b.fd, 'QA (midnight): the run open at 23:59:45 on Jan 4: the chase, then the takeover at midnight (the run\'s box)', { a: a.kom, b }); await x.close(); }
+});
+
+section('drawn', async () => {
+  for (const [d, sky, run] of [['2027-01-03', 'sun', false], ['2027-02-02', 'rain', false], ['2027-01-03', 'snow', true], ['2027-02-02', 'fog', true]]) {
+    const ph = phase(d), x = await openH(at(d), Object.assign({ query: '?sky=' + sky }, run ? { settings: { sport: 'run' } } : {})), p = x.p, B = await boxReady(p, ph) || await boxOf(p);
+    const r = await p.evaluate(() => { const W = document.getElementById('planSky'), Wr = W.getBoundingClientRect(), k = W.querySelector(':scope>.rwx-kom'), f = W.querySelector(':scope>.rwx-fred:not(.rwx-out)'), wxf = parseFloat(getComputedStyle(W).getPropertyValue('--wxf'));
+      const pr = Wr.right - W.clientLeft, pt = Wr.top + W.clientTop, pb = pt + W.clientHeight, kr = k.getBoundingClientRect(), fr = f.getBoundingClientRect(), fs = f.querySelector('svg').getBoundingClientRect();
+      const tf = [...W.querySelectorAll('.fw-chase-kitty,.fw-chase-fred,.fw-peek')].map(e => getComputedStyle(e).transform);
+      return { wxf, run: document.documentElement.classList.contains('run-theme'), kRight: +(pr - kr.right).toFixed(1), kTop: +(kr.top - pt).toFixed(1), kW: +kr.width.toFixed(1), fW: +fr.width.toFixed(1), kL: kr.left, kR: kr.right, fL: fr.left, fR: +(pr - fr.right).toFixed(1), kB: kr.bottom, fB: fr.bottom,
+        peek: +((pb - fs.top) / fs.height).toFixed(2), under: fs.bottom > pb, tf, aria: W.getAttribute('aria-label') }; });
+    ok(B.kom === ph && B.kd && B.fd && B.sky === sky && B.layer && B.L && /^(Sun|Tue) 8:00 AM · Carmel · \d+°$/.test(B.L) && B.artHidden && !B.kc.length && B.fc.includes('fw-bird') === (ph === 'takeover') && r.run === run,
+      '102.1: ' + d + ' (' + ph + ', ' + (run ? 'the run\'s graphite' : 'the ride') + ', ' + sky + '): ' + (ph === 'chase' ? 'Kitty on his light-blue bike (cheeky) creeping up behind fred worried on his own (FW.bike, as review.html), three speed lines trailing Kitty' : 'Kitty cheeky (FW.kitty) in fred\'s place, fred bare-headed and worried (FW.bird, no shadow) in the peek') + '; the sky still the forecast\'s (its layer), item 100\'s line "' + B.L + '"; the art aria-hidden', { B, r });
+    if (ph === 'chase') ok(r.kW === r.fW && r.kR <= r.fL && Math.abs(r.kB - r.fB) <= 1 && Math.abs(r.fR - 16) <= 1 && r.kW >= r.wxf * .9 && r.kW <= r.wxf * 1.4 + .5 && (r.fL - r.kR) <= r.kW * .1, '102.1: the chase: two bikes of one size (' + r.kW + ' px, fred\'s body half of it), Kitty behind (left of) fred at his rear wheel (' + (r.fL - r.kR).toFixed(1) + ' px apart), the same ground, fred at the box\'s right', r);
+    else ok(Math.abs(r.kRight - r.wxf * .33) <= 1 && Math.abs(r.kTop - r.wxf * .14) <= 1 && Math.abs(r.kW - r.wxf) <= .5 && r.under && r.peek >= .45 && r.peek <= .85 && r.fR > r.wxf * 1.33 && r.fW < r.wxf, '102.1: the takeover: Kitty where fred sits in the box (top right, ' + r.kW + ' px: his size), fred smaller, just left of him, peeking from the bottom edge (' + Math.round(r.peek * 100) + '% of him above it, the rest below)', r);
+    ok(r.tf.every(t => t === 'none') && r.tf.length === (ph === 'chase' ? 2 : 1), '102.1: the still pose (Reduce Motion): the creep, flee and peek at rest (Kitty right behind fred; fred peeking)', r.tf);
+    await x.close(); }
+  // a clear night: no sky, the season's art still (fred's night rule, item 98)
+  { const x = await openH(at('2027-02-02'), { query: '' }), p = x.p; await boxReady(p, 'takeover'); await p.click('#locRow'); await until(() => p.evaluate(() => document.getElementById('planSheet').classList.contains('open'))); await p.fill('#startTime', '20:00'); await p.dispatchEvent('#startTime', 'change'); await p.click('#psAct');
+    const B = await until(async () => { const b = await boxOf(p); return b && b.kom === 'takeover' && /:n$/.test(b.fk || '') && b; }, 15000) || await boxOf(p);
+    ok(B.kom === 'takeover' && !B.sky && B.ks === true && B.fs === true && /:n$/.test(B.kk) && B.kd && B.fd && B.K === LINE, '102.1: a clear night (8 pm): no sky, Kitty and the peeking fred drawn and still (item 98\'s night rule), the line kept', B); await x.close(); }
+  // no forecast (the cap's place): the season still shows
+  { const x = await openH(at('2027-01-03'), { forecast: false }), p = x.p; const B = await until(async () => { const b = await boxOf(p); return b && b.kom === 'chase' && b.kd && b.fd && b; }, 15000) || await boxOf(p);
+    ok(B.kom === 'chase' && B.wx === 'none' && B.kd && B.fd && B.K === LINE && !B.sky, '102.1: no forecast (offline, the cap\'s place): the chase still, no sky, the line', B); await x.close(); }
+});
+
+section('once', async () => {
+  for (const [d, o, what] of [['2027-01-03', {}, 'the chase'], ['2027-02-02', {}, 'the takeover'], ['2027-02-02', { settings: { sport: 'run' } }, 'the run\'s takeover'], ['2027-02-06', {}, 'Lunar New Year']]) {
+    const x = await openH(at(d), o), p = x.p; await boxReady(p, phase(d), d === '2027-02-06' ? 'lunar-new-year' : ''); const F = await freds(p), T = await kitties(p);
+    ok(J(F) === J(['planSky']) && T.length && T.every(i => i === 'planSky'), 'once: ' + what + ' before Crunch: fred once (the box\'s ' + (phase(d) === 'chase' ? 'chasing' : 'peeking') + ' fred), Kitty only in the box', { F, T });
+    await crunch(p); await sleep(500); const card = o.settings ? 'runWx' : 'rWeather', K = await cardOf(p, card), F2 = await freds(p), T2 = await kitties(p);
+    ok(!!K && K.kitty === 0 && K.kom === '' && K.same && J(F2) === J([card]) && !T2.length, 'once: ' + what + ' after Crunch: the box out, the ' + (o.settings ? 'run\'s ' : '') + 'weather card keeps fred (' + (K && (K.look || 'the weather look')) + '), no Kitty anywhere, fred once', { K, F2, T2 });
+    await x.close(); }
+  /* never beside the Strava badges: the screens that show them (Settings › Strava, Volume, the computer layout's Volume; Strava connected),
+     opened with a season clock: badges shown, the box and Kitty not on the screen; then the Plan: Kitty, no badge */
+  const badges = p => p.evaluate(() => [...document.querySelectorAll('img[src*="strava"],.pwrd-strava,.strava-btn')].filter(e => e.getClientRects().length && e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && (() => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; })()).length);
+  const boxOn = p => p.evaluate(() => { const W = document.getElementById('planSky'); if (!W || !W.checkVisibility()) return false; const r = W.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+  for (const name of ['settings-strava', 'volume-season', 'volume-view', 'desktop-volume']) { const s = screens.find(q => q.name === name); if (!s) { ok(false, 'once: the kit screen ' + name + ' is there'); continue; }
+    const x = await openScreen(PAGE, s, { browser, now: at('2027-02-02') }); ERRS.push(x.errors); const p = x.p; await sleep(400);
+    await p.evaluate(() => { const e = [...document.querySelectorAll('img[src*="strava"],.pwrd-strava,.strava-btn')].find(e => e.getClientRects().length && e.checkVisibility()); if (e) e.scrollIntoView({ block: 'center', behavior: 'instant' }); }); await sleep(300); /* (the badge brought on the screen) */
+    const n = await badges(p), on = await boxOn(p), T = await kitties(p);
+    ok(!x.fail && n > 0 && !on && !T.length, 'once: ' + name + ' on Feb 2 (the takeover): Strava badges on the screen (' + n + '), no box, no Kitty', { fail: x.fail, n, on, T });
+    await tab(p, 'plan').catch(() => null); await sleep(900);
+    const pl = await p.evaluate(() => document.getElementById('view-plan').classList.contains('active'));
+    if (pl) { await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'center' })); await sleep(400); const n2 = await badges(p), on2 = await boxOn(p), T2 = await kitties(p);
+      ok(on2 && T2.length && n2 === 0, 'once: ' + name + ', then the Plan: Kitty in the box, no Strava badge on the screen', { n2, on2, T2 }); }
+    else ok(false, 'once: ' + name + ': the Plan tab opened', pl);
+    await x.close(); }
+});
+
+section('line', async () => {
+  const rgba = c => { const v = (c.match(/[\d.]+/g) || []).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; }, over = (fg, bg, op = 1) => { const a = rgba(fg), b = rgba(bg), k = a[3] * op; return 'rgb(' + [0, 1, 2].map(i => a[i] * k + b[i] * (1 - k)).join(', ') + ')'; };
+  const lum = c => { const v = (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number).map(x => x / 255).map(x => x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4)); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }, cr0 = (a, b) => { const A = lum(a), B = lum(b); return (Math.max(A, B) + .05) / (Math.min(A, B) + .05); }, cr = (a, b, op) => cr0(over(a, b, op === undefined ? 1 : +op), b);
+  /* painted (as q101 theme): animations held, every element taking pointer events, the first element at each row of the line is the line;
+     each row shot as drawn and with its glyphs transparent (no feather): the changed pixels, the brightest 5% at 4.5:1 or more */
+  const ink = async (p, sel) => { const R = await p.evaluate(sel => { const e = document.querySelector(sel); e.scrollIntoView({ block: 'center', behavior: 'instant' }); window.__q102held = document.getAnimations().filter(a => a.playState === 'running'); window.__q102held.forEach(a => a.pause());
+      const st = document.createElement('style'); st.textContent = '*{pointer-events:auto!important}'; document.head.append(st); const g = document.createRange(); g.selectNodeContents(e); const T = [...g.getClientRects()].filter(q => q.width > 1 && q.height > 1);
+      const nm = n => n ? n.tagName.toLowerCase() + (n.id ? '#' + n.id : '') + '.' + String(typeof n.className === 'string' ? n.className : '').trim().replace(/\s+/g, '.') : 'none';
+      const top = T.flatMap(q => [.2, .5, .8].map(f => document.elementsFromPoint(q.left + q.width * f, q.top + q.height / 2)[0])).filter(n => !n || !e.contains(n)).map(nm); st.remove();
+      const l = Math.min(...T.map(q => q.left)), t = Math.min(...T.map(q => q.top)); return { rows: T.length, top, clip: { x: Math.floor(l), y: Math.floor(t), width: Math.ceil(Math.max(...T.map(q => q.right)) - l) + 1, height: Math.ceil(Math.max(...T.map(q => q.bottom)) - t) + 1 } }; }, sel);
+    await sleep(150); const A = await p.screenshot({ clip: R.clip }); await p.evaluate(sel => { const e = document.querySelector(sel); e.style.setProperty('color', 'transparent', 'important'); e.style.setProperty('text-shadow', 'none', 'important'); }, sel);
+    await sleep(150); const B = await p.screenshot({ clip: R.clip }); await p.evaluate(sel => { const e = document.querySelector(sel); e.style.removeProperty('color'); e.style.removeProperty('text-shadow'); (window.__q102held || []).forEach(a => a.play()); }, sel);
+    const px = b => p.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d'); x.drawImage(im, 0, 0); return [...x.getImageData(0, 0, im.width, im.height).data]; }, b.toString('base64'));
+    const a = await px(A), b = await px(B), L = v => lum('rgb(' + v.join(',') + ')'), Q = [];
+    for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 60) { const x = L([a[i], a[i + 1], a[i + 2]]), y = L([b[i], b[i + 1], b[i + 2]]); Q.push((Math.max(x, y) + .05) / (Math.min(x, y) + .05)); }
+    Q.sort((x, y) => y - x); return { rows: R.rows, top: R.top, px: Q.length, core: Q.length ? +Q[Math.floor(Q.length * .05)].toFixed(2) : null }; };
+  const inked = k => !!k && k.rows > 0 && !k.top.length && k.px > 0 && k.core >= 4.5;
+  for (const [d, sky, run, start] of [['2027-01-03', 'sun', false], ['2027-02-02', 'rain', false], ['2027-02-02', 'snow', false], ['2027-01-03', 'fog', false], ['2027-02-02', 'heat', false], ['2027-02-02', '', false, '20:00'],
+    ['2027-01-03', 'rain', true], ['2027-02-02', 'sun', true], ['2027-02-02', 'fog', true]]) {
+    const ph = phase(d), x = await openH(at(d), Object.assign({ query: sky ? '?sky=' + sky : '' }, run ? { settings: { sport: 'run' } } : {})), p = x.p; await boxReady(p, ph);
+    if (start) { await p.click('#locRow'); await until(() => p.evaluate(() => document.getElementById('planSheet').classList.contains('open'))); await p.fill('#startTime', start); await p.dispatchEvent('#startTime', 'change'); await p.click('#psAct'); await sleep(1200); }
+    const g = await p.evaluate(() => { const H = document.getElementById('planSkyK'), W = document.getElementById('planSky'), s = getComputedStyle(H); return { text: H.textContent.replace(/ /g, ' '), color: s.color, op: s.opacity, bg: getComputedStyle(W).backgroundColor, shadow: s.textShadow, vis: H.checkVisibility({ opacityProperty: true, visibilityProperty: true }), sky: W.querySelector('.rwx-g').dataset.sky || null, run: document.documentElement.classList.contains('run-theme'), tag: H.tagName, inArt: !!H.closest('[aria-hidden="true"]'), z: s.zIndex }; });
+    const aria = await p.locator('#planSky').ariaSnapshot().catch(() => ''), n = (g.shadow.match(/rgb\(/g) || []).length, k = await ink(p, '#planSkyK');
+    ok(g.text === LINE && g.tag === 'P' && !g.inArt && g.vis && g.op === '1' && aria.replace(/ /g, ' ').includes(LINE) && !/KITTY|KOM\s*$/m.test(aria.replace(LINE, '')) && cr(g.color, g.bg, g.op) >= 4.5 && (!g.sky || n >= (run ? 30 : 20)) && g.run === run && (g.sky || null) === (sky && !start ? sky : null) && inked(k),
+      '102.2: ' + d + ' (' + ph + ', ' + (run ? 'graphite' : 'light') + ', ' + (start ? 'a clear night' : sky) + '): the line "' + LINE + '" real text in the box\'s region (its accessibility snapshot; the art\'s KOM KITTY not read), ' + cr(g.color, g.bg, g.op).toFixed(1) + ':1 on the panel as drawn, ' + n + ' feather shadows over the sky, painted on top (its glyphs ' + (k && k.core) + ':1 against what is under them)', { g, aria: aria.slice(0, 300), n, k });
+    await x.close(); }
+});
+
+section('fit', async () => {
+  const cases = [];
+  for (const [w, h] of [[320, 568], [375, 812], [390, 844], [430, 932]]) for (const sc of [1, 1.5, 2]) for (const [d, look, o] of [['2027-01-03', '', {}], ['2027-02-02', '', {}], ['2027-02-06', 'lunar-new-year', {}], ['2027-01-03', 'birthday', { settings: { birthday: '1984-01-03' } }]]) {
+    if (look && (w === 375 || w === 430) && sc === 1) continue; cases.push([w, h, sc, d, look, o]); }
+  let n = 0;
+  for (const [w, h, sc, d, look, o] of cases) {
+    const x = await openH(at(d), Object.assign({ width: w, height: h, scale: sc, settle: 300 }, o)), p = x.p; const B = await boxReady(p, phase(d), look); await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'start' })); await sleep(150);
+    const F = await fitOf(p), bad = B ? fitRule(F) : ['the box never reached ' + phase(d) + ' ' + look];
+    if (look && !(F.L.planSkyH && F.L.planSkyH.rows.length)) bad.push('no day line');
+    ok(!bad.length, 'fit: ' + w + ' px, ' + sc * 100 + '% text, ' + phase(d) + (look ? ' with "' + DAYLINE[look] + '"' : '') + ': inside the box, no word over two rows, no row starting with a dot, the lines\' pieces whole and none short, every row clear of Kitty and fred, the art inside, no sideways scroll (box ' + F.h + ' px)', { bad: bad.slice(0, 6), rows: Object.fromEntries(Object.entries(F.L).map(([k, v]) => [k, v.rows.map(r => r.first + '..' + Math.round(r.r) + '@' + Math.round(r.b))])), kitty: F.kitty, fred: F.fred });
+    n++; await x.close(); }
+  ok(n === cases.length, 'fit: ' + n + ' cases measured', n);
+});
+
+section('order', async () => {
+  for (const [d, look, o, what] of [['2027-02-06', 'lunar-new-year', {}, 'a care holiday (Lunar New Year)'], ['2028-02-26', 'eid', {}, 'a care holiday (Eid, Feb 26 2028)'], ['2027-01-03', 'birthday', { settings: { birthday: '1984-01-03' } }, 'the birthday in the chase'],
+    ['2027-02-02', 'birthday', { settings: { birthday: '1984-02-02' } }, 'the birthday in the takeover'], ['2027-02-02', 'race-day', { storage: RACES('2027-02-02') }, 'race day in the takeover'], ['2027-01-04', 'race-day', { storage: RACES('2027-01-04') }, 'race day in the chase'],
+    ['2027-02-14', '', {}, 'Valentine\'s Day (Kitty\'s tier: no Valentine\'s look)'], ['2027-02-14', 'birthday', { settings: { birthday: '1984-02-14' } }, 'the birthday on Valentine\'s Day']]) {
+    const ph = phase(d), x = await openH(at(d), o), p = x.p, B = await boxReady(p, ph, look) || await boxOf(p);
+    ok(B.kom === ph && B.look === look && B.kd && B.fd && B.K === LINE && B.H === (look ? DAYLINE[look] : null) && (!look || B.Hshown), '102.4: ' + what + ': the box shows the ' + ph + ', fred ' + (ph === 'chase' ? 'on his bike' : 'peeking') + ' in ' + (look ? 'its look, its line "' + DAYLINE[look] + '"' : 'no look (bare-headed), no day line') + ' and the season\'s', B);
+    await crunch(p); await sleep(500); const K = await cardOf(p, 'rWeather');
+    ok(!!K && K.look === look && K.same && K.kitty === 0 && K.line === (look ? DAYLINE[look] : null), '102.4: ' + what + ' after Crunch: the card ' + (look ? 'in its look with its line' : 'in the weather look, no line') + ', no Kitty', K);
+    await x.close(); }
+});
+
+section('switch', async () => {
+  for (const d of ['2027-01-03', '2027-02-02', '2027-02-14']) { const x = await openH(at(d), { settings: { holidayLooks: false } }), p = x.p, B = await boxReady(p, '') || await boxOf(p), T = await kitties(p);
+    ok(B.kom === '' && B.nk === 0 && B.K === null && B.H === null && B.fk === 'wx:sun' && !T.length, '102.5: Holiday looks off on ' + d + ': no Kitty anywhere, no season line, fred in the weather look (item 100\'s box)', { B, T }); await x.close(); }
+  { const x = await openH(at('2027-02-02')), p = x.p; await boxReady(p, 'takeover'); await toSettings(p); await p.click('#prowBtn-holidaylooks'); await sleep(300); const s1 = await p.evaluate(() => window.__q102.settings.holidayLooks);
+    await tab(p, 'plan'); const a = await boxReady(p, '', '', 8000) || await boxOf(p); await toSettings(p); await p.click('#prowBtn-holidaylooks'); await sleep(300); await tab(p, 'plan'); const b = await boxReady(p, 'takeover', '', 8000) || await boxOf(p);
+    ok(s1 === false && a.kom === '' && a.nk === 0 && a.K === null && b.kom === 'takeover' && b.kd && b.fd && b.K === LINE, '102.5: Feb 2, Settings › fred world › Holiday looks tapped off with the page open: Kitty gone from the box; on again: the takeover back', { s1, a: [a.kom, a.nk, a.K], b: [b.kom, b.K] }); await x.close(); }
+  { const x = await openH(at('2027-02-06'), { settings: { holidayCare: false } }), p = x.p, B = await boxReady(p, 'takeover', '') || await boxOf(p); await crunch(p); await sleep(500); const K = await cardOf(p, 'rWeather');
+    ok(B.kom === 'takeover' && B.look === '' && B.kd && B.fd && B.H === null && B.K === LINE && K.look === '' && K.kitty === 0, '102.5: Cultural and religious holidays off on Lunar New Year: Kitty still (the takeover, fred bare-headed, no day line), the card the weather look', { B, K }); await x.close(); }
+  { const x = await openH(at('2027-02-02')), p = x.p; await toSettings(p); const r = await p.evaluate(() => [...document.querySelectorAll('#pgB-fw .prow')].map(e => e.dataset.prow));
+    ok(J(r) === J(['worldmotion', 'crewshow', 'crewnames', 'holidaylooks', 'holidaycare']), '102.5: no new setting (Settings › fred world holds item 97-101\'s rows only)', r); await x.close(); }
+});
+
+section('motion', async () => {
+  /* the box's own: running fred world animations inside it, spots moving (.fwm-go), every 100 ms for ms */
+  const watch = (p, ms) => p.evaluate(ms => new Promise(res => { const t0 = performance.now(), R = { kgo: 0, fgo: 0, run: 0, max: 0, all: 0 }; const look = () => { const W = document.getElementById('planSky'), A = document.getAnimations().filter(a => a.playState === 'running' && /^fw-/.test(a.animationName || ''));
+    R.all = Math.max(R.all, A.length); const inW = A.filter(a => W.contains(a.effect.target)); R.run = Math.max(R.run, inW.length); if (W.querySelector(':scope>.rwx-kom.fwm-go')) R.kgo++; if (W.querySelector(':scope>.rwx-fred.fwm-go')) R.fgo++;
+    if (performance.now() - t0 < ms) setTimeout(look, 100); else { R.end = { go: W.querySelectorAll('.fwm-go').length, run: inW.length }; res(R); } }; look(); }), ms);
+  for (const [d, o, what] of [['2027-01-03', {}, 'the chase'], ['2027-02-02', {}, 'the takeover'], ['2027-01-03', { settings: { birthday: '1984-01-03' } }, 'the chase on the birthday (the flame too)']]) {
+    const x = await openH(at(d), Object.assign({ motion: true, width: 430, height: 932, settle: 50 }, o)), p = x.p; const R = await watch(p, 9500), B = await boxOf(p);
+    ok(B.kom === phase(d) && R.kgo > 0 && R.fgo > 0 && R.run > 0 && R.end.go === 0 && R.end.run === 0, 'round rule a: ' + what + ': Kitty and fred move when first seen, then still by 9.5 s', R);
+    ok(R.all <= 30, 'budget: at most 30 running fred world animations on the screen (' + what + ', the crew moving too: ' + R.all + ')', R.all);
+    const cls = await p.evaluate(() => { const W = document.getElementById('planSky'), Q = window.__q102; return [...W.querySelectorAll(':scope>.rwx-kom,:scope>.rwx-fred')].map(e => ({ own: [...e.classList].filter(c => /^fw-(chase|peek|speed)/.test(c)), c: (Q.FWM.get(e) || {}).c, wrapIn: [...e.querySelectorAll('.fw-chase-kitty,.fw-chase-fred,.fw-peek,.fw-speed-l')].every(w => w.closest('.fwm') === e && w !== e) })); });
+    ok(cls.length === 2 && cls.every(c => !c.own.length && Array.isArray(c.c) && !c.c.some(k => /^fw-(chase|peek|speed)/.test(k)) && c.wrapIn), 'motion: no spot carries a self-animating wrapper (fw-chase-*, fw-peek, fw-speed-l) as its class (fwMount\'s o.cls): each is inside its drawing', cls);
+    if (!o.settings) { await p.evaluate(() => { window.__q102svg = [...document.querySelectorAll('#planSky>.rwx-kom svg, #planSky>.rwx-fred:not(.rwx-out) svg')]; document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('resize')); }); const R2 = await watch(p, 1800);
+      const kept = await p.evaluate(() => { const S = [...document.querySelectorAll('#planSky>.rwx-kom svg, #planSky>.rwx-fred:not(.rwx-out) svg')]; return S.length === window.__q102svg.length && S.every((s, i) => s === window.__q102svg[i]); });
+      ok(R2.kgo === 0 && R2.fgo === 0 && R2.run === 0 && kept, 'round rule a: ' + what + ': back in front the same day and a resize (a re-render): nothing moves again, the drawings kept', { R2, kept }); }
+    await x.close(); }
+  // what they show changes: midnight into Jan 5 (both move again); midnight into Lunar New Year (fred's look: fred moves, Kitty kept still)
+  for (const [t0, k0, k1, look, both] of [[at('2027-01-04', 23, 59, 47), 'chase', 'takeover', '', true], [at('2027-02-05', 23, 59, 47), 'takeover', 'takeover', 'lunar-new-year', false]]) {
+    const x = await openH(t0, { motion: true, width: 430, height: 932, settle: 50 }), p = x.p; const R = await watch(p, 9800); const a = await boxOf(p); await p.evaluate(() => { window.__q102k = document.querySelector('#planSky>.rwx-kom svg'); });
+    const b = await boxReady(p, k1, look, 12000) || await boxOf(p); const R2 = await watch(p, 9500), kk = await p.evaluate(() => document.querySelector('#planSky>.rwx-kom svg') === window.__q102k);
+    ok(a.kom === k0 && R.end.go === 0 && b.kom === k1 && b.look === look && R2.fgo > 0 && (both ? R2.kgo > 0 && !kk : R2.kgo === 0 && kk) && R2.end.go === 0 && R2.end.run === 0, 'round rule a: midnight into ' + (look || k1) + ': ' + (both ? 'Kitty and fred move again (what they show changed)' : 'fred moves again in the new look, Kitty (unchanged) does not, his drawing kept') + ', then still', { a: a.kom, R: R.end, b: [b.kom, b.look], R2, kk }); await x.close(); }
+  for (const [what, o] of [['Reduce Motion', { motion: false }], ['Animate the world off', { motion: true, settings: { worldMotion: false } }]]) for (const d of ['2027-01-03', '2027-02-02']) {
+    const y = await openH(at(d), Object.assign({ settle: 50 }, o)), q = y.p; const R = await watch(q, 3000), B = await boxOf(q), rm = await q.evaluate(() => [...document.querySelectorAll('#planSky>.rwx-kom,#planSky>.rwx-fred')].every(e => e.classList.contains('fw-rm'))), tf = await q.evaluate(() => [...document.querySelectorAll('#planSky .fw-chase-kitty,#planSky .fw-chase-fred,#planSky .fw-peek')].map(e => getComputedStyle(e).transform));
+    ok(B.kom === phase(d) && B.kd && B.fd && R.kgo === 0 && R.fgo === 0 && R.run === 0 && rm && tf.length && tf.every(t => t === 'none'), 'motion: ' + what + ': ' + phase(d) + ': still (no .fwm-go, nothing running, .fw-rm), both characters shown at rest', { R, rm, tf }); await y.close(); }
+});
+
+section('media', async () => {
+  for (const d of ['2027-01-03', '2027-02-02']) {
+    const x = await openH(at(d), { settings: { birthday: d.replace(/^2027/, '1984') }, dpr: 2 }), p = x.p; await boxReady(p, phase(d), 'birthday');
+    const look = () => p.evaluate(() => { const W = document.getElementById('planSky'), g = W.querySelector('.rwx-g'), d = s => { const e = document.querySelector(s); return e ? getComputedStyle(e).display : 'gone'; }, P = [...g.children].filter(e => e.tagName === 'P'), q = document.createElement('span'); q.style.color = 'CanvasText'; W.append(q); const ct = getComputedStyle(q).color; q.remove();
+      const pad = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce((n, k) => n + parseFloat(getComputedStyle(W)[k]), 0), K = getComputedStyle(document.getElementById('planSkyK'));
+      return { h: +W.getBoundingClientRect().height.toFixed(1), lines: +P.reduce((n, e) => n + e.getBoundingClientRect().height + parseFloat(getComputedStyle(e).marginTop) + parseFloat(getComputedStyle(e).marginBottom), 0).toFixed(1), pad, band: getComputedStyle(g).paddingBottom, box: d('#planSky'), edge: getComputedStyle(W).borderTopWidth + ' ' + getComputedStyle(W).borderTopStyle,
+        kom: d('#planSky>.rwx-kom'), fred: d('#planSky>.rwx-fred'), art: [...W.querySelectorAll(':scope>.rwx-kom>*,:scope>.rwx-fred>*')].map(e => getComputedStyle(e).display), scene: d('#planSky>.rwx-scene'), line: K.display, vis: K.visibility, shadow: K.textShadow, color: K.color, ct, bg: getComputedStyle(W).backgroundColor, fca: K.forcedColorAdjust, n: P.length }; });
+    await p.emulateMedia({ media: 'print' }); const pr = await look(); await p.emulateMedia({ media: 'screen' });
+    ok(pr.box !== 'none' && pr.line !== 'none' && pr.vis === 'visible' && pr.kom === 'none' && pr.fred === 'none' && pr.scene === 'none' && pr.shadow === 'none' && pr.n === 3, 'print (' + phase(d) + ', the birthday): the art hidden (Kitty, fred, the sky), the three lines kept, without the feather', pr);
+    ok(pr.h <= pr.lines + pr.pad + 2 && pr.band === '0px', 'print (' + phase(d) + '): the box the lines\' height and its padding (' + pr.h + ' px; no band kept for the art)', pr);
+    for (const cs of ['light', 'dark']) { await p.emulateMedia({ forcedColors: 'active', colorScheme: cs }); const fc = await look();
+      ok(fc.box !== 'none' && / solid$/.test(fc.edge) && parseFloat(fc.edge) >= 1 && (fc.kom === 'none' || fc.art.every(v => v === 'none')) && (fc.fred === 'none' || fc.art.every(v => v === 'none')) && fc.scene === 'none' && fc.line !== 'none' && fc.vis === 'visible' && fc.color === fc.ct && fc.color !== fc.bg && fc.fca !== 'none' && fc.band === '0px',
+        'forced colours (' + cs + ', ' + phase(d) + '): the art hidden, the box\'s edge kept, the season line in the system\'s text colour (' + fc.color + ' on ' + fc.bg + '), no band', fc); }
+    await p.emulateMedia({ forcedColors: 'none' }); await x.close(); }
+});
+
+section('desk', async () => {
+  for (const d of ['2027-01-03', '2027-02-02']) { const x = await openH(at(d), { width: 1280, height: 800 }), p = x.p, B = await boxReady(p, phase(d)) || await boxOf(p), dk = await p.evaluate(() => document.documentElement.classList.contains('dk')), F = await freds(p), T = await kitties(p);
+    const F2 = await fitOf(p), bad = fitRule(F2), under = await p.evaluate(() => { const t = document.getElementById('rideSec'), b = document.getElementById('planSky'); return !!t && !!b && b.getBoundingClientRect().top >= t.getBoundingClientRect().bottom && Math.abs(b.getBoundingClientRect().left - t.getBoundingClientRect().left) < 2; });
+    ok(dk && B.kom === phase(d) && B.kd && B.fd && B.K === LINE && J(F) === J(['planSky']) && T.every(i => i === 'planSky') && under && !bad.length, 'desk: the computer layout (1280 x 800): the box under the ticket in the ' + phase(d) + ', the line, one fred, Kitty only there, the fit rules', { dk, B, F, T, under, bad }); await x.close(); }
+  const y = await openH(at('2027-02-02'), { width: 1440, height: 900 }), q = y.p; await boxReady(q, 'takeover'); await crunch(q); await sleep(700); const K = await cardOf(q, 'rWeather'), F = await freds(q), T = await kitties(q), out = await q.evaluate(() => document.getElementById('planSky').hidden);
+  ok(out && K.look === '' && K.same && K.kitty === 0 && J(F) === J(['rWeather']) && !T.length, 'desk (1440 x 900) after Crunch: the box out, the card beside the plan in the weather look, no Kitty, one fred', { out, K, F, T }); await y.close();
+});
+
+section('copy', async () => {
+  for (const [w, sc] of [[390, 1], [320, 1]]) { const x = await openH(at('2027-02-02'), { width: w }), p = x.p; await boxReady(p, 'takeover'); const before = await p.evaluate(() => window.__q102.dbgDump()); await crunch(p); await sleep(500); const after = await p.evaluate(() => window.__q102.dbgDump());
+    const has = s => /KOM Kitty|fred is back|kitty|KITTY/i.test(String(s));
+    ok(!!before && !!after && !has(before) && !has(after), 'copy: Copy for troubleshooting on Feb 2 (' + w + ' px), before and after Crunch: no season line, no Kitty (the box is not in the copied screen text; the season is date-only, the report\'s date already says it)', { before: has(before), after: has(after) }); await x.close(); }
+});
+
+section('wording', async () => {
+  let added = ''; try { added = execFileSync('git', ['-C', REPO, 'diff', '-U0', BASE, 'HEAD', '--', 'index.html'], { encoding: 'utf8', maxBuffer: 64 << 20 }).split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++')).join('\n'); } catch (e) { added = 'git: ' + e.message; }
+  const hits = (added.match(/.{0,40}(strava|segment|zwift).{0,40}/gi) || []);
+  ok(added.length > 0 && !/^git:/.test(added) && !hits.length, '102.3: no Strava, segment or Zwift wording in the item\'s lines of index.html (' + added.split('\n').length + ' lines added since ' + BASE + ')', hits.slice(0, 5));
+  for (const d of ['2027-01-03', '2027-02-02']) { const x = await openH(at(d)), p = x.p; await boxReady(p, phase(d)); const t = await p.locator('#planSky').ariaSnapshot(), v = await p.evaluate(() => document.getElementById('planSky').innerText);
+    ok(!/strava|segment|zwift|leaderboard/i.test(t + v), '102.3: the box in the ' + phase(d) + ': no Strava, segment, Zwift or leaderboard wording (read or shown)', t); await x.close(); }
+});
+
+section('webkit', async () => {
+  const wk = await webkit.launch();
+  try { for (const [w, h, sc] of [[320, 568, 2], [390, 844, 17 / 16]]) for (const d of ['2027-01-03', '2027-02-02']) {
+    const x = await openH(at(d), { browser: wk, noErrs: true, width: w, height: h, scale: sc, settle: 600 }), p = x.p, B = await boxReady(p, phase(d)) || await boxOf(p); await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'start' })); await sleep(200);
+    const F = await fitOf(p), bad = fitRule(F);
+    ok(B.kom === phase(d) && B.kd && B.fd && B.K === LINE && !bad.length, 'webkit: ' + w + ' px at ' + Math.round(sc * 16) + ' px text, the ' + phase(d) + ': drawn, the line, the fit rules (box ' + F.h + ' px)', { bad: bad.slice(0, 6), B: [B.kom, B.kd, B.fd, B.K] });
+    await x.close(); ERRS.push(x.errors.filter(e => !/^console: Not allowed to load local resource: file:/.test(e))); } } /* (WebKit's own word on a file:// page's fonts and manifest, as q101 webkit) */
+  finally { await wk.close(); }
+});
+
+section('main', async () => {
+  for (const [what, pg] of [['main', MAIN], ['item 101\'s page', PREV && fs.existsSync(PREV) ? PREV : null]]) {
+    if (!pg) { console.log('  note: no ' + what + ' given: its check is skipped'); continue; }
+    for (const d of ['2027-01-03', '2027-02-02']) { const x = await open(pg, { athlete: 'A', browser, now: at(d), route: WX, query: '?sky=sun', repo: REPO, settle: 1500 }), p = x.p;
+      const m = await p.evaluate(() => ({ kom: document.querySelectorAll('[data-kom],.rwx-kom,#planSkyK,.fw-kitty-svg,.fw-bike-svg').length, box: !!document.getElementById('planSky') }));
+      ok(!m.kom, what + ': no Kitty and no season line on ' + d + ' (the item 102 screens skip there)', m); await x.close(); } }
+});
+
+for (const [n, f] of sections) {
+  if (ONLY.length && !ONLY.includes(n)) continue;
+  console.log('-- ' + n);
+  try { await f(); } catch (e) { ok(false, n + ': threw', String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); }
+}
+const errs = ERRS.flat().filter(e => !/net::ERR|Failed to load resource/.test(e));
+ok(!errs.length, 'no page errors or console errors', errs.slice(0, 8));
+await browser.close();
+for (const f of MADE) fs.rmSync(f, { force: true });
+C.done('item 102: KOM Kitty season');
