@@ -3712,3 +3712,55 @@
     - Not checked: a real iPhone (WebKit at 320 px / 200% and 390 px / 17 px in Playwright only); VoiceOver reading the box's region.
     - Merge order: item 101 first (its sign-offs), then item 102 (q102-kitty merges q101-holidays again if it moved), review rounds and
       the kit step before Jan 1, 2027.
+- Build check round 1 (Mac Studio, 2026-12-02; the acceptance checkers' six problems on 99c1af9; app afd2a54, cache v126 kept, bundle v9
+  unchanged; fred102 = afd2a54, sha1 2be7d9f5; probe102/r1/, its runs.sh from probe102/kit/runs.sh, logs and summary.txt in r1/runs/).
+  - All six reproduced and real; one app fix, five kit fixes. Each new or tightened check fails on the old build or its mutant (mut102:
+    10 new mutants, 66 in all; every one builds on afd2a54's page).
+    1. The takeover too tall for the screen at 320 px with 200% text (low): reproduced (probe102/r1/fitband.mjs): Lunar New Year 421 px
+       in the 377 between the header and the Crunch bar, race day and the birthday's takeover 382, the birthday's chase 383. Cause: the
+       line's longer piece, "KOM Kitty season ·", is 8.75 em at 22 px and up (Chromium and WebKit alike; 9.2 em at 15 px), 255 px at 30
+       px against 254 px of words, so it broke over two rows and the line took three. Fixed (afd2a54): .pvs-k's font-size min(.9375rem,
+       (100vw - 66px) / 8.9) (on a phone the words are the screen less 66 px: the page's gutters, the box's padding and edges): at 320
+       px / 200% it steps to 28.5 px (not 30) and the line takes two rows; it never binds at 320 / 150% or wider nor on the computer
+       layout (the contact sheet's 375 and 430 px boxes are unchanged, so the sheet was not redrawn). Lunar New Year at 320 / 200 is now
+       378 px, Kitty's top to the box's bottom edge 366 px in 377 (both on the screen: probe102/r1/lny-320-200-view.png), race day and
+       the birthday 339-340. My choice, for Mark: the line one step smaller there rather than the rider's whole box past the screen; the
+       band and the peek are as they were. A container query (11.2cqi on .rwx-g) was tried and dropped: its containment held item 100's
+       room (the line's float) inside .rwx-g and grew the takeover box at 390 px from 128.9 to 145.2.
+       q102 fit (and webkit) now: Kitty and fred on the screen together (the top of the one to the foot of the other, fred's at the
+       box's bottom edge, no taller than the space between the header and the Crunch bar; phone layout). The old page: `FAIL 1` (Lunar New
+       Year at 320 / 200: 406.7 px in 377); mutant nostep (the step undone) `FAIL 1`.
+    2. The season's own moves unchecked (medium): reproduced (the checkers' noplay passed motion and drawn). q102 motion's watch now
+       records each running animation's name by the wrapper it runs on: the chase must play fw-creep on .fw-chase-kitty, fw-flee on
+       .fw-chase-fred and fw-speed on .fw-speed-l, the takeover fw-peek on .fw-peek, when first seen (the chase, the takeover, the chase on
+       the birthday) and again after midnight into Jan 5 and into Lunar New Year (the change that moves fred only), none running at 9.5 s.
+       Mutant noplay `FAIL 5`.
+    3. Print and forced colours only on the ride at 390 px (medium): reproduced. q102 media now opens both phases on the ride and the
+       run's graphite at 390 px and on the computer layout (1280 x 800), each with the same print and forced-colours (light, dark) checks
+       and a check that it opened as that layout. Mutants printrun (Kitty printed on the run) `FAIL 2`, printdesk (an 80 px band in the
+       computer layout's print) `FAIL 2`, fcrun (the run's line a fixed grey in forced colours) `FAIL 4`.
+    4. The art's rects never judged (medium): reproduced (fitOf measured kart / fart, fitRule never read them). fitRule now takes each
+       spot and its drawing's rect together for the row rules in the takeover (the chase's row rule keeps the bikes' spots: each svg is
+       pulled up over its viewBox's empty top band, 7.8% of its width, into the gap over the strip, by design) and requires each drawing
+       inside the box's padding edge (left, right, top; the foot too but for the takeover's peeking fred); drawn requires each svg at its
+       spot's width (Kitty in the takeover, both bikes). Mutants kittyclip `FAIL 24`, bikeclip `FAIL 24`.
+    5. "No new setting, no new field" read only Settings › fred world (medium): reproduced. q102 switch now compares every Settings row
+       ([data-prow] in #view-profile, 55, with its button's id) and the saved settings' keys (37) and the app's bluebird.* localStorage
+       keys after Feb 2's load and a re-render (visibilitychange, resize, Settings and back) with item 101's page on Feb 2 (Q102_PREV;
+       a plain day on the item's page when it is not given). Mutants newrow (a row in Settings › Heat) `FAIL 1`, newfield (settings.komSeen
+       saved when Kitty shows) `FAIL 1`.
+    6. No second timer unchecked (low): reproduced (the checkers' secondtimer passed). q102 midnight now checks the item's lines of
+       index.html (git diff since Q102_BASE) set no setInterval, setTimeout or requestIdleCallback, and that on Jan 3 and Feb 2 the page's
+       setInterval delays (setInterval wrapped by an init script, the page reloaded) are item 101's page's on that day ([60000]). Mutant
+       secondtimer `FAIL 2`.
+  - Runs (fred102 afd2a54, main second; one browser test at a time; the host quiet this time: budgets' reference 1.12-1.34 ms):
+    q102 `OK: item 102: KOM Kitty season (222 checks)` (329 s); q101 `OK (428 checks)`; q100 `OK (388 checks)`; q99 `OK (8650
+    checks)`; q98 a `OK (253 checks)`, b `OK (49 checks)`, c `OK (21 checks)`; q97 `OK (128 checks)`; motion `OK (27 checks)`; smoke
+    `OK (14 checks)`; contrast `OK ... 14 screens ... (54 checks)`; layout 320 and 390 `OK`; inventory `OK: inventory nothing removed
+    (7 checks)`; budgets (alone) `OK: fred world budgets: 14 screens ... (62 checks)`: the frame verdict at last (costliest 1.41 ms at
+    6x, 4 allowed), at most 677 FW nodes, 24 running animations, slowest fwMount insert 40.8 ms at 6x on plan-kom-chase-birthday (50
+    allowed); npm test 1848 tests, 1801 pass, 0 fail, 47 todo; mut102's 10 new mutants all FAIL (probe102/w/mut102.log), the 56 earlier
+    ones all build on afd2a54's page (not rerun: their pages changed only by the line's step at 320 px / 200%).
+  - Open: the insert margin: 40.8 ms on a quiet host, just over the "about 40" the build step named; the fix it named (Permanent
+    Marker loaded before Kitty's first mount, or the mount a frame later) is still not done, the rule passing; for Mark: the line's step
+    at 320 px with large text (28.5 px against the day line's 30).

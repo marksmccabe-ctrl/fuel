@@ -15,6 +15,7 @@ const KAT = "const k=holKitty(t, o); if(k) return k;\n";
 const RACE = "  const mem=holNth(y,5,1,-1); if((o.races||[]).some(r=>r && r.date===iso) && !(holAdd(mem,-2)<=iso && iso<=mem)) return look('race-day');";
 const OTH = "  const oth=on.filter(s=>!H.get(s.id).care).sort(by)[0]; return oth ? look(oth.id) : null; }";
 const PH = "ph=o && o.looks!==false && F && F.komPhase && t instanceof Date ? F.komPhase(t) : ''";
+const KS = "function komSpot(W, K, still){ const F=window.FW, id=K ? K.phase : '', S=[...W.querySelectorAll(':scope>.rwx-kom')];";
 const M = [
   ['cache', 'cache', s => rep(s, "const APP_BUILD='fred-shell-v126';", "const APP_BUILD='fred-shell-v125';")],
   // 102.3: the icon swapped at run time in the season
@@ -83,6 +84,23 @@ const M = [
   // Copy for troubleshooting (the box's text in the copied screen text, shown or not), the Strava badges
   ['dbgbox', 'copy', s => rep(s, "function dbgScreenText(){ const R=$('results'); if(!R) return ''; const c=R.cloneNode(true);", "function dbgScreenText(){ const R=$('results'); if(!R) return ''; const c=R.cloneNode(true); { const B=$('planSky'); if(B){ const k=B.cloneNode(true); k.hidden=false; c.append(k); } }")],
   ['stravanear', 'once', s => rep(s, "if(!P){ P=document.createElement('p'); P.className='pvs-k'; P.id='planSkyK'; g.append(P); }", "if(!P){ P=document.createElement('p'); P.className='pvs-k'; P.id='planSkyK'; g.append(P); P.insertAdjacentHTML('afterend', '<span class=\"pwrd-strava\"><img src=\"assets/strava/powered-by-strava.svg\" alt=\"Powered by Strava\" width=\"148\" height=\"15\"></span>'); }")],
+  // build check round 1 (each passed q102 before that round's checks): the season's own moves never play (the other loops still run)
+  ['noplay', 'motion', s => css(s, '#planSky :is(.fw-peek,.fw-chase-kitty,.fw-chase-fred,.fw-speed-l){animation:none!important}')],
+  // print and forced colours on the run's graphite and the computer layout
+  ['printrun', 'media', s => css(s, '@media print{ html.run-theme .r-wx>.rwx-kom{display:block!important} }')],
+  ['printdesk', 'media', s => css(s, '@media print{ html.dk #planSky .rwx-g{padding-bottom:80px!important} }')],
+  ['fcrun', 'media', s => css(s, '@media (forced-colors:active){ html.run-theme #planSky .pvs-k{forced-color-adjust:none;color:#555} }')],
+  // the drawings larger than their spots, cut off at the box's edges (the spots unchanged)
+  ['kittyclip', 'drawn,fit', s => css(s, '#planSky>.rwx-kom[data-k=takeover]>svg{width:150%}')],
+  ['bikeclip', 'drawn,fit', s => css(s, '#planSky>.rwx-fred[data-k^="kom:c"]>.fw-chase-fred>svg{width:135%}')],
+  // a new setting outside Settings › fred world; a new saved field written when Kitty shows
+  ['newrow', 'switch', s => rep(s, '<div class="prow prow-sw" data-prow="heatadj">', '<div class="prow prow-sw" data-prow="komkitty"><button type="button" class="prow-h gr-swb" id="prowBtn-komkitty" aria-pressed="true" data-kw="kom kitty"><span class="prow-l">KOM Kitty season</span><span class="gsw-k" aria-hidden="true"></span></button></div><div class="prow prow-sw" data-prow="heatadj">')],
+  ['newfield', 'switch', s => rep(s, KS, KS + " if(K && settings.komSeen!==K.phase){ settings=Object.assign({}, settings, {komSeen:K.phase}); save(KEYS.settings, settings); }")],
+  // a second timer reading the season
+  ['secondtimer', 'midnight', s => rep(s, KS, 'setInterval(()=>holTick(), 1000); /* a second timer */\n' + KS)],
+  // the season line's step down at narrow widths with large text undone: on Lunar New Year at 320 px / 200% the takeover is taller than
+  // the space between the header and the Crunch bar (Kitty and fred never on the screen together)
+  ['nostep', 'fit', s => rep(s, 'font-size:min(.9375rem, calc((100vw - 66px) / 8.9));', '')],
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut102.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 for (const [name, only, f] of M) {

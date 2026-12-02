@@ -9,12 +9,14 @@
 //   screen   QA: a test clock on Jan 1, 2, 4, 5, Feb 14, Mar 6 and 7 (2027) and Feb 29 and Mar 6 2028 (a leap year): the box in its phase
 //            (or none), the line, the weather card after Crunch never Kitty (fred in the weather look, no day line on Valentine's Day)
 //   midnight QA, the date decision: midnight passing with the app open (no reload, no tap, no visibilitychange) into Jan 2 (the chase),
-//            Jan 5 (the takeover) and Mar 7 (back to normal), on Playwright's clock; and the app coming back to the front on those days
+//            Jan 5 (the takeover) and Mar 7 (back to normal), on Playwright's clock; and the app coming back to the front on those days;
+//            no second timer (the item's lines set none; a season day's setInterval delays are item 101's page's)
 //   drawn    102.1: the chase as review.html draws it (FW.bike: Kitty's light-blue frame and cheeky take, creeping up behind fred worried on
 //            his own bike, three speed lines trailing him; Kitty behind, fred ahead at the box's right, the same size and ground), the
 //            takeover (FW.kitty cheeky in fred's place; fred FW.bird bare-headed and worried, no shadow, peeking from the box's bottom
 //            edge: his lower part below it, his head above it, left of Kitty); the sky still the forecast's (its layer), item 100's line
-//            kept word for word; the art aria-hidden; the still pose (Reduce Motion) at rest (no wrapper moved)
+//            kept word for word; the art aria-hidden; the still pose (Reduce Motion) at rest (no wrapper moved); each drawing at its
+//            spot's width (Kitty's, both bikes)
 //   once     fred at most once on screen (the chasing or peeking fred is fred), Kitty only in the box: never on the weather card (#rWeather,
 //            the run's #runWx: weather look after Crunch, ride and run), nowhere else on the page; never beside the Strava badges (the
 //            badges' screens with a season clock: Settings › Strava, Volume, the computer layout's Volume: badges shown, no box, no
@@ -25,20 +27,26 @@
 //   fit      320 / 375 / 390 / 430 px at 100 / 150 / 200% text, both phases, with a day's line too: item 100's and 101's box rules hold
 //            (inside the box, no word over two rows, no row starting with a dot, the day's line whole), the season line's pieces each
 //            whole and none short (a piece that fits on a row is on it), every row clear of Kitty and fred (beside Kitty left of him,
-//            above the peeking fred, above the chase), the art inside the box, no sideways scroll
+//            above the peeking fred, above the chase), the art inside the box (the spots and the drawings' rects: inside its padding edge,
+//            but the peeking fred's foot), Kitty and fred on the screen together (the top of the one to the foot of the other no taller
+//            than the space between the header and the Crunch bar), no sideways scroll
 //   order    102.4: on a care holiday (Lunar New Year, 2027-02-06), the birthday (chase and takeover) and race day inside the season the
 //            box shows the season and fred wears that day's look, its line too; the card the day's look; on Valentine's Day (inside the
 //            season) Kitty's tier: no Valentine's look anywhere, the card the weather look
 //   switch   102.5: Holiday looks off: no Kitty anywhere (the box as item 100's), on Jan 3 and Feb 2, and tapped off then on with the page
-//            open; Cultural and religious holidays off: Kitty still (Lunar New Year: the takeover, fred bare-headed, no day line)
+//            open; Cultural and religious holidays off: Kitty still (Lunar New Year: the takeover, fred bare-headed, no day line); no new
+//            setting (every Settings row as item 101's page) and no new field (the saved settings' keys and the localStorage keys)
 //   motion   round rule a: the season's characters move when first seen (Kitty and fred), are still by 9.5 s, do not move again on a
 //            re-render or the app back in front the same day (drawings kept), move again when what they show changes (midnight into
 //            Jan 5: both; into Lunar New Year: fred, not Kitty); still under Reduce Motion and with Animate the world off (at rest:
-//            the creep, flee and peek wrappers' transform none); no spot carries a self-animating wrapper (fw-chase-*, fw-peek,
+//            the creep, flee and peek wrappers' transform none); the season's own moves played (the chase: fw-creep on Kitty's wrapper,
+//            fw-flee on fred's, fw-speed on the lines; the takeover: fw-peek), when first seen and after midnight into Jan 5 and Lunar
+//            New Year, none running at 9.5 s; no spot carries a self-animating wrapper (fw-chase-*, fw-peek,
 //            fw-speed-l) as its own class: each is inside its drawing; at most 30 running fred world animations (the crew moving too,
 //            the birthday's flame)
 //   media    print: the art hidden, the lines kept, the box the lines' height and its padding (no band); forced colours (light and
-//            dark): the art hidden, the box's edge kept, the lines in the system's colours, no band
+//            dark): the art hidden, the box's edge kept, the lines in the system's colours, no band; on the ride and the run's graphite
+//            at 390 px and on the computer layout, both phases
 //   desk     the computer layout (1280 x 800): the box under the ticket in each phase, one fred, no badge; 1440 x 900 after Crunch: the box
 //            out, the card in the weather look, no Kitty
 //   copy     Copy for troubleshooting: the season's line never in it (the box is not in the copied screen text), on Feb 2 after Crunch
@@ -136,22 +144,33 @@ const fitOf = p => p.evaluate(() => { const W = document.getElementById('planSky
   const k = W.querySelector(':scope>.rwx-kom'), f = W.querySelector(':scope>.rwx-fred:not(.rwx-out)'), ksvg = k && [...k.querySelectorAll('svg')], fsvg = f && f.querySelector('svg');
   const sl = k ? [...k.querySelectorAll('.fw-speed-l')].map(e => rr(e.getBoundingClientRect())) : [];
   return { box, pad, kom: W.dataset.kom || '', L, room, space: parseFloat(getComputedStyle(document.getElementById('planSkyK') || Lp).fontSize) * .3, kitty: k ? rr(k.getBoundingClientRect()) : null, kart: ksvg && ksvg.length ? rr(ksvg[0].getBoundingClientRect()) : null, fred: f ? rr(f.getBoundingClientRect()) : null, fart: fsvg ? rr(fsvg.getBoundingClientRect()) : null, sl,
-    sx: document.scrollingElement.scrollWidth > innerWidth + 1, h: +R.height.toFixed(1), wxf: parseFloat(getComputedStyle(W).getPropertyValue('--wxf')) || 88 };
+    sx: document.scrollingElement.scrollWidth > innerWidth + 1, h: +R.height.toFixed(1), wxf: parseFloat(getComputedStyle(W).getPropertyValue('--wxf')) || 88, band: (() => { if (document.documentElement.classList.contains('dk')) return null;
+      const hd = document.querySelector('body>header'), sh = e => !!e && getComputedStyle(e).display !== 'none' && e.getClientRects().length > 0, cb = document.getElementById('crunchBar'), nv = document.querySelector('nav.tabs');
+      return { t: hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0, b: Math.min(innerHeight, sh(cb) ? cb.getBoundingClientRect().top : innerHeight, sh(nv) ? nv.getBoundingClientRect().top : innerHeight) }; })() };
 });
 /* the rules (fit): every word inside the box and on one row; no row starts with a dot; item 101's day line whole; the season line's
    pieces whole and none short (the next piece fits on the row it would follow: it would be there); every row clear of the art */
 function fitRule(F) { const bad = [], pb = F.pad.b, avail = row => F.room && row.t < F.room.b - .5 ? F.box.r - F.room.w : F.box.r;
+  /* Kitty and fred as drawn: each spot and its drawing's rect together (build check round 1: a drawing larger than its spot was cut off at
+     the box's edges and the rules read only the spots) */
+  const U = (a, b) => a && b ? { l: Math.min(a.l, b.l), r: Math.max(a.r, b.r), t: Math.min(a.t, b.t), b: Math.max(a.b, b.b) } : a || b, KI = U(F.kitty, F.kart), FR = U(F.fred, F.fart);
   for (const [id, L] of Object.entries(F.L)) {
     L.U.forEach(u => { if (!u.r) bad.push(id + ' "' + u.w + '" not laid out'); else { if (u.n > 1) bad.push(id + ' "' + u.w + '" over ' + u.n + ' rows'); if (u.r.l < F.box.l - .5 || u.r.r > F.box.r + .5 || u.r.b > F.box.b + 1 || u.r.t < F.pad.t) bad.push(id + ' "' + u.w + '" outside the box ' + J(u.r)); /* (the big temperature's line box may rise into the top padding: inside the panel) */ } });
     L.rows.forEach(r => { if (/^·/.test(r.first)) bad.push(id + ' a row starts with a dot'); if (r.r > avail(r) + .5) bad.push(id + ' a row runs into the room beside the art (' + r.r + ' > ' + avail(r) + ')');
-      if (F.kom === 'takeover' && F.kitty && r.t < F.kitty.b - 3 && r.r > F.kitty.l - 2) bad.push(id + ' a row meets Kitty'); /* (item 100's room beside him ends 3 px above his box's foot, as item 101 set it for fred: a row's letters start 4 px or more under its top) */
-      if (F.kom === 'takeover' && F.fred && r.r > F.fred.l && r.l < F.fred.r && r.b > F.fred.t - 2) bad.push(id + ' a row meets the peeking fred (' + r.b + ' > ' + (F.fred.t - 2) + ')');
-      if (F.kom === 'chase' && F.kitty && r.b > Math.min(F.kitty.t, F.fred.t) - 4) bad.push(id + ' a row meets the chase (' + r.b + ' > ' + (Math.min(F.kitty.t, F.fred.t) - 4) + ')'); });
+      if (F.kom === 'takeover' && KI && r.t < KI.b - 3 && r.r > KI.l - 2) bad.push(id + ' a row meets Kitty'); /* (item 100's room beside him ends 3 px above his box's foot, as item 101 set it for fred: a row's letters start 4 px or more under its top) */
+      if (F.kom === 'takeover' && FR && r.r > FR.l && r.l < FR.r && r.b > FR.t - 2) bad.push(id + ' a row meets the peeking fred (' + r.b + ' > ' + (FR.t - 2) + ')');
+      if (F.kom === 'chase' && F.kitty && r.b > Math.min(F.kitty.t, F.fred.t) - 4) bad.push(id + ' a row meets the chase (' + r.b + ' > ' + (Math.min(F.kitty.t, F.fred.t) - 4) + ')'); }); /* (the bikes' spots: each svg is pulled up over its viewBox's empty top band, 7.8% of its width, into the gap over the strip) */
     if (id !== 'planSkyL') L.pieces.forEach((s, j) => { if (s.rows > 1 && s.w < F.box.r - F.box.l - 1) bad.push(id + ' piece ' + j + ' split over ' + s.rows + ' rows');
       const nx = L.pieces[j + 1]; if (nx && Math.round(nx.t) !== Math.round(s.t)) { const row = L.rows.find(r => r.pieces.includes(j)); if (row && avail(row) - row.r - F.space > nx.w + 1) bad.push(id + ' piece ' + (j + 1) + ' wrapped though it fits beside piece ' + j + ' (' + (avail(row) - row.r).toFixed(1) + ' px left, it is ' + nx.w.toFixed(1) + ')'); } });
   }
-  if (F.kom === 'takeover') { if (!F.kitty || F.kitty.t < F.pad.t - .5 || F.kitty.r > F.pad.r + .5 || F.kitty.b > pb) bad.push('Kitty outside the box ' + J(F.kitty));
-    if (!F.fred || !(F.fred.t < pb && F.fred.b > pb)) bad.push('fred not across the bottom edge ' + J(F.fred)); if (F.fred && F.kitty && F.fred.r > F.kitty.l + .5) bad.push('fred under Kitty'); }
+  /* each drawing inside the box's padding edge (left, right, top; the foot too, but the takeover's peeking fred, clipped there by design) */
+  if (F.kom) for (const [who, a, foot] of [['Kitty\'s drawing', F.kart, true], ['fred\'s drawing', F.fart, F.kom === 'chase']]) if (!a || a.l < F.pad.l - .5 || a.r > F.pad.r + .5 || a.t < F.pad.t - .5 || (foot && a.b > pb + .5)) bad.push(who + ' cut off at the box\'s edge ' + J({ a, pad: F.pad }));
+  /* Kitty and fred on the screen together (phone layout): from the top of the one to the foot of the other (fred's at the box's bottom
+     edge, the rest of him clipped) no taller than the space between the header and the Crunch bar (build check round 1: at 320 px with
+     200% text on Lunar New Year the takeover was 421 px in 377) */
+  if (F.kom && F.band && KI && FR) { const top = Math.min(KI.t, FR.t), bot = Math.max(Math.min(KI.b, pb), Math.min(FR.b, pb)), room = F.band.b - F.band.t; if (bot - top > room + .5) bad.push('Kitty and fred never on the screen together (' + (bot - top).toFixed(1) + ' px from the top of the one to the foot of the other, ' + room.toFixed(1) + ' between the header and the Crunch bar)'); }
+  if (F.kom === 'takeover') { if (!KI || KI.t < F.pad.t - .5 || KI.r > F.pad.r + .5 || KI.b > pb) bad.push('Kitty outside the box ' + J(KI));
+    if (!F.fred || !(F.fred.t < pb && F.fred.b > pb)) bad.push('fred not across the bottom edge ' + J(F.fred)); if (FR && KI && FR.r > KI.l + .5) bad.push('fred under Kitty ' + J([FR, KI])); }
   if (F.kom === 'chase') { if (!F.kitty || !F.fred || F.kitty.r > F.fred.l || Math.abs(F.kitty.b - F.fred.b) > 1 || F.fred.r > F.pad.r + .5 || F.kitty.l < F.pad.l - .5 || F.fred.b > pb) bad.push('the bikes ' + J([F.kitty, F.fred]));
     F.sl.forEach(s => { if (s.l < F.pad.l - .5 || s.t < F.pad.t) bad.push('a speed line outside the box ' + J(s)); }); }
   if (F.kom === 'chase' && F.room) bad.push('item 100\'s room kept beside the art in the chase (the rows take the box\'s width over the strip)');
@@ -225,6 +244,17 @@ section('midnight', async () => {
   // the run open over midnight into the takeover: its box changes too
   { const x = await openH(at('2027-01-04', 23, 59, 45), { settings: { sport: 'run' } }), p = x.p; const a = await boxReady(p, 'chase') || await boxOf(p); const b = await boxReady(p, 'takeover', '', 30000) || await boxOf(p), run = await p.evaluate(() => document.documentElement.classList.contains('run-theme'));
     ok(run && a.kom === 'chase' && b.kom === 'takeover' && b.kd && b.fd, 'QA (midnight): the run open at 23:59:45 on Jan 4: the chase, then the takeover at midnight (the run\'s box)', { a: a.kom, b }); await x.close(); }
+  /* no second timer (the date decision: the season read only through item 101's holArm / holTick / holCur; build check round 1: a
+     setInterval of the item's own passed): the item's lines of index.html add no timer, and on a season day the page sets the same
+     setInterval delays as item 101's page on that day (its own page on a plain day when item 101's page is not given) */
+  let added = ''; try { added = execFileSync('git', ['-C', REPO, 'diff', '-U0', BASE, 'HEAD', '--', 'index.html'], { encoding: 'utf8', maxBuffer: 64 << 20 }).split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++')).join('\n'); } catch (e) { added = 'git: ' + e.message; }
+  const tm = added.match(/.{0,40}\b(setInterval|setTimeout|requestIdleCallback)\s*\(.{0,40}/g) || [];
+  ok(added.length > 0 && !/^git:/.test(added) && !tm.length, 'the date decision: the item\'s lines of index.html set no timer of their own (no setInterval, setTimeout, requestIdleCallback)', tm.slice(0, 4));
+  const intervals = async (pg, d, hook) => { const x = hook ? await openH(at(d), { settle: 300 }) : await open(pg, { athlete: 'A', browser, now: at(d), route: WX, query: '?sky=sun', repo: REPO, settle: 300 }), p = x.p;
+    await x.ctx.addInitScript(() => { const I = window.__q102I = [], si = window.setInterval; window.setInterval = function (f, ms, ...a) { I.push(+ms || 0); return si.call(this, f, ms, ...a); }; }); await reload(p);
+    if (hook) await boxReady(p, phase(d)); await sleep(3000); const I = await p.evaluate(() => (window.__q102I || []).slice().sort((a, b) => a - b)); await x.close(); return I; };
+  for (const d of ['2027-01-03', '2027-02-02']) { const prev = PREV && fs.existsSync(PREV), A = prev ? await intervals(PREV, d, false) : await intervals(PAGE, '2026-10-29', true), B = await intervals(PAGE, d, true);
+    ok(J(A) === J(B), 'the date decision: no second timer: on ' + d + ' (' + phase(d) + ') the page\'s setInterval delays are ' + (prev ? 'item 101\'s page\'s' : 'a plain day\'s') + ' (' + J(B) + ')', { A, B }); }
 });
 
 section('drawn', async () => {
@@ -233,10 +263,12 @@ section('drawn', async () => {
     const r = await p.evaluate(() => { const W = document.getElementById('planSky'), Wr = W.getBoundingClientRect(), k = W.querySelector(':scope>.rwx-kom'), f = W.querySelector(':scope>.rwx-fred:not(.rwx-out)'), wxf = parseFloat(getComputedStyle(W).getPropertyValue('--wxf'));
       const pr = Wr.right - W.clientLeft, pt = Wr.top + W.clientTop, pb = pt + W.clientHeight, kr = k.getBoundingClientRect(), fr = f.getBoundingClientRect(), fs = f.querySelector('svg').getBoundingClientRect();
       const tf = [...W.querySelectorAll('.fw-chase-kitty,.fw-chase-fred,.fw-peek')].map(e => getComputedStyle(e).transform);
-      return { wxf, run: document.documentElement.classList.contains('run-theme'), kRight: +(pr - kr.right).toFixed(1), kTop: +(kr.top - pt).toFixed(1), kW: +kr.width.toFixed(1), fW: +fr.width.toFixed(1), kL: kr.left, kR: kr.right, fL: fr.left, fR: +(pr - fr.right).toFixed(1), kB: kr.bottom, fB: fr.bottom,
+      const ks = k.querySelector('svg').getBoundingClientRect(), fsv = f.querySelector('.fw-chase-fred>svg'); /* (build check round 1: a drawing wider than its spot, cut off at the box's edges) */
+      return { kSW: +(ks.width - kr.width).toFixed(1), fSW: fsv ? +(fsv.getBoundingClientRect().width - fr.width).toFixed(1) : null, wxf, run: document.documentElement.classList.contains('run-theme'), kRight: +(pr - kr.right).toFixed(1), kTop: +(kr.top - pt).toFixed(1), kW: +kr.width.toFixed(1), fW: +fr.width.toFixed(1), kL: kr.left, kR: kr.right, fL: fr.left, fR: +(pr - fr.right).toFixed(1), kB: kr.bottom, fB: fr.bottom,
         peek: +((pb - fs.top) / fs.height).toFixed(2), under: fs.bottom > pb, tf, aria: W.getAttribute('aria-label') }; });
     ok(B.kom === ph && B.kd && B.fd && B.sky === sky && B.layer && B.skyShown && B.L && /^(Sun|Tue) 8:00 AM · Carmel · \d+°$/.test(B.L) && B.artHidden && !B.kc.length && B.fc.includes('fw-bird') === (ph === 'takeover') && r.run === run,
       '102.1: ' + d + ' (' + ph + ', ' + (run ? 'the run\'s graphite' : 'the ride') + ', ' + sky + '): ' + (ph === 'chase' ? 'Kitty on his light-blue bike (cheeky) creeping up behind fred worried on his own (FW.bike, as review.html), three speed lines trailing Kitty' : 'Kitty cheeky (FW.kitty) in fred\'s place, fred bare-headed and worried (FW.bird, no shadow) in the peek') + '; the sky still the forecast\'s (its layer), item 100\'s line "' + B.L + '"; the art aria-hidden', { B, r });
+    ok(Math.abs(r.kSW) <= .5 && (ph === 'chase' ? r.fSW !== null && Math.abs(r.fSW) <= .5 : r.fSW === null), '102.1: ' + (ph === 'chase' ? 'each bike drawn at its spot\'s width (Kitty\'s ' + r.kSW + ', fred\'s ' + r.fSW + ' px off)' : 'Kitty drawn at his spot\'s width (' + r.kSW + ' px off)') + ': the drawing as placed, not cut off by the box', { kSW: r.kSW, fSW: r.fSW });
     if (ph === 'chase') ok(r.kW === r.fW && r.kR <= r.fL && Math.abs(r.kB - r.fB) <= 1 && Math.abs(r.fR - 16) <= 1 && r.kW >= r.wxf * .9 && r.kW <= r.wxf * 1.4 + .5 && (r.fL - r.kR) <= r.kW * .1, '102.1: the chase: two bikes of one size (' + r.kW + ' px, fred\'s body half of it), Kitty behind (left of) fred at his rear wheel (' + (r.fL - r.kR).toFixed(1) + ' px apart), the same ground, fred at the box\'s right', r);
     else ok(Math.abs(r.kRight - r.wxf * .33) <= 1 && Math.abs(r.kTop - r.wxf * .14) <= 1 && Math.abs(r.kW - r.wxf) <= .5 && r.under && r.peek >= .45 && r.peek <= .85 && r.fR > r.wxf * 1.33 && r.fW < r.wxf, '102.1: the takeover: Kitty where fred sits in the box (top right, ' + r.kW + ' px: his size), fred smaller, just left of him, peeking from the bottom edge (' + Math.round(r.peek * 100) + '% of him above it, the rest below)', r);
     ok(r.tf.every(t => t === 'none') && r.tf.length === (ph === 'chase' ? 2 : 1), '102.1: the still pose (Reduce Motion): the creep, flee and peek at rest (Kitty right behind fred; fred peeking)', r.tf);
@@ -311,7 +343,7 @@ section('fit', async () => {
     const x = await openH(at(d), Object.assign({ width: w, height: h, scale: sc, settle: 300 }, o)), p = x.p; const B = await boxReady(p, phase(d), look); await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'start' })); await sleep(150);
     const F = await fitOf(p), bad = B ? fitRule(F) : ['the box never reached ' + phase(d) + ' ' + look];
     if (look && !(F.L.planSkyH && F.L.planSkyH.rows.length)) bad.push('no day line');
-    ok(!bad.length, 'fit: ' + w + ' px, ' + sc * 100 + '% text, ' + phase(d) + (look ? ' with "' + DAYLINE[look] + '"' : '') + ': inside the box, no word over two rows, no row starting with a dot, the lines\' pieces whole and none short, every row clear of Kitty and fred, the art inside, no sideways scroll (box ' + F.h + ' px)', { bad: bad.slice(0, 6), rows: Object.fromEntries(Object.entries(F.L).map(([k, v]) => [k, v.rows.map(r => r.first + '..' + Math.round(r.r) + '@' + Math.round(r.b))])), kitty: F.kitty, fred: F.fred });
+    ok(!bad.length, 'fit: ' + w + ' px, ' + sc * 100 + '% text, ' + phase(d) + (look ? ' with "' + DAYLINE[look] + '"' : '') + ': inside the box, no word over two rows, no row starting with a dot, the lines\' pieces whole and none short, every row clear of Kitty and fred, the art inside (spots and drawings), Kitty and fred on the screen together, no sideways scroll (box ' + F.h + ' px)', { bad: bad.slice(0, 6), rows: Object.fromEntries(Object.entries(F.L).map(([k, v]) => [k, v.rows.map(r => r.first + '..' + Math.round(r.r) + '@' + Math.round(r.b))])), kitty: F.kitty, fred: F.fred });
     n++; await x.close(); }
   ok(n === cases.length, 'fit: ' + n + ' cases measured', n);
 });
@@ -337,16 +369,34 @@ section('switch', async () => {
     ok(B.kom === 'takeover' && B.look === '' && B.kd && B.fd && B.H === null && B.K === LINE && K.look === '' && K.kitty === 0, '102.5: Cultural and religious holidays off on Lunar New Year: Kitty still (the takeover, fred bare-headed, no day line), the card the weather look', { B, K }); await x.close(); }
   { const x = await openH(at('2027-02-02')), p = x.p; await toSettings(p); const r = await p.evaluate(() => [...document.querySelectorAll('#pgB-fw .prow')].map(e => e.dataset.prow));
     ok(J(r) === J(['worldmotion', 'crewshow', 'crewnames', 'holidaylooks', 'holidaycare']), '102.5: no new setting (Settings › fred world holds item 97-101\'s rows only)', r); await x.close(); }
+  /* no new setting anywhere in Settings, no new saved field (build check round 1: only Settings › fred world's rows were read): every
+     Settings row, and the saved settings' keys and the app's localStorage keys after a season day's load and a re-render, as item 101's
+     page has them on the same day (its own page on a plain day when item 101's page is not given) */
+  const rowsAndKeys = async (pg, d, hook) => { const x = hook ? await openH(at(d)) : await open(pg, { athlete: 'A', browser, now: at(d), route: WX, query: '?sky=sun', repo: REPO, settle: 800 }), p = x.p;
+    if (hook) await boxReady(p, phase(d)); else await sleep(1500);
+    await p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('resize')); }); await sleep(600); await toSettings(p); await tab(p, 'plan'); await sleep(1500);
+    const k = await p.evaluate(() => { const S = JSON.parse(localStorage.getItem('bluebird.settings.v2') || '{}'); return { ls: Object.keys(localStorage).filter(k => /^bluebird\./.test(k)).sort(), set: Object.keys(S).sort() }; });
+    await toSettings(p); const rows = await p.evaluate(() => [...document.querySelectorAll('#view-profile [data-prow]')].map(e => e.dataset.prow + (e.querySelector('[id^="prowBtn-"]') ? ':' + e.querySelector('[id^="prowBtn-"]').id : '')));
+    await x.close(); return Object.assign(k, { rows }); };
+  { const prev = PREV && fs.existsSync(PREV), A = prev ? await rowsAndKeys(PREV, '2027-02-02', false) : await rowsAndKeys(PAGE, '2026-10-29', true), B = await rowsAndKeys(PAGE, '2027-02-02', true);
+    ok(A.rows.length > 20 && J(A.rows) === J(B.rows), '102.5: no new setting: every Settings row (' + B.rows.length + ') as ' + (prev ? 'item 101\'s page' : 'a plain day') + ' has them', { A: A.rows.filter(r => !B.rows.includes(r)), B: B.rows.filter(r => !A.rows.includes(r)) });
+    ok(A.set.length > 5 && J(A.set) === J(B.set) && J(A.ls) === J(B.ls), '102.5: no new field: the saved settings\' keys (' + B.set.length + ') and the app\'s localStorage keys (' + B.ls.length + ') after Feb 2\'s load and a re-render as ' + (prev ? 'item 101\'s page on Feb 2' : 'a plain day'), { set: [A.set.filter(k => !B.set.includes(k)), B.set.filter(k => !A.set.includes(k))], ls: [A.ls.filter(k => !B.ls.includes(k)), B.ls.filter(k => !A.ls.includes(k))] }); }
 });
 
 section('motion', async () => {
   /* the box's own: running fred world animations inside it, spots moving (.fwm-go), every 100 ms for ms */
-  const watch = (p, ms) => p.evaluate(ms => new Promise(res => { const t0 = performance.now(), R = { kgo: 0, fgo: 0, run: 0, max: 0, all: 0 }; const look = () => { const W = document.getElementById('planSky'), A = document.getAnimations().filter(a => a.playState === 'running' && /^fw-/.test(a.animationName || ''));
+  /* (and the season's own moves by the wrapper they run on, build check round 1: with them dead the other loops kept kgo / fgo / run up) */
+  const watch = (p, ms) => p.evaluate(ms => new Promise(res => { const t0 = performance.now(), R = { kgo: 0, fgo: 0, run: 0, max: 0, all: 0, nm: {} }; const look = () => { const W = document.getElementById('planSky'), A = document.getAnimations().filter(a => a.playState === 'running' && /^fw-/.test(a.animationName || ''));
     R.all = Math.max(R.all, A.length); const inW = A.filter(a => W.contains(a.effect.target)); R.run = Math.max(R.run, inW.length); if (W.querySelector(':scope>.rwx-kom.fwm-go')) R.kgo++; if (W.querySelector(':scope>.rwx-fred.fwm-go')) R.fgo++;
+    inW.forEach(a => { const w = ['fw-chase-kitty', 'fw-chase-fred', 'fw-speed-l', 'fw-peek'].find(c => a.effect.target.classList.contains(c)); if (w) { const L = R.nm[w] = R.nm[w] || []; if (!L.includes(a.animationName)) L.push(a.animationName); } });
     if (performance.now() - t0 < ms) setTimeout(look, 100); else { R.end = { go: W.querySelectorAll('.fwm-go').length, run: inW.length }; res(R); } }; look(); }), ms);
+  const PLAY = { chase: { 'fw-chase-kitty': 'fw-creep', 'fw-chase-fred': 'fw-flee', 'fw-speed-l': 'fw-speed' }, takeover: { 'fw-peek': 'fw-peek' } };
+  const plays = (R, ph) => Object.entries(PLAY[ph]).every(([w, n]) => (R.nm[w] || []).includes(n));
+  const PLAYS = { chase: 'Kitty creeps up (fw-creep), fred flees (fw-flee), the speed lines run (fw-speed)', takeover: 'fred ducks and peeks (fw-peek)' };
   for (const [d, o, what] of [['2027-01-03', {}, 'the chase'], ['2027-02-02', {}, 'the takeover'], ['2027-01-03', { settings: { birthday: '1984-01-03' } }, 'the chase on the birthday (the flame too)']]) {
     const x = await openH(at(d), Object.assign({ motion: true, width: 430, height: 932, settle: 50 }, o)), p = x.p; const R = await watch(p, 9500), B = await boxOf(p);
     ok(B.kom === phase(d) && R.kgo > 0 && R.fgo > 0 && R.run > 0 && R.end.go === 0 && R.end.run === 0, 'round rule a: ' + what + ': Kitty and fred move when first seen, then still by 9.5 s', R);
+    ok(plays(R, phase(d)), '102.1: ' + what + ' when first seen: ' + PLAYS[phase(d)] + ', each on its wrapper, none still running at 9.5 s', { nm: R.nm, end: R.end });
     ok(R.all <= 30, 'budget: at most 30 running fred world animations on the screen (' + what + ', the crew moving too: ' + R.all + ')', R.all);
     const cls = await p.evaluate(() => { const W = document.getElementById('planSky'), Q = window.__q102; return [...W.querySelectorAll(':scope>.rwx-kom,:scope>.rwx-fred')].map(e => ({ own: [...e.classList].filter(c => /^fw-(chase|peek|speed)/.test(c)), c: (Q.FWM.get(e) || {}).c, wrapIn: [...e.querySelectorAll('.fw-chase-kitty,.fw-chase-fred,.fw-peek,.fw-speed-l')].every(w => w.closest('.fwm') === e && w !== e) })); });
     ok(cls.length === 2 && cls.every(c => !c.own.length && Array.isArray(c.c) && !c.c.some(k => /^fw-(chase|peek|speed)/.test(k)) && c.wrapIn), 'motion: no spot carries a self-animating wrapper (fw-chase-*, fw-peek, fw-speed-l) as its class (fwMount\'s o.cls): each is inside its drawing', cls);
@@ -358,25 +408,29 @@ section('motion', async () => {
   for (const [t0, k0, k1, look, both] of [[at('2027-01-04', 23, 59, 47), 'chase', 'takeover', '', true], [at('2027-02-05', 23, 59, 47), 'takeover', 'takeover', 'lunar-new-year', false]]) {
     const x = await openH(t0, { motion: true, width: 430, height: 932, settle: 50 }), p = x.p; const R = await watch(p, 9800); const a = await boxOf(p); await p.evaluate(() => { window.__q102k = document.querySelector('#planSky>.rwx-kom svg'); });
     const b = await boxReady(p, k1, look, 12000) || await boxOf(p); const R2 = await watch(p, 9500), kk = await p.evaluate(() => document.querySelector('#planSky>.rwx-kom svg') === window.__q102k);
-    ok(a.kom === k0 && R.end.go === 0 && b.kom === k1 && b.look === look && R2.fgo > 0 && (both ? R2.kgo > 0 && !kk : R2.kgo === 0 && kk) && R2.end.go === 0 && R2.end.run === 0, 'round rule a: midnight into ' + (look || k1) + ': ' + (both ? 'Kitty and fred move again (what they show changed)' : 'fred moves again in the new look, Kitty (unchanged) does not, his drawing kept') + ', then still', { a: a.kom, R: R.end, b: [b.kom, b.look], R2, kk }); await x.close(); }
+    ok(a.kom === k0 && R.end.go === 0 && b.kom === k1 && b.look === look && R2.fgo > 0 && (both ? R2.kgo > 0 && !kk : R2.kgo === 0 && kk) && R2.end.go === 0 && R2.end.run === 0, 'round rule a: midnight into ' + (look || k1) + ': ' + (both ? 'Kitty and fred move again (what they show changed)' : 'fred moves again in the new look, Kitty (unchanged) does not, his drawing kept') + ', then still', { a: a.kom, R: R.end, b: [b.kom, b.look], R2, kk });
+    ok(plays(R, k0) && plays(R2, k1), '102.1: the ' + k0 + ' first seen at 23:59:47: ' + PLAYS[k0] + '; after midnight into ' + (look || k1) + ': ' + PLAYS[k1] + ' again (the peek "now and then": on a change), none running at 9.5 s', { R: R.nm, R2: R2.nm }); await x.close(); }
   for (const [what, o] of [['Reduce Motion', { motion: false }], ['Animate the world off', { motion: true, settings: { worldMotion: false } }]]) for (const d of ['2027-01-03', '2027-02-02']) {
     const y = await openH(at(d), Object.assign({ settle: 50 }, o)), q = y.p; const R = await watch(q, 3000), B = await boxOf(q), rm = await q.evaluate(() => [...document.querySelectorAll('#planSky>.rwx-kom,#planSky>.rwx-fred')].every(e => e.classList.contains('fw-rm'))), tf = await q.evaluate(() => [...document.querySelectorAll('#planSky .fw-chase-kitty,#planSky .fw-chase-fred,#planSky .fw-peek')].map(e => getComputedStyle(e).transform));
     ok(B.kom === phase(d) && B.kd && B.fd && R.kgo === 0 && R.fgo === 0 && R.run === 0 && rm && tf.length && tf.every(t => t === 'none'), 'motion: ' + what + ': ' + phase(d) + ': still (no .fwm-go, nothing running, .fw-rm), both characters shown at rest', { R, rm, tf }); await y.close(); }
 });
 
 section('media', async () => {
-  for (const d of ['2027-01-03', '2027-02-02']) {
-    const x = await openH(at(d), { settings: { birthday: d.replace(/^2027/, '1984') }, dpr: 2 }), p = x.p; await boxReady(p, phase(d), 'birthday');
+  /* the ride and the run's graphite at 390 px, and the computer layout (build check round 1: only the ride at 390 px was opened) */
+  for (const d of ['2027-01-03', '2027-02-02']) for (const [where, wo] of [['the ride', {}], ['the run', { sport: 'run' }], ['the computer layout', { width: 1280, height: 800 }]]) {
+    const x = await openH(at(d), Object.assign({ settings: Object.assign({ birthday: d.replace(/^2027/, '1984') }, wo.sport ? { sport: wo.sport } : {}), dpr: 2 }, wo.width ? { width: wo.width, height: wo.height } : {})), p = x.p; await boxReady(p, phase(d), 'birthday');
+    const lay = await p.evaluate(() => ({ run: document.documentElement.classList.contains('run-theme'), dk: document.documentElement.classList.contains('dk') })), tag = phase(d) + ', ' + where;
+    ok(lay.run === !!wo.sport && lay.dk === !!wo.width, 'media: ' + tag + ': opened as ' + where, lay);
     const look = () => p.evaluate(() => { const W = document.getElementById('planSky'), g = W.querySelector('.rwx-g'), d = s => { const e = document.querySelector(s); return e ? getComputedStyle(e).display : 'gone'; }, P = [...g.children].filter(e => e.tagName === 'P'), q = document.createElement('span'); q.style.color = 'CanvasText'; W.append(q); const ct = getComputedStyle(q).color; q.remove();
       const pad = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce((n, k) => n + parseFloat(getComputedStyle(W)[k]), 0), K = getComputedStyle(document.getElementById('planSkyK'));
-      return { h: +W.getBoundingClientRect().height.toFixed(1), lines: +P.reduce((n, e) => n + e.getBoundingClientRect().height + parseFloat(getComputedStyle(e).marginTop) + parseFloat(getComputedStyle(e).marginBottom), 0).toFixed(1), pad, band: getComputedStyle(g).paddingBottom, box: d('#planSky'), edge: getComputedStyle(W).borderTopWidth + ' ' + getComputedStyle(W).borderTopStyle,
+      return { h: +W.getBoundingClientRect().height.toFixed(1), run: document.documentElement.classList.contains('run-theme'), dk: document.documentElement.classList.contains('dk'), lines: +P.reduce((n, e) => n + e.getBoundingClientRect().height + parseFloat(getComputedStyle(e).marginTop) + parseFloat(getComputedStyle(e).marginBottom), 0).toFixed(1), pad, band: getComputedStyle(g).paddingBottom, box: d('#planSky'), edge: getComputedStyle(W).borderTopWidth + ' ' + getComputedStyle(W).borderTopStyle,
         kom: d('#planSky>.rwx-kom'), fred: d('#planSky>.rwx-fred'), art: [...W.querySelectorAll(':scope>.rwx-kom>*,:scope>.rwx-fred>*')].map(e => getComputedStyle(e).display), scene: d('#planSky>.rwx-scene'), line: K.display, vis: K.visibility, shadow: K.textShadow, color: K.color, ct, bg: getComputedStyle(W).backgroundColor, fca: K.forcedColorAdjust, n: P.length }; });
     await p.emulateMedia({ media: 'print' }); const pr = await look(); await p.emulateMedia({ media: 'screen' });
-    ok(pr.box !== 'none' && pr.line !== 'none' && pr.vis === 'visible' && pr.kom === 'none' && pr.fred === 'none' && pr.scene === 'none' && pr.shadow === 'none' && pr.n === 3, 'print (' + phase(d) + ', the birthday): the art hidden (Kitty, fred, the sky), the three lines kept, without the feather', pr);
-    ok(pr.h <= pr.lines + pr.pad + 2 && pr.band === '0px', 'print (' + phase(d) + '): the box the lines\' height and its padding (' + pr.h + ' px; no band kept for the art)', pr);
+    ok(pr.box !== 'none' && pr.line !== 'none' && pr.vis === 'visible' && pr.kom === 'none' && pr.fred === 'none' && pr.scene === 'none' && pr.shadow === 'none' && pr.n === 3, 'print (' + tag + ', the birthday): the art hidden (Kitty, fred, the sky), the three lines kept, without the feather', pr);
+    ok(pr.h <= pr.lines + pr.pad + 2 && pr.band === '0px', 'print (' + tag + '): the box the lines\' height and its padding (' + pr.h + ' px; no band kept for the art)', pr);
     for (const cs of ['light', 'dark']) { await p.emulateMedia({ forcedColors: 'active', colorScheme: cs }); const fc = await look();
       ok(fc.box !== 'none' && / solid$/.test(fc.edge) && parseFloat(fc.edge) >= 1 && (fc.kom === 'none' || fc.art.every(v => v === 'none')) && (fc.fred === 'none' || fc.art.every(v => v === 'none')) && fc.scene === 'none' && fc.line !== 'none' && fc.vis === 'visible' && fc.color === fc.ct && fc.color !== fc.bg && fc.fca !== 'none' && fc.band === '0px',
-        'forced colours (' + cs + ', ' + phase(d) + '): the art hidden, the box\'s edge kept, the season line in the system\'s text colour (' + fc.color + ' on ' + fc.bg + '), no band', fc); }
+        'forced colours (' + cs + ', ' + tag + '): the art hidden, the box\'s edge kept, the season line in the system\'s text colour (' + fc.color + ' on ' + fc.bg + '), no band', fc); }
     await p.emulateMedia({ forcedColors: 'none' }); await x.close(); }
 });
 
