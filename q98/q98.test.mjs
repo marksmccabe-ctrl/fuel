@@ -758,7 +758,7 @@ section('self', async () => {
 
 section('self2', async () => {
   // the faded-in look mounted still: it never moves (rule a: it must)
-  const m10 = mutate('newstill', s => s.replace("W.querySelector(':scope>.rwx-fog').after(N); fwMount(N, h, key, o);", "W.querySelector(':scope>.rwx-fog').after(N); fwMount(N, h, key, fade ? Object.assign({}, o, {still:true}) : o);"));
+  const m10 = mutate('newstill', s => s.replace(".after(N); fwMount(N, h, key, o);", ".after(N); fwMount(N, h, key, fade ? Object.assign({}, o, {still:true}) : o);")); /* (item 102 puts fred's spot after Kitty's when the box has one: (W.querySelector(':scope>.rwx-kom') || ...fog).after(N); the mutation matches either) */
   const r10 = await keepRun(m10), k10 = keepOk(r10);
   ok(!k10[7][0], 'self: the faded-in look mounted still fails keep: it must move once its look has changed', r10.move);
   // loops made anew after the step ended by the clock (a frame ahead of their own time: one round more) and left to finish
