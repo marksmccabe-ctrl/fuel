@@ -5804,7 +5804,8 @@ html.dk #planCrew,html.run-theme #planCrew{display:none!important}
    type, two pieces each whole (beside the art or under it). Takeover: Kitty in fred's place (his size, top right: item 100's room beside
    him unchanged), fred (--kp, a smaller body) just left of him at the bottom edge, the lower part of him below it (the box clips at its
    padding edge): his rest pose peeks, so the still pose (Reduce Motion, Animate the world off, after the settle) shows both, and the
-   bundle's peek ducks him 60% lower and back up. A band at the box's foot (.rwx-g's padding) keeps every row clear of him. Chase: no room
+   bundle's peek ducks him 60% lower and back up. A band at the box's foot (.rwx-g's padding) keeps every row clear of him as drawn (a look
+   drawn above his spot, --kfy, widens it). Chase: no room
    beside the art (the rows take the box's width), the two bikes in a strip at the foot, right-aligned, fred ahead (review.html's layout:
    a bike 46% of the strip at most, Kitty's 4% of a bike behind, his creep of 18% of his own width brings his front wheel to fred's rear
    wheel); a bike --kb wide (fred's body half of it), at most 1.4 x the box's fred, its svg pulled up by the viewBox's empty band (25 of
@@ -5816,7 +5817,9 @@ html.dk #planCrew,html.run-theme #planCrew{display:none!important}
 /* (.pvs-k's font-size: the longer piece, "KOM Kitty season ·", is 8.75 em at 22 px and up; on a phone the words are the screen less 66 px
    wide (the page's gutters, the box's padding and edges): below 8.9 em of that (320 px at 200% text: 28.4 px, not 30) the line steps down
    rather than break that piece over two rows, so the takeover on Lunar New Year, the birthday or race day keeps Kitty and the peeking fred
-   on the screen together between the header and the Crunch bar (build check round 1); never binds on wider screens or the computer layout.
+   on the screen together between the header and the Crunch bar (build check round 1) with a place of one word; a place of several words
+   adds rows to item 100's line beside Kitty, and at 320 px / 200% with a day line the box passes that space by those rows (review round 3:
+   the decided limit, for Mark; no type step can win them back); never binds on wider screens or the computer layout.
    A container query would need .rwx-g contained, which holds item 100's room inside it and grows the box) */
 #planSky>.rwx-kom{position:absolute;z-index:2;pointer-events:none}
 #planSky>.rwx-kom[data-k=takeover]{top:calc(var(--wxf) * .14);right:calc(var(--wxf) * .33);width:var(--wxf);height:var(--wxf)}
@@ -5824,7 +5827,7 @@ html.dk #planCrew,html.run-theme #planCrew{display:none!important}
 #planSky>.rwx-fred[data-k^="kom:t"]{top:auto;bottom:calc(var(--kp) * -.3);right:calc(var(--wxf) * 1.36);width:var(--kp);height:var(--kp)}
 #planSky>.rwx-fred[data-k^="kom:t"]>.fw-peek{position:absolute;inset:0}
 #planSky>.rwx-fred[data-k^="kom:t"]>.fw-peek>svg{position:absolute;display:block;left:calc(var(--fx,0) * 100%);top:calc(var(--fy,0) * 100%);width:calc(var(--fs,1) * 100%);height:auto;overflow:visible}
-#planSky[data-kom=takeover] .rwx-g{padding-bottom:calc(var(--kp) * .7 - 10px)}
+#planSky[data-kom=takeover] .rwx-g{padding-bottom:calc(var(--kp) * (.7 - var(--kfy, 0)) - 10px)} /* (--kfy, wxFred's: his drawing's top above his spot, as a share of it (FW.box's y), 0 bare-headed; the birthday's party hat is .15 higher, so the band keeps the rows clear of the hat too, review round 3) */
 #planSky[data-kom=chase] .pvs-l::before{display:none}
 #planSky[data-kom=chase] .rwx-g{padding-bottom:calc(min(calc(var(--wxf) * 1.4), 46%) * .81 + 10px)}
 #planSky>:is(.rwx-kom[data-k=chase],.rwx-fred[data-k^="kom:c"]){top:auto;bottom:14px;width:var(--kb);height:auto;aspect-ratio:320 / 259}
@@ -12300,16 +12303,16 @@ document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState=
 const WX_FRED={night:{cls:'fw-bird', still:true}};
 function wxFred(W, morph){ const g=W.querySelector(':scope>.rwx-g'), F=window.FW, k=g && F && F.WX_WEAR && F.WX_WEAR[g.dataset.fred] ? g.dataset.fred : '', L=k ? holCur() : null, K=k && W.id==='planSky' ? holKom() : null, ch=!!K && K.phase==='chase', id=(K ? 'kom:'+(ch ? 'c' : 't')+(L ? ':'+L.id : '') : L ? 'hol:'+L.id : k)+((K || L) && k==='night' ? ':n' : ''), o=L || K ? {cls:ch ? '' : 'fw-bird', still:k==='night'} : WX_FRED[k]||{cls:'fw-bird'}, key='wx:'+id, wear=L ? L.wear.slice() : null,
     draw=K ? ch ? ()=>`<div class="fw-chase-fred">${F.bike({rider:'fred', mood:'worried', wear:wear||[]})}</div>` : ()=>`<div class="fw-peek">${F.bird(Object.assign({wear:wear||['bare'], champ:L && L.champ, mood:'worried', cast:false}, L && L.col))}</div>` : L ? ()=>F.bird(Object.assign({wear, champ:L.champ}, L.col)) : ()=>F.bird({wear:F.WX_WEAR[k]}); /* q101: a holiday look (holCur) instead of the weather's, keyed on its own (still on a clear night). q102: in the box in KOM Kitty's season, fred worried on his bike (the chase) or peeking from the box's bottom edge (the takeover), bare-headed (Kitty has his cap) or in a higher-tier look; the chase and the peek inside the drawing, never as the spot's class (a wrapper on the spot itself would loop for ever: item 97's settle stops only a spot's descendants); no flap on the bike (fw-bird off: two loops fewer) */
-  const S=[...W.querySelectorAll(':scope>.rwx-fred')], cur=S.find(x=>!x.classList.contains('rwx-out')), fade=morph && motionOK();
+  const S=[...W.querySelectorAll(':scope>.rwx-fred')], cur=S.find(x=>!x.classList.contains('rwx-out')), pl=x=>(/^kom:[ct]/.exec(x||'')||[''])[0], fade=morph && motionOK() && S.every(x=>pl(x.dataset.k)===pl(id)); /* q102: a cross-fade only in place: a change between the box's places (fred's corner, the chase's strip, the takeover's peek) swaps at once, as Kitty's spot does (review round 3: the fading fred sat in his old place inside the new layout, over Kitty, the words or the new fred) */
   if(k) W.dataset.fred=k; else delete W.dataset.fred; if(L) W.dataset.look=L.id; else delete W.dataset.look; holLine(W, g, L);
-  if(W.id==='planSky'){ if(K) W.dataset.kom=K.phase; else delete W.dataset.kom; komLine(g, K); komSpot(W, K, k==='night'); } /* q102: the season's line and Kitty, the box only */
+  if(W.id==='planSky'){ if(K) W.dataset.kom=K.phase; else delete W.dataset.kom; if(!K || ch) W.style.removeProperty('--kfy'); komLine(g, K); komSpot(W, K, k==='night'); } /* q102: the season's line and Kitty, the box only */
   const out=x=>{ clearTimeout(x._wxT); fwMount(x, ''); x.remove(); if(!W.querySelector(':scope>.rwx-fred.rwx-out')) delete W.dataset.fredOut; };
   if(!fade) S.filter(x=>x!==cur || x.dataset.k!==id).forEach(out); /* (a fresh Crunch: one still fading out goes now, as the sky's) */
   if(cur && cur.dataset.k===id) return fwMount(cur, draw, key, o); /* the same look: kept */
   if(cur && fade){ clearTimeout(cur._wxT); /* (his own fade-in's timer, as wxSkySet's W._wxS2: left, it would take .rwx-x off mid-fade) */ cur.classList.add('rwx-x','rwx-out'); W.dataset.fredOut=cur.dataset.k; cur._wxT=setTimeout(()=>out(cur), 520); moHold(540); }
   if(!k) return;
   const h=draw(), b=F.box(h), N=document.createElement('div'); N.className='rwx-fred rwx-keep'+(fade ? ' rwx-x rwx-pre' : ''); N.dataset.k=id;
-  [['--fx', b.x/200], ['--fy', b.y/200], ['--fs', b.scale]].forEach(([n, v])=>N.style.setProperty(n, String(+v.toFixed(4))));
+  [['--fx', b.x/200], ['--fy', b.y/200], ['--fs', b.scale]].forEach(([n, v])=>N.style.setProperty(n, String(+v.toFixed(4)))); if(K && !ch) W.style.setProperty('--kfy', String(Math.min(0, +(b.y/200).toFixed(4)))); /* (q102: the takeover's band reaches the top of his drawing) */
   (W.querySelector(':scope>.rwx-kom') || W.querySelector(':scope>.rwx-fog')).after(N); fwMount(N, h, key, o); /* (q102: after Kitty's spot, so fred rides in front of him) */
   if(fade){ moFlush(N); N.classList.remove('rwx-pre'); N._wxT=setTimeout(()=>N.classList.remove('rwx-x'), 520); } }
 // the entrance (staggerIn arms it on a fresh Crunch, resPlay plays it as the box comes into view, resEnd lands it): the markers start at
