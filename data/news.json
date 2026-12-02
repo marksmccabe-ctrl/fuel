@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-02T08:31:54Z",
+  "updated_at": "2026-12-02T08:32:44Z",
   "ai": true,
   "wt": true,
   "sources": {
@@ -82,7 +82,7 @@
    "results": "2026-11-30T11:00:03Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
-   "pros": "2026-11-01T11:26:01Z"
+   "pros": "2026-12-02T08:32:44Z"
   }
  },
  "races": [
@@ -697,7 +697,7 @@
    "id": "andrea-salvisberg",
    "name": "Andrea Salvisberg",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
@@ -750,7 +750,7 @@
    "links": {
     "worldtri": "https://triathlon.org/athletes/profile/106951",
     "website": "https://www.die-bogens.de/",
-    "instagram": "https://instagram.com/bia_tria"
+    "instagram": "https://www.instagram.com/biancabogen"
    },
    "links_checked": "2026-11-01",
    "country": "GER",
@@ -772,7 +772,7 @@
    "id": "casper-stornes",
    "name": "Casper Stornes",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
@@ -879,7 +879,7 @@
    "id": "grace-thek",
    "name": "Grace Thek",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "F"
   },
   {
@@ -897,7 +897,7 @@
    "id": "gregory-barnaby",
    "name": "Gregory Barnaby",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "country": "ITA",
    "sex": "M"
   },
@@ -905,7 +905,7 @@
    "id": "gustav-iden",
    "name": "Gustav Iden",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
@@ -923,7 +923,7 @@
    "id": "hannah-berry",
    "name": "Hannah Berry",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "F"
   },
   {
@@ -975,7 +975,7 @@
    "id": "jackie-hering",
    "name": "Jackie Hering",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "F"
   },
   {
@@ -1005,7 +1005,7 @@
    "id": "jonas-schomburg",
    "name": "Jonas Schomburg",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
@@ -1023,14 +1023,14 @@
    "id": "kacper-stepniak",
    "name": "Kacper Stepniak",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
    "id": "kat-matthews",
    "name": "Kat Matthews",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "F"
   },
   {
@@ -1048,21 +1048,21 @@
    "id": "katrine-christensen",
    "name": "Katrine Christensen",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "F"
   },
   {
    "id": "kieran-lindars",
    "name": "Kieran Lindars",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
    "id": "kristian-blummenfelt",
    "name": "Kristian Blummenfelt",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
@@ -1116,7 +1116,7 @@
    "id": "laura-philipp",
    "name": "Laura Philipp",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "F"
   },
   {
@@ -1134,7 +1134,7 @@
    "id": "lisa-perterer",
    "name": "Lisa Perterer",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "F"
   },
   {
@@ -1174,7 +1174,7 @@
    "id": "magnus-ditlev",
    "name": "Magnus Ditlev",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
@@ -1192,21 +1192,21 @@
    "id": "marta-sanchez",
    "name": "Marta Sanchez",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "F"
   },
   {
    "id": "marten-van-riel",
    "name": "Marten Van Riel",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
    "id": "matt-hanson",
    "name": "Matt Hanson",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
@@ -1224,7 +1224,7 @@
    "id": "matthew-marquardt",
    "name": "Matthew Marquardt",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M",
    "country": "USA"
   },
@@ -1299,14 +1299,14 @@
    "id": "patrick-lange",
    "name": "Patrick Lange",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
    "id": "pierre-le-corre",
    "name": "Pierre Le Corre",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "country": "FRA",
    "sex": "M"
   },
@@ -1336,14 +1336,14 @@
    "id": "sam-laidlow",
    "name": "Sam Laidlow",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
    "id": "sam-long",
    "name": "Sam Long",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
@@ -1383,7 +1383,7 @@
    "id": "solveig-l-vseth",
    "name": "Solveig Løvseth",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "F"
   },
   {
@@ -1435,7 +1435,7 @@
    "id": "trevor-foley",
    "name": "Trevor Foley",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M"
   },
   {
@@ -1453,7 +1453,7 @@
    "id": "vincent-luis",
    "name": "Vincent Luis",
    "links": {},
-   "links_checked": "2026-11-01",
+   "links_checked": "2026-12-02",
    "sex": "M",
    "country": "FRA"
   }
