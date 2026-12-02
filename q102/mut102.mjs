@@ -140,6 +140,11 @@ const M = [
   ['roomwide', 'fit', s => css(s, '#planSky[data-kom=takeover] .pvs-l::before{width:calc(var(--wxf) * 1.21 + 30px)}')],
   // the Holiday looks row's search words without "kom kitty cat season"
   ['kwgone', 'switch', s => rep(s, 'costume hat kom kitty cat season"', 'costume hat"')],
+  // kit step (the skeptic on round 3's Kitty row rule): a mark painted by CSS in Kitty's spot's empty left margin (no svg shape: his ink's
+  // boxes miss it), over the end of the season line's one row at WebKit's 13 px; and his drawing moved 24 user units left inside his own
+  // svg (his spot and svg where they were), his whiskers over that row's end
+  ['kinkpaint', 'webkit', s => css(s, "#planSky>.rwx-kom::before{content:'';position:absolute;left:0;top:18%;width:11px;height:42%;border-radius:6px;background:#34343c}")],
+  ['kinkshift', 'webkit', s => css(s, '#planSky>.rwx-kom .fw-kitty-svg>.fw-ch{translate:-24px 0}')],
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut102.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 for (const [name, only, f] of M) {

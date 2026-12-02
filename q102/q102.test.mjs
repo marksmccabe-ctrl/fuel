@@ -38,8 +38,8 @@
 //            but the peeking fred's foot), Kitty and fred on the screen together (the top of the one to the foot of the other no taller
 //            than the space between the header and the Crunch bar), no sideways scroll; on the run's graphite too (both phases, Lunar
 //            New Year, the birthday's chase); item 100's line's pieces (and its temperature) none short too, its room in the chase gone
-//            however made (no padding), beside Kitty item 100's own size; rows clear of Kitty's ink; the season line's type the day line's
-//            (.9375rem), stepping down only as far as the screen needs; q100's places of several words and a three-digit reading at 320 px
+//            however made (no padding), beside Kitty item 100's own size; rows clear of Kitty's ink and of what his spot paints (its
+//            pixels: kit step); the season line's type the day line's (.9375rem), stepping down only as far as the screen needs; q100's places of several words and a three-digit reading at 320 px
 //            with 150% and 200% text on Lunar New Year, the birthday and race day: every rule, the box past the screen only by item
 //            100's longer line (the decided limit)
 //   order    102.4: on a care holiday (Lunar New Year, 2027-02-06), the birthday (chase and takeover) and race day inside the season the
@@ -187,6 +187,20 @@ const fitOf = p => p.evaluate(() => { const W = document.getElementById('planSky
 function together(F) { const U = (a, b) => a && b ? { l: Math.min(a.l, b.l), r: Math.max(a.r, b.r), t: Math.min(a.t, b.t), b: Math.max(a.b, b.b) } : a || b, KI = U(F.kitty, F.kart), FR = U(F.fred, F.fart), pb = F.pad.b;
   return F.kom && F.band && KI && FR ? { span: Math.max(Math.min(KI.b, pb), Math.min(FR.b, pb)) - Math.min(KI.t, FR.t), room: F.band.b - F.band.t } : null; }
 const lineH = (F, id) => { const R = F.L[id] ? F.L[id].rows : []; return R.length ? Math.max(...R.map(r => r.b)) - Math.min(...R.map(r => r.t)) : 0; };
+/* kit step (the skeptic on review round 3's Kitty row rule): his ink is read from his svg shapes' boxes, which leave out a stroke's outer
+   half (getBoundingClientRect on an svg shape is its fill's box, in Chromium and WebKit) and any paint that is not an svg shape (CSS, a
+   filter): a mark painted in his spot's empty left margin, two px over the end of the season line's one row at WebKit's 13 px, passed
+   (mutant kinkpaint). So in the takeover what his spot paints is read too: a shot of his spot (and 40 px left of it) shown and one with it
+   hidden, the screen still (Reduce Motion), the leftmost column that changes (F.kpaint); every row beside him keeps 2 px clear of it */
+async function kpaintOf(p) {
+  const R = await p.evaluate(() => { const k = document.querySelector('#planSky>.rwx-kom'); if (!k) return null; const y = scrollY; k.scrollIntoView({ block: 'nearest', behavior: 'instant' }); const r = k.getBoundingClientRect(); return { y, l: r.left, r: r.right, t: r.top, b: r.bottom, ih: innerHeight }; });
+  if (!R) return null; const x0 = Math.max(0, Math.floor(R.l) - 40), y0 = Math.max(0, Math.floor(R.t)), clip = { x: x0, y: y0, width: Math.ceil(R.r) - x0, height: Math.min(R.ih, Math.ceil(R.b)) - y0 };
+  const px = b => p.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d'); x.drawImage(im, 0, 0); return { w: im.width, h: im.height, d: [...x.getImageData(0, 0, im.width, im.height).data] }; }, b.toString('base64'));
+  await sleep(100); const A = await px(await p.screenshot({ clip })); await p.evaluate(() => { document.querySelector('#planSky>.rwx-kom').style.setProperty('visibility', 'hidden', 'important'); });
+  await sleep(150); const B = await px(await p.screenshot({ clip })); await p.evaluate(y => { document.querySelector('#planSky>.rwx-kom').style.removeProperty('visibility'); scrollTo(0, y); }, R.y); await sleep(100);
+  for (let c = 0; c < A.w; c++) for (let r = 0; r < A.h; r++) { const i = (r * A.w + c) * 4; if (Math.max(Math.abs(A.d[i] - B.d[i]), Math.abs(A.d[i + 1] - B.d[i + 1]), Math.abs(A.d[i + 2] - B.d[i + 2])) > 6) return c === 0 ? x0 - 1 : +(x0 + c * clip.width / A.w).toFixed(1); } /* (paint at the shot's left edge: 40 px or more past his spot, x0 - 1) */
+  return null; }
+const fitOfP = async p => { const F = await fitOf(p); F.kpaint = F.kom === 'takeover' ? await kpaintOf(p) : null; return F; };
 function fitRule(F) { const bad = [], pb = F.pad.b, avail = row => F.room && row.t < F.room.b - .5 ? F.box.r - F.room.w : F.box.r;
   /* Kitty and fred as drawn: each spot and its drawing's rect together (build check round 1: a drawing larger than its spot was cut off at
      the box's edges and the rules read only the spots) */
@@ -195,6 +209,7 @@ function fitRule(F) { const bad = [], pb = F.pad.b, avail = row => F.room && row
     L.U.forEach(u => { if (!u.r) bad.push(id + ' "' + u.w + '" not laid out'); else { if (u.n > 1) bad.push(id + ' "' + u.w + '" over ' + u.n + ' rows'); if (u.r.l < F.box.l - .5 || u.r.r > F.box.r + .5 || u.r.b > F.box.b + 1 || u.r.t < F.pad.t) bad.push(id + ' "' + u.w + '" outside the box ' + J(u.r)); /* (the big temperature's line box may rise into the top padding: inside the panel) */ } });
     L.rows.forEach(r => { if (/^·/.test(r.first)) bad.push(id + ' a row starts with a dot'); if (r.r > avail(r) + .5) bad.push(id + ' a row runs into the room beside the art (' + r.r + ' > ' + avail(r) + ')');
       if (F.kom === 'takeover' && KI && r.t < KI.b - 3 && r.r > (F.kink || KI).l - 2) bad.push(id + ' a row meets Kitty (' + r.r + ' > ' + ((F.kink || KI).l - 2) + ')'); /* (item 100's room beside him ends 3 px above his box's foot, as item 101 set it for fred: a row's letters start 4 px or more under its top. Clear of his ink by 2 px: the room every row beside him keeps to (avail; its size pinned below) ends 4.5 px inside his spot, as it does inside fred's, whose drawing is inset; Kitty's whiskers start 12 px in (review round 3: at the Mac's 13 px text the line's one row ends at the room's edge)) */
+      if (F.kom === 'takeover' && KI && F.kpaint != null && r.t < KI.b - 3 && r.r > F.kpaint - 2) bad.push(id + ' a row meets what Kitty\'s spot paints (' + r.r + ' > ' + (F.kpaint - 2) + ')'); /* (kit step: his pixels, strokes and paint that is no svg shape too; kpaintOf) */
       if (F.kom === 'takeover' && FR && r.r > FR.l && r.l < FR.r && r.b > FR.t - 2) bad.push(id + ' a row meets the peeking fred (' + r.b + ' > ' + (FR.t - 2) + ')');
       if (F.kom === 'chase' && F.kitty && r.b > Math.min(F.kitty.t, F.fred.t) - 4) bad.push(id + ' a row meets the chase (' + r.b + ' > ' + (Math.min(F.kitty.t, F.fred.t) - 4) + ')'); }); /* (the bikes' spots: each svg is pulled up over its viewBox's empty top band, 7.8% of its width, into the gap over the strip) */
     /* item 100's line too (review round 3: it was left out, so a room kept beside the chase by padding, or a wider room beside Kitty, left its
@@ -211,6 +226,7 @@ function fitRule(F) { const bad = [], pb = F.pad.b, avail = row => F.room && row
      200% text on Lunar New Year the takeover was 421 px in 377) */
   { const T = together(F); if (T && T.span > T.room + .5) bad.push('Kitty and fred never on the screen together (' + T.span.toFixed(1) + ' px from the top of the one to the foot of the other, ' + T.room.toFixed(1) + ' between the header and the Crunch bar)'); }
   if (F.kom === 'takeover') { if (!KI || KI.t < F.pad.t - .5 || KI.r > F.pad.r + .5 || KI.b > pb) bad.push('Kitty outside the box ' + J(KI));
+    if (F.kpaint === undefined || F.kpaint === null || (KI && (F.kpaint < KI.l - 40.5 || F.kpaint > KI.r))) bad.push('what Kitty\'s spot paints never read, or 40 px or more left of his spot (' + F.kpaint + ')'); /* (kit step: fitOfP's; not read means not judged) */
     if (!F.fred || !(F.fred.t < pb && F.fred.b > pb)) bad.push('fred not across the bottom edge ' + J(F.fred)); if (FR && KI && FR.r > KI.l + .5) bad.push('fred under Kitty ' + J([FR, KI])); }
   if (F.kom === 'chase') { if (!F.kitty || !F.fred || F.kitty.r > F.fred.l || Math.abs(F.kitty.b - F.fred.b) > 1 || F.fred.r > F.pad.r + .5 || F.kitty.l < F.pad.l - .5 || F.fred.b > pb) bad.push('the bikes ' + J([F.kitty, F.fred]));
     F.sl.forEach(s => { if (s.l < F.pad.l - .5 || s.t < F.pad.t || s.r > F.pad.r + .5 || s.b > pb + .5) bad.push('a speed line outside the box ' + J(s)); }); }
@@ -457,7 +473,7 @@ section('fit', async () => {
   let n = 0;
   for (const [w, h, sc, d, look, o] of cases) {
     const x = await openH(at(d), Object.assign({ width: w, height: h, scale: sc, settle: 300 }, o)), p = x.p; const B = await boxReady(p, phase(d), look); await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'start' })); await sleep(150);
-    const F = await fitOf(p), bad = B ? fitRule(F) : ['the box never reached ' + phase(d) + ' ' + look];
+    const F = await fitOfP(p), bad = B ? fitRule(F) : ['the box never reached ' + phase(d) + ' ' + look];
     if (look && !(F.L.planSkyH && F.L.planSkyH.rows.length)) bad.push('no day line'); const run = !!(o.settings && o.settings.sport === 'run'); if (F.run !== run) bad.push('not opened on the ' + (run ? 'run' : 'ride'));
     ok(!bad.length, 'fit: ' + w + ' px, ' + sc * 100 + '% text, ' + (run ? 'the run, ' : '') + phase(d) + (look ? ' with "' + DAYLINE[look] + '"' : '') + ': inside the box, no word over two rows, no row starting with a dot, the lines\' pieces whole and none short, every row clear of Kitty and fred, the art inside (spots and drawings), Kitty and fred on the screen together, no sideways scroll (box ' + F.h + ' px)', { bad: bad.slice(0, 6), rows: Object.fromEntries(Object.entries(F.L).map(([k, v]) => [k, v.rows.map(r => r.first + '..' + Math.round(r.r) + '@' + Math.round(r.b))])), kitty: F.kitty, fred: F.fred });
     n++; await x.close(); }
@@ -473,10 +489,10 @@ section('fit', async () => {
   let m = 0;
   for (const [sc, d, look, o, place, hot] of LONG) {
     const x = await openH(at(d), Object.assign({ width: 320, height: 568, scale: sc, settle: 300 }, o)), p = x.p; const B = await boxReady(p, phase(d), look); await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'start' })); await sleep(150);
-    const F0 = await fitOf(p), bad0 = B ? fitRule(F0) : ['the box never reached ' + phase(d) + ' ' + look]; await setPlace(p, place);
+    const F0 = await fitOfP(p), bad0 = B ? fitRule(F0) : ['the box never reached ' + phase(d) + ' ' + look]; await setPlace(p, place);
     const got = await until(async () => { const b = await boxOf(p); return b && b.kom === phase(d) && b.look === look && b.wx === 'live' && (b.L || '').includes(place.split(',')[0].split(' ').pop()) && b.kDrawn && b.fDrawn && b; }, 15000);
     await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'start' })); await sleep(250);
-    const F = await fitOf(p), T = together(F), grow = lineH(F, 'planSkyL') - lineH(F0, 'planSkyL'), lim = !!T && T.span > T.room + .5 && grow > .5;
+    const F = await fitOfP(p), T = together(F), grow = lineH(F, 'planSkyL') - lineH(F0, 'planSkyL'), lim = !!T && T.span > T.room + .5 && grow > .5;
     const bad = (got ? fitRule(F) : ['the place never reached the box']).filter(b => !(lim && /^Kitty and fred never on the screen together/.test(b)));
     if (lim && T.span > T.room + grow + .5) bad.push('the box past the screen by ' + (T.span - T.room).toFixed(1) + ' px, item 100\'s line ' + grow.toFixed(1) + ' px taller than with Carmel');
     if (bad0.length) bad.push('with Carmel: ' + bad0.join(' ; '));
@@ -600,7 +616,7 @@ section('media', async () => {
 
 section('desk', async () => {
   for (const d of ['2027-01-03', '2027-02-02']) { const x = await openH(at(d), { width: 1280, height: 800 }), p = x.p, B = await boxReady(p, phase(d)) || await boxOf(p), dk = await p.evaluate(() => document.documentElement.classList.contains('dk')), F = await freds(p), T = await kitties(p);
-    const F2 = await fitOf(p), bad = fitRule(F2), under = await p.evaluate(() => { const t = document.getElementById('rideSec'), b = document.getElementById('planSky'); return !!t && !!b && b.getBoundingClientRect().top >= t.getBoundingClientRect().bottom && Math.abs(b.getBoundingClientRect().left - t.getBoundingClientRect().left) < 2; });
+    const F2 = await fitOfP(p), bad = fitRule(F2), under = await p.evaluate(() => { const t = document.getElementById('rideSec'), b = document.getElementById('planSky'); return !!t && !!b && b.getBoundingClientRect().top >= t.getBoundingClientRect().bottom && Math.abs(b.getBoundingClientRect().left - t.getBoundingClientRect().left) < 2; });
     ok(dk && B.kom === phase(d) && B.kd && B.fd && B.K === LINE && J(F) === J(['planSky']) && T.every(i => i === 'planSky') && under && !bad.length, 'desk: the computer layout (1280 x 800): the box under the ticket in the ' + phase(d) + ', the line, one fred, Kitty only there, the fit rules', { dk, B, F, T, under, bad });
     /* the line seen there (build check round 2: its text was read, never its ink; a line in the panel's own colour passed) */
     const g = await p.evaluate(() => { const e = document.getElementById('planSkyK'), s = getComputedStyle(e); return { color: s.color, op: s.opacity, bg: getComputedStyle(document.getElementById('planSky')).backgroundColor }; }), k = await ink(p, '#planSkyK'), Tw = await wordsOf(p);
@@ -636,7 +652,7 @@ section('webkit', async () => {
   for (const [w, h, sc] of [[1280, 800, 1], [430, 932, 1]]) WC.push([w, h, sc, '2027-02-02', '', {}], [w, h, sc, '2027-01-03', '', {}]);
   try { for (const [w, h, sc, d, look, o] of WC) {
     const x = await openH(at(d), Object.assign({ browser: wk, noErrs: true, width: w, height: h, scale: sc, settle: 600 }, o)), p = x.p, B = await boxReady(p, phase(d), look) || await boxOf(p); await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'start' })); await sleep(200);
-    const F = await fitOf(p), bad = fitRule(F), S = phase(d) === 'chase' ? await speedOf(p) : null; if (S && !speedOk(S)) bad.push('the speed lines ' + J(S));
+    const F = await fitOfP(p), bad = fitRule(F), S = phase(d) === 'chase' ? await speedOf(p) : null; if (S && !speedOk(S)) bad.push('the speed lines ' + J(S));
     ok(B.kom === phase(d) && B.look === look && B.kd && B.fd && B.K === LINE && !bad.length, 'webkit: ' + w + ' px at ' + F.root + ' px text' + (sc === 1 ? ' (no override: the Mac\'s own)' : '') + ', the ' + phase(d) + (look ? ' on the birthday (the party hat)' : '') + ': drawn, the line, the fit rules' + (S ? ', the speed lines in the box\'s ink trailing Kitty' : '') + ' (box ' + F.h + ' px)', { bad: bad.slice(0, 6), B: [B.kom, B.look, B.kd, B.fd, B.K] });
     await x.close(); ERRS.push(x.errors.filter(e => !/^console: Not allowed to load local resource: file:/.test(e))); } } /* (WebKit's own word on a file:// page's fonts and manifest, as q101 webkit) */
   finally { await wk.close(); }
