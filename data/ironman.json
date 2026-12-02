@@ -129,56 +129,56 @@
   ]
  },
  "calendar": {
-  "fetched": "2026-10-12T10:08:55Z",
+  "fetched": "2026-12-02T08:31:54Z",
   "url": "https://www.ironman.com/races",
   "races": [
    {
-    "series": "70.3",
-    "name": "IRONMAN 70.3 Encarnacion",
-    "date": "2026-10-11",
-    "url": "https://www.ironman.com/races/im703-encarnacion"
+    "series": "IRONMAN",
+    "name": "IRONMAN Oman",
+    "date": "2026-12-05",
+    "url": "https://www.ironman.com/races/im-oman"
    },
    {
     "series": "70.3",
-    "name": "IRONMAN 70.3 Sharm El-Sheikh, Egypt",
-    "date": "2026-10-16",
-    "url": "https://www.ironman.com/races/im703-sharm-el-sheikh"
+    "name": "IRONMAN 70.3 La Quinta",
+    "date": "2026-12-06",
+    "url": "https://www.ironman.com/races/im703-la-quinta"
    },
    {
     "series": "70.3",
-    "name": "IRONMAN 70.3 North Carolina",
-    "date": "2026-10-17",
-    "url": "https://www.ironman.com/races/im703-north-carolina"
+    "name": "IRONMAN 70.3 Veracruz",
+    "date": "2026-12-06",
+    "url": "https://www.ironman.com/races/im703-veracruz"
    },
    {
     "series": "70.3",
-    "name": "IRONMAN 70.3 Portugal-Cascais",
-    "date": "2026-10-17",
-    "url": "https://www.ironman.com/races/im703-cascais"
+    "name": "IRONMAN 70.3 Western Australia",
+    "date": "2026-12-06",
+    "url": "https://www.ironman.com/races/im703-western-australia"
    },
    {
     "series": "IRONMAN",
-    "name": "IRONMAN Portugal-Cascais",
-    "date": "2026-10-17",
-    "url": "https://www.ironman.com/races/im-cascais"
+    "name": "IRONMAN Western Australia",
+    "date": "2026-12-06",
+    "url": "https://www.ironman.com/races/im-western-australia"
    },
    {
     "series": "70.3",
-    "name": "IRONMAN 70.3 Poreč",
-    "date": "2026-10-18",
-    "url": "https://www.ironman.com/races/im703-croatia"
+    "name": "IRONMAN 70.3 Bahrain",
+    "date": "2026-12-11",
+    "url": "https://www.ironman.com/races/im703-bahrain"
    },
    {
-    "series": "IRONMAN",
-    "name": "IRONMAN California",
-    "date": "2026-10-18",
-    "url": "https://www.ironman.com/races/im-california"
+    "series": "70.3",
+    "name": "IRONMAN 70.3 Florida",
+    "date": "2026-12-13",
+    "url": "https://www.ironman.com/races/im703-florida"
    }
   ]
  },
  "attempts": {
   "calendar": {
-   "at": "2026-10-12T10:08:55Z",
+   "at": "2026-12-02T08:31:54Z",
    "ok": true,
    "status": 200
   },
