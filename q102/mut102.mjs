@@ -80,8 +80,8 @@ const M = [
   ['fcline', 'media', s => css(s, '@media (forced-colors:active){ #planSky .pvs-k{forced-color-adjust:none;color:#555} }')],
   // the computer layout
   ['deskhide', 'desk', s => css(s, 'html.dk #planSky>.rwx-kom{display:none!important}')],
-  // Copy for troubleshooting, the Strava badges
-  ['dbgbox', 'copy', s => rep(s, "function dbgScreenText(){ const R=$('results'); if(!R) return ''; const c=R.cloneNode(true);", "function dbgScreenText(){ const R=$('results'); if(!R) return ''; const c=R.cloneNode(true); { const B=$('planSky'); if(B) c.append(B.cloneNode(true)); }")],
+  // Copy for troubleshooting (the box's text in the copied screen text, shown or not), the Strava badges
+  ['dbgbox', 'copy', s => rep(s, "function dbgScreenText(){ const R=$('results'); if(!R) return ''; const c=R.cloneNode(true);", "function dbgScreenText(){ const R=$('results'); if(!R) return ''; const c=R.cloneNode(true); { const B=$('planSky'); if(B){ const k=B.cloneNode(true); k.hidden=false; c.append(k); } }")],
   ['stravanear', 'once', s => rep(s, "if(!P){ P=document.createElement('p'); P.className='pvs-k'; P.id='planSkyK'; g.append(P); }", "if(!P){ P=document.createElement('p'); P.className='pvs-k'; P.id='planSkyK'; g.append(P); P.insertAdjacentHTML('afterend', '<span class=\"pwrd-strava\"><img src=\"assets/strava/powered-by-strava.svg\" alt=\"Powered by Strava\" width=\"148\" height=\"15\"></span>'); }")],
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut102.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
