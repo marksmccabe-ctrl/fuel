@@ -3561,3 +3561,154 @@
     bundle's, for the design chat); the dates chosen on purpose (Diwali's US date, Eid from 2027 a forecast, Lunar New Year in China
     time, the Tour 2029-2031 by the pattern); q101's FALL and FALL_WK lists are decisions (build check round 2, review round 4); main's
     own bugs in HANDOFF.md's open items. Next: log item 101 and merge it after the sign-offs.
+
+## Item 102 · KOM Kitty season (cache v126)
+- Build (item 102's build step, Mac Studio, 2026-12-01; q102-kitty in wt-q102 from q101-holidays cbdae43, stacked: it merges right
+  after item 101, and takes q101-holidays again if that moves; fred world v9 unchanged: the bundle check found nothing blocking).
+  - Deadline: item 102 ships only if it is on main by Jan 1, 2027 (it shows from Jan 2); built Dec 1, ready to merge right after item 101.
+  - Decisions already made (Mark's and the app chat's), followed:
+    - Cache v126 (sw.js CACHE and APP_BUILD), once, in this step (647ac88). Bundle v9 as inlined (FW.version '9', built 2026-11-20 17:38
+      EST, fwJs sha1 3efc2de2, byte for byte handoff/fred-world.js): it has FW.kitty, FW.bike, FW.bird, FW.box, KOM_SEASON {start '01-02',
+      chaseEnd '01-04', end '03-06', look 'cheeky'} and FW.komPhase. No change to the art, so nothing for the design chat blocks this.
+    - The date: the device's local date now (FW.komPhase(t), t holAt's Date): chase Jan 2-4, takeover Jan 5 - Mar 6 (Feb 29 inside it),
+      Mar 7 back to normal. Chosen again at midnight with the app open and when it comes back to the front by item 101's holArm / holTick
+      / holCur (no second timer): holNow now returns {k, L, K}, k = fred's look id | the season's phase, so Jan 4 -> Jan 5 (both Kitty's
+      tier) is a change too.
+    - Where: only item 100's sky box (#planSky): the ride, the run (graphite), the computer layout's box under the ticket. The weather
+      card (#rWeather, the run's #runWx) keeps fred in the weather look or a higher-tier look of item 101's (wxFred: K only when
+      W.id==='planSky'). Fred at most once on screen: the chasing or peeking fred is the box's .rwx-fred spot (wxFred's), Kitty a spot of
+      his own (.rwx-kom); the box hides after Crunch as item 100 decided.
+    - Chase (102.1): fred worried on his bike, FW.bike({rider:'fred', mood:'worried', wear}) in a .fw-chase-fred wrapper; Kitty on his,
+      FW.bike({rider:'kitty', frame:'#9FD4E0', take:'cheeky'}) in .fw-chase-kitty, with three .fw-speed-l lines trailing him (review.html's
+      story-chase). Takeover: FW.kitty({take: KOM_SEASON.look}) in fred's place (his spot's size and corner), fred FW.bird({wear:['bare'],
+      mood:'worried', cast:false}) in .fw-peek at the box's bottom edge (review.html's story-takeover). The sky stays the forecast's (item
+      100's wxSkySet untouched) and item 100's line (time · place · temperature) stays word for word.
+    - Motion under the round rules: both spots mounted with fwMount (Kitty's key kom:<phase>[:n], fred's wx:kom:<c|t>[:<look>][:n]), each
+      moving 6-8 s when first seen in an app open, then still; again only when what it shows changes (a phase change moves both; a day's
+      look inside the season moves fred alone, Kitty kept). The self-animating wrappers (fw-chase-kitty, fw-chase-fred, fw-peek,
+      fw-speed-l) are inside the drawing strings, children of the spots, never o.cls (kit2/HANDOFF's note; the bundle check's problems 1
+      and 2): fwm's layer, the settle, .mo-off, print and forced colours all cover them. o.cls: fred's peek fw-bird (his flap), the chase
+      none (two loops fewer). Still under Reduce Motion and with Animate the world off; the still pose shows both characters as the phase
+      means (below).
+    - The line (102.2): p#planSkyK.pvs-k "KOM Kitty season · fred is back Mar 7", real text in the box's region (after #planSkyL and item
+      101's #planSkyH), the art aria-hidden. Two inline-block pieces (KOM_LINE: 'KOM Kitty season ·' and 'fred is back
+      Mar 7'), as item 100's .pvs-p and item 101's .pvs-h: each whole beside the art or under it, no row starting with a dot, "Mar 7"
+      never split. The day line's type (700 .9375rem/1.3, --text), the feather over the sky (light and graphite), z-index 3 with the other
+      words. Titles only (item 76).
+    - The order (102.4), item 101's holAt exactly: care > birthday > race day > KOM Kitty (holKitty, filled: {id:'kom', kom:true, phase,
+      look, line}) > other holidays > the weather look. Kitty is box-only, so holNow keeps the box's season (K = holKitty(now), under
+      Holiday looks) apart from fred's look (L = holAt's, null when Kitty's tier won): on a care holiday, the birthday or race day inside
+      the season the box shows the season, fred (chasing or peeking) wears that day's look and its line shows with the season's; the card
+      wears that day's look. On a lower-tier holiday in the season (Valentine's Day, every year; nothing else falls there) Kitty's tier
+      wins: no Valentine's look anywhere (box: the season with fred bare-headed; card: the weather look).
+    - The switch (102.5): Holiday looks off: no Kitty anywhere (holAt returns before holKitty, and holKitty itself answers null with
+      o.looks false). Cultural and religious holidays does not touch it (on Lunar New Year with it off: the takeover, fred bare-headed, no
+      day line). No new setting, no new field; the Holiday looks row's search words gain "kom kitty cat season" (data-kw only).
+    - 102.3: manifest.webmanifest and the icons untouched (git), the icon links item 101's, nothing swaps them at run time. No Strava,
+      segment or Zwift wording in the item's lines (the line's "KOM Kitty" is the spec's own name). The Strava badges live in Settings ›
+      Connections / Strava (view-profile) and Volume (its season card and sheets): another view, on the phone and on the computer layout
+      alike, so the box is never on the screen with them (q102 once opens settings-strava, volume-season, volume-view and desktop-volume
+      with a season clock: badges shown, no box, no Kitty; back on Plan: Kitty, no badge).
+    - Print: the art out (.r-wx>.rwx-kom with .rwx-fred), the lines kept without the feather, the box the lines' height (no band, no
+      room). Forced colours: the art out (item 97's spot rule), the box's edge kept, the lines in the system colours, no band.
+    - Copy for troubleshooting: the season and its line never reach the report's screen text (it copies #results only; the box is not in
+      it). The season is date-only, not personal (the report's own date says it), so nothing is added to DBG_DROP_SET or the privacy note;
+      holidayLooks stays in the report's settings as before. q102 copy checks dbgDump() on Feb 2 before and after Crunch (390 and 320 px).
+  - My decisions, with why (for Mark):
+    - The still pose: fred peeking. The bundle's fw-peek rests fully up (0%, 65%, 100% transform none) and ducks 60% of his box below;
+      the spot sits so that at rest 70% of him (head, worried brows, sweat drop) shows over the bottom edge and the rest is clipped by the
+      box: after the settle, under Reduce Motion and with the switch off the box still shows Kitty in charge and fred peeking, as the
+      phase means; in motion he ducks out of sight and back up twice in the 6-8 s ("now and then" is that play on each app open and on a
+      change: no endless loop, round rule a). Tucked away would have hidden fred entirely in every still state.
+    - The takeover's place: Kitty exactly where fred sits (item 100's room beside him unchanged, so item 100's and 101's line fits hold);
+      fred smaller (--kp, .68 of the box's fred) just left of Kitty at the foot (1.36 x his size from the box's right: clear of Kitty's
+      box), a band at the foot (.rwx-g padding-bottom) keeping every row above him. The box grows only where rows reach the foot (390 px
+      at 100%: 128.9 px, item 100's box 114-ish; 320 px at 200%: about 337 px).
+    - The chase's place: a strip at the box's foot, right-aligned, fred ahead; each bike min(1.4 x the box's fred, 46% of the content
+      width), so at 320 px fred's body is about 58 px, at 390 px and wider 62 px (the bike's rider is drawn at .8: body = bike width / 2;
+      FW.box's 1.6 scale is not used); the svg pulled up by 7.8% of its width (the viewBox's empty top band); item 100's room beside fred
+      is off in the chase (the rows take the box's width over the strip). Box 187 px at 390 px, 100% text.
+    - Three speed lines, not review.html's four, in the box's own ink (--text-body; white would vanish on the panel): one loop fewer. A
+      chase screen with the busiest crew stays under 30 running animations (measured 23 at 430 px with the crew moving).
+    - Two spots, not one: each bike its own fwMount (Kitty's and fred's), so each insert is about half the chase's (the bundle check's
+      cold 22-25 ms at 6x for the pair), and fred stays the one .rwx-fred spot the kit's "fred once" checks count.
+    - A clear night (the ride after dark: no sky): the season's art is still, as item 98 keeps fred still on a clear night (keys :n).
+    - The run's graphite: shown as on the ride (decorative, aria-hidden; the line carries the meaning). Kitty's ink outline and the
+      tyres sit low on #34343C (bundle check problem 7): for Mark: keep, leave Kitty out on the run, or ask the design chat for an
+      on-dark Kitty and bikes (one CSS rule would leave him out).
+    - Valentine's Day never shows its look any more (it is always inside the season): logged for Mark; the order the task fixed.
+    - q101 on item 102's page: item 101's checks are unchanged; its dates and overlap sections read holAt with the real season (want()
+      gives 'kom' Jan 2 - Mar 6 under the care holidays, the birthday and race day: stronger than before), and its screen sections open a
+      copy with Kitty's slot empty from the first line (q101-hook-nk), so item 101's own box and card rules (Lunar New Year, Valentine's
+      Day, Eid 2028-2031) are still held on its page; q102 holds the season's screens. On item 101's page q101 is as it was.
+    - tests/engine/holidays.test.mjs taught the season where it changes item 101's answers (Valentine's Day, Lunar New Year with
+      Cultural and religious holidays off, a late-February day: 'kom'), nothing loosened; tests/engine/kitty.test.mjs new (6 tests).
+  - Bundle check facts (probe102/bundle, from the check before this step): v9 draws Kitty's own tail mark (an orange dotted tip, no Z),
+    nothing clipped at any SVG edge (item 97's design-chat note was v4's); every loop starts and ends at its rest pose; through fwMount
+    everything settles by 8.1 s; komPhase matches every day 2026-2032 in 9 time zones; the bundle's JS and CSS name no Zwift, Strava,
+    segment or leaderboard. Asks for the design chat (none blocks item 102): the shipped CSS comment "KOM Kitty: the Z-tail swishes"
+    (cast.css:92) and style-guide.md:308, handoff/HANDOFF.md:26, review.html:168 and 172 still say Zwift-style Z: reword in a later
+    bundle; small art flaws: on the bike Kitty's arm covers "KOM" on his jersey, the stolen-cap pose's cap sits on his ear above the paw,
+    his right whiskers cross the tail, fred's feet dangle on the bike, the birthday's party hat sits over fred's cycling cap on the bike;
+    komPhase throws on a non-Date (the app passes only Dates and guards with instanceof).
+  - Built (index.html; 647ac88, 99c1af9): the q102 block in item 101's holiday code (KOM_LINE, holKitty, holNow's {k, L, K}, holKom,
+    komLine, komSpot), wxFred's season branch for the box (fred's chase and peek drawings, the box's data-kom, the season line, Kitty's
+    spot; fred's spot put in after Kitty's so fred rides in front), the CSS block "q102 kitty" (the takeover's places and the band, the
+    chase strip, the speed lines, print and forced colours), .pvs-k beside .pvs-h in the words layer, the feather (light and graphite)
+    and print rules; the Holiday looks row's data-kw; cache v126; package.json's test list; tests/engine/kitty.test.mjs (6 tests: the
+    season every day 2026-2032 at three hours in New York's time zone, the order with Kitty, both switches, the look and the line word
+    for word, no throw on a bad date) and holidays.test.mjs taught the season (3 expectations).
+  - Kit (kit2):
+    - lib/screens.mjs (0762c1a): 14 screens, needs 'css:#planSky .pvs-k' (skipped on item 101's page and on main: probe102/kit/shots.mjs
+      prints "skipped" for all 14 on both), each its own clock: plan-kom-chase (Jan 3 2027) and -takeover (Feb 2 2027), -takeover-lunar-
+      new-year (a care holiday), -takeover-birthday and -chase-birthday, -takeover-valentines and -takeover-valentines-card (the card
+      after Crunch in the weather look), -chase-run and -takeover-run (graphite), -chase-320-200 and -takeover-320-200, -chase-still
+      (Animate the world off), desktop-plan-kom-chase and -takeover (1280 x 800). Every kit screen opens with Reduce Motion on, so each
+      is the still pose. Each checked on a screenshot (probe102/kit/shots/): the phase, the look and the lines its name says.
+    - q102/q102.test.mjs (sections cache, icon, dates, screen, midnight, drawn, once, line, fit, order, switch, motion, media, desk,
+      copy, wording, webkit, main; its header lists every check; a hooked copy hands out FWM, holAt, holKitty, KOM_LINE, dbgDump).
+    - q102/mut102.mjs: 56 mutants, each a one-place change on fred102 (probe102/mut102-<name>/), run on the sections that guard it.
+    - tools/runkit.sh: q102 after q101 (its numeric sort already does; the comments say so).
+    - q97 taught item 102 as item 101 taught it (LATER: item 102, has `\nfunction komSpot(`, spots ['.rwx-kom'], fns ['holKitty',
+      'komSpot']); q101 taught item 102 (its dates and overlap read the real season; its screen sections open q101-hook-nk, Kitty's slot
+      empty; see My decisions); q98's self-test mutation 'newstill' matches fred's spot put in after Kitty's (3d82ef3).
+  - Runs (fred102 = q102-kitty 99c1af9, v126, sha1 c6cc1006; main fred/null.html a2d78ab; probe102/kit/runs.sh, logs and summary.txt
+    in probe102/kit/runs/; one browser test at a time; the Mac shared, the owner's Spotify renderer at about 110% CPU throughout):
+    - q102 `OK: item 102: KOM Kitty season (186 checks)` (299 s), main second; on item 101's page as the item page `FAIL 65`.
+    - mut102 (probe102/w/mut102.log, per-mutant logs probe102/mut102-<name>/q102.log): 56 mutants, every one builds on 99c1af9's page;
+      54 FAIL on the first pass; two passed and the kit was fixed: skygone (the sky layer hidden in the season: drawn checked only that
+      the layer was there; it now needs it shown, FAIL 4) and dbgbox (the box's clone in Copy for troubleshooting: the mutant's clone came
+      in hidden after Crunch, so it changed nothing; reworked to copy it shown, FAIL 2). All 56 FAIL.
+    - q101 `OK: item 101: Holidays and the birthday look (428 checks)` (713 s) on item 102's page with main second; q100 `OK (388 checks)`
+      (538 s); q99 `OK (8650 checks)` (957 s); q98 a `OK (253 checks)`, b `OK (49 checks)`, c `OK (21 checks)` (after 3d82ef3; before it
+      `FAIL 1`, the self-test's mutation text); q97 `OK (128 checks)`.
+    - smoke `OK (14 checks)`; inventory `OK: inventory nothing removed (7 checks)`; motion `OK: ... Reduce Motion still on 14 screens ...
+      (27 checks)` (no new @keyframes: the season's loops are the bundle's, run in .fwm.fwm-go); contrast `OK: contrast AA on 14 screens,
+      no new solid colour blocks (0 known on main) (54 checks)`; layout 320 px `OK` (12 screens x 3 text sizes, 32 opened) and 390 px `OK`
+      on the new screens.
+    - npm test in wt-q102: 1848 tests, 1801 pass, 0 fail, 47 todo (kitty.test.mjs's 6 among them).
+    - Contact sheet (for the sign-off): probe102/looks/make.mjs draws the chase and the takeover as the app draws them on fred102 (the
+      kit's openScreen, Reduce Motion on: the still pose): a plain day, Lunar New Year, the birthday (chase and takeover), Valentine's Day,
+      each in the box at 375 and 430 px on the ride (light) and the run (graphite), and one frame of each in motion (2 s and 1.2 s in) and
+      the computer layout's box: `OK 6 rows, 28 PNGs` and index.html in Dropbox 00_T/handoff/item102-kitty/ (nothing else written there).
+    - budgets (alone, on the 14 new screens, four runs: budgets-1..4.log): no frame verdict, the host busy every time (the reference
+      1.76-2.47 ms a frame at 6x against quiet at most 1.8; every FAIL line, 16 a run, is a "host busy ... not judged" line), every
+      other rule passing on all 14: FW nodes at most 677 (plan-kom-takeover-valentines-card; 1,200 allowed), running FW animations at
+      most 24 (plan-kom-chase-birthday, the crew moving; 30 allowed), none with the page hidden, the frames read (busy) 1.5-2.4 ms, the
+      slowest fwMount insert 38-46 ms at 6x (50 allowed). That slowest insert is Kitty's first mount on the page: the first SVG text in
+      Permanent Marker ("KOM KITTY" on his jersey) starts the font's load and lays the drawing out cold (probe102/build/ins2.mjs: Kitty
+      alone, cold, 3.4 ms at 1x and 16.7 ms at 6x, 8 ms without his text; warm 0.9 / 8); item 100's and 101's screens read 14 ms in the
+      same busy run (budgets-cmp.log). fwMount's own call is under 1 ms (probe102/build/ins.mjs). To run alone again on a quiet Mac.
+  - Open:
+    - budgets' frame verdict on a quiet Mac (the kit step), and the insert margin: 38-46 ms at 6x against 50 on a busy host. If a quiet
+      run reads over about 40, a fix is to have the font loaded before Kitty's first mount (document.fonts.load of Permanent Marker, then
+      komSpot) or to mount him a frame later; not done here (the rule passes, and it would move the mount out of the render that dresses
+      the box).
+    - For Mark: Kitty and the chase on the run's graphite (shown; or left out by one CSS rule, or an on-dark Kitty from the design
+      chat); Valentine's Day never shows its look now (always inside the season); the still pose (peeking) and the chase's size; the
+      contact sheet (handoff/item102-kitty/index.html) for the sign-off.
+    - For the design chat (later bundle, none blocking): the "Z-tail" wording in cast.css:92 and the docs; the small art flaws listed in
+      the bundle check facts above.
+    - Not checked: a real iPhone (WebKit at 320 px / 200% and 390 px / 17 px in Playwright only); VoiceOver reading the box's region.
+    - Merge order: item 101 first (its sign-offs), then item 102 (q102-kitty merges q101-holidays again if it moved), review rounds and
+      the kit step before Jan 1, 2027.
