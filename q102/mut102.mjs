@@ -66,7 +66,7 @@ const M = [
   ['nofeather', 'line', s => rep(s, '.r-wx:is([data-sky],[data-sky-out]) .pvs-h,.r-wx:is([data-sky],[data-sky-out]) .pvs-k,', '.r-wx:is([data-sky],[data-sky-out]) .pvs-h,')],
   ['lineunder', 'line', s => rep(s, '.r-wx .pvs-l,.r-wx .pvs-h,.r-wx .pvs-k,.r-wx .rwx-hol{position:relative;z-index:3}', '.r-wx .pvs-l,.r-wx .pvs-h,.r-wx .rwx-hol{position:relative;z-index:3}')],
   ['piecesinline', 'fit,webkit', s => css(s, '#planSky .pvs-k>span{display:inline}')],
-  ['noband', 'fit', s => rep(s, '#planSky[data-kom=takeover] .rwx-g{padding-bottom:calc(var(--kp) * .7 - 10px)}', '#planSky[data-kom=takeover] .rwx-g{padding-bottom:0}')],
+  ['noband', 'fit', s => rep(s, '#planSky[data-kom=takeover] .rwx-g{padding-bottom:calc(var(--kp) * (.7 - var(--kfy, 0)) - 10px)}', '#planSky[data-kom=takeover] .rwx-g{padding-bottom:0}')],
   ['nochaseband', 'fit,webkit', s => rep(s, '#planSky[data-kom=chase] .rwx-g{padding-bottom:calc(min(calc(var(--wxf) * 1.4), 46%) * .81 + 10px)}', '#planSky[data-kom=chase] .rwx-g{padding-bottom:calc(min(calc(var(--wxf) * 1.4), 46%) * .4)}')],
   ['chaseroom', 'fit', s => rep(s, '#planSky[data-kom=chase] .pvs-l::before{display:none}\n', '')],
   // motion
@@ -122,6 +122,24 @@ const M = [
   ['chasenight', 'drawn', s => rep(s, "komSpot(W, K, k==='night');", "komSpot(W, K, k==='night' && !!K && K.phase!=='chase');")],
   // Kitty drawn in the Races view too while the season is on
   ['elsewhere', 'once', s => rep(s, 'if(!K || !F) return;', "if(!K || !F) return; { const v=document.getElementById('view-races'); if(v && !v.querySelector(':scope>.kom-x')) v.insertAdjacentHTML('afterbegin', '<div class=\"kom-x\" aria-hidden=\"true\" style=\"width:88px;margin:8px auto 0\">'+F.kitty({take:K.look})+'</div>'); }")],
+  // review round 3 (each passed q102 before that round's checks): the takeover's band sized to fred's spot only (afd2a54's), not to his
+  // drawing (the birthday's party hat rises .15 above it: at the Mac's 13 px text the season line's one row ran into the hat)
+  ['hatband', 'webkit', s => rep(s, 'calc(var(--kp) * (.7 - var(--kfy, 0)) - 10px)', 'calc(var(--kp) * .7 - 10px)')],
+  // the cross-fade at a phase change (afd2a54's): the old fred fading in his old place inside the new layout, over Kitty or the words
+  ['xfade', 'midnight', s => rep(s, ' fade=morph && motionOK() && S.every(x=>pl(x.dataset.k)===pl(id));', ' fade=morph && motionOK();')],
+  // the takeover's box taller with a place of several words than the decided limit (item 100's longer line) at 320 px / large text
+  ['longband', 'fit', s => css(s, '#planSky[data-kom=takeover]:has(.pvs-l>.pvs-p:nth-child(4)) .rwx-g{padding-bottom:calc(var(--kp) * .7 + 14px)}')],
+  // the season line's type: a fixed 15 px (the rider's text size ignored), a step that cuts too far (/ 12)
+  ['kpx', 'fit,webkit', s => rep(s, 'font-size:min(.9375rem, calc((100vw - 66px) / 8.9));', 'font-size:min(15px, calc((100vw - 66px) / 8.9));')],
+  ['kstep12', 'fit', s => rep(s, 'font-size:min(.9375rem, calc((100vw - 66px) / 8.9));', 'font-size:min(.9375rem, calc((100vw - 66px) / 12));')],
+  // the speed lines white (review.html's: gone on the light panel), and in front of Kitty (over fred) instead of trailing him
+  ['speedwhite', 'drawn,webkit', s => rep(s, 'background:currentColor;color:var(--text-body)}', 'background:currentColor;color:#fff}')],
+  ['speedahead', 'drawn,webkit', s => rep(s, '#planSky .kom-sl{position:absolute;left:-14%;', '#planSky .kom-sl{position:absolute;left:100%;')],
+  // item 100's room kept in the chase by padding (the float off), and the room beside Kitty 40 px wider than fred's
+  ['chasepad', 'fit', s => css(s, '#planSky[data-kom=chase] .pvs-l{padding-right:calc(var(--wxf) * 1.21 - 10px)}')],
+  ['roomwide', 'fit', s => css(s, '#planSky[data-kom=takeover] .pvs-l::before{width:calc(var(--wxf) * 1.21 + 30px)}')],
+  // the Holiday looks row's search words without "kom kitty cat season"
+  ['kwgone', 'switch', s => rep(s, 'costume hat kom kitty cat season"', 'costume hat"')],
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut102.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 for (const [name, only, f] of M) {

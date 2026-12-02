@@ -12,13 +12,16 @@
 //   midnight QA, the date decision: midnight passing with the app open (no reload, no tap, no visibilitychange) into Jan 2 (the chase),
 //            Jan 5 (the takeover) and Mar 7 (back to normal), on Playwright's clock; and the app coming back to the front on those days;
 //            the device's date, not the planned ride's (#wxDate inside, after and before the season: the box by today's date, back in
-//            front too); no second timer (the item's lines set none; a season day's setInterval delays are item 101's page's)
+//            front too); no second timer (the item's lines set none; a season day's setInterval delays are item 101's page's); with
+//            motion on after a tap, a phase change (Jan 1 -> 2, Jan 4 -> 5, Mar 6 -> 7, at midnight and back in front) swaps fred at
+//            once, as Kitty (no fred fading in his old place inside the new layout), a look inside a phase (Lunar New Year) cross-fades in place
 //   drawn    102.1: the chase as review.html draws it (FW.bike: Kitty's light-blue frame and cheeky take, creeping up behind fred worried on
 //            his own bike, three speed lines trailing him; Kitty behind, fred ahead at the box's right, the same size and ground), the
 //            takeover (FW.kitty cheeky in fred's place; fred FW.bird bare-headed and worried, no shadow, peeking from the box's bottom
 //            edge: his lower part below it, his head above it, left of Kitty); the sky still the forecast's (its layer), item 100's line
 //            kept word for word; the art aria-hidden; the still pose (Reduce Motion) at rest (no wrapper moved); each drawing at its
-//            spot's width (Kitty's, both bikes); a clear night in both phases, motion on: both characters still (keys ':n', no spot moving)
+//            spot's width (Kitty's, both bikes); a clear night in both phases, motion on: both characters still (keys ':n', no spot moving);
+//            the speed lines in the box's own ink, shown, trailing Kitty (not over fred), seen 3:1 against what is under them (light, graphite)
 //   once     fred at most once on screen (the chasing or peeking fred is fred), Kitty only in the box: never on the weather card (#rWeather,
 //            the run's #runWx: weather look after Crunch, ride and run), nowhere else on the page; never beside the Strava badges (the
 //            badges' screens with a season clock: Settings › Strava, Volume, the computer layout's Volume: badges shown, no box, no
@@ -34,13 +37,18 @@
 //            above the peeking fred, above the chase), the art inside the box (the spots and the drawings' rects: inside its padding edge,
 //            but the peeking fred's foot), Kitty and fred on the screen together (the top of the one to the foot of the other no taller
 //            than the space between the header and the Crunch bar), no sideways scroll; on the run's graphite too (both phases, Lunar
-//            New Year, the birthday's chase)
+//            New Year, the birthday's chase); item 100's line's pieces (and its temperature) none short too, its room in the chase gone
+//            however made (no padding), beside Kitty item 100's own size; rows clear of Kitty's ink; the season line's type the day line's
+//            (.9375rem), stepping down only as far as the screen needs; q100's places of several words and a three-digit reading at 320 px
+//            with 150% and 200% text on Lunar New Year, the birthday and race day: every rule, the box past the screen only by item
+//            100's longer line (the decided limit)
 //   order    102.4: on a care holiday (Lunar New Year, 2027-02-06), the birthday (chase and takeover) and race day inside the season the
 //            box shows the season and fred wears that day's look, its line too; the card the day's look; on Valentine's Day (inside the
 //            season) Kitty's tier: no Valentine's look anywhere, the card the weather look
 //   switch   102.5: Holiday looks off: no Kitty anywhere (the box as item 100's), on Jan 3 and Feb 2, and tapped off then on with the page
 //            open; Cultural and religious holidays off: Kitty still (Lunar New Year: the takeover, fred bare-headed, no day line); no new
-//            setting (every Settings row as item 101's page) and no new field (the saved settings' keys and the localStorage keys)
+//            setting (every Settings row as item 101's page) and no new field (the saved settings' keys and the localStorage keys); the
+//            Holiday looks row's search words item 101's and "kom kitty cat season", a Settings search for kitty / kom finds the switch
 //   motion   round rule a: the season's characters move when first seen (Kitty and fred), are still by 9.5 s, do not move again on a
 //            re-render or the app back in front the same day (drawings kept), move again when what they show changes (midnight into
 //            Jan 5: both; into Lunar New Year: fred, not Kitty); still under Reduce Motion and with Animate the world off (at rest:
@@ -59,7 +67,9 @@
 //            out, the card in the weather look, no Kitty
 //   copy     Copy for troubleshooting: the season's line never in it (the box is not in the copied screen text), on Feb 2 after Crunch
 //   wording  102.3: no Strava, segment or Zwift wording in the item's lines of index.html (git diff, Q102_BASE) nor in the box's text
-//   webkit   WebKit (the iPhone's engine): both phases at 320 px / 200% and 390 px / 17 px: drawn, the fit rules, no errors
+//   webkit   WebKit (the iPhone's engine): both phases at 320 px / 200% and 390 px / 17 px; the Mac's own 13 px text (no override) on the
+//            computer layout (1280, 1440) and at 390 / 430 px, and 430 px at 15 px, with the birthday's takeover (the party hat over his
+//            spot): drawn, the fit rules, the speed lines, no errors
 //   main     (with [main null.html]) main and item 101's page (Q102_PREV, default ../../fred101/null.html): no Kitty, no season line, Jan 3
 //            and Feb 2
 // Q102_ONLY=section,section runs some sections.
@@ -138,6 +148,8 @@ const sport = async (p, s) => { await p.click('#sportBtn'); await p.click('#spor
 const shiftDays = (p, n) => p.evaluate(n => { const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [D.now() + n * 864e5])); } static now() { return D.now() + n * 864e5; } }; document.dispatchEvent(new Event('visibilitychange')); }, n);
 const sheet = async (p, f) => { await p.click('#locRow'); await until(() => p.evaluate(() => document.getElementById('planSheet').classList.contains('open'))); await f(); await p.click('#psAct'); await until(() => p.evaluate(() => !document.getElementById('planSheet').classList.contains('open'))); };
 const setField = async (p, sel, v) => { await p.fill(sel, v); await p.dispatchEvent(sel, 'change'); };
+const setPlace = async (p, place) => { await p.click('#locRow'); await until(() => p.evaluate(() => document.getElementById('planSheet').classList.contains('open'))); await setField(p, '#wxLoc', place); await sleep(300); await p.keyboard.press('Escape').catch(() => {}); /* (the suggestions shut: q100's) */
+  if (await p.evaluate(() => document.getElementById('planSheet').classList.contains('open'))) await p.click('#psAct'); await until(() => p.evaluate(() => !document.getElementById('planSheet').classList.contains('open'))); };
 /* titles only (item 76; build check round 2: an explanation added under the season line passed): every word shown in the box outside the
    art's drawings, and its region as read, are item 100's line, the day's line and the season's, nothing more (spaces aside) */
 const wordsOf = async p => { const r = await p.evaluate(() => { const W = document.getElementById('planSky'), ns = s => String(s).replace(/[\s\u00a0]+/g, ''), T = [], tw = document.createTreeWalker(W, NodeFilter.SHOW_TEXT);
@@ -153,20 +165,28 @@ const fitOf = p => p.evaluate(() => { const W = document.getElementById('planSky
   const box = { l: pad.l + parseFloat(cs.paddingLeft), r: pad.r - parseFloat(cs.paddingRight), t: pad.t + parseFloat(cs.paddingTop), b: pad.b - parseFloat(cs.paddingBottom) };
   const rr = r => ({ l: +r.left.toFixed(1), r: +r.right.toFixed(1), t: +r.top.toFixed(1), b: +r.bottom.toFixed(1) });
   const words = el => { const U = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let t; (t = tw.nextNode());) [...t.data.matchAll(/[^\s ]+/g)].forEach(w => { const g = document.createRange(); g.setStart(t, w.index); g.setEnd(t, w.index + w[0].length); const Q = [...g.getClientRects()].filter(q => q.width > .5);
-    U.push({ w: w[0], n: new Set(Q.map(q => Math.round(q.top))).size, r: Q.length ? rr({ left: Math.min(...Q.map(q => q.left)), right: Math.max(...Q.map(q => q.right)), top: Math.min(...Q.map(q => q.top)), bottom: Math.max(...Q.map(q => q.bottom)) }) : null, piece: t.parentElement.tagName === 'SPAN' ? [...t.parentElement.parentElement.children].indexOf(t.parentElement) : -1 }); }); return U; };
+    U.push({ w: w[0], n: new Set(Q.map(q => Math.round(q.top))).size, r: Q.length ? rr({ left: Math.min(...Q.map(q => q.left)), right: Math.max(...Q.map(q => q.right)), top: Math.min(...Q.map(q => q.top)), bottom: Math.max(...Q.map(q => q.bottom)) }) : null, piece: /^(SPAN|B)$/.test(t.parentElement.tagName) ? [...t.parentElement.parentElement.children].indexOf(t.parentElement) : -1 }); }); return U; };
   const rowsOf = U => { const M = new Map(); U.filter(u => u.r).forEach(u => { const k = Math.round(u.r.t); if (!M.has(k)) M.set(k, []); M.get(k).push(u); });
     return [...M.values()].map(V => ({ first: V[0].w, l: Math.min(...V.map(v => v.r.l)), r: Math.max(...V.map(v => v.r.r)), t: Math.min(...V.map(v => v.r.t)), b: Math.max(...V.map(v => v.r.b)), pieces: [...new Set(V.map(v => v.piece))] })); };
-  const L = {}; for (const id of ['planSkyL', 'planSkyH', 'planSkyK']) { const e = document.getElementById(id); if (e) { const U = words(e); L[id] = { U, rows: rowsOf(U), pieces: [...e.querySelectorAll(':scope>span')].map(s => { const Q = [...s.getClientRects()]; return { rows: new Set([...(() => { const g = document.createRange(); g.selectNodeContents(s); return g.getClientRects(); })()].filter(q => q.width > .5).map(q => Math.round(q.top))).size, w: s.getBoundingClientRect().width, t: s.getBoundingClientRect().top }; }) }; } }
-  const Lp = document.getElementById('planSkyL'), bf = getComputedStyle(Lp, '::before'), room = bf.display !== 'none' && bf.float !== 'none' ? { w: parseFloat(bf.width), b: Lp.getBoundingClientRect().top + parseFloat(bf.height) } : null;
+  const L = {}; for (const id of ['planSkyL', 'planSkyH', 'planSkyK']) { const e = document.getElementById(id); if (e) { const U = words(e); L[id] = { U, rows: rowsOf(U), fs: parseFloat(getComputedStyle(e).fontSize), pieces: [...e.querySelectorAll(':scope>span,:scope>b')].map(s => { const Q = [...s.getClientRects()]; return { rows: new Set([...(() => { const g = document.createRange(); g.selectNodeContents(s); return g.getClientRects(); })()].filter(q => q.width > .5).map(q => Math.round(q.top))).size, w: s.getBoundingClientRect().width, t: s.getBoundingClientRect().top, b: s.getBoundingClientRect().bottom }; }) }; } }
+  const Lp = document.getElementById('planSkyL'), bf = getComputedStyle(Lp, '::before'), room = bf.display !== 'none' && bf.float !== 'none' ? { w: parseFloat(bf.width), h: parseFloat(bf.height), b: Lp.getBoundingClientRect().top + parseFloat(bf.height) } : null;
+  const cw = e => { const c = getComputedStyle(e); return e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight); }, lw = { pr: parseFloat(getComputedStyle(Lp).paddingRight), l: cw(Lp), g: cw(Lp.parentElement) };
   const k = W.querySelector(':scope>.rwx-kom'), f = W.querySelector(':scope>.rwx-fred:not(.rwx-out)'), ksvg = k && [...k.querySelectorAll('svg')], fsvg = f && f.querySelector('svg');
   const sl = k ? [...k.querySelectorAll('.fw-speed-l')].map(e => rr(e.getBoundingClientRect())) : [];
-  return { box, pad, kom: W.dataset.kom || '', L, room, space: parseFloat(getComputedStyle(document.getElementById('planSkyK') || Lp).fontSize) * .3, kitty: k ? rr(k.getBoundingClientRect()) : null, kart: ksvg && ksvg.length ? rr(ksvg[0].getBoundingClientRect()) : null, fred: f ? rr(f.getBoundingClientRect()) : null, fart: fsvg ? rr(fsvg.getBoundingClientRect()) : null, sl,
+  /* Kitty's ink: the painted shapes of his drawing (not its rim-light layers, which their masks cut to his outline) */
+  const ink = el => { const Q = el ? [...el.querySelectorAll('svg :is(path,circle,ellipse,rect,line,polyline,polygon,text,use)')].filter(e => !e.closest('defs,clipPath,mask') && !e.classList.contains('fw-rim') && (c => c.display !== 'none' && c.visibility !== 'hidden' && +c.opacity > 0 && !(['none', 'transparent', 'rgba(0, 0, 0, 0)'].includes(c.fill) && c.stroke === 'none'))(getComputedStyle(e))).map(e => e.getBoundingClientRect()).filter(q => q.width || q.height) : [];
+    return Q.length ? rr({ left: Math.min(...Q.map(q => q.left)), right: Math.max(...Q.map(q => q.right)), top: Math.min(...Q.map(q => q.top)), bottom: Math.max(...Q.map(q => q.bottom)) }) : null; };
+  const fsz = id => { const e = document.getElementById(id); return e && e.getClientRects().length ? parseFloat(getComputedStyle(e).fontSize) : null; };
+  return { box, pad, kom: W.dataset.kom || '', L, room, space: parseFloat(getComputedStyle(document.getElementById('planSkyK') || Lp).fontSize) * .3, kitty: k ? rr(k.getBoundingClientRect()) : null, kart: ksvg && ksvg.length ? rr(ksvg[0].getBoundingClientRect()) : null, fred: f ? rr(f.getBoundingClientRect()) : null, fart: fsvg ? rr(fsvg.getBoundingClientRect()) : null, sl, kink: ink(k), lw, Kfs: fsz('planSkyK'), Hfs: fsz('planSkyH'), root: parseFloat(getComputedStyle(document.documentElement).fontSize), iw: innerWidth,
     sx: document.scrollingElement.scrollWidth > innerWidth + 1, run: document.documentElement.classList.contains('run-theme'), h: +R.height.toFixed(1), wxf: parseFloat(getComputedStyle(W).getPropertyValue('--wxf')) || 88, band: (() => { if (document.documentElement.classList.contains('dk')) return null;
       const hd = document.querySelector('body>header'), sh = e => !!e && getComputedStyle(e).display !== 'none' && e.getClientRects().length > 0, cb = document.getElementById('crunchBar'), nv = document.querySelector('nav.tabs');
       return { t: hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0, b: Math.min(innerHeight, sh(cb) ? cb.getBoundingClientRect().top : innerHeight, sh(nv) ? nv.getBoundingClientRect().top : innerHeight) }; })() };
 });
 /* the rules (fit): every word inside the box and on one row; no row starts with a dot; item 101's day line whole; the season line's
    pieces whole and none short (the next piece fits on the row it would follow: it would be there); every row clear of the art */
+function together(F) { const U = (a, b) => a && b ? { l: Math.min(a.l, b.l), r: Math.max(a.r, b.r), t: Math.min(a.t, b.t), b: Math.max(a.b, b.b) } : a || b, KI = U(F.kitty, F.kart), FR = U(F.fred, F.fart), pb = F.pad.b;
+  return F.kom && F.band && KI && FR ? { span: Math.max(Math.min(KI.b, pb), Math.min(FR.b, pb)) - Math.min(KI.t, FR.t), room: F.band.b - F.band.t } : null; }
+const lineH = (F, id) => { const R = F.L[id] ? F.L[id].rows : []; return R.length ? Math.max(...R.map(r => r.b)) - Math.min(...R.map(r => r.t)) : 0; };
 function fitRule(F) { const bad = [], pb = F.pad.b, avail = row => F.room && row.t < F.room.b - .5 ? F.box.r - F.room.w : F.box.r;
   /* Kitty and fred as drawn: each spot and its drawing's rect together (build check round 1: a drawing larger than its spot was cut off at
      the box's edges and the rules read only the spots) */
@@ -174,23 +194,35 @@ function fitRule(F) { const bad = [], pb = F.pad.b, avail = row => F.room && row
   for (const [id, L] of Object.entries(F.L)) {
     L.U.forEach(u => { if (!u.r) bad.push(id + ' "' + u.w + '" not laid out'); else { if (u.n > 1) bad.push(id + ' "' + u.w + '" over ' + u.n + ' rows'); if (u.r.l < F.box.l - .5 || u.r.r > F.box.r + .5 || u.r.b > F.box.b + 1 || u.r.t < F.pad.t) bad.push(id + ' "' + u.w + '" outside the box ' + J(u.r)); /* (the big temperature's line box may rise into the top padding: inside the panel) */ } });
     L.rows.forEach(r => { if (/^·/.test(r.first)) bad.push(id + ' a row starts with a dot'); if (r.r > avail(r) + .5) bad.push(id + ' a row runs into the room beside the art (' + r.r + ' > ' + avail(r) + ')');
-      if (F.kom === 'takeover' && KI && r.t < KI.b - 3 && r.r > KI.l - 2) bad.push(id + ' a row meets Kitty'); /* (item 100's room beside him ends 3 px above his box's foot, as item 101 set it for fred: a row's letters start 4 px or more under its top) */
+      if (F.kom === 'takeover' && KI && r.t < KI.b - 3 && r.r > (F.kink || KI).l - 2) bad.push(id + ' a row meets Kitty (' + r.r + ' > ' + ((F.kink || KI).l - 2) + ')'); /* (item 100's room beside him ends 3 px above his box's foot, as item 101 set it for fred: a row's letters start 4 px or more under its top. Clear of his ink by 2 px: the room every row beside him keeps to (avail; its size pinned below) ends 4.5 px inside his spot, as it does inside fred's, whose drawing is inset; Kitty's whiskers start 12 px in (review round 3: at the Mac's 13 px text the line's one row ends at the room's edge)) */
       if (F.kom === 'takeover' && FR && r.r > FR.l && r.l < FR.r && r.b > FR.t - 2) bad.push(id + ' a row meets the peeking fred (' + r.b + ' > ' + (FR.t - 2) + ')');
       if (F.kom === 'chase' && F.kitty && r.b > Math.min(F.kitty.t, F.fred.t) - 4) bad.push(id + ' a row meets the chase (' + r.b + ' > ' + (Math.min(F.kitty.t, F.fred.t) - 4) + ')'); }); /* (the bikes' spots: each svg is pulled up over its viewBox's empty top band, 7.8% of its width, into the gap over the strip) */
-    if (id !== 'planSkyL') L.pieces.forEach((s, j) => { if (s.rows > 1 && s.w < F.box.r - F.box.l - 1) bad.push(id + ' piece ' + j + ' split over ' + s.rows + ' rows');
-      const nx = L.pieces[j + 1]; if (nx && Math.round(nx.t) !== Math.round(s.t)) { const row = L.rows.find(r => r.pieces.includes(j)); if (row && avail(row) - row.r - F.space > nx.w + 1) bad.push(id + ' piece ' + (j + 1) + ' wrapped though it fits beside piece ' + j + ' (' + (avail(row) - row.r).toFixed(1) + ' px left, it is ' + nx.w.toFixed(1) + ')'); } });
+    /* item 100's line too (review round 3: it was left out, so a room kept beside the chase by padding, or a wider room beside Kitty, left its
+       rows short): its pieces are .pvs-p and the temperature (a <b>, taller: a piece on the same row overlaps it by half), a space .4em (q100's) */
+    const sp = id === 'planSkyL' ? L.fs * .4 : F.space, same = (a, b) => Math.min(a.b, b.b) - Math.max(a.t, b.t) > .5 * Math.min(a.b - a.t, b.b - b.t);
+    L.pieces.forEach((s, j) => { if (s.rows > 1 && s.w < F.box.r - F.box.l - 1) bad.push(id + ' piece ' + j + ' split over ' + s.rows + ' rows');
+      const nx = L.pieces[j + 1]; if (nx && !same(nx, s)) { const row = L.rows.find(r => r.pieces.includes(j)), jr = row && id === 'planSkyL' ? Object.assign({}, row, { t: Math.min(row.t, row.b - (nx.b - nx.t)) }) : row; /* (item 100's big temperature joining a row raises its line box: just under the room, into it) */
+        if (row && avail(jr) - row.r - sp > nx.w + 1) bad.push(id + ' piece ' + (j + 1) + ' wrapped though it fits beside piece ' + j + ' (' + (avail(row) - row.r).toFixed(1) + ' px left, it is ' + nx.w.toFixed(1) + ')'); } });
   }
   /* each drawing inside the box's padding edge (left, right, top; the foot too, but the takeover's peeking fred, clipped there by design) */
   if (F.kom) for (const [who, a, foot] of [['Kitty\'s drawing', F.kart, true], ['fred\'s drawing', F.fart, F.kom === 'chase']]) if (!a || a.l < F.pad.l - .5 || a.r > F.pad.r + .5 || a.t < F.pad.t - .5 || (foot && a.b > pb + .5)) bad.push(who + ' cut off at the box\'s edge ' + J({ a, pad: F.pad }));
   /* Kitty and fred on the screen together (phone layout): from the top of the one to the foot of the other (fred's at the box's bottom
      edge, the rest of him clipped) no taller than the space between the header and the Crunch bar (build check round 1: at 320 px with
      200% text on Lunar New Year the takeover was 421 px in 377) */
-  if (F.kom && F.band && KI && FR) { const top = Math.min(KI.t, FR.t), bot = Math.max(Math.min(KI.b, pb), Math.min(FR.b, pb)), room = F.band.b - F.band.t; if (bot - top > room + .5) bad.push('Kitty and fred never on the screen together (' + (bot - top).toFixed(1) + ' px from the top of the one to the foot of the other, ' + room.toFixed(1) + ' between the header and the Crunch bar)'); }
+  { const T = together(F); if (T && T.span > T.room + .5) bad.push('Kitty and fred never on the screen together (' + T.span.toFixed(1) + ' px from the top of the one to the foot of the other, ' + T.room.toFixed(1) + ' between the header and the Crunch bar)'); }
   if (F.kom === 'takeover') { if (!KI || KI.t < F.pad.t - .5 || KI.r > F.pad.r + .5 || KI.b > pb) bad.push('Kitty outside the box ' + J(KI));
     if (!F.fred || !(F.fred.t < pb && F.fred.b > pb)) bad.push('fred not across the bottom edge ' + J(F.fred)); if (FR && KI && FR.r > KI.l + .5) bad.push('fred under Kitty ' + J([FR, KI])); }
   if (F.kom === 'chase') { if (!F.kitty || !F.fred || F.kitty.r > F.fred.l || Math.abs(F.kitty.b - F.fred.b) > 1 || F.fred.r > F.pad.r + .5 || F.kitty.l < F.pad.l - .5 || F.fred.b > pb) bad.push('the bikes ' + J([F.kitty, F.fred]));
-    F.sl.forEach(s => { if (s.l < F.pad.l - .5 || s.t < F.pad.t) bad.push('a speed line outside the box ' + J(s)); }); }
+    F.sl.forEach(s => { if (s.l < F.pad.l - .5 || s.t < F.pad.t || s.r > F.pad.r + .5 || s.b > pb + .5) bad.push('a speed line outside the box ' + J(s)); }); }
   if (F.kom === 'chase' && F.room) bad.push('item 100\'s room kept beside the art in the chase (the rows take the box\'s width over the strip)');
+  /* review round 3: the room as made, not only the float: in the chase item 100's line as wide as the box's words (no padding keeping a room
+     beside the art), in the takeover the room beside Kitty item 100's own beside fred (his size: Kitty sits where fred sits) */
+  if (F.kom === 'chase' && (F.lw.pr > .5 || Math.abs(F.lw.l - F.lw.g) > .5)) bad.push('item 100\'s line narrower than the box\'s words in the chase ' + J(F.lw));
+  if (F.kom === 'takeover' && (!F.room || Math.abs(F.room.w - (F.wxf * 1.21 - 10)) > .5 || Math.abs(F.room.h - (F.wxf * 1.14 - 17)) > .5)) bad.push('the room beside Kitty is not item 100\'s beside fred ' + J({ room: F.room, w: F.wxf * 1.21 - 10, h: F.wxf * 1.14 - 17 }));
+  /* review round 3: the season line's type: the day line's (.9375rem: the rider's text size), stepping down only as far as the screen needs
+     (the longer piece, 8.9 em, in the screen less 66 px), never larger; the day line's own size where the step does not bind */
+  if (F.kom) { const day = F.root * .9375, step = Math.min(day, (F.iw - 66) / 8.9); if (!F.Kfs || F.Kfs > day + .1 || F.Kfs < step - .1) bad.push('the season line ' + F.Kfs + ' px, not ' + (step < day ? step.toFixed(2) + '-' : '') + day + ' (root ' + F.root + ')');
+    if (F.Hfs && step >= day && Math.abs(F.Kfs - F.Hfs) > .1) bad.push('the season line ' + F.Kfs + ' px, the day line ' + F.Hfs); }
   if (F.sx) bad.push('sideways scroll');
   return bad; }
 
@@ -210,6 +242,22 @@ const ink = async (p, sel) => { const R = await p.evaluate(sel => { const e = do
   for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 60) { const x = L([a[i], a[i + 1], a[i + 2]]), y = L([b[i], b[i + 1], b[i + 2]]); Q.push((Math.max(x, y) + .05) / (Math.min(x, y) + .05)); }
   Q.sort((x, y) => y - x); return { rows: R.rows, top: R.top, px: Q.length, core: Q.length ? +Q[Math.floor(Q.length * .05)].toFixed(2) : null }; };
 const inked = k => !!k && k.rows > 0 && !k.top.length && k.px > 0 && k.core >= 4.5;
+/* the chase's speed lines (review round 3: only counted; white lines, or lines in front of Kitty over fred, passed): each in the box's own
+   ink (--text-body as #planSky resolves it), shown, trailing Kitty (its right end at most 15% into his spot, inside his spot's height, left
+   of fred's spot); and as painted: each line shot shown and hidden, the changed pixels' top quarter at 3:1 or more against what is under */
+const speedOf = p => p.evaluate(() => { const W = document.getElementById('planSky'), k = W.querySelector(':scope>.rwx-kom'), f = W.querySelector(':scope>.rwx-fred:not(.rwx-out)'); if (!k || !f) return null;
+  const t = document.createElement('i'); t.style.cssText = 'position:absolute;color:var(--text-body)'; W.append(t); const want = getComputedStyle(t).color; t.remove(); const K = k.getBoundingClientRect(), fl = f.getBoundingClientRect().left;
+  return { want, L: [...k.querySelectorAll(':scope>.fw-speed-l')].map(e => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return { bg: c.backgroundColor, vis: c.visibility, op: +c.opacity, trail: +(r.right - (K.left + K.width * .15)).toFixed(1), inK: r.top >= K.top - .5 && r.bottom <= K.bottom + .5, ahead: +(r.right - fl).toFixed(1) }; }) }; });
+const speedOk = S => !!S && S.L.length === 3 && S.L.every(l => l.bg === S.want && l.vis === 'visible' && l.op >= .5 && l.trail <= .5 && l.inK && l.ahead < 0);
+const slInk = async p => { await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(150);
+  const R = await p.evaluate(() => [...document.querySelectorAll('#planSky>.rwx-kom>.fw-speed-l')].map(e => { const r = e.getBoundingClientRect(); return { x: Math.floor(r.left) - 1, y: Math.floor(r.top) - 1, width: Math.ceil(r.width) + 3, height: Math.ceil(r.height) + 3 }; }));
+  const A = []; for (const c of R) A.push(await p.screenshot({ clip: c })); const st = await p.addStyleTag({ content: '#planSky .kom-sl{visibility:hidden!important}' }); await sleep(150);
+  const B = []; for (const c of R) B.push(await p.screenshot({ clip: c })); await st.evaluate(e => e.remove());
+  const px = b => p.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d'); x.drawImage(im, 0, 0); return [...x.getImageData(0, 0, im.width, im.height).data]; }, b.toString('base64'));
+  const L = v => lum('rgb(' + v.join(',') + ')'), out = [];
+  for (let j = 0; j < R.length; j++) { const a = await px(A[j]), b = await px(B[j]), Q = []; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 12) { const x = L([a[i], a[i + 1], a[i + 2]]), y = L([b[i], b[i + 1], b[i + 2]]); Q.push((Math.max(x, y) + .05) / (Math.min(x, y) + .05)); }
+    Q.sort((x, y) => y - x); out.push({ px: Q.length, core: Q.length ? +Q[Math.floor(Q.length * .25)].toFixed(2) : null }); }
+  return out; };
 
 const sections = [];
 const section = (n, f) => sections.push([n, f]);
@@ -298,6 +346,20 @@ section('midnight', async () => {
     if (hook) await boxReady(p, phase(d)); await sleep(3000); const I = await p.evaluate(() => (window.__q102I || []).slice().sort((a, b) => a - b)); await x.close(); return I; };
   for (const d of ['2027-01-03', '2027-02-02']) { const prev = PREV && fs.existsSync(PREV), A = prev ? await intervals(PREV, d, false) : await intervals(PAGE, '2026-10-29', true), B = await intervals(PAGE, d, true);
     ok(J(A) === J(B), 'the date decision: no second timer: on ' + d + ' (' + phase(d) + ') the page\'s setInterval delays are ' + (prev ? 'item 101\'s page\'s' : 'a plain day\'s') + ' (' + J(B) + ')', { A, B }); }
+  /* review round 3: a phase change with motion on (a key pressed first: motionOK) swaps fred at once, as Kitty's spot: at midnight with the
+     app in front and back in front on the new day, from the frame the box changes no fred fading out (.rwx-out) whose place (fred's corner,
+     the chase's strip, the takeover's peek) is not the new fred's: the old drawing left in its old place inside the new layout sat over
+     Kitty, the words or the new fred; a look changed inside a phase (Feb 5 into Lunar New Year) still cross-fades in place (item 98) */
+  const fadeWatch = (p, ms) => p.evaluate(ms => new Promise(res => { const W = document.getElementById('planSky'), F = [], t0 = performance.now(); let at = 0;
+    const f = () => { const c = W.querySelector(':scope>.rwx-fred:not(.rwx-out)'), r = { kom: W.dataset.kom || '', look: W.dataset.look || '', cur: c ? c.dataset.k : null, O: [...W.querySelectorAll(':scope>.rwx-fred.rwx-out')].map(e => e.dataset.k) };
+      F.push(r); if (!at && (r.kom !== F[0].kom || r.look !== F[0].look)) at = performance.now(); if (at ? performance.now() - at < 1200 : performance.now() - t0 < ms) requestAnimationFrame(f); else res(F); }; requestAnimationFrame(f); }), ms);
+  const pl = k => (/^kom:[ct]/.exec(k || '') || [''])[0];
+  for (const [d0, k0, l0, k1, l1, how] of [['2027-01-01', '', 'new-year', 'chase', '', 'midnight'], ['2027-01-04', 'chase', '', 'takeover', '', 'midnight'], ['2027-03-06', 'takeover', '', '', '', 'midnight'], ['2027-01-01', '', 'new-year', 'chase', '', 'front'], ['2027-01-04', 'chase', '', 'takeover', '', 'front'], ['2027-03-06', 'takeover', '', '', '', 'front'], ['2027-02-05', 'takeover', '', 'takeover', 'lunar-new-year', 'midnight']]) {
+    const x = await openH(at(d0, how === 'midnight' ? 23 : 21, how === 'midnight' ? 59 : 0, how === 'midnight' ? 48 : 0), { motion: true, settle: 300 }), p = x.p; const a = await boxReady(p, k0, l0, 10000) || await boxOf(p); await p.keyboard.press('Shift'); await sleep(200);
+    const w = fadeWatch(p, 25000); if (how === 'front') { await sleep(300); await shiftDays(p, 1); } const F = await w, i = F.findIndex(r => r.kom !== F[0].kom || r.look !== F[0].look), A = i < 0 ? [] : F.slice(i), z = A[A.length - 1] || {};
+    const off = A.filter(r => r.O.some(o => pl(o) !== pl(r.cur))).length, inPlace = A.filter(r => r.O.length && r.O.every(o => pl(o) === pl(r.cur))).length, same = k0 === k1;
+    ok(a.kom === k0 && i > 0 && z.kom === k1 && z.look === l1 && !off && (!same || inPlace > 0), (how === 'midnight' ? 'QA (midnight, motion on, after a tap): ' + d0 + ' 23:59:48 into the next day' : 'QA (motion on, after a tap): ' + d0 + ' 21:00, back in front the next day') + ': ' + (k0 || 'no season') + (l0 ? ' (' + l0 + ')' : '') + ' to ' + (k1 || 'no season') + (l1 ? ' (' + l1 + ')' : '') + ': ' + (same ? 'fred\'s look changed in place, cross-fading there (' + inPlace + ' frames)' : 'fred swapped at once, as Kitty: no frame with the old fred fading in his old place (' + A.length + ' frames read)'), { a: [a.kom, a.look], i, n: F.length, off, inPlace, last: z, firstOut: A.find(r => r.O.length) });
+    await x.close(); }
 });
 
 section('drawn', async () => {
@@ -315,6 +377,8 @@ section('drawn', async () => {
     if (ph === 'chase') ok(r.kW === r.fW && r.kR <= r.fL && Math.abs(r.kB - r.fB) <= 1 && Math.abs(r.fR - 16) <= 1 && r.kW >= r.wxf * .9 && r.kW <= r.wxf * 1.4 + .5 && (r.fL - r.kR) <= r.kW * .1, '102.1: the chase: two bikes of one size (' + r.kW + ' px, fred\'s body half of it), Kitty behind (left of) fred at his rear wheel (' + (r.fL - r.kR).toFixed(1) + ' px apart), the same ground, fred at the box\'s right', r);
     else ok(Math.abs(r.kRight - r.wxf * .33) <= 1 && Math.abs(r.kTop - r.wxf * .14) <= 1 && Math.abs(r.kW - r.wxf) <= .5 && r.under && r.peek >= .45 && r.peek <= .85 && r.fR > r.wxf * 1.33 && r.fW < r.wxf, '102.1: the takeover: Kitty where fred sits in the box (top right, ' + r.kW + ' px: his size), fred smaller, just left of him, peeking from the bottom edge (' + Math.round(r.peek * 100) + '% of him above it, the rest below)', r);
     ok(r.tf.every(t => t === 'none') && r.tf.length === (ph === 'chase' ? 2 : 1), '102.1: the still pose (Reduce Motion): the creep, flee and peek at rest (Kitty right behind fred; fred peeking)', r.tf);
+    if (ph === 'chase') { const S = await speedOf(p), I = await slInk(p);
+      ok(speedOk(S) && I.length === 3 && I.every(l => l.px >= 10 && l.core >= 3), '102.1: the chase\'s three speed lines (' + (run ? 'graphite' : 'light') + ', ' + sky + '): in the box\'s own ink (' + (S && S.want) + '), trailing Kitty (behind him, not over fred), and seen: ' + I.map(l => l.core + ':1').join(', ') + ' against what is under them', { S, I }); }
     await x.close(); }
   /* a clear night: no sky, the season's art still (fred's night rule, item 98), in both phases with motion on (build check round 2: only
      the takeover was opened, and with Reduce Motion: Kitty mounted moving at night in the chase passed) */
@@ -398,6 +462,27 @@ section('fit', async () => {
     ok(!bad.length, 'fit: ' + w + ' px, ' + sc * 100 + '% text, ' + (run ? 'the run, ' : '') + phase(d) + (look ? ' with "' + DAYLINE[look] + '"' : '') + ': inside the box, no word over two rows, no row starting with a dot, the lines\' pieces whole and none short, every row clear of Kitty and fred, the art inside (spots and drawings), Kitty and fred on the screen together, no sideways scroll (box ' + F.h + ' px)', { bad: bad.slice(0, 6), rows: Object.fromEntries(Object.entries(F.L).map(([k, v]) => [k, v.rows.map(r => r.first + '..' + Math.round(r.r) + '@' + Math.round(r.b))])), kitty: F.kitty, fred: F.fred });
     n++; await x.close(); }
   ok(n === cases.length, 'fit: ' + n + ' cases measured', n);
+  /* review round 3: places of several words (q100's, and an ordinary one) and a three-digit reading, at 320 px with 150% and 200% text, on
+     the takeover's day-line days (the fit ran on Carmel only). Every rule holds; Kitty and fred on the screen together where item 100's line
+     is no taller than with Carmel. Where the place's words add rows to item 100's line beside Kitty (320 px, 200% text, a day line: Lunar
+     New Year, the birthday, race day) the box passes the space between the header and the Crunch bar by no more than that line grew (the
+     decided limit, for Mark: the line's own rows; nothing else in the box may add to it) */
+  const LONG = [], HOT = weatherRouteFor({ lo: 102, hi: 112 });
+  for (const sc of [1.5, 2]) for (const [d, look, o] of [['2027-02-06', 'lunar-new-year', {}], ['2027-02-20', 'birthday', { settings: { birthday: '1984-02-20' } }], ['2027-02-10', 'race-day', { storage: RACES('2027-02-10') }]]) for (const place of ['Rancho Santa Margarita, CA', 'Fort Lauderdale, FL']) LONG.push([sc, d, look, o, place, '']);
+  LONG.push([2, '2027-02-06', 'lunar-new-year', {}, 'Truth or Consequences, NM', ''], [2, '2027-02-06', 'lunar-new-year', { route: HOT }, 'Rancho Santa Margarita, CA', 'hot'], [2, '2027-02-20', 'birthday', { settings: { birthday: '1984-02-20' }, route: HOT }, 'Rancho Santa Margarita, CA', 'hot']);
+  let m = 0;
+  for (const [sc, d, look, o, place, hot] of LONG) {
+    const x = await openH(at(d), Object.assign({ width: 320, height: 568, scale: sc, settle: 300 }, o)), p = x.p; const B = await boxReady(p, phase(d), look); await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'start' })); await sleep(150);
+    const F0 = await fitOf(p), bad0 = B ? fitRule(F0) : ['the box never reached ' + phase(d) + ' ' + look]; await setPlace(p, place);
+    const got = await until(async () => { const b = await boxOf(p); return b && b.kom === phase(d) && b.look === look && b.wx === 'live' && (b.L || '').includes(place.split(',')[0].split(' ').pop()) && b.kDrawn && b.fDrawn && b; }, 15000);
+    await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'start' })); await sleep(250);
+    const F = await fitOf(p), T = together(F), grow = lineH(F, 'planSkyL') - lineH(F0, 'planSkyL'), lim = !!T && T.span > T.room + .5 && grow > .5;
+    const bad = (got ? fitRule(F) : ['the place never reached the box']).filter(b => !(lim && /^Kitty and fred never on the screen together/.test(b)));
+    if (lim && T.span > T.room + grow + .5) bad.push('the box past the screen by ' + (T.span - T.room).toFixed(1) + ' px, item 100\'s line ' + grow.toFixed(1) + ' px taller than with Carmel');
+    if (bad0.length) bad.push('with Carmel: ' + bad0.join(' ; '));
+    ok(!bad.length, 'fit: 320 px, ' + sc * 100 + '% text, ' + place + (hot ? ' at ' + (/\d+°/.exec(F.L.planSkyL ? F.L.planSkyL.U.map(u => u.w).join(' ') : '') || ['?'])[0] : '') + ', the takeover with "' + DAYLINE[look] + '": every fit rule, ' + (lim ? 'Kitty and fred apart by item 100\'s longer line only (' + (T.span - T.room).toFixed(1) + ' px past the screen, the line ' + grow.toFixed(1) + ' px taller: the decided limit)' : 'Kitty and fred on the screen together') + ' (box ' + F.h + ' px)', { bad: bad.slice(0, 6), span: T && +T.span.toFixed(1), room: T && +T.room.toFixed(1), grow: +grow.toFixed(1), rows: F.L.planSkyL && F.L.planSkyL.rows.map(r => r.first + '..' + Math.round(r.r) + '@' + Math.round(r.b)) });
+    m++; await x.close(); }
+  ok(m === LONG.length, 'fit: ' + m + ' long-place cases measured', m);
 });
 
 section('order', async () => {
@@ -434,6 +519,16 @@ section('switch', async () => {
   { const prev = PREV && fs.existsSync(PREV), A = prev ? await rowsAndKeys(PREV, '2027-02-02', false) : await rowsAndKeys(PAGE, '2026-10-29', true), B = await rowsAndKeys(PAGE, '2027-02-02', true);
     ok(A.rows.length > 20 && J(A.rows) === J(B.rows), '102.5: no new setting: every Settings row (' + B.rows.length + ') as ' + (prev ? 'item 101\'s page' : 'a plain day') + ' has them', { A: A.rows.filter(r => !B.rows.includes(r)), B: B.rows.filter(r => !A.rows.includes(r)) });
     ok(A.set.length > 5 && J(A.set) === J(B.set) && J(A.ls) === J(B.ls), '102.5: no new field: the saved settings\' keys (' + B.set.length + ') and the app\'s localStorage keys (' + B.ls.length + ') after Feb 2\'s load and a re-render as ' + (prev ? 'item 101\'s page on Feb 2' : 'a plain day'), { set: [A.set.filter(k => !B.set.includes(k)), B.set.filter(k => !A.set.includes(k))], ls: [A.ls.filter(k => !B.ls.includes(k)), B.ls.filter(k => !A.ls.includes(k))] }); }
+  /* review round 3: the Holiday looks row's search words gained "kom kitty cat season" (data-kw only), unchecked: its words are item 101's
+     and those four, and a Settings search for the season's name finds the switch (the row shown, nothing else of item 101's matched, no
+     "No settings match"); "cat" and "season" show it among others; a word item 101 had (halloween) still finds it */
+  { const x = await openH(at('2027-02-02')), p = x.p; await boxReady(p, 'takeover'); await toSettings(p); const kw = await p.evaluate(() => document.getElementById('prowBtn-holidaylooks').dataset.kw);
+    const pk = PREV && fs.existsSync(PREV) ? (/id="prowBtn-holidaylooks"[^>]*?data-kw="([^"]*)"/.exec(fs.readFileSync(PREV, 'utf8')) || [])[1] : null;
+    ok(pk ? kw === pk + ' kom kitty cat season' : ['kom', 'kitty', 'cat', 'season'].every(w => kw.split(' ').includes(w)), '102.5: the Holiday looks row\'s search words: ' + (pk ? 'item 101\'s and ' : '') + '"kom kitty cat season"', { kw, pk });
+    const S = {}; for (const q of ['kitty', 'kom', 'KOM Kitty', 'cat', 'season', 'halloween']) { await p.fill('#setSearch', q); await settle(p, 200);
+      S[q] = await p.evaluate(() => { const sh = n => { const e = document.querySelector('.prow[data-prow="' + n + '"]'); return !!e && !e.classList.contains('sf-out') && e.getClientRects().length > 0; }, nm = document.getElementById('setNoMatch'); return { looks: sh('holidaylooks'), care: sh('holidaycare'), none: !!nm && !nm.hidden && nm.getClientRects().length > 0 }; }); }
+    await p.fill('#setSearch', ''); await settle(p, 150);
+    ok(Object.values(S).every(v => v.looks && !v.none) && ['kitty', 'kom', 'KOM Kitty'].every(q => !S[q].care), '102.5: Settings search finds the Holiday looks switch by the season\'s name ("kitty", "kom", "KOM Kitty": it alone of fred world\'s holiday rows), by "cat" and "season", and by item 101\'s "halloween"', S); await x.close(); }
 });
 
 section('motion', async () => {
@@ -531,10 +626,18 @@ section('wording', async () => {
 
 section('webkit', async () => {
   const wk = await webkit.launch();
-  try { for (const [w, h, sc] of [[320, 568, 2], [390, 844, 17 / 16]]) for (const d of ['2027-01-03', '2027-02-02']) {
-    const x = await openH(at(d), { browser: wk, noErrs: true, width: w, height: h, scale: sc, settle: 600 }), p = x.p, B = await boxReady(p, phase(d)) || await boxOf(p); await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'start' })); await sleep(200);
-    const F = await fitOf(p), bad = fitRule(F);
-    ok(B.kom === phase(d) && B.kd && B.fd && B.K === LINE && !bad.length, 'webkit: ' + w + ' px at ' + Math.round(sc * 16) + ' px text, the ' + phase(d) + ': drawn, the line, the fit rules (box ' + F.h + ' px)', { bad: bad.slice(0, 6), B: [B.kom, B.kd, B.fd, B.K] });
+  /* review round 3: the Mac's own Safari text (WebKit's -apple-system-body root, 13 px: no override), on the computer layout and at 390 and
+     430 px, and an iPhone at 430 px with a smaller text size (15 px), with the birthday's takeover among them: there the season line fits on
+     one row beside Kitty, over the peeking fred's column, and the party hat rises above his spot (the band kept the rows clear of his spot
+     only); the earlier cases (320 px / 200%, 390 px / 17 px) wrap the line and never saw it */
+  const BD = { settings: { birthday: '1984-02-20' } }, WC = [];
+  for (const [w, h, sc] of [[320, 568, 2], [390, 844, 17 / 16]]) for (const d of ['2027-01-03', '2027-02-02']) WC.push([w, h, sc, d, '', {}]);
+  for (const [w, h, sc] of [[1280, 800, 1], [1440, 900, 1], [430, 932, 1], [430, 932, 15 / 16], [390, 844, 1]]) WC.push([w, h, sc, '2027-02-20', 'birthday', BD]);
+  for (const [w, h, sc] of [[1280, 800, 1], [430, 932, 1]]) WC.push([w, h, sc, '2027-02-02', '', {}], [w, h, sc, '2027-01-03', '', {}]);
+  try { for (const [w, h, sc, d, look, o] of WC) {
+    const x = await openH(at(d), Object.assign({ browser: wk, noErrs: true, width: w, height: h, scale: sc, settle: 600 }, o)), p = x.p, B = await boxReady(p, phase(d), look) || await boxOf(p); await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'start' })); await sleep(200);
+    const F = await fitOf(p), bad = fitRule(F), S = phase(d) === 'chase' ? await speedOf(p) : null; if (S && !speedOk(S)) bad.push('the speed lines ' + J(S));
+    ok(B.kom === phase(d) && B.look === look && B.kd && B.fd && B.K === LINE && !bad.length, 'webkit: ' + w + ' px at ' + F.root + ' px text' + (sc === 1 ? ' (no override: the Mac\'s own)' : '') + ', the ' + phase(d) + (look ? ' on the birthday (the party hat)' : '') + ': drawn, the line, the fit rules' + (S ? ', the speed lines in the box\'s ink trailing Kitty' : '') + ' (box ' + F.h + ' px)', { bad: bad.slice(0, 6), B: [B.kom, B.look, B.kd, B.fd, B.K] });
     await x.close(); ERRS.push(x.errors.filter(e => !/^console: Not allowed to load local resource: file:/.test(e))); } } /* (WebKit's own word on a file:// page's fonts and manifest, as q101 webkit) */
   finally { await wk.close(); }
 });
