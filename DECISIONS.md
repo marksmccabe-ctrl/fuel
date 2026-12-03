@@ -4097,3 +4097,5 @@
     - For Mark (item 100, on main; nothing changed here): the box drops its forecast for as long as the device reports offline, even for
       0.6 s, so on a phone with a flaky signal the sky and temperature would blink out and back.
     - Open: none from the finding. Everything open after the kit step fix stands.
+  - Kit step, every mutant once (Mac Studio, 2026-12-03; fred102 = 2e8a018, sha1 1f7e5aa7, kit 4952f33): mut102 all, 91 mutants, all
+    built (DRY=1) and all FAIL (1 to 73 FAIL lines each), 7232 s, one at a time; none needed work (probe102/kit/w/mut102.log, mutrun.sh).
