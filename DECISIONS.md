@@ -4037,3 +4037,63 @@
     - Open: none from the two findings. The insert margin is now about half the budget on a quiet host (the season's slowest 30.2 ms in
       run 4). Everything open after the kit step above stands: for Mark, the design chat, HANDOFF's items, and a real iPhone or Mac
       Safari not checked.
+  - Kit step fix 2 (Mac Studio, 2026-12-03; the second skeptic's one finding on the kit step fix; no app change: app 2e8a018, cache v126,
+    fred102 = 2e8a018, sha1 1f7e5aa7; kit 84c4109; probes and logs in kit102/kpfix/: why.mjs, why2.mjs, why3.mjs with page/ (a hooked
+    copy that hands out the weather state), net.mjs, route-1.log, old/ (the old measure inside the current q102), dbg/, try1/ (the first
+    three runs), runs.sh, summary.txt).
+    1. q102 fit failed an OK page once in the skeptic's three full runs: "320 px, 200% text, Rancho Santa Margarita, CA at 106°, the
+       takeover with Happy birthday" gave three FAIL lines. kpaintOf's first column (x 145, 41 px left of Kitty's spot) changed between
+       the shown and the hidden shot, and the measure read it as his paint (the x0 - 1 sentinel, 144). The finding is real, and the fault
+       is the measure, not the app: the skeptic's probe read that case 6 times at 197 (his ink), and 25 runs of it alone passed.
+    - The cause, found here: the Mac's network blips. Headless Chromium fires offline and then online about 0.6 s later, every few
+      minutes, on a blank page with no app too (net.mjs: 192.9 s and 193.5 s into a 300 s watch, none in another 90 s). At that second
+      the Mac's routing log shows failed IPv6 lookups and wifip2pd (the Wi-Fi peer-to-peer daemon) probing en0's gateway (route-1.log).
+      While the page is offline, item 100's box shows no live forecast (skyLive returns none when navigator.onLine is false, its decided
+      offline rule): no sky, no temperature, item 100's line 4 px shorter, the box 4 px shorter, and on a page scrolled to its end the
+      scroll drops 4 px. Then it all comes back (why2.mjs: the sizes; why3.mjs on the hooked copy: "offline" at 6.6 s, the box's
+      data-wx live to none, "online" at 7.2 s, back to live). A single shown / hidden pair across that took the box's change for Kitty's
+      paint. This step's own runs show the same thing: whole-shot changes of 8282 and 8393 pixels between the two shown shots, in reads where
+      the page logged the network event (net 1), and a page moved 3 or 4 px in others.
+    - Kit fix (q102, 84c4109). A read (kpaintRead) is three shots: shown, hidden, shown again. It is used only when his spot's rect and
+      the scroll held, no online or offline event came, and the two shown shots agree (more than 6 in a channel is a change) in and left
+      of the column read; a change right of that column cannot move it. A pixel counts where the shown shots agree and the hidden one
+      differs. A column stands only once two used reads agree within 1.5 px, and the leftmost of the two is kept: his paint is in every
+      read, a passing change is not. Six reads at most (a blip spoils two); none confirmed means not read, which fitRule fails ("never
+      read", now with the reads). Two reads at the first column still give the x0 - 1 sentinel, which fitRule fails.
+      - Nothing loosened: a read is used only when nothing but his hiding changed the shot, his paint is never left out, and the value
+        kept is never right of what a confirming read saw.
+      - A case read more than twice is noted in the log ("kpaint note": each read's x, what moved, the changed pixels' box, the network
+        events), and the run's last lines count the reads.
+    - Self-test (q102 section kpaint, 7 checks, on the item page's takeover: Feb 2, 390 px, Kitty's spot from 256):
+      - The clean takeover reads 267 in two reads.
+      - A mark not his, 20 px left of his spot, never counts. Put in between the shown and the hidden shot and left there, the read is
+        unstable and read again: 267. Only in the first hidden shot, that read sees it (236) and the next two agree on 267. Over the first
+        column (45 px out) only in the first hidden shot, the skeptic's case: that read gives x0 - 1, then 267.
+      - A mark put in or taken out after every shown shot: six reads, none used, not read (fitRule fails it).
+      - Paint of his own spot (CSS on .rwx-kom, as kinkpaint) is read: 20 px out at 236 (its left), 45 px out at 214 (x0 - 1, which
+        fitRule fails).
+      - A case the network blipped through runs again, up to three times, as budgets reads a busy host again. It happened once in the
+        self-test runs; that case ran again and passed.
+      - The old one-pair measure inside the current q102 (old/q102old.test.mjs) fails it, FAIL 7: the four marks read as his paint (236,
+        236, 214, 236), and the other three fail on their read counts.
+    - Runs (fred102 = 2e8a018, main second; one browser test at a time; each run is runkit's q102 step command: `perl tools/timeout.pl 1500
+      env Q102_REPO=wt-q102 node q102.test.mjs fred102/null.html fred/null.html` in q102/):
+      - The first three, before the network guard (try1/): q102 OK (347) twice; the third FAIL 2, both in the new self-test, none in the
+        74 real takeover cases. In the self-test's edge case a blip moved the page 4 px in two reads, so no two reads agreed within four,
+        and the 45 px paint case needed a third read. Fixed with the network guard, six reads, and the self-test running a blipped case
+        again.
+      - The final three (kit 84c4109's code; the comments tidied after them, and the self-test run once more on the committed file, OK 8
+        checks): `OK: item 102: KOM Kitty season (347 checks)` each, in 645, 643 and 642 s (the step limit 1500). In all, 74 takeover cases
+        read each time in 150-154 reads. Two to four cases a run needed more than two reads: the 375 px / 100% takeover and the computer
+        layout always do, because their first read has one pixel that differs after the first hide, left of his paint, a repaint
+        artefact. Three cases across the runs were hit by a network blip (net 1) and read again, each kept on two clean reads: in run 1 the
+        375 px / 200% takeover (252; the whole shot changed, 8282 pixels) and the 320 px / 200% Fort Lauderdale race-day case (197; 8393
+        pixels), in run 3 the 430 px / 200% Lunar New Year case (307; the page moved 3 px).
+      - mut102's kinkpaint and kinkshift, rebuilt on 2e8a018's page (MUT_BASE kit102/kpfix): `FAIL 4` each, still on the kpaint rule
+        ("a row meets what Kitty's spot paints (1132 > 1128)", 1292 > 1288 and 260 > 254 for kinkpaint; 1129, 1289 and 255 for
+        kinkshift). No other mutant's failure ever cites the kpaint rule (every mut102 log searched), and the change only touches that
+        value, so none was rerun.
+      - Only q102 changed, so only the q102 step was rerun; run 4's other steps stand (kit 7330e79's code for them, unchanged since).
+    - For Mark (item 100, on main; nothing changed here): the box drops its forecast for as long as the device reports offline, even for
+      0.6 s, so on a phone with a flaky signal the sky and temperature would blink out and back.
+    - Open: none from the finding. Everything open after the kit step fix stands.

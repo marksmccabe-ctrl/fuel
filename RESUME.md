@@ -254,7 +254,7 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   -chase-run and -takeover-run (graphite), -chase-320-200, -takeover-320-200, -chase-still (Animate the world off), desktop-plan-kom-chase
   and -takeover (the build, 0762c1a), and from the kit step plan-kom-takeover-lunar-new-year-place-320-200 (review round 3's decided
   limit: "Rancho Santa Margarita, CA" set through Where, item 100's line five rows beside Kitty, the box past the Crunch bar). New test
-  q102/q102.test.mjs (about 9 min; q102/mut102.mjs, 91 mutants). The kit step's skeptic found round 3's Kitty row rule right in its aim
+  q102/q102.test.mjs (about 11 min since kit step fix 2; q102/mut102.mjs, 91 mutants). The kit step's skeptic found round 3's Kitty row rule right in its aim
   (the spot's box contradicted item 100's decided room, 4.5 px inside his spot) but blind to paint that is no svg shape's fill (the
   mutant kinkpaint passed): q102 now also reads what his spot paints (kpaintOf, pixels). On 43ef7df the kit step's last run, `kit: FAIL 1
   of 21 steps (12756 s)`, failed budgets with `FAIL 88`: 87 host busy lines and 1 real insert failure. plan-hol-lunar-new-year-night read
@@ -271,6 +271,13 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   layout OK at 320/375/390/430, inventory nothing removed, motion 202 (56 checks), q91 324, q92 285, q93 209, q95 43, q97 128, q98 321,
   q99 8650, q100 388, q101 428, q102 340. No exemption in the kit step. On item 101's and main's pages the 15 print `skipped (needs
   css:#planSky .pvs-k)`. Run budgets on a quiet Mac: an `insert` FAIL line is a real failure even when host busy lines sit beside it.
+  Kit step fix 2 (kit 84c4109, no app change): a second skeptic saw q102 fit fail an OK page once in three runs. kpaintOf (what Kitty's
+  spot paints, pixels) took a change in the box for his paint. The cause is the Mac's network: headless Chromium goes offline for about
+  0.6 s every few minutes (a blank page too), and item 100's box drops its forecast while offline (4 px shorter, no sky). kpaintOf now
+  takes three shots a read (shown, hidden, shown) and uses a read only when nothing moved, no online or offline event came and the shown
+  shots agree; a column stands only once two reads agree (six reads at most, none confirmed fails as not read). Its self-test is q102
+  section kpaint (7 checks; the old measure FAIL 7). On 2e8a018 with that kit, q102 alone (runkit's step command) gave `OK (347 checks)`
+  3 of 3 (642-645 s), and kinkpaint and kinkshift `FAIL 4`. A "kpaint note" line in q102's log is a case read more than twice, with why.
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with
