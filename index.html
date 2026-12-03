@@ -12242,9 +12242,17 @@ function holLine(W, g, L){ if(!g) return; const box=W.id==='planSky', t=L ? L.li
    drawing), or where fred sits in the box, cheeky (the takeover). Still on a clear night, as fred (item 98) */
 function komLine(g, K){ if(!g) return; let P=g.querySelector(':scope>.pvs-k'); if(!K){ if(P) P.remove(); return; }
   if(!P){ P=document.createElement('p'); P.className='pvs-k'; P.id='planSkyK'; g.append(P); } if(P.textContent!==K.line){ P.replaceChildren(...KOM_LINE.flatMap((t,j)=>{ const s=document.createElement('span'); s.textContent=t; return j ? [' ', s] : [s]; })); } }
+/* Kitty's first drawing waits for Permanent Marker (the "KOM KITTY" on his jersey, SVG text): laid out cold, before the font's load
+   had even started, it was the heaviest part of the box's render (the kit step: his first mount 25-28 ms at 6x, 10-11 without his
+   text, and all of it inside the render that dresses fred, whose insert then read 38-42 ms quiet and 52.5 on a busy host, against 50).
+   So his first spot is put in once the font has loaded (or failed: the fallback then), in a task of its own after the box's render
+   ("build heavy art after first paint"); from then on every phase change mounts him at once, as before. komFont.s: 1 loading, 2 done */
+function komFont(){ const fs=document.fonts; if(komFont.s===2 || !fs || !fs.load) return true; if(komFont.s) return false; komFont.s=1;
+  const go=()=>{ komFont.s=2; const W=$('planSky'); if(W) komSpot(W, W.dataset.kom ? holKom() : null, W.dataset.fred==='night'); }; /* (the box as wxFred last dressed it: the season's phase on data-kom, a clear night's still) */
+  try{ fs.load('10px "Permanent Marker"', 'KOM KITTY').then(go, go); }catch(e){ komFont.s=2; return true; } return false; }
 function komSpot(W, K, still){ const F=window.FW, id=K ? K.phase : '', S=[...W.querySelectorAll(':scope>.rwx-kom')];
   S.filter(x=>x.dataset.k!==id).forEach(x=>{ fwMount(x, ''); x.remove(); }); if(!K || !F) return;
-  let N=S.find(x=>x.dataset.k===id); if(!N){ N=document.createElement('div'); N.className='rwx-kom'; N.dataset.k=id; W.querySelector(':scope>.rwx-fog').after(N); }
+  let N=S.find(x=>x.dataset.k===id); if(!N && !komFont()) return; /* (his first spot: once the font is in, komFont's go) */ if(!N){ N=document.createElement('div'); N.className='rwx-kom'; N.dataset.k=id; W.querySelector(':scope>.rwx-fog').after(N); }
   fwMount(N, K.phase==='chase' ? ()=>'<div class="fw-chase-kitty">'+F.bike({rider:'kitty', frame:'#9FD4E0', take:K.look})+'</div>'+[30, 46, 62].map(y=>'<i class="fw-speed-l kom-sl" style="top:'+y+'%"></i>').join('') : ()=>F.kitty({take:K.look}), 'kom:'+id+(still ? ':n' : ''), {still}); }
 /* the card's line under fred's feet: in the flow after the reading (so the tiles follow it and a screen reader reads it after the
    forecast), drawn up by --hol-up from there to the highest place at or under his feet (his box's bottom: --wxf * 1.14 from the card's
