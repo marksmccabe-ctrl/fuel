@@ -3895,3 +3895,69 @@
   - Open: for Mark, the limit at 320 px / 200% with a place of several words (3. above), beside round 1's line step; the insert margin
     (41.9 ms quiet) as after round 2; everything else open after round 2 stands. Not checked: a real iPhone or Mac Safari (WebKit in
     Playwright only).
+- Kit step (Mac Studio, 2026-12-02; app 43ef7df unchanged, cache v126, bundle v9, q101-holidays cbdae43; fred102 = 43ef7df, sha1
+  94e9040e; main page fred/null.html a2d78ab; kit 44703ee and e7ba10a; probes, mutants and logs in kit102/: shots.mjs, kinkp.mjs,
+  kleft.mjs, kshot.mjs, mkmut.mjs, q102x/ (round 3's q102 with the old Kitty rule), runkit-1/2/3.txt). No app change, no exemption.
+  - Screens: the 14 shot again on 43ef7df's page (kit102/shots/, kit102/shots.mjs), each shows what its name says: the chase (fred on his
+    bike ahead, Kitty behind with three speed lines) on Jan 3 and the takeover (Kitty in fred's place, fred peeking at the bottom edge) on
+    Feb 2, Lunar New Year's takeover (fred in its look, its line over the season's), the birthday's takeover (the party hat, the band 9 px
+    taller) and chase (the hat on the bike), Valentine's Day (no Valentine's look in the box) and its card after Crunch (the weather look,
+    no line, no Kitty), both phases on the run's graphite, both at 320 px / 200% (the season line stepped to two rows), the chase with
+    Animate the world off, and the computer layout's chase and takeover. Round 3's other changes have no still screen of their own (a
+    phase change swapping fred at once is motion, q102 midnight's). One screen added, plan-kom-takeover-lunar-new-year-place-320-200:
+    round 3's decided limit (Lunar New Year with "Rancho Santa Margarita, CA" set through Where, 320 px, 200% text: item 100's line takes
+    five rows beside Kitty and the box runs under the Crunch bar, the peeking fred past it); no audit walked a place of several words in
+    the season. Alone first: layout OK at all four widths (200%), contrast OK (1 screen, 28 checks), motion OK. It needs
+    'css:#planSky .pvs-k' as the 14 do and prints "skipped (needs css:#planSky .pvs-k)" on item 101's page and on main's.
+  - Run 1 (kit dc3fd13 with the new screen): `kit: OK: 21 steps passed, 0 item tests skipped (12326 s)`: answer 1801 pass, 0 fail; smoke
+    14; contrast 194 screens (414 checks, 4 known on main); layout 179 screens (515 opened) at 320/375/430 and 194 (560) at 390; inventory
+    nothing removed; motion 202 screens (56 checks); budgets OK on the first run, the Mac quiet (194 screens, host reference 1.06-1.49 ms,
+    costliest frame 1.5 ms at 6x on plan-wx-fred-snow, slowest fwMount insert 41.3 ms at 6x on plan-kom-takeover-birthday, 50 allowed:
+    so the Permanent Marker preload stays undone, the rule holding on a quiet host; 1379 s); q91 324, q92 285, q93 209, q95 43, q96 101,
+    q97 128, q98 321, q99 8650, q100 388, q101 428, q102 336.
+  - The skeptic's question, review round 3's Kitty row rule (his spot's box -> his painted ink, 2 px clear; item 100's room pinned):
+    both, in part. A correction in its aim, a loosening in its measure; the measure fixed in the kit.
+    - The aim is right: the old rule contradicted decided points. Kitty sits exactly where fred sits and item 100's room beside him is
+      unchanged (both decided), so the room's edge lies 4.5 px inside his spot at every size (kit102/kinkp.log); his ink starts 12.3 px in
+      (his whiskers), the leftmost pixel he paints 1.3 px left of that in Chromium, 0.3 in WebKit (the whiskers' 0.88 px stroke). At
+      WebKit's own 13 px text (1280, 1440 and 390 px, the birthday and a plain day) the season line's one row ends at 1132 with his spot at
+      1130: 2 px into the spot, 10 px clear of every pixel he paints. Round 3's q102 with the old rule put back (kit102/q102x) fails that
+      page, `FAIL 4` in webkit; items 100 and 101 judge a row beside fred against his body 12% in, with no clearance. In Chromium (every fit
+      case at 16 px) no row enters his spot (31.8-40.6 px clear of his paint), so the two rules agree there. With motion on his ink's left
+      does not move through his first move (0.0 px over 541-649 frames, both engines): the still pose is his leftmost.
+    - The measure let a real overlap through: "his ink" was the boxes of his svg shapes, and getBoundingClientRect on an svg shape is its
+      fill's box in Chromium and WebKit (strokes up to 7.9 px wide not counted: 0.00 px difference measured), and paint that is no svg
+      shape (CSS on his spot, a filter) is not read at all. Between his spot's edge and his ink the rule therefore judged nothing painted,
+      where the spot rule had judged everything. Proven with a mutant: kinkpaint, an 11 px mark painted by CSS in his spot's empty left
+      margin, passed round 3's q102 (webkit `OK`, 14 checks) with the 7 of "Mar 7" 2 px into the mark at WebKit's 13 px (kit102/shots/
+      wk-kinkpaint.png beside wk-clean.png). Its sibling kinkshift (his drawing moved 24 user units left inside his own svg, the svg and
+      spot where they were: his whiskers over that row's end) failed round 3's q102 already (`FAIL 4`: the ink rule reads shapes moved
+      inside an unchanged box, which the spot rule could not).
+    - Kit fix (q102, 44703ee): in the takeover fitOfP reads what his spot paints (kpaintOf: his spot and 40 px left of it shot shown and
+      hidden, the screen still, the leftmost column that changes) at every fit, desk and webkit case, and fitRule keeps every row beside
+      him 2 px clear of it as well as of his ink; a takeover case where it was not read (or the paint runs 40 px past his spot) fails. The
+      round-3 correction stays (rows may run to item 100's room edge inside his spot); nothing loosened. mut102 +2: kinkpaint `FAIL 4`
+      (a row meets what Kitty's spot paints, 1132 > 1128) and kinkshift `FAIL 4` (88 mutants). q102 whole `OK (336 checks)` on 43ef7df's
+      page, main second (the paint read at every takeover case: none "not read").
+  - Run 2 (kit 44703ee): every step OK up to budgets, which reached the 1500 s step limit two screens short of the end (`FAIL timeout
+    after 1500 s, last line: FAIL 1`: the two left "Target page, context or browser has been closed"; four screens read again after busy
+    host readings while Time Machine ran, every frame judged). The walk had grown to 1379 s quiet (194 screens; 1315 s for 179 in item
+    101's kit step): a kit limit, not the item. Fixed (e7ba10a): runkit gives budgets a limit of its own, KIT_TIMEOUT_BUDGETS, default
+    2700 s (still a limit for a hung walk); the run was stopped there (in q91) and run again from the start.
+  - Run 3 (kit e7ba10a, after the last change): `kit: FAIL 1 of 21 steps (0 item tests skipped, 12756 s)`, the one budgets, `FAIL 88
+    (1797 s)`: 87 host busy lines (the owner's Spotify renderer at about 110% CPU; the reference 1.74-2.57 ms against quiet at most
+    1.8) and one insert on that busy host, plan-hol-lunar-new-year-night (item 101's screen, fred's spot) 52.5 ms at 6x
+    (wxFred's build 41.1 ms); the new limit held (1797 s). Every other step OK with run 1's numbers: answer 1801 pass, 0 fail; smoke 14;
+    contrast 194 screens (414 checks); layout 179 (515 opened) at 320/375/430 and 194 (560) at 390; inventory nothing removed; motion 202
+    screens (56 checks); q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 336 (539 s).
+    budgets alone once the Mac was quiet (kit102/budgets-1.log): `OK: fred world budgets: 194 screens (194 with fred world art) ...
+    (host reference 1.03-1.47 ms, quiet at most 1.8) and 50 ms an insert at 6x; self-tests on plan-before (62 checks)` (1412 s):
+    costliest frame 1.53 ms at 6x (plan-hol-winter-card), slowest fwMount insert 42 ms at 6x on plan-kom-takeover-birthday
+    (plan-hol-lunar-new-year-night 39.8 ms), 50 allowed. So no app fix: the Permanent Marker preload was for a quiet reading over 50.
+  - Open: the insert margin, quiet 41.3-42 ms at 6x (plan-kom-takeover-birthday); on a busy host item 101's Lunar New Year night read
+    52.5, so a busy Mac can fail that rule for item 101's screens as well as 102's: run budgets alone on a quiet Mac. For Mark, as after
+    round 3: Kitty and the chase on the run's graphite; Valentine's Day never showing its look; the still pose and the chase's size; the
+    takeover past the screen at 320 px / 200% with a place of several words and a day line (item 100's own rows; now walked by every
+    audit as plan-kom-takeover-lunar-new-year-place-320-200); the contact sheet sign-off. For the design chat: the "Z-tail" wording and
+    the small art flaws. Item 101's and 100's open items and main's own bugs: HANDOFF. Not checked: a real iPhone or Mac Safari (WebKit
+    in Playwright only).

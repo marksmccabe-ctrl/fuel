@@ -60,7 +60,8 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   Env: `KIT_ITEMS="91 93"` / `all` / `none` overrides the item choice. Leave it unset for an item's proof run, so the tests of every
   item merged before it run on its page too (item 95's first kit run had KIT_ITEMS=95 and left q91, the only test of its point 3,
   out). q93 gets `KIT_MAIN` (default <scratchpad>/fred/null.html) as its main page. `QNN_REPO` defaults to the checkout.
-  `KIT_TIMEOUT` defaults to 1500 s per step.
+  `KIT_TIMEOUT` defaults to 1500 s per step; budgets has its own, `KIT_TIMEOUT_BUDGETS` (default 2700 s: its walk of 194 screens takes
+  about 1400 s on a quiet Mac, and busy host readings add waits; item 102's kit step).
 - For main, use a main checkout: /home/user/fuel is on claude/lucid-thompson-dc7gqa (main + 91–93 unreviewed, v118), and its
   local `main` branch is stale (item 89). Setup: `git clone -q --no-checkout /home/user/fuel <scratchpad>/wt-main && git -C
   <scratchpad>/wt-main checkout -q --detach $(git -C /home/user/fuel rev-parse origin/main) && ln -sfn /home/user/fuel/node_modules
@@ -247,6 +248,22 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   checks), budgets 179 (OK on the first run, the Mac quiet), q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650,
   q100 388, q101 366. No app change and no exemption in the kit step; the plan-saved KNOWN_ON_MAIN entry out. On main's page the 18
   print `skipped (needs #prowBtn-holidaylooks)`.
+- Item 102 brings 15 screens (needs 'css:#planSky .pvs-k', the season line's rule; each with its own fixed clock, Reduce Motion on as
+  every kit screen, so each is the still pose): plan-kom-chase (Jan 3 2027) and -takeover (Feb 2 2027), -takeover-lunar-new-year,
+  -takeover-birthday, -chase-birthday, -takeover-valentines and -takeover-valentines-card (the card after Crunch in the weather look),
+  -chase-run and -takeover-run (graphite), -chase-320-200, -takeover-320-200, -chase-still (Animate the world off), desktop-plan-kom-chase
+  and -takeover (the build, 0762c1a), and from the kit step plan-kom-takeover-lunar-new-year-place-320-200 (review round 3's decided
+  limit: "Rancho Santa Margarita, CA" set through Where, item 100's line five rows beside Kitty, the box past the Crunch bar). New test
+  q102/q102.test.mjs (about 9 min; q102/mut102.mjs, 88 mutants). The kit step's skeptic found round 3's Kitty row rule right in its aim
+  (the spot's box contradicted item 100's decided room, 4.5 px inside his spot) but blind to paint that is no svg shape's fill (the
+  mutant kinkpaint passed): q102 now also reads what his spot paints (kpaintOf, pixels). Proof on q102-kitty (43ef7df, v126), KIT_ITEMS
+  unset, KIT_MAIN default (fred/null.html = main a2d78ab, v124), Mac Studio, after the last kit change (e7ba10a): `kit: FAIL 1 of 21
+  steps (0 item tests skipped, 12756 s)`, the one budgets, host busy (the owner's Spotify), then budgets alone on the quiet Mac `OK:
+  fred world budgets: 194 screens ...` (1412 s; slowest insert 42 ms at 6x); the first run (before the q102 and runkit changes) `kit: OK:
+  21 steps passed, 0 item tests skipped (12326 s)`. answer 1801 pass, contrast 194 screens, layout 179 (515 opened) at 320/375/430 and
+  194 (560) at 390, inventory nothing removed, motion 202 (56 checks), q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321,
+  q99 8650, q100 388, q101 428, q102 336. No app change and no exemption in the kit step. On item 101's and main's pages the 15 print
+  `skipped (needs css:#planSky .pvs-k)`.
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with
