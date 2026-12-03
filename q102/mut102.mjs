@@ -145,6 +145,11 @@ const M = [
   // svg (his spot and svg where they were), his whiskers over that row's end
   ['kinkpaint', 'webkit', s => css(s, "#planSky>.rwx-kom::before{content:'';position:absolute;left:0;top:18%;width:11px;height:42%;border-radius:6px;background:#34343c}")],
   ['kinkshift', 'webkit', s => css(s, '#planSky>.rwx-kom .fw-kitty-svg>.fw-ch{translate:-24px 0}')],
+  // kit step, the insert margin: Kitty's first drawing in the render that dresses fred, the font cold (the fix undone); the font's load
+  // started but Kitty drawn at once anyway; every new drawing of his waiting (a phase change no longer at once)
+  ['komcold', 'first', s => rep(s, 'if(!N && !komFont()) return;', '')],
+  ['komstart', 'first', s => rep(s, 'if(!N && !komFont()) return;', 'if(!N) komFont();')],
+  ['komeach', 'first', s => rep(s, "if(komFont.s===2 || !fs || !fs.load) return true;", "if(!fs || !fs.load) return true; if(komFont.s===2){ komFont.s=0; return true; }")],
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut102.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 for (const [name, only, f] of M) {

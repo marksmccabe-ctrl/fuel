@@ -58,6 +58,9 @@
 //            fred peeking 45-85%, the bikes where drawn), as under Reduce Motion and the switch; no spot carries a self-animating wrapper (fw-chase-*, fw-peek,
 //            fw-speed-l) as its own class: each is inside its drawing; at most 30 running fred world animations (the crew moving too,
 //            the birthday's flame)
+//   first    (kit step) the insert budget's margin: Kitty's first drawing goes in once Permanent Marker (his jersey's SVG text) has loaded
+//            or failed, after the box's render (not inside wxFred) with fred already drawn: the page opened in each phase and the app
+//            open into the season; once the font is in, a phase change draws him at once in the render that changes fred, as before
 //   media    print: the art hidden, the lines kept, the box the lines' height and its padding (no band); forced colours (light and
 //            dark): the art hidden, the box's edge kept, the lines in the system's colours, no band (every line: item 100's, the day's
 //            and the season's); on the ride and the run's graphite
@@ -95,9 +98,13 @@ const browser = await chromium.launch();
 
 // the hooked copy: some of the app's own state handed out (as q97-q101 do)
 const HOOK = "\nObject.defineProperty(window,'__q102',{configurable:true,get(){ return {FWM, holAt, holKitty, KOM_LINE, dbgDump, get settings(){ return settings; }}; }});\n";
-function hooked(page, name) { const src = fs.readFileSync(page, 'utf8'), k = src.indexOf("\n'use strict';\n"); if (k < 0) throw new Error("no 'use strict' line in " + page);
-  const f = path.join(path.dirname(page), name), at = k + "\n'use strict';".length; fs.writeFileSync(f, src.slice(0, at) + HOOK + src.slice(at)); return f; }
-const HOOKED = hooked(PAGE, 'q102-hook.html'), MADE = [HOOKED];
+function hooked(page, name, more = '') { const src = fs.readFileSync(page, 'utf8'), k = src.indexOf("\n'use strict';\n"); if (k < 0) throw new Error("no 'use strict' line in " + page);
+  const f = path.join(path.dirname(page), name), at = k + "\n'use strict';".length; fs.writeFileSync(f, src.slice(0, at) + HOOK + more + src.slice(at)); return f; }
+/* (kit step, first) a copy that also notes every drawing put in Kitty's spot (fwMount into .rwx-kom with a drawing; the binding is the
+   main script's own function, so every caller's call goes through this): Permanent Marker's status then, whether wxFred (the render that
+   dresses fred) is on the stack, and whether fred's spot is drawn in the box already */
+const HOOKF = "\n{ const m0=fwMount; fwMount=function(el, draw, key, o){ if(el && el.classList && el.classList.contains('rwx-kom') && draw) (window.__q102km||(window.__q102km=[])).push({key:String(key), font:[...document.fonts].filter(f=>/Permanent Marker/.test(f.family)).map(f=>f.status).join() || 'none', wx:/\\bwxFred\\b/.test(String(new Error().stack)), fred:!!document.querySelector('#planSky>.rwx-fred:not(.rwx-out) svg')}); return m0.apply(this, arguments); }; }\n";
+const HOOKED = hooked(PAGE, 'q102-hook.html'), HOOKEDF = hooked(PAGE, 'q102-hook-first.html', HOOKF), MADE = [HOOKED, HOOKEDF];
 
 const WX = weatherRouteFor();
 /* a local time in Los Angeles (open()'s zone) as an instant: day d at h:mi there */
@@ -590,6 +597,25 @@ section('motion', async () => {
     const y = await openH(at(d), Object.assign({ settle: 50 }, o)), q = y.p; const R = await watch(q, 3000), B = await boxOf(q), rm = await q.evaluate(() => [...document.querySelectorAll('#planSky>.rwx-kom,#planSky>.rwx-fred')].every(e => e.classList.contains('fw-rm'))), tf = await q.evaluate(() => [...document.querySelectorAll('#planSky .fw-chase-kitty,#planSky .fw-chase-fred,#planSky .fw-peek')].map(e => getComputedStyle(e).transform));
     const S = await rest(q);
     ok(B.kom === phase(d) && B.kd && B.fd && R.kgo === 0 && R.fgo === 0 && R.run === 0 && rm && tf.length && tf.every(t => t === 'none') && atRest(S), 'motion: ' + what + ': ' + phase(d) + ': still (no .fwm-go, nothing running, .fw-rm), both characters shown at rest (the still pose: as after the settle)', { R, rm, tf, S }); await y.close(); }
+});
+
+section('first', async () => {
+  /* kit step (the skeptic's insert finding): Kitty's first drawing waited for nothing: put in inside the render that dresses fred, with his
+     jersey's SVG text in Permanent Marker laid out cold (the font's load not even started), it was the heaviest part of that render (fred's
+     insert 38-42 ms at 6x quiet, 52.5 busy, against 50). Now his first drawing goes in once the font has loaded or failed, in a task of its
+     own after the box's render. Held here: on a page opened in each phase, and with the app open into the season (Jan 1 21:00, back in
+     front on Jan 2), the first drawing put in his spot is made with Permanent Marker settled (loaded, or failed on the kit's page, whose
+     font file is not beside it: never unloaded or loading), outside wxFred (nothing of the render on the stack) and with fred already
+     drawn in the box, and he is then drawn; once the font is in, a phase change (Jan 4 -> 5, back in front) draws him at once, inside the
+     render that changes fred, as before (round 3: Kitty's spot swaps at once) */
+  const km = p => p.evaluate(() => (window.__q102km || []).slice());
+  const firstOk = r => !!r && (r.font === 'loaded' || r.font === 'error') && !r.wx && r.fred;
+  for (const d of ['2027-02-02', '2027-01-03']) { const x = await openH(at(d), { file: HOOKEDF }), p = x.p, B = await boxReady(p, phase(d)), R = await km(p);
+    ok(!!B && firstOk(R[0]), 'first: ' + d + ' (' + phase(d) + '), the page opened: Kitty\'s first drawing (' + (R[0] ? R[0].key : 'none') + ') put in with Permanent Marker ' + (R[0] ? R[0].font : '?') + ', ' + (R[0] && !R[0].wx ? 'after the box\'s render (not inside wxFred)' : 'INSIDE the render that dresses fred') + ', fred ' + (R[0] && R[0].fred ? 'already drawn' : 'NOT drawn yet') + '; then drawn', { R, B: !!B }); await x.close(); }
+  { const x = await openH(at('2027-01-01', 21), { file: HOOKEDF }), p = x.p, a = await boxReady(p, '', 'new-year'), R0 = await km(p); await shiftDays(p, 1); const B = await boxReady(p, 'chase', '', 10000), R = await km(p);
+    ok(!!a && !R0.length && !!B && firstOk(R[0]), 'first: the app open into the season (Jan 1 21:00, back in front on Jan 2): Kitty\'s first drawing put in with Permanent Marker ' + (R[0] ? R[0].font : '?') + ', ' + (R[0] && !R[0].wx ? 'after the render (not inside wxFred)' : 'INSIDE the render') + ', fred ' + (R[0] && R[0].fred ? 'already drawn' : 'NOT drawn yet') + '; then the chase drawn', { R0, R, a: !!a, B: !!B }); await x.close(); }
+  { const x = await openH(at('2027-01-04', 21), { file: HOOKEDF }), p = x.p, a = await boxReady(p, 'chase'), n = (await km(p)).length; await shiftDays(p, 1); const B = await boxReady(p, 'takeover', '', 10000), R = (await km(p)).slice(n), t = R.find(r => /^kom:takeover/.test(r.key));
+    ok(!!a && n >= 1 && !!B && !!t && t.wx && (t.font === 'loaded' || t.font === 'error'), 'first: once the font is in, a phase change (Jan 4 -> 5, back in front) draws Kitty at once, inside the render that changes fred (' + (t ? t.key + ', wxFred ' + (t.wx ? 'on' : 'NOT on') + ' the stack' : 'no takeover drawing') + ')', { n, R, a: !!a, B: !!B }); await x.close(); }
 });
 
 section('media', async () => {
