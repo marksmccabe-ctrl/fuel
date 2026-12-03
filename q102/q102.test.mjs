@@ -42,6 +42,11 @@
 //            pixels: kit step); the season line's type the day line's (.9375rem), stepping down only as far as the screen needs; q100's places of several words and a three-digit reading at 320 px
 //            with 150% and 200% text on Lunar New Year, the birthday and race day: every rule, the box past the screen only by item
 //            100's longer line (the decided limit)
+//   kpaint   (kit step fix 2) the self-test of fit's measure of what Kitty's spot paints (kpaintOf): only a change his hiding makes
+//            counts (three shots, shown, hidden, shown; a read only when the shown shots agree, nothing moved and the network held; a
+//            column only once two reads agree): a mark not his in the margin, put in between the shots, only in one hidden shot, or over
+//            the first column, is never read as his; a margin never still is not read; paint of his spot 20 and 45 px out is read (45:
+//            fitRule fails it); a case the host's network blipped through is run again
 //   order    102.4: on a care holiday (Lunar New Year, 2027-02-06), the birthday (chase and takeover) and race day inside the season the
 //            box shows the season and fred wears that day's look, its line too; the card the day's look; on Valentine's Day (inside the
 //            season) Kitty's tier: no Valentine's look anywhere, the card the weather look
@@ -197,17 +202,54 @@ const lineH = (F, id) => { const R = F.L[id] ? F.L[id].rows : []; return R.lengt
 /* kit step (the skeptic on review round 3's Kitty row rule): his ink is read from his svg shapes' boxes, which leave out a stroke's outer
    half (getBoundingClientRect on an svg shape is its fill's box, in Chromium and WebKit) and any paint that is not an svg shape (CSS, a
    filter): a mark painted in his spot's empty left margin, two px over the end of the season line's one row at WebKit's 13 px, passed
-   (mutant kinkpaint). So in the takeover what his spot paints is read too: a shot of his spot (and 40 px left of it) shown and one with it
-   hidden, the screen still (Reduce Motion), the leftmost column that changes (F.kpaint); every row beside him keeps 2 px clear of it */
-async function kpaintOf(p) {
-  const R = await p.evaluate(() => { const k = document.querySelector('#planSky>.rwx-kom'); if (!k) return null; const y = scrollY; k.scrollIntoView({ block: 'nearest', behavior: 'instant' }); const r = k.getBoundingClientRect(); return { y, l: r.left, r: r.right, t: r.top, b: r.bottom, ih: innerHeight }; });
-  if (!R) return null; const x0 = Math.max(0, Math.floor(R.l) - 40), y0 = Math.max(0, Math.floor(R.t)), clip = { x: x0, y: y0, width: Math.ceil(R.r) - x0, height: Math.min(R.ih, Math.ceil(R.b)) - y0 };
-  const px = b => p.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d'); x.drawImage(im, 0, 0); return { w: im.width, h: im.height, d: [...x.getImageData(0, 0, im.width, im.height).data] }; }, b.toString('base64'));
-  await sleep(100); const A = await px(await p.screenshot({ clip })); await p.evaluate(() => { document.querySelector('#planSky>.rwx-kom').style.setProperty('visibility', 'hidden', 'important'); });
-  await sleep(150); const B = await px(await p.screenshot({ clip })); await p.evaluate(y => { document.querySelector('#planSky>.rwx-kom').style.removeProperty('visibility'); scrollTo(0, y); }, R.y); await sleep(100);
-  for (let c = 0; c < A.w; c++) for (let r = 0; r < A.h; r++) { const i = (r * A.w + c) * 4; if (Math.max(Math.abs(A.d[i] - B.d[i]), Math.abs(A.d[i + 1] - B.d[i + 1]), Math.abs(A.d[i + 2] - B.d[i + 2])) > 6) return c === 0 ? x0 - 1 : +(x0 + c * clip.width / A.w).toFixed(1); } /* (paint at the shot's left edge: 40 px or more past his spot, x0 - 1) */
-  return null; }
-const fitOfP = async p => { const F = await fitOf(p); F.kpaint = F.kom === 'takeover' ? await kpaintOf(p) : null; return F; };
+   (mutant kinkpaint). So in the takeover what his spot paints is read too: his spot (and 40 px left of it) shot shown and hidden, the
+   screen still (Reduce Motion), the leftmost column that changes (F.kpaint); every row beside him keeps 2 px clear of it.
+   Kit step fix 2 (the second skeptic: once in three full q102 runs on an OK page, the first column of the shot, 41 px left of his spot,
+   changed between the shown and the hidden shot, where item 100's rows "8:00 AM ·" and "Rancho" lie; read as his paint 40 px past his
+   spot, it failed q102 fit three times over; 25 reads of that case alone never saw it). The cause, found in this step: the Mac's network
+   blips (headless Chromium fires offline, then online 0.6 s later, every few minutes, on a blank page too; wifip2pd probing en0's gateway
+   at that second), and item 100's box drops its live forecast while offline (its decided rule): no sky, no temperature, 4 px shorter, the
+   page's scroll clamped 4 px, then all back. One shot pair took that for his paint. Now a read (kpaintRead) is three shots, shown,
+   hidden, shown again, and only a change the hiding makes counts: the screen and his spot must not move across them (scrollY and his
+   spot's rect), no online or offline event may come during them, and the two shown shots must agree (more than 6 in a channel is a
+   change) in and left of the column read; a read that fails any of that is "unstable" and not used (a change right of that column cannot
+   move it). A pixel counts where the shown shots agree and the hidden one differs. A stable read's leftmost column stands only once a
+   second stable read finds the same column, within 1.5 px (the leftmost of the two is kept): a change that came and went within one
+   hidden shot is not his paint, and his paint is in every read. Six reads at most (a blip spoils two); none confirmed means not read,
+   which fitRule fails ("never read", with the reads). Paint in the shot's first column in two reads is 40 px or more past his spot (x0 -
+   1, which fitRule fails), as before. Nothing loosened: a read is used only when nothing but his hiding changed the shot, his paint (in
+   every read) is never left out, and the value kept is never right of what a confirming read saw. kpaintOf returns { x, reads } (F.kpaint,
+   F.kpr); a case read more than twice is noted in the log (kpaint note: each read's x, what moved, the changed pixels' box, the network
+   events). tap(stage, i), the self-test's only (section kpaint), runs after each of read i's shots ('A', 'B', 'A2') */
+const pngPx = (p, b) => p.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d'); x.drawImage(im, 0, 0); return { w: im.width, h: im.height, d: [...x.getImageData(0, 0, im.width, im.height).data] }; }, b.toString('base64'));
+const kspot = (p, into) => p.evaluate(into => { const k = document.querySelector('#planSky>.rwx-kom'); if (!k) return null; if (into) k.scrollIntoView({ block: 'nearest', behavior: 'instant' }); const r = k.getBoundingClientRect(); return { y: scrollY, l: r.left, r: r.right, t: r.top, b: r.bottom, ih: innerHeight }; }, into);
+const khide = (p, v) => p.evaluate(v => { const k = document.querySelector('#planSky>.rwx-kom'); if (!k) return; if (v) k.style.setProperty('visibility', 'hidden', 'important'); else k.style.removeProperty('visibility'); }, v);
+const knet = p => p.evaluate(() => { if (window.__q102net === undefined) { window.__q102net = 0; for (const e of ['online', 'offline']) addEventListener(e, () => { window.__q102net++; }); } return window.__q102net; }); /* (the host's network going and coming: its events counted) */
+async function kpaintRead(p, i, tap) {
+  const n0 = await knet(p), R = await kspot(p, true); if (!R) return null; const x0 = Math.max(0, Math.floor(R.l) - 40), y0 = Math.max(0, Math.floor(R.t)), clip = { x: x0, y: y0, width: Math.ceil(R.r) - x0, height: Math.min(R.ih, Math.ceil(R.b)) - y0 };
+  const shot = async () => pngPx(p, await p.screenshot({ clip }));
+  await sleep(100); const A = await shot(); if (tap) await tap('A', i);
+  await khide(p, true); await sleep(150); const B = await shot(); if (tap) await tap('B', i);
+  await khide(p, false); await sleep(150); const A2 = await shot(); if (tap) await tap('A2', i);
+  const R2 = await kspot(p, false), net = await knet(p) - n0, mv = R2 ? Object.fromEntries(['y', 'l', 'r', 't', 'b'].filter(k => Math.abs(R2[k] - R[k]) > .5).map(k => [k, +(R2[k] - R[k]).toFixed(1)])) : { spot: 'gone' };
+  if (A.w !== B.w || A.h !== B.h || A.w !== A2.w || A.h !== A2.h) mv.shot = [A.w, A.h, B.w, B.h, A2.w, A2.h]; const moved = Object.keys(mv).length ? mv : false; /* (what moved, for the log) */
+  const sc = clip.width / A.w, dif = (X, Y, j) => Math.max(Math.abs(X.d[j] - Y.d[j]), Math.abs(X.d[j + 1] - Y.d[j + 1]), Math.abs(X.d[j + 2] - Y.d[j + 2])) > 6;
+  let un = 0, ub = null, uc = null, c0 = null; if (!moved) for (let r = 0; r < A.h; r++) for (let c = 0; c < A.w; c++) { const j = (r * A.w + c) * 4;
+    if (dif(A, A2, j)) { un++; if (uc === null || c < uc) uc = c; const X = +(x0 + c * sc).toFixed(1), Y = +(y0 + r * sc).toFixed(1); ub = ub ? { l: Math.min(ub.l, X), r: Math.max(ub.r, X), t: Math.min(ub.t, Y), b: Math.max(ub.b, Y) } : { l: X, r: X, t: Y, b: Y }; }
+    else if (dif(A, B, j) && (c0 === null || c < c0)) c0 = c; }
+  return { i, x: c0 === null ? null : c0 === 0 ? x0 - 1 : +(x0 + c0 * sc).toFixed(1), edge: c0 === 0, x0, un, ub, moved, net, stable: !moved && !net && (uc === null || (c0 !== null && uc > c0)) }; } /* (stable: nothing moved, and no pixel that changed between the shown shots lies in or left of the leftmost column the hiding changed: a change further right cannot move that column, one at or left of it could hide his paint) */
+const KPS = { cases: 0, reads: 0, again: [] }, KP_MAX = 6;
+async function kpaintOf(p, tap) {
+  const y = await p.evaluate(() => scrollY), reads = []; let v;
+  try { for (let i = 0; i < KP_MAX && v === undefined; i++) { const r = await kpaintRead(p, i, tap); if (!r) break; reads.push(r); if (!r.stable) continue;
+      const S = reads.slice(0, -1).filter(s => s.stable);
+      if (r.x === null) { if (S.some(s => s.x === null)) v = null; continue; } /* (two stable reads with nothing changed: he paints nothing there; not read) */
+      const m = S.find(s => s.x !== null && Math.abs(s.x - r.x) <= 1.5); if (m) v = Math.min(m.x, r.x); } }
+  finally { await khide(p, false); await p.evaluate(y => scrollTo(0, y), y); await sleep(100); }
+  const out = { x: v === undefined ? null : v, reads: reads.map(r => ({ i: r.i, x: r.x, edge: r.edge, stable: r.stable, un: r.un, ub: r.ub, moved: r.moved, net: r.net })) };
+  if (!tap) { KPS.cases++; KPS.reads += reads.length; if (reads.length > 2 || out.x === null) { KPS.again.push(out); console.log('  kpaint note: read ' + reads.length + ' times, kept ' + out.x + ' ' + J(out.reads)); } }
+  return out; }
+const fitOfP = async p => { const F = await fitOf(p), K = F.kom === 'takeover' ? await kpaintOf(p) : null; F.kpaint = K ? K.x : null; F.kpr = K ? K.reads : null; return F; };
 function fitRule(F) { const bad = [], pb = F.pad.b, avail = row => F.room && row.t < F.room.b - .5 ? F.box.r - F.room.w : F.box.r;
   /* Kitty and fred as drawn: each spot and its drawing's rect together (build check round 1: a drawing larger than its spot was cut off at
      the box's edges and the rules read only the spots) */
@@ -233,7 +275,7 @@ function fitRule(F) { const bad = [], pb = F.pad.b, avail = row => F.room && row
      200% text on Lunar New Year the takeover was 421 px in 377) */
   { const T = together(F); if (T && T.span > T.room + .5) bad.push('Kitty and fred never on the screen together (' + T.span.toFixed(1) + ' px from the top of the one to the foot of the other, ' + T.room.toFixed(1) + ' between the header and the Crunch bar)'); }
   if (F.kom === 'takeover') { if (!KI || KI.t < F.pad.t - .5 || KI.r > F.pad.r + .5 || KI.b > pb) bad.push('Kitty outside the box ' + J(KI));
-    if (F.kpaint === undefined || F.kpaint === null || (KI && (F.kpaint < KI.l - 40.5 || F.kpaint > KI.r))) bad.push('what Kitty\'s spot paints never read, or 40 px or more left of his spot (' + F.kpaint + ')'); /* (kit step: fitOfP's; not read means not judged) */
+    if (F.kpaint === undefined || F.kpaint === null || (KI && (F.kpaint < KI.l - 40.5 || F.kpaint > KI.r))) bad.push('what Kitty\'s spot paints never read, or 40 px or more left of his spot (' + F.kpaint + (F.kpr ? '; reads ' + J(F.kpr) : '') + ')'); /* (kit step: fitOfP's; not read means not judged; kit step fix 2: the reads say why) */
     if (!F.fred || !(F.fred.t < pb && F.fred.b > pb)) bad.push('fred not across the bottom edge ' + J(F.fred)); if (FR && KI && FR.r > KI.l + .5) bad.push('fred under Kitty ' + J([FR, KI])); }
   if (F.kom === 'chase') { if (!F.kitty || !F.fred || F.kitty.r > F.fred.l || Math.abs(F.kitty.b - F.fred.b) > 1 || F.fred.r > F.pad.r + .5 || F.kitty.l < F.pad.l - .5 || F.fred.b > pb) bad.push('the bikes ' + J([F.kitty, F.fred]));
     F.sl.forEach(s => { if (s.l < F.pad.l - .5 || s.t < F.pad.t || s.r > F.pad.r + .5 || s.b > pb + .5) bad.push('a speed line outside the box ' + J(s)); }); }
@@ -508,6 +550,37 @@ section('fit', async () => {
   ok(m === LONG.length, 'fit: ' + m + ' long-place cases measured', m);
 });
 
+section('kpaint', async () => {
+  /* kit step fix 2: kpaintOf's own self-test, on the item page's takeover (Feb 2, 390 px, Reduce Motion). A mark (6 px, black, over the
+     words) put in the box 20 px left of Kitty's spot, or 45 px (over the shot's first column, which starts 40-41 px left of his spot),
+     at chosen moments of the reads (tap), or painted by his spot itself (CSS on .rwx-kom, as kinkpaint). A mark that is not his is never
+     taken for his paint, whenever it comes: put in between the shown and the hidden shot and left there (the read unstable, read again),
+     only in the first hidden shot (that read sees it, the next two agree without it), only in the first hidden shot over the first column
+     (the skeptic's failure: that read's x0 - 1, then his own); a margin that never holds still is not read (fitRule: never read). Paint
+     of his spot is still read: 20 px out at that mark's left, 45 px out at the shot's first column (x0 - 1, fitRule: 40 px or more left
+     of his spot). A case during which the host's network went and came (an online or offline event in any of its reads: item 100's box
+     drops its forecast while offline) is run again, up to three times, as budgets reads a busy host again; the reads it kept say so */
+  const x = await openH(at('2027-02-02'), { width: 390, height: 844, settle: 300 }), p = x.p, B = await boxReady(p, 'takeover'); await p.evaluate(() => document.getElementById('planSky').scrollIntoView({ block: 'start' })); await sleep(150);
+  const mark = (dx, on) => p.evaluate(([dx, on]) => { const W = document.getElementById('planSky'), k = W.querySelector(':scope>.rwx-kom'); let m = document.getElementById('q102kpm'); if (on === 'flip') on = !m; if (!on) { if (m) m.remove(); return; }
+    if (!m) { m = document.createElement('i'); m.id = 'q102kpm'; W.append(m); } m.style.cssText = 'position:absolute;z-index:9;display:block;width:6px;height:6px;background:#000;left:' + (k.offsetLeft - dx) + 'px;top:' + Math.round(k.offsetTop + k.offsetHeight * .3) + 'px'; }, [dx, on]);
+  const S = await kspot(p, false), at0 = (st, i, s) => st === s && i === 0, near = (a, b, e = .6) => a !== null && b !== null && Math.abs(a - b) <= e;
+  const kp = async (tap, pre, post) => { let K; for (let a = 0; a < 3; a++) { if (pre) await pre(); K = await kpaintOf(p, tap); if (post) await post(); K.tries = a + 1; if (!K.reads.some(r => r.net)) break; } return K; };
+  const rule = async K => { const F = await fitOf(p); F.kpaint = K.x; F.kpr = K.reads; return fitRule(F).filter(b => /what Kitty's spot paints/.test(b)); }, unread = b => b.some(m => /never read/.test(m));
+  const base = await kp(() => {}), v0 = base.x, b0 = await rule(base);
+  ok(!!B && v0 !== null && v0 >= S.l - 2 && v0 <= S.r && base.reads.length === 2 && base.reads.every(r => r.stable && r.x === v0) && !b0.length, 'kpaint self-test: the clean takeover read at ' + v0 + ' (his spot from ' + S.l.toFixed(1) + '), two stable reads agreeing, fitRule content', { base, b0, S });
+  const cases = [
+    ['a mark 20 px left of his spot put in between the shown and the hidden shot and left there (the words changing between the shots)', async (st, i) => { if (at0(st, i, 'A')) await mark(20, true); }, K => near(K.x, v0) && !K.reads[0].stable && K.reads[0].un > 0 && K.reads.length >= 3],
+    ['a mark 20 px left of his spot only in the first hidden shot (a change that came and went)', async (st, i) => { if (at0(st, i, 'A')) await mark(20, true); if (at0(st, i, 'B')) await mark(20, false); }, K => near(K.x, v0) && near(K.reads[0].x, S.l - 20, 1.5) && K.reads.length >= 3],
+    ['a mark over the shot\'s first column (45 px left) only in the first hidden shot (the skeptic\'s failure)', async (st, i) => { if (at0(st, i, 'A')) await mark(45, true); if (at0(st, i, 'B')) await mark(45, false); }, K => near(K.x, v0) && K.reads[0].edge && K.reads.length >= 3],
+    ['a mark 20 px left of his spot put in or taken out after every shown shot (never still)', async st => { if (st === 'A') await mark(20, 'flip'); }, K => K.x === null && K.reads.length === KP_MAX && K.reads.every(r => !r.stable)]];
+  for (const [what, tap, good] of cases) { const K = await kp(tap, () => mark(0, false), () => mark(0, false)), bad = await rule(K);
+    ok(good(K) && (K.x === null ? unread(bad) : !bad.length), 'kpaint self-test: ' + what + ': ' + (K.x === null ? 'not read (fitRule: never read)' : 'read at ' + K.x + ', his own (' + v0 + ')') + ' in ' + K.reads.length + ' reads' + (K.tries > 1 ? ' (run ' + K.tries + ' times: the network went and came)' : ''), { K, bad, v0 }); }
+  for (const [dx, far] of [[20, false], [45, true]]) { const st = await p.addStyleTag({ content: '#planSky>.rwx-kom::after{content:"";position:absolute;display:block;left:-' + dx + 'px;top:30%;width:6px;height:6px;background:#000}' }); await sleep(150);
+    const K = await kp(() => {}), bad = await rule(K); await st.evaluate(e => e.remove()); await sleep(100);
+    ok(K.reads.length === 2 && (far ? K.x !== null && K.x < S.l - 40.5 && bad.some(m => /40 px or more left/.test(m)) : near(K.x, S.l - dx, 1.5) && !unread(bad)), 'kpaint self-test: paint of his spot ' + dx + ' px left of it: read at ' + K.x + (far ? ' (the shot\'s first column, x0 - 1: fitRule fails it, 40 px or more left of his spot)' : ' (that mark\'s left, ' + (S.l - dx).toFixed(1) + ')') + ' in ' + K.reads.length + ' reads', { K, bad, S }); }
+  await x.close();
+});
+
 section('order', async () => {
   for (const [d, look, o, what] of [['2027-02-06', 'lunar-new-year', {}, 'a care holiday (Lunar New Year)'], ['2028-02-26', 'eid', {}, 'a care holiday (Eid, Feb 26 2028)'], ['2027-01-03', 'birthday', { settings: { birthday: '1984-01-03' } }, 'the birthday in the chase'],
     ['2027-02-02', 'birthday', { settings: { birthday: '1984-02-02' } }, 'the birthday in the takeover'], ['2027-02-02', 'race-day', { storage: RACES('2027-02-02') }, 'race day in the takeover'], ['2027-01-04', 'race-day', { storage: RACES('2027-01-04') }, 'race day in the chase'],
@@ -697,6 +770,7 @@ for (const [n, f] of sections) {
   console.log('-- ' + n);
   try { await f(); } catch (e) { ok(false, n + ': threw', String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); }
 }
+if (KPS.cases) console.log('  kpaint note: what Kitty\'s spot paints read on ' + KPS.cases + ' takeover cases in ' + KPS.reads + ' reads; ' + KPS.again.length + ' needed more than two reads or were not read' + (KPS.again.length ? ' (above)' : ''));
 const errs = ERRS.flat().filter(e => !/net::ERR|Failed to load resource/.test(e));
 ok(!errs.length, 'no page errors or console errors', errs.slice(0, 8));
 await browser.close();
