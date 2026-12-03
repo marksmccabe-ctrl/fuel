@@ -774,7 +774,18 @@ section('metric', async () => {
 
 // review round 6: a redraw that replaces the focused control puts the focus on its new self. A s own flush merges B s change right after A s
 // keyboard action and redraws the Journal (a weigh-in row edited: Enter, keypad, Save) and Races (Bests: All time / Age group pressed)
-section('refocus', async () => {
+// kit step clean run (item 102): the Mac's network drops out every 2 minutes (wifip2pd; headless Chromium fires offline, then online
+// 0.5-0.6 s later, on both pages at once: item 102's kit step fix 2) and at times for longer. An online event makes A pull (syncWake,
+// once 10 s have passed since its last pull), so the 'never pulled' checks fail (runkit run 4: pulls 5, one pull of the five kinds, the
+// focus held); offline, A's and B's flushes and pulls wait for the network, so 'flushed' fails (a run alone: flushed false, pulls 0, no
+// race name, 106 s of waits). The app is right both ways (main's page the same). So each page records its online / offline events, and
+// whether it is offline, from just after it opened to the last read; an attempt that saw any runs again from the start (a new backend
+// and pages), up to three attempts. The checks are the last attempt's, unchanged (with what it saw, if anything); a rerun is logged as
+// a 'refocus note'.
+const netWatch = x => x.p.evaluate(() => { const t0 = Date.now(); window.__q96net = navigator.onLine ? [] : ['offline at the start'];
+  for (const e of ['online', 'offline']) addEventListener(e, () => window.__q96net.push(e + ' at ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s')); });
+const netSeen = x => x.p.evaluate(() => (window.__q96net || ['no record']).concat(navigator.onLine ? [] : ['offline at the end']));
+async function refocusRun() {
   const be = new Backend(), D = 864e5, T0 = Date.now() - D, iso = ms => new Date(ms).toISOString().slice(0, 10);
   const WG = [{ id: 'q96w1', date: iso(T0 - 4 * D), time: '07:00', lb: 172.4, when: '', note: '', createdAt: T0 - 4 * D, updatedAt: T0 - 4 * D }, { id: 'q96w2', date: iso(T0), time: '07:00', lb: 171.8, when: '', note: '', createdAt: T0, updatedAt: T0 }];
   const R = (id, date, legs, ov) => ({ id, date, name: 'IRONMAN 70.3 Kit Lake', type: '70.3', location: 'Kit Lake, WI', startTime: '07:00', createdAt: date + 'T18:00:00.000Z', updatedAt: date + 'T18:00:00.000Z',
@@ -783,7 +794,7 @@ section('refocus', async () => {
     R('q96r3', '2024-06-09', [1900, 2190, 230, 56, 9780, 188, 150, 13.1, 6660], { sec: 19010, place: 512, finishers: 2240, agPlace: 30, agFinishers: 171 }),
     R('q96r7', '2026-06-07', [1900, 2090, 210, 56, 9420, 197, 140, 13.1, 6350], { sec: 18210, place: 377, finishers: 2205, agPlace: 19, agFinishers: 170 })];
   const o = { now: null, settings: { weightLb: 171.8, weightAt: T0, birthday: '1984-05-20', gender: 'male' }, storage: { 'bluebird.weights.v1': WG, 'bluebird.races.v1': RACES } };
-  const A = await synced(be, Object.assign({ label: 'A' }, o)), B = await synced(be, Object.assign({ label: 'B' }, o)); await ready(be, A, B); await sleep(2500);
+  const A = await synced(be, Object.assign({ label: 'A' }, o)), B = await synced(be, Object.assign({ label: 'B' }, o)); await netWatch(A); await netWatch(B); await ready(be, A, B); await sleep(2500);
   const n = k => be.log.filter(r => r.page === 'A' && r.url.endsWith('/mock/' + k)).length;
   const fromB = async v => { await raceName(B.p, v); await until(() => (doc(be).settings || {}).raceName === v ? 1 : null, 15000); };
   const act = () => A.p.evaluate(() => { const a = document.activeElement; return !a || a === document.body ? 'BODY' : a.dataset.wghOpen ? 'row ' + a.dataset.wghOpen : a.dataset.rsView ? 'bests ' + a.dataset.rsView : a.id || a.tagName; });
@@ -799,7 +810,7 @@ section('refocus', async () => {
   await A.p.click('#wghSheet [data-wgh="save"]');
   const wFl = await until(() => n('commit') > c0 ? 1 : null, 10000); await sleep(2500);
   const w1 = await act(), wS = await sets(A.p), wPulls = n('list') - l0, wLb = ((await weights(A.p)).find(w => w.id === 'q96w2') || {}).lb;
-  ok(w0 === 'row q96w2' && wFl && !wPulls && wS.raceName === 'From B' && wLb === 171.5 && w1 === 'row q96w2', 'refocus: a weigh-in row edited with the keyboard keeps the focus through the flush that merges B s race name and redraws the Journal', { w0, flushed: !!wFl, pulls: wPulls, raceName: wS.raceName, lb: wLb, after: w1 });
+  const W = [w0 === 'row q96w2' && wFl && !wPulls && wS.raceName === 'From B' && wLb === 171.5 && w1 === 'row q96w2', { w0, flushed: !!wFl, pulls: wPulls, raceName: wS.raceName, lb: wLb, after: w1 }];
   // Races > Bests: a switch button pressed with the keyboard (it saves the view and the app puts the focus back on it); the settings flush
   // 1.5 s later merges B s next race name and redraws Races
   await idle(); await sleep(500); await fromB('From B, 2');
@@ -809,8 +820,17 @@ section('refocus', async () => {
   if (pick) { await A.p.focus(`.rsw-seg [data-rs-view="${pick}"]`); await sleep(200); await A.p.keyboard.press('Enter'); await sleep(300); }
   const r0 = await act(), rFl = await until(() => n('commit') > c0 ? 1 : null, 10000); await sleep(1500);
   const r1 = await act(), rS = await sets(A.p), rPulls = n('list') - l0;
-  ok(!!pick && r0 === 'bests ' + pick && rFl && !rPulls && rS.raceName === 'From B, 2' && rS.raceSummaryView === pick && r1 === 'bests ' + pick, 'refocus: a Races Bests button pressed with the keyboard keeps the focus through the flush that merges B s change and redraws Races', { pick, r0, flushed: !!rFl, pulls: rPulls, raceName: rS.raceName, view: rS.raceSummaryView, after: r1 });
+  const Rr = [!!pick && r0 === 'bests ' + pick && rFl && !rPulls && rS.raceName === 'From B, 2' && rS.raceSummaryView === pick && r1 === 'bests ' + pick, { pick, r0, flushed: !!rFl, pulls: rPulls, raceName: rS.raceName, view: rS.raceSummaryView, after: r1 }];
+  const net = { A: await netSeen(A), B: await netSeen(B) };
   await A.close(); await B.close();
+  return { W, R: Rr, net };
+}
+section('refocus', async () => {
+  let x;
+  for (let i = 1; i <= 3; i++) { x = await refocusRun(); const hit = x.net.A.length || x.net.B.length; if (!hit) break;
+    console.log('  refocus note: attempt ' + i + ' saw the network change (A ' + JSON.stringify(x.net.A) + ', B ' + JSON.stringify(x.net.B) + '), first check ' + (x.W[0] ? 'held' : 'failed') + ', second ' + (x.R[0] ? 'held' : 'failed') + (i < 3 ? '; run again' : '; its checks stand')); }
+  ok(x.W[0], 'refocus: a weigh-in row edited with the keyboard keeps the focus through the flush that merges B s race name and redraws the Journal', Object.assign({}, x.W[1], x.net.A.length || x.net.B.length ? { net: x.net } : {}));
+  ok(x.R[0], 'refocus: a Races Bests button pressed with the keyboard keeps the focus through the flush that merges B s change and redraws Races', Object.assign({}, x.R[1], x.net.A.length || x.net.B.length ? { net: x.net } : {}));
 });
 
 // review round 7: real Firestore hands map keys back sorted (the stand-in keeps them in insertion order); this backend does the same
