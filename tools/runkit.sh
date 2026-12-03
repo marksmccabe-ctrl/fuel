@@ -29,7 +29,7 @@
 # Output (stdout): a first line naming the page, checkout and log folder; one line per step, "name: <the step's final line> (<n> s)";
 #   a last line "kit: OK: ..." or "kit: FAIL n of m steps ...". A step passes only when it exits 0 and its final line starts with "OK:".
 #   A failing step shows its final line ("FAIL n"), or "FAIL (exit n) <last Error line>" when it crashed, or "FAIL timeout ..." when
-#   it ran past KIT_TIMEOUT seconds (default 1500 per step). Every step's full output is in the log folder (KIT_LOGS, default
+#   it ran past KIT_TIMEOUT seconds (default 1500 per step; budgets KIT_TIMEOUT_BUDGETS, default 2700). Every step's full output is in the log folder (KIT_LOGS, default
 #   <kit>/logs/runkit-<date-time>/<name>.log). Exit status: 0 when every step passed.
 PAGE="$1"; KIT="$(cd "$(dirname "$0")/.." && pwd)"
 CO="${2:-${FRED_REPO:-$(dirname "$(git -C "$KIT" rev-parse --path-format=absolute --git-common-dir)")}}"
@@ -94,7 +94,10 @@ for w in $(echo "${WIDTHS:-320,375,390,430}" | tr ',' ' '); do step "layout-$w" 
 if [ -f "$KIT/inventory/allow.json" ]; then step inventory "$KIT/inventory" env "INV_REPO=$CO" node inventory.mjs "$PAGE" "$KIT/inventory/allow.json"
 else step inventory "$KIT/inventory" env "INV_REPO=$CO" node inventory.mjs "$PAGE"; fi
 step motion "$KIT/motion" node motion.test.mjs "$PAGE"
-step budgets "$KIT/budgets" node budgets.test.mjs "$PAGE"
+# budgets has a limit of its own (KIT_TIMEOUT_BUDGETS, default 2700 s): its walk grows with the screens (194 took 1379 s on a quiet Mac in
+# item 102's kit step, 1315 s for 179 the day before) and each busy reading of the host reference adds up to 40 s of waits; item 102's
+# second run reached 1500 s two screens short of the end, four screens read again while Time Machine ran. Still a limit: a hung walk stops
+T0="$T"; T="${KIT_TIMEOUT_BUDGETS:-2700}"; step budgets "$KIT/budgets" node budgets.test.mjs "$PAGE"; T="$T0"
 
 # in item order (q91 ... q99, then q100, q101, q102: a plain glob would put q100 to q102 first); the folder holds no spaces
 for t in $(for f in "$KIT"/q*/q*.test.mjs; do n="${f##*/q}"; echo "${n%.test.mjs} $f"; done | sort -n | cut -d" " -f2); do
