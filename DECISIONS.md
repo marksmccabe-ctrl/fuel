@@ -3913,7 +3913,8 @@
     14; contrast 194 screens (414 checks, 4 known on main); layout 179 screens (515 opened) at 320/375/430 and 194 (560) at 390; inventory
     nothing removed; motion 202 screens (56 checks); budgets OK on the first run, the Mac quiet (194 screens, host reference 1.06-1.49 ms,
     costliest frame 1.5 ms at 6x on plan-wx-fred-snow, slowest fwMount insert 41.3 ms at 6x on plan-kom-takeover-birthday, 50 allowed:
-    so the Permanent Marker preload stays undone, the rule holding on a quiet host; 1379 s); q91 324, q92 285, q93 209, q95 43, q96 101,
+    [corrected, Kit step fix: this was over the build step's trigger, a quiet reading over about 40, not under it; "the preload stays
+    undone" was the wrong call]; 1379 s); q91 324, q92 285, q93 209, q95 43, q96 101,
     q97 128, q98 321, q99 8650, q100 388, q101 428, q102 336.
   - The skeptic's question, review round 3's Kitty row rule (his spot's box -> his painted ink, 2 px clear; item 100's room pinned):
     both, in part. A correction in its aim, a loosening in its measure; the measure fixed in the kit.
@@ -3946,18 +3947,93 @@
     2700 s (still a limit for a hung walk); the run was stopped there (in q91) and run again from the start.
   - Run 3 (kit e7ba10a, after the last change): `kit: FAIL 1 of 21 steps (0 item tests skipped, 12756 s)`, the one budgets, `FAIL 88
     (1797 s)`: 87 host busy lines (the owner's Spotify renderer at about 110% CPU; the reference 1.74-2.57 ms against quiet at most
-    1.8) and one insert on that busy host, plan-hol-lunar-new-year-night (item 101's screen, fred's spot) 52.5 ms at 6x
-    (wxFred's build 41.1 ms); the new limit held (1797 s). Every other step OK with run 1's numbers: answer 1801 pass, 0 fail; smoke 14;
+    1.8) and one failure of the insert rule itself (that rule has no host busy guard: budgets.test.mjs pushes an 'insert' failure for
+    any call over 50 ms, so this line is a real FAIL, not a host busy one), plan-hol-lunar-new-year-night 52.5 ms at 6x [corrected,
+    Kit step fix: first written here as "item 101's screen, fred's spot". The screen is item 101's, but on item 102's page Feb 6 is in
+    Kitty's takeover (the call's key wx:kom:t:lunar-new-year), and wxFred's build, 41.1 ms, holds Kitty's whole first mount (komSpot,
+    called before fred's fwMount in the same wxFred): item 102's cost. On item 101's own page that screen reads 12.7 ms at 6x
+    (logs/runkit-20261201-120015-35768)]; the new limit held (1797 s). Every other step OK with run 1's numbers: answer 1801 pass, 0 fail; smoke 14;
     contrast 194 screens (414 checks); layout 179 (515 opened) at 320/375/430 and 194 (560) at 390; inventory nothing removed; motion 202
     screens (56 checks); q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 336 (539 s).
     budgets alone once the Mac was quiet (kit102/budgets-1.log): `OK: fred world budgets: 194 screens (194 with fred world art) ...
     (host reference 1.03-1.47 ms, quiet at most 1.8) and 50 ms an insert at 6x; self-tests on plan-before (62 checks)` (1412 s):
     costliest frame 1.53 ms at 6x (plan-hol-winter-card), slowest fwMount insert 42 ms at 6x on plan-kom-takeover-birthday
-    (plan-hol-lunar-new-year-night 39.8 ms), 50 allowed. So no app fix: the Permanent Marker preload was for a quiet reading over 50.
-  - Open: the insert margin, quiet 41.3-42 ms at 6x (plan-kom-takeover-birthday); on a busy host item 101's Lunar New Year night read
-    52.5, so a busy Mac can fail that rule for item 101's screens as well as 102's: run budgets alone on a quiet Mac. For Mark, as after
+    (plan-hol-lunar-new-year-night 39.8 ms), 50 allowed. [Corrected, Kit step fix: run 3 is FAIL 88, 87 host busy lines and 1 insert
+    rule failure, and the quiet rerun does not undo that failure. "So no app fix: the Permanent Marker preload was for a quiet reading
+    over 50" misquoted the build step, whose trigger was a quiet reading over about 40 (Build, Open); the quiet readings were 40.5-42.]
+  - Open: [superseded by the Kit step fix below, which clears the margin in the app] the insert margin, quiet 41.3-42 ms at 6x
+    (plan-kom-takeover-birthday); on a busy host Lunar New Year night (Kitty's takeover on this page) read 52.5. For Mark, as after
     round 3: Kitty and the chase on the run's graphite; Valentine's Day never showing its look; the still pose and the chase's size; the
     takeover past the screen at 320 px / 200% with a place of several words and a day line (item 100's own rows; now walked by every
     audit as plan-kom-takeover-lunar-new-year-place-320-200); the contact sheet sign-off. For the design chat: the "Z-tail" wording and
     the small art flaws. Item 101's and 100's open items and main's own bugs: HANDOFF. Not checked: a real iPhone or Mac Safari (WebKit
     in Playwright only).
+  - Kit step fix (Mac Studio, 2026-12-03; the skeptic's two findings on the kit step above; app 2e8a018 on q102-kitty, cache v126 kept,
+    bundle v9 unchanged, q101-holidays cbdae43; fred102 = 2e8a018, sha1 1f7e5aa7; kit 7330e79; probes in kit102/ins/: ins3.mjs, every
+    fwMount record of a screen opened at 6x as budgets opens it again; mkvar.mjs, a hooked copy with Kitty's jersey text taken out;
+    fontp.mjs, document.fonts on the kit's page; fontk.mjs and kit102/fontpage/, the page with its font file beside it; mutants in
+    kit102/mutfix/). Both findings reproduced and real. One app fix, one kit check (with three mutants), and the notes above corrected
+    in place (each marked "[corrected, Kit step fix]").
+    1. Run 3's verdict was misreported. Its budgets step is `FAIL 88`: 87 "host busy" lines and 1 failure of the insert rule itself.
+       That rule has no host busy guard (budgets.test.mjs pushes an 'insert' failure for any call over 50 ms), so the line is a real
+       FAIL. HANDOFF and RESUME said the failure was host busy only. The quiet rerun does not undo it.
+    2. The slow insert was blamed on item 101, and the build step's trigger was misquoted. plan-hol-lunar-new-year-night is item 101's
+       screen, but on item 102's page Feb 6 is in Kitty's takeover: the failing call's key is wx:kom:t:lunar-new-year, and its 41.1 ms
+       "build" is wxFred's work before fred's fwMount, which holds Kitty's whole first mount (komSpot runs first in the same wxFred). On
+       item 101's own page the same screen reads 12.7 ms at 6x (logs/runkit-20261201-120015-35768). The build step's trigger for the
+       Permanent Marker fix was a quiet reading over about 40 (Build, Open), not over 50. Every quiet reading of the kit step met it:
+       plan-kom-takeover-birthday 41.3 ms (run 1), 40.5 (run 2), 42 (alone). With build check round 2's 50.7 ms on plan-kom-chase-birthday,
+       this was the second busy-host breach of the 50 ms rule on item 102's page.
+    - Measured on 43ef7df's page (kit102/ins/ins3.mjs, 6x, quiet). Kitty's first mount (komSpot's call) read 25.2-30 ms. All of it sat
+      inside fred's reading: wxFred's work before his call was 31.7-33.5 ms, the call 4.5-8, so fred read 37.8-39.7 on
+      plan-hol-lunar-new-year-night, plan-kom-chase and plan-kom-takeover-birthday. With Kitty's jersey text taken out (mkvar notext:
+      "KOM" and "KITTY", SVG text in Permanent Marker) his first mount read 10.7-12.6 and fred 19.9-23.3, so the text is about 16 ms of it.
+      The kit's page has no font file beside null.html (mknull.sh copies index.html and sw.js only). The text therefore starts a load
+      that fails (Chromium: document.fonts.load rejects with NetworkError in 2 ms; check() stays false after the error, and WebKit's
+      turns true) and is laid out in the fallback.
+    - App fix (2e8a018), the build step's named fix: the font loaded before Kitty's first mount, then komSpot. komFont starts
+      document.fonts.load('10px "Permanent Marker"', 'KOM KITTY') the first time Kitty needs a new spot. komSpot returns without his
+      spot until the load settles, either loaded or failed (the fallback then). Then its callback runs komSpot for the box as wxFred last
+      dressed it (data-kom's phase, still when data-fred is night), in a task of its own after the box's render. That is the rule's own
+      "build heavy art after first paint". Once settled (komFont.s 2), every new spot of his mounts at once inside the render as before,
+      so round 3's "a phase change swaps fred at once, as Kitty's spot does" holds. It uses no timer, only a promise, so q102's "no
+      second timer" holds. Nothing moves when he comes in: the box's band and room hang on data-kom, set in the render. Fred still rides
+      in front, because Kitty's spot goes in right after the fog, before fred's. komFont names no FW, so q97's still rule needs nothing.
+      I did not choose "mount him a frame later" (the other fix the build step named). It would hold back every phase change's Kitty by
+      a frame, against round 3's swap at once, and it would still lay his text out cold.
+      After the fix (2e8a018's page, quiet): budgets alone on the four heaviest season screens (plan-hol-lunar-new-year-night,
+      plan-kom-chase, plan-kom-takeover, plan-kom-takeover-birthday) gave `OK ... (15 checks)`, slowest insert 25.8 ms at 6x
+      (plan-kom-chase; the screens 21.4-25.8). ins3 shows fred's insert at 23.2-24.6 (wxFred's work before it 15-16.2) and Kitty's first
+      at 10.5-13.1, each its own call. With the font file beside the page (kit102/fontpage, fontk.mjs) Permanent Marker is loaded at his
+      first drawing, his jersey text is in it, Kitty's first mount reads 6.8-8.8 ms and fred's 22.9-23.6.
+    - Kit (7330e79): q102 section first, 4 checks. It uses a hooked copy of its own (q102-hook-first.html) whose wrapper on the main
+      script's fwMount notes every drawing put in Kitty's spot: Permanent Marker's status, whether wxFred is on the stack, and whether
+      fred is drawn in the box. Each page opened on Feb 2 (takeover) and Jan 3 (chase), and the app open into the season (Jan 1 21:00,
+      back in front on Jan 2), must put his first drawing in with the font loaded or failed (never unloaded or loading), outside wxFred,
+      with fred already drawn, and then draw him. After the font is in, Jan 4 -> 5 (back in front) must draw the takeover's Kitty inside
+      wxFred, at once. On 43ef7df's code (mutant komcold) the first drawing read "unloaded, inside the render". mut102 +3, 91 in all,
+      every one building on 2e8a018's page: komcold (the fix undone) `FAIL 3`, komstart (the load started, Kitty drawn at once anyway:
+      "loading, inside the render") `FAIL 3`, komeach (every new spot of his waits) `FAIL 1`.
+    - Runs (fred102 = 2e8a018, main second; one browser test at a time): q102 alone `OK: item 102: KOM Kitty season (340 checks)`
+      (kit102/q102-fix.log). Five older mutants whose replaced text sits beside the change, rerun on 2e8a018's page
+      (kit102/mutfix/rerun5.txt), each still FAIL: iconswap 2, newfield 1, secondtimer 2, nightmove 2, chasenight 1.
+      Run 4, the full kit after the app change (kit 7330e79, KIT_ITEMS unset; kit102/runkit-4.txt, logs/runkit-20261203-002848-40469):
+      `kit: FAIL 2 of 21 steps (0 item tests skipped, 12699 s)`. answer 1801 pass, 0 fail; smoke 14; contrast 194 screens (414 checks);
+      layout OK at 320, 375, 390 and 430; inventory nothing removed; motion 202 screens (56 checks); q91 324, q92 285, q93 209, q95 43,
+      q97 128, q98 321, q99 8650, q100 388, q101 428, q102 340. The two failures:
+      - budgets `FAIL 1`, one host busy line only: plan-kom-takeover-valentines-card, the reference 1.82-1.88 ms against 1.8 (macOS's
+        own Spotlight and media analysis daemons were busy). There was no insert and no frame failure: slowest insert 30.2 ms at 6x
+        (plan-kom-takeover-birthday; the season's screens 23.3-30.2, against 37.7-42 quiet before the fix), costliest frame 2.16 ms.
+      - q96 `FAIL 1`: "refocus: a weigh-in row edited with the keyboard keeps the focus through the flush ..." saw pulls 5 in its window.
+        That is one full sync pull (syncFetchAll lists its five collections), where the check wants none. Focus, the race name and the
+        weight were all right. This is item 96's timing: q96 runs on today's real date (Dec 3, outside the season), where komSpot
+        returns before komFont, so the change cannot reach it. It passed in runs 1-3.
+      Both steps were rerun alone on 2e8a018: q96 `OK: q96 Sync: ... (101 checks)` (kit102/q96-1.log); budgets
+      `OK: fred world budgets: 194 screens (194 with fred world art), ... (host reference 1.07-1.74 ms, quiet at most 1.8) and 50 ms an
+      insert at 6x; self-tests on plan-before (62 checks)` (1519 s; kit102/budgets-2.log). Its slowest insert was 27.3 ms at 6x
+      (desktop-avatar-rider, item 99's); the season's screens read 22.2-24.7 (plan-hol-lunar-new-year-night 23.1). Its costliest frame
+      was 3.27 ms on plan-kom-takeover-run, with the reference rising from 1.14 to 1.49 across the window; read again alone three
+      times, it gave 0.83, 0.72 and 2.52 (the last with a 1.43 reference): host noise (0.74 before the fix, 1.24 in run 4), under 4.
+    - Open: none from the two findings. The insert margin is now about half the budget on a quiet host (the season's slowest 30.2 ms in
+      run 4). Everything open after the kit step above stands: for Mark, the design chat, HANDOFF's items, and a real iPhone or Mac
+      Safari not checked.

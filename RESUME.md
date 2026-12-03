@@ -254,16 +254,23 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   -chase-run and -takeover-run (graphite), -chase-320-200, -takeover-320-200, -chase-still (Animate the world off), desktop-plan-kom-chase
   and -takeover (the build, 0762c1a), and from the kit step plan-kom-takeover-lunar-new-year-place-320-200 (review round 3's decided
   limit: "Rancho Santa Margarita, CA" set through Where, item 100's line five rows beside Kitty, the box past the Crunch bar). New test
-  q102/q102.test.mjs (about 9 min; q102/mut102.mjs, 88 mutants). The kit step's skeptic found round 3's Kitty row rule right in its aim
+  q102/q102.test.mjs (about 9 min; q102/mut102.mjs, 91 mutants). The kit step's skeptic found round 3's Kitty row rule right in its aim
   (the spot's box contradicted item 100's decided room, 4.5 px inside his spot) but blind to paint that is no svg shape's fill (the
-  mutant kinkpaint passed): q102 now also reads what his spot paints (kpaintOf, pixels). Proof on q102-kitty (43ef7df, v126), KIT_ITEMS
-  unset, KIT_MAIN default (fred/null.html = main a2d78ab, v124), Mac Studio, after the last kit change (e7ba10a): `kit: FAIL 1 of 21
-  steps (0 item tests skipped, 12756 s)`, the one budgets, host busy (the owner's Spotify), then budgets alone on the quiet Mac `OK:
-  fred world budgets: 194 screens ...` (1412 s; slowest insert 42 ms at 6x); the first run (before the q102 and runkit changes) `kit: OK:
-  21 steps passed, 0 item tests skipped (12326 s)`. answer 1801 pass, contrast 194 screens, layout 179 (515 opened) at 320/375/430 and
-  194 (560) at 390, inventory nothing removed, motion 202 (56 checks), q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321,
-  q99 8650, q100 388, q101 428, q102 336. No app change and no exemption in the kit step. On item 101's and main's pages the 15 print
-  `skipped (needs css:#planSky .pvs-k)`.
+  mutant kinkpaint passed): q102 now also reads what his spot paints (kpaintOf, pixels). On 43ef7df the kit step's last run, `kit: FAIL 1
+  of 21 steps (12756 s)`, failed budgets with `FAIL 88`: 87 host busy lines and 1 real insert failure. plan-hol-lunar-new-year-night read
+  52.5 ms at 6x; on this page that is Kitty's takeover, and fred's insert held Kitty's first mount. [Corrected Dec 3: this entry first
+  called it host busy only.] A second skeptic found that, and that the quiet 40.5-42 ms met the build step's "about 40" trigger. Kit
+  step fix (app 2e8a018, v126 kept; kit 7330e79): Kitty's first drawing waits for Permanent Marker (document.fonts.load, loaded or failed)
+  and goes in after the box's render; fred's insert now 21-26 ms at 6x, Kitty's first 7-13. q102 gained section first (Kitty's first
+  drawing outside wxFred with the font settled; a phase change later at once), and mut102 gained komcold, komstart and komeach (each
+  FAIL). Proof on q102-kitty 2e8a018, KIT_ITEMS unset, KIT_MAIN default (fred/null.html = main a2d78ab, v124), Mac Studio:
+  `kit: FAIL 2 of 21 steps (0 item tests skipped, 12699 s)`. Budgets failed on 1 host busy line (no insert or frame failure; slowest insert
+  30.2 ms). q96 failed 1 check: refocus, one sync pull inside its window, item 96's timing (the season's code does not run on today's
+  date). Both steps rerun alone on 2e8a018: q96 `OK (101 checks)`; budgets `OK: fred world budgets: 194 screens ... (62 checks)` (1519 s;
+  slowest insert 27.3 ms at 6x, item 99's desktop-avatar-rider; the season's screens 22.2-24.7). answer 1801 pass, contrast 194 screens,
+  layout OK at 320/375/390/430, inventory nothing removed, motion 202 (56 checks), q91 324, q92 285, q93 209, q95 43, q97 128, q98 321,
+  q99 8650, q100 388, q101 428, q102 340. No exemption in the kit step. On item 101's and main's pages the 15 print `skipped (needs
+  css:#planSky .pvs-k)`. Run budgets on a quiet Mac: an `insert` FAIL line is a real failure even when host busy lines sit beside it.
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with
