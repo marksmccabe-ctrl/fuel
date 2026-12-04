@@ -291,11 +291,23 @@ section('fetch', async () => {
     { const o = await outQuiet(p); ok(o.quiet, '100.2, item 76: the box\'s lookup writes no note under the Plan form (#wxOut hidden)', o); }
     /* (review round 3) the line kept in place: a render that changes nothing does not write it again (its guard once compared innerHTML,
        which writes the no-break spaces as &nbsp;, so every render replaced it: a selection on it lost, its nodes rebuilt) */
-    await p.evaluate(() => { const L = document.getElementById('planSkyL'); window.__q100lm = 0; new MutationObserver(m => { window.__q100lm += m.length; }).observe(L, { childList: true, characterData: true, subtree: true }); });
-    for (let k = 0; k < 8; k++) { await tab(p, 'journal'); await tab(p, 'plan'); }
-    await p.evaluate(() => { const L = document.getElementById('planSkyL'), r = document.createRange(); r.selectNodeContents(L); getSelection().removeAllRanges(); getSelection().addRange(r); window.__q100sel = getSelection().toString();
-      document.dispatchEvent(new Event('visibilitychange')); dispatchEvent(new Event('online')); dispatchEvent(new Event('resize')); }); await sleep(800);
-    const lm = await p.evaluate(() => ({ writes: window.__q100lm, sel: getSelection().toString(), was: window.__q100sel }));
+    /* (item 102's kit step clean run) the Mac's network drops out for about 0.5 s every 2 minutes: offline, the box shows no live forecast
+       (as decided) and its line is written, then written back on the online event (2 writes; the same on main's page). The page's own
+       online / offline events (trusted ones: the online dispatched below is not) are recorded through the window; a window that saw one is
+       measured again once the box is live again, at most three times (a 'net note' each time), the check unchanged */
+    await p.evaluate(() => { const L = document.getElementById('planSkyL'); window.__q100lm = 0; window.__q100net = []; new MutationObserver(m => { window.__q100lm += m.length; }).observe(L, { childList: true, characterData: true, subtree: true });
+      for (const e of ['online', 'offline']) addEventListener(e, ev => { if (ev.isTrusted) window.__q100net.push(e); }); });
+    let lm;
+    for (let t = 1; ; t++) {
+      if (t > 1) await p.evaluate(() => { window.__q100lm = 0; window.__q100net = []; getSelection().removeAllRanges(); });
+      for (let k = 0; k < 8; k++) { await tab(p, 'journal'); await tab(p, 'plan'); }
+      await p.evaluate(() => { const L = document.getElementById('planSkyL'), r = document.createRange(); r.selectNodeContents(L); getSelection().removeAllRanges(); getSelection().addRange(r); window.__q100sel = getSelection().toString();
+        document.dispatchEvent(new Event('visibilitychange')); dispatchEvent(new Event('online')); dispatchEvent(new Event('resize')); }); await sleep(800);
+      lm = await p.evaluate(() => ({ writes: window.__q100lm, sel: getSelection().toString(), was: window.__q100sel, net: window.__q100net.slice() }));
+      if (!lm.net.length || t === 3) break;
+      console.log('  net note: 100.1 window ' + t + ' saw the network change (' + lm.net.join(', ') + '; ' + lm.writes + ' writes): measured again'); await ready(p, 'live', null); await sleep(500);
+    }
+    if (!lm.net.length) delete lm.net;
     ok(lm.writes === 0 && lm.was.length > 10 && lm.sel === lm.was, '100.1: the line kept in place: 8 tab switches, the app back in front, online and a resize with the ride unchanged write it no more (' + lm.writes + ' writes), a selection on it kept ("' + lm.sel + '"; review round 3)', lm);
     const b = kinds(await reqs(p)); ok(b.all === a.all, '100.2: no request storm: 8 tab switches and the app back in front ask for nothing more', { a, b });
     await crunch(p); await sleep(300); const c = kinds(await reqs(p)); ok(c.all === a.all, '100.2: Crunch uses the box\'s forecast (the same fetchWeather key and cache: no request)', { a, c });
