@@ -4328,6 +4328,8 @@ FW.scene for the World header (item 103), v10 or later, in the sources (world.js
   screens and wx103, motion's ON_LOAD_OK entry for #jHero's sky loops, q97's LATER item 103 (#jWorld; jwCan, jwRender, fwUnpark), q91's
   four looks and columns, runkit.sh's comments), 69eae13 (q103/q103.test.mjs), 463c011 (q103/mut103.mjs; q91's look-vs-Remove listing),
   cac62ca (q103's day-line check without a throw; HANDOFF's row).
+  (51596eb was the main session's own `git commit -a`, Dec 4 06:31 EST, made while this build was editing the kit; it is kept as it is,
+  with no force push, and the edits in it are the builder's as they stood then. The main session now commits named paths only.)
 - Kit screens (needs #jWorld; on main's page each prints "skipped (needs #jWorld)"): journal-world-sun, -heat, -clouds, -fog, -rain, -snow,
   -night, -day (no forecast saved today), -run (the run's side), -320-200, -winter (Dec 24), -motion-off (Animate the world off),
   -sheet (the four looks), -compact-bar (item 90's stripes bar), desktop-journal-world (1280 x 800). Each opened and shot
