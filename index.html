@@ -16135,8 +16135,9 @@ function jwSky(all, today=jwToday()){ let b=null; Object.keys(all||{}).forEach(k
   return b ? wxSkyOf(b.wxLast) || 'night' : 'day'; }
 function jwSkyNow(){ let all={}; try{ all=JSON.parse(localStorage.getItem(WX_CACHE_KEY)||'{}')||{}; }catch(e){} return jwSky(all); }
 // the cut for an art band w × h px, in the scene's 1600 × 900 units: the band's shape (the slice trims nothing), its top at 510 and right
-// edge at 920, at least 700 units wide (a narrow phone: Ryan kept whole on the left), 400 tall otherwise
-function jwCrop(w, h){ const a=Math.max(1, w)/Math.max(1, h), W=Math.max(700, Math.round(400*a)), H=Math.round(W/a); return [920-W, 510, W, H]; }
+// edge at 920, at least 700 units wide (a narrow phone: Ryan kept whole on the left), 400 tall otherwise, never past the scene's left edge
+// (a band wider than 2.3:1, not drawn today: shorter)
+function jwCrop(w, h){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(920, Math.max(700, Math.round(400*a))), H=Math.round(W/a); return [920-W, 510, W, H]; }
 function jwSeason(){ const L=holCur(); return L && (L.id==='winter' || L.id==='halloween') ? L.id : ''; }
 function jwHol(){ const L=holCur(), sea=jwSeason(); return sea && L ? L.line : ''; } /* the look's line (item 101: the day named in real text beside the art) */
 function jwRender(){ const V=$('view-journal'), H=$('jHero'), S=$('jWorld'), F=window.FW; if(!V || !H || !S) return; const on=jwOn(); clearTimeout(JW.t); JW.t=0;
