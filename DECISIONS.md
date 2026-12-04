@@ -4248,7 +4248,8 @@
    under them as text grows, the header growing: "Build check round 1" (1) below.] The band is the whole width on a phone and at most 440 px at the right end of a wider
    header; on the computer layout (760 px timeline column) the sky spans the column and the crew stands at its right end, the art's left
    edge fading into the sky over 64 px. The band's top fades into the sky over 16 px (the near hill reads as a horizon). Photo is 230 px,
-   Stripes 200, the World 256: for Mark.
+   Stripes 200, the World 256: for Mark. [Build check round 2: the band now stands on the list's 24 px lap (the World 280 px at 100%
+   text), and is shorter where large text on a short screen would push the list off the first screen: "Build check round 2" (1), (3).]
 3. **The cut** (jwCrop, from the band's measured size, re-cut at 10 px steps of width): the band's own shape (the slice trims nothing),
    top at 510 (the far fans and their 4 loops out), right edge at 920 (Coach Ashley out of the SVG: no hidden figure; fred's wing tip
    meets the header's edge instead), at least 700 units wide (Ryan whole at 320 px), 400 tall otherwise, never past the scene's left
@@ -4270,7 +4271,8 @@
    stays left out (item 100, provisional): the Journal has no graphite (html.run-theme is Plan's only), so the World is the same on the
    run's side.
 6. **The holiday looks**: the scene's season is item 101's look when holCur() is 'winter' or 'halloween' (the only ones it can wear), else
-   '' (Holiday looks off: ''); the look's line ("Happy holidays", "Happy Halloween") is real text under the title on its own scrim (item
+   '' (Holiday looks off: ''); the look's line ("Happy holidays", "Happy Halloween") is real text under the title on its own scrim [round
+   2: the words' width, not the header's: "Build check round 2" (4)] (item
    101: the day named beside the art); every other look leaves the scene's fred with his champagne. KOM Kitty stays the sky box's.
 7. **The scrim** (103.3): "My Journal" on a black 58% panel reaching 6 px round its letters (radius 14, a soft 30% glow), white on the
    lightest pixel under its letters 4.5:1 or more on every sky (measured, not assumed); the camera's circle black 55% and the + an
@@ -4298,7 +4300,8 @@
    over pulls and the sheet opened and closed). It changes the World only when its rider changes the header there (a look, Choose photo,
    Move and zoom, Remove photo): that is the newest edit, and item 91's rule makes it win on every device. [Corrected in build check
    round 1: it could also undo the World without a newer edit, when its rider had removed the photo offline before the newer device chose
-   a new photo and the World; the newer build now guards that case: (5) below.] The newer build does not guard
+   a new photo and the World; the newer build now guards that case: (5) below. Round 2: restoring on it a backup that holds the World
+   also undoes it, everywhere, and can't be guarded: "Build check round 2" (6).] The newer build does not guard
    against it (decided: it cannot tell an older device's deliberate choice from a stale one, and guarding would let an older device's
    rider never change the header).
 13. **Troubleshooting and privacy**: journalHeader is in DBG_DROP_SET (item 91), so the style never reaches the report; the privacy note
@@ -4398,7 +4401,8 @@ The decisions above stand except where this part says otherwise.
    gives way to the morning's sun. The app knows no sunset (as HOL_EVE says), so the reverse is not fixed: with only a morning sun saved,
    the header stays sunny after dark (at 21:30: sun). That is the same day-blue picture the World shows with no forecast at any hour, so it
    claims nothing new; a night shown at noon did. Weather (rain, snow, fog, clouds, heat, freeze, wind) carries all day from the nearest
-   ride.
+   ride. [Round 2: a dawn ride's clear night still showed all afternoon; a clear night ending before noon is now the sky only until 2 h
+   after it ends: "Build check round 2" (5).]
 3. **Forced colours** (problem 4; decision 11): the World's screen rules are scoped to `@media screen and (forced-colors:none)`, so in
    forced colours the header is exactly the stripes header (no scrim box, no halo fill, 200 px), as on main.
 4. **The computer layout's cut starts at 70** (problem 5; decision 3): jwCrop(w, h, f), f when the band's left edge fades (the band
@@ -4417,6 +4421,7 @@ The decisions above stand except where this part says otherwise.
    put back and drawn over in the same task.
 7. **Show the crew off** (problem 8; decision 5): the sheet now checks the look drawn (Stripes) and leaves the World unchecked and off;
    the saved style stays 'world', so a tap on Stripes changes nothing (it is the look shown) and the World returns with the crew.
+   [Round 2: the sheet's Stripes only row still saved the stripes; it now changes nothing either: "Build check round 2" (9).]
 8. **The buttons' edge** (found by problem 16's new cases): on the freezing sky (its frost lines round the + at 320-390 px) and the hot
    sky at 320 px / 150% (the header taller, the sun's red rim behind the buttons) the edge read 2.86-2.94:1 with a 1.5 px white edge in
    a 55% halo. Now a 2 px white edge in a 3 px black 70% halo: 4.18-5.77:1 on those skies (probe103/fix1/btn.log), the glyphs as before.
@@ -4505,3 +4510,131 @@ The decisions above stand except where this part says otherwise.
 - The header heights (1): 256 px at 100% text as before; with larger text the header grows (up to 436 px at 320 px / 200%), the art
   always whole at its foot. Contact sheet: large-375-150, large-320-200, winter-375-200, desktop-1280-200.
 - The buttons' darker halo (8): 70% black round a 2 px white edge, on every sky.
+
+### Build check round 2 (Dec 4: the acceptance checks' 15 problems)
+
+Each was reproduced before it was fixed, on the round 1 page (app 004e81f, fred103 sha1 a451dec4, rebuilt as probe103/fix2/oldpage/null.html,
+the same sha1 as the checkers' page): the look problems by my probes (probe103/fix2/fold.mjs: the header's rows, the band, the first
+journal row and the tab bar at 320 x 568 / 200% plain and Dec 24, 375 x 667, 390 x 844; shots.mjs: each sky at 2x), the data problems
+and the test gaps by the new q103 on that page (FAIL 31, below) and the checkers' logs and mutants read against the code. All 15 are real;
+none was set aside. Eight (1-5, 7-9 below) are fixed in the app (b4c66c0, c1c0338), each with a q103 check that fails on the round 1
+page and a mut103 mutant putting the old behaviour back (all FAIL); one (6) is the older build's own behaviour, which the newer build
+can't change: logged here and in q103 as a logged check; the six test gaps (the checker's 10-15: the clock, the sky left over the
+stripes, the buttons over the crew, Photo on the World with no photo, the night ground, the phone's fade) are checks added, each with the
+checker's mutant in mut103 (the app already did what they ask).
+
+#### What changed (decisions 2, 4, 5, 6, 7, 12 and round 1's (2) and (7) are superseded where they differ; an in-place note marks each)
+1. **The band stands on the list's lap** (problem 1, the front row's feet hidden at every width from 375 px, 14 px of shoes on the
+   computer layout). The list's rounded top (item 90's .jh-sheet) laps the header's last 24 px; the art's spot (#jWorld) is now 224 px tall
+   with its drawing in the top 200 and nothing of its own in the last 24, under the lap (the scene ends at y 900 and the front row's feet
+   stand at about 878: no cut can move them up within it). The lap's rounded corners show the sky's foot (its lightest tint, the night's
+   blue) between the ground and the list, as the stripes and photo headers show theirs. (First built with the scene's ground colour,
+   var(--fw-ground), painted in those 24 px so the corners showed ground: the kit's contrast audit read that as a new solid colour block
+   on the night (#jWorld 390 x 224, 6.34:1); a ground-coloured box is not the scene's art, so it went rather than the audit being taught
+   an exception: c1c0338.) The header's padding is the band plus 24: the World is 280 px at 100% text (was 256), larger text grows it
+   above the band as before. jwKey cuts for the drawing's part (the spot less JW_LIP, 24): the cuts are unchanged ([140,510,780,400] at
+   390 px, [70,510,850,386] on the computer layout). Every figure's lowest ink now stands 10-32 px above the list (10 on the computer layout, 16 at 390-430 px, 32 at 320; q103: 0 or more).
+2. **The snow, the rain and the wind show in the World** (problem 2, mine how). The header's open sky is small (56 px at 100% text, most
+   of it the title's and the buttons'), and fred world's band is opaque, so the flakes fell behind the crew and, under Reduce Motion, waited
+   at item 87's still place above the box. Now, as the fog already drifts over the art (decision 4), the snow's flakes, the rain's drops
+   and the wind's streaks and leaves cross over the crew (#jHero's .rwx-scene without its own stacking, those parts at z-index 2: under
+   the title and buttons, over the art); and under Reduce Motion the flakes and drops stand still where they fall, in seven rows over the
+   whole header (their seeded spread across it; drops at their slant). So a snow day reads as snow, moving or still. Only the World's
+   header changes; the weather card and the sky box are as they were.
+3. **The header keeps the first screen at large text** (problem 3). The band is 200 px unless the header would leave less than 64 px of
+   the list above the tab bar (the page's own height: documentElement.clientHeight, so a phone's toolbar coming and going changes
+   nothing); then it is shorter, in 10 px steps, to 100 px (jwBand, from the header's rows, the band and the lap as laid out; observed with
+   the header's size and the window's), and narrower (at most 2.2 times its height) at the header's right end, its left edge fading as on
+   the computer layout (#jHero.jw-lf: the same mask rule now serves both). The cut follows the band's shape (the crew whole, smaller).
+   The buttons' row (the spacer beside or above the title) is now at most 56 px (clamp(50px, 1.1em, 56px)): 200% text no longer adds 19 px
+   of empty sky over the title. Measured: 320 x 568 / 200%, a plain day: the band 140 px, the header 382, 66 px of the first row shown (was
+   436, 12 px); Dec 24: the band 100 px (the floor), the header 402, 46 px shown (was 496 with the front row under the tab bar and no row
+   shown); every case at 100% and 150% text, and 375 x 667 at 200%: the band 200.
+4. **The day's line's scrim is the words' width** (problem 4): the line keeps its own row (a <p> the row's width, no background) and its
+   words sit in a <span> carrying the scrim (inline-block, so a wrapped line keeps one box): 130 px for "Happy holidays" (110 px of words) on the computer
+   layout (was 748); 4.5:1 as before.
+5. **A dawn ride's clear night** (problem 5; mine, differing from the checker's symmetric rule): a clear night ride ending before noon
+   (before dawn) is the sky only until JW_DARK (2 h) after it ends; one in the evening stays the sky after it, until midnight. The
+   checker's rule (2 h after any dark ride) would turn the header to the day sky at 21:00 after a 17:00-19:00 evening ride, which is dark;
+   the noon split keeps that night and drops the morning's. The 2 h before a ride stays as round 1 made it. So a 05:00-07:00 dark ride:
+   night at 08:30, the day at 12:00 and 15:00; a 17:00-19:00 one: night at 21:30.
+6. **An older build restoring a backup that holds the World** (problem 6; logged, decision 12 corrected). Main's page (v126) restoring a
+   backup with 'world' in it (one made on item 103, or its own Back up while holding a World it received: the same) reads it as the
+   stripes (its jhpNorm knows no World), saves {style:'stripes'} with a fresh stamp and sends it up: every device, the newer ones too,
+   takes the stripes. The newer build cannot tell that stamp from a rider's pick of Stripes there, so it does not guard it (as decision 12
+   says for a look picked on the older device); choosing the World again brings it back. q103 records it (the restore, what B saves, what
+   A and the account then hold) as a logged check.
+7. **A World backup naming a photo it does not carry** (problem 7): jhpFromBackup kept this device's header for any backup naming a photo
+   it doesn't carry (item 91's rule for the photo looks). The World needs no photo, so such a backup's World is now restored, stamped new,
+   with this device's own photo and framing kept (none, or a photo kept for Photo); a device already on the World keeps its header as it
+   is. The photo looks keep item 91's rule.
+8. **The sheet's focus when a pull turns a look off** (problem 8; item 91/95's root cause, item 103 a new way to it): jhpSheetDraw notes
+   the focus before it sets checked and disabled (Chromium drops the focus of a control it disables at once, so reading it after the loop
+   found the body) and, if that control is now off or hidden or the focus has left the sheet, focuses the look now chosen (or Choose
+   photo). The World focused when another device turns Show the crew off: the focus on Stripes, Escape closes the sheet. The same fixes
+   Photo focused when another device removes the photo (main's own case).
+9. **Stripes only with the crew off** (problem 9): jhpStyle('stripes') while the World is saved and can't be drawn changes nothing, as the
+   ticked Stripes look (decision 5, round 1's (7)): the World comes back with the crew whichever is tapped.
+
+#### The checks (q103 177 checks, was 148; mut103 22 mutants run this round, 75 in all)
+- cut: at 320, 390, 430, 1280 and 1440 px the drawing 200 px with its foot 24 px above the header's (the spot 224, the list's lap
+  24 px); no figure's ink under the list's top (the crew's six and fred); jwCrop of the drawing's box;
+  on phones the 16 px top fade alone (problem 15), on the computer layout both fades.
+- sky: the night's ground (data-v night-dark, the ground rect's fill rgb(74, 84, 120); problem 14); a dawn ride's night at 08:30, not at
+  12:00 or 15:00, an evening ride's at 21:30, a morning's rain at noon after a dawn ride; the app open across 14:00 (the sun, then the
+  16:00 night by the minute's tick) and across midnight into Oct 31 (the day sky, a world:day:halloween key, "Happy Halloween") (problem
+  10); under Reduce Motion each of eight skies' own marks drawn in the header's open sky (pixels with and without its layer's parts: sun
+  1122, heat 5430, freeze 335, wind, clouds 5385, fog 35683, rain 5898, snow 466 px), snow and rain at least 3 flakes or drops in the open
+  and snow, rain and wind over the crew too (problem 2).
+- aa: in the 90 cases and the computer layout's four, place() also requires the camera's and the +'s circles above the band's top
+  (problem 12), no figure under the list, the band at jwBand's height (200, or shorter with its left fade) and 40 px or more of the first
+  journal row shown; 280 px at 100% text; the day's line's scrim the words' width (plus its padding) at 390, 320, 375 (844 and 667 tall) and
+  1280 px; 320 x 568 / 200% on Dec 24 and Halloween: the band shorter, the row shown (problems 3, 4).
+- styles: Photo and Photo + stripes tapped on the World with no photo: the file picker, the World kept (problem 13); Show the crew off:
+  Stripes only changes nothing (9); with motion, the World left for Stripes or by Show the crew off: no layer, no rwx- loop over the
+  stripes (problem 11).
+- sync: A's sheet open with the World focused, B turns Show the crew off: the focus on Stripes in the sheet, Escape closes it (8); logged:
+  main's page restoring its backup holding the World: the stripes with a fresh stamp on B, A and the account (6).
+- backup: a World naming a photo it doesn't carry restored on a device on the stripes (the World) and on one with Photo + stripes and its
+  photo (the World, its photo and framing kept) (7).
+- tests/engine/world.test.mjs (10 tests): the dawn ride's night and the evening's; jhpFromBackup's World naming a photo.
+- mut103.mjs: the round's 15 (feetlap, snowtop, precipunder, noband, holscrim, dawnnight, clock, skyleft, btnband, worldphoto, nightground,
+  phonefade, backupworld, focusdrop, stripesonly); fwsky, nightfar, deskwide, titleover, nogrow, noresize and noleftfade rewritten where the
+  code they change moved. No mutant for (6): the newer build has nothing to put back.
+- The kit's contrast audit is unchanged: its new-solid-block finding on the first build of (1) was a real one (a ground-coloured box), so
+  the app changed (c1c0338), not the audit.
+
+#### Runs (Dec 4, one at a time; probe103/fix2/runs/runs.sh, logs and summary.txt there; b4c66c0's in runs/b4c66c0/)
+- The final page: app c1c0338, fred103/null.html sha1 b7bba256; main's page fred/null.html (b55b7a5) second where the step takes it.
+- q103 `OK: item 103: Journal header, the World (177 checks)` (497 s). On the round 1 page (004e81f, probe103/fix2/oldpage, sha1 a451dec4)
+  the same q103 ends `FAIL 31` (q103-oldpage.log): the band at the foot (5: 320-1440 px) and the feet under the lap (4: 390-1440 px),
+  the 280 px header (2) and Move and zoom's 280 (1), the 90 cases' placement (1) and the computer layout's four (4), the day's line scrim (7), the dawn
+  ride (2), the Reduce Motion marks (1), Stripes only (1), the sheet's focus (1), the World backup naming a photo (2).
+- mut103 on the final page: the round's 22 all FAIL (probe103/fix2/runs/mut103.log, also appended to probe103/w/mut103.log): feetlap 21,
+  snowtop 1, precipunder 1, noband 3, holscrim 7, dawnnight 2, clock 2, skyleft 3, btnband 13, worldphoto 2, nightground 1, phonefade 3,
+  backupworld 2, focusdrop 1, stripesonly 1, fwsky 5, nightfar 5, deskwide 14, titleover 3, nogrow 9, noresize 2, noleftfade 2. The
+  other 53 were run in round 1 and their code is unchanged (75 in mut103.mjs).
+- On the final page: contrast on the 15 World screens `OK: contrast AA on 15 screens, no new solid colour blocks (0 known on main) (56
+  checks)`; q91 `OK (324 checks)`; q97 `OK (128 checks)`; motion `OK ... (27 checks)`; budgets on the 15 alone `OK: fred world budgets:
+  15 screens ... (host reference 1.17-1.46 ms, quiet at most 1.8) ... (62 checks)`: 754 FW nodes and 27 running (winter 797 and 30),
+  the costliest frame 2.72 ms at 6x (snow: its flakes over the crew; was 2.34-2.8), the slowest insert 41.5 ms at 6x (winter); smoke `OK
+  (14 checks)`; layout 320 px `OK` (14 screens, 40 opened, no new failures), 390 px `OK`; npm test in wt-q103: 1858 tests, 1811 pass, 0
+  fail, 47 todo (world.test.mjs 10).
+- On b4c66c0 (the same app but the ground strip c1c0338 took out; one at a time): q103 `OK (177 checks)`; q91 `OK (324)`; q100 (main
+  second) `OK (388)`; q99 `OK (8650)` (961 s); q98 in its parts `OK (253)`, `OK (49)`, `OK (21)`; q97 `OK (128)`; q101 midnight `OK (15)`;
+  q102 once `OK (21)`; motion `OK (27)`; budgets on the 15 `OK (62)`; smoke `OK (14)`; contrast `FAIL 1` (the strip, above); layout 320
+  and 390 `OK`; inventory `OK: inventory nothing removed (7 checks)`; npm test 1858 / 1811 pass / 0 fail.
+- Contact sheet refreshed: probe103/looks/make.mjs -> Dropbox 00_T/handoff/item103-world/ (index.html and 53 PNGs: every shot redrawn
+  (the band on the lap; the snow, rain and wind still over the crew), plus the whole first screen at 320 x 568 / 200% on Dec 24 and on a
+  plain day, and 390 x 844 at 100%).
+
+#### For Mark (round 2)
+- The header is 280 px at 100% text (was 256): the crew now stands above the list's rounded top, and the lap's corners show a sliver of
+  the sky's foot under the ground (first-390x844, sun-375-ride, night-375-ride).
+- The snow, the rain and the wind's streaks now cross over the crew, and stand still there under Reduce Motion (snow-*, rain-*, wind-*):
+  my call, so a snow day reads as snow in a 56 px sky. Say if the weather should stay behind the crew.
+- At large text on a short phone the band shrinks (to 100 px on Dec 24 at 320 x 568 / 200%: first-320x568-200-dec24); the crew is
+  small there. The alternative is the header passing the tab bar.
+- The sky rule (5): a dawn ride's clear night lasts until 2 h after it; an evening ride's until midnight (not the checker's symmetric 2 h).
+- (6): an older device restoring a backup that holds the World turns every device back to the stripes; the newer build can't tell it
+  from a pick. Choosing the World again fixes it.
