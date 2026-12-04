@@ -4315,7 +4315,7 @@ FW.scene for the World header (item 103), v10 or later, in the sources (world.js
    dress him, and he need not hold champagne every day (the style guide keeps it for race wins).
 
 #### What was built where
-- App: q103-world 595cdd3 (the World, cache v127), 675948a (the scrim and halos, the first paint, Move and zoom at 230 px), 19ae562
+- App: q103-world 595cdd3 (the World, cache v127), 675948a (the scrim and halos, the first paint, Move and zoom at 230 px), 19ae562, 6948391
   (tests/engine/world.test.mjs in npm test; the cut never past the scene's left edge). fred103/null.html built with mknull.sh.
 - Kit: 51596eb (another session's commit "DECISIONS Item 102 Merge" took in my uncommitted item 103 kit edits: lib/screens.mjs's 15
   screens and wx103, motion's ON_LOAD_OK entry for #jHero's sky loops, q97's LATER item 103 (#jWorld; jwCan, jwRender, fwUnpark), q91's
@@ -4354,7 +4354,13 @@ FW.scene for the World header (item 103), v10 or later, in the sources (world.js
   page `OK (8 checks)`.
 - The whole budgets walk alone (every kit screen, 209): `FAIL 79` (1983 s), all 79 lines host busy (the host reference 2.0-2.9 ms a frame
   at 6x, quiet at most 1.8: the Mac in use), no node, loop, off-screen, background or insert failure; the World screens in it as alone
-  (754 nodes, 27 running, 1.62 ms a frame at 6x for journal-world-sun, the slowest insert 39.4 ms). Rerun below.
+  (754 nodes, 27 running, 1.62 ms a frame at 6x for journal-world-sun, the slowest insert 39.4 ms). Run again alone: `FAIL 6` (1894 s),
+  all 6 host busy (journal-world-clouds, -snow, -run, -320-200, -compact-bar and desktop-journal-world, read last: the reference 1.7-2.4
+  ms), every other screen judged and passing; those six were judged and passed in the World screens' own run (above and below). The whole
+  walk has not yet ended OK in one run (the Mac in use): for the kit step.
+- The final page (app 6948391: comments only since 19ae562; fred103/null.html sha1 73de1845): q103 `OK: item 103: Journal header, the
+  World (122 checks)` (274 s); budgets on the 15 World screens alone `OK: fred world budgets: 15 screens (15 with fred world art) ...
+  (host reference 1.14-1.46 ms, quiet at most 1.8) ... (62 checks)`; q97 `OK (128 checks)`.
 - WebKit (probe103/design/webkit.mjs, not a kit step): the World drawn at 390 and 320 px and on the computer layout (both fades, the cut
   as in Chromium), moving when first seen and still with nothing running by 8 s; no errors but WebKit's own refusals of the copy's local
   files (the manifest and fonts), as on main's page.
