@@ -826,7 +826,7 @@ section('races', async () => {
     await offline(be, A, false);
     const end = await settle([A.p, B.p], async () => { const a = await header(A.p), b = await header(B.p); return a.photoAt === 0 && b.photoAt === 0 && a.goneAt === h1.photoAt && !(await idbPhoto(A.p)) ? [a, b] : null; });
     const looks = []; for (const d of [A, B]) { await openSheet(d.p); looks.push(await d.p.evaluate(() => [...document.querySelectorAll('#jHdr input[name=jhpStyle]')].map(i => i.value + (i.checked ? ':checked' : '') + (i.disabled ? ':disabled' : '')).join(' '))); await d.p.click('#jhpDone'); }
-    ok(end && end.every(k => k.style === 'stripes' && k.x === 50 && k.y === 50 && k.zoom === 1) && looks.every(l => l === 'photo:disabled photo-stripes:disabled stripes:checked'), 'a look changed offline after another device removed the photo: both end on the stripes, Stripes the chosen look in the sheet', { end, looks });
+    ok(end && end.every(k => k.style === 'stripes' && k.x === 50 && k.y === 50 && k.zoom === 1) && looks.every(l => l === 'photo:disabled photo-stripes:disabled stripes:checked' + (W103 ? ' world' : '')), 'a look changed offline after another device removed the photo: both end on the stripes, Stripes the chosen look in the sheet' + (W103 ? ' (item 103: the World offered, it needs no photo)' : ''), { end, looks });
     ok(A.errors.length === 0 && B.errors.length === 0, 'look vs Remove: no errors', [A.errors, B.errors]); await A.close(); await B.close(); }
 });
 

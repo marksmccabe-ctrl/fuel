@@ -139,7 +139,9 @@ Laptop timings: a review took 25–60 min, a full kit run ~75 min. Item 94 is Ma
 - **Next: item 101's build, review and kit step on `q101-holidays`** (stacked on q100-front; merge main into it now that item 100 is
   on main), then 102 (KOM Kitty: on main by Jan 1, or it waits a season), 103-106. Item 94 waits for its text.
   Later: 102 must not pass self-animating wrappers (fw-peek, fw-chase-*) as o.cls; 103 crops FW.scene ([200,560,440,226] on
-  phones, wider on html.dk within the 30-loop limit) with a unique p per scene.
+  phones, wider on html.dk within the 30-loop limit) with a unique p per scene. [Dec 4, item 103's bundle check and build: that crop
+  cuts the front row at the sheet; item 103 uses jwCrop, the art band's own shape with its top at 510 and its right edge at 920, e.g.
+  [140,510,780,400] at 390 x 200: DECISIONS.md Item 103.]
 - Recommended answers Mark accepted with the rewrite: the sky card is a white box with the app's sky faded in at the top and hides
   after Crunch; characters settle after 6–8 s (no endless loops); a clear night keeps the still moon; KOM Kitty only in the front-page
   box, no icon swap, own tail mark, only if on main by Jan 1; crew consent recorded in docs/LEGAL.md and personal details out of the
