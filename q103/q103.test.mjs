@@ -278,7 +278,8 @@ section('aa', async () => {
     const r = { dk: await p.evaluate(() => document.documentElement.classList.contains('dk')), t: await textAA(p, '#jHero .jh-t'), cam: await btnAA(p, '#jhCam'), add: await btnAA(p, '#jNoteAdd') };
     ok(r.dk && r.t >= 4.5 && r.cam.edge >= 3 && r.add.edge >= 3 && r.cam.glyph >= 3 && r.add.glyph >= 3, w + ' px (the computer layout), ' + k + ': AA', r); await o.close(); }
   for (const sc of [1, 2]) { const o = await openW({ sky: 'snow', now: '2026-12-24T10:00:00-08:00', date: '2026-12-24', width: sc === 2 ? 320 : 390, height: sc === 2 ? 568 : 844, scale: sc }); const p = o.p; await tab(p, 'journal'); await ready(p, 'snow');
-    const L = await p.$eval('#jHero .jw-hol', e => ({ t: e.textContent, shown: !e.hidden && e.getClientRects().length > 0, aria: !e.closest('[aria-hidden="true"]') })); const t = await textAA(p, '#jHero .jw-hol'), tt = await textAA(p, '#jHero .jh-t');
+    const L = await p.evaluate(() => { const e = document.querySelector('#jHero .jw-hol'); return e ? { t: e.textContent, shown: !e.hidden && e.getClientRects().length > 0, aria: !e.closest('[aria-hidden="true"]') } : { t: null, shown: false }; });
+    const t = L.shown ? await textAA(p, '#jHero .jw-hol') : null, tt = await textAA(p, '#jHero .jh-t');
     const k = (await W(p)).key;
     ok(L.t === 'Happy holidays' && L.shown && L.aria && t >= 4.5 && tt >= 4.5 && /^world:snow:winter:/.test(k), 'winter (Dec 24' + (sc === 2 ? ', 320 px / 200%' : '') + '): the scene in its winter dress, the day named in real text under the title, 4.5:1', { L, t, tt, k }); await o.close(); }
 });
