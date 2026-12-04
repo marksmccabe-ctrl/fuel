@@ -4180,6 +4180,14 @@
         stops on OK or on any line that is not host busy. The renderer stayed at 100-180% from 02:10 to 03:51 (checked every 10
         minutes), so no quiet try ran and the loop was stopped: budgets has not yet ended OK alone on the final page and kit. It is
         to be run alone again with Spotify closed or idle.
+      - Budgets alone on the final page and kit (Dec 4; again2.sh, the same loop waiting up to 12 h a try; kit102/clean/budgets/):
+        first plan-hol-winter-card alone three times at 04:21-04:24 (`budgets.test.mjs <page> '^plan-hol-winter-card$'`,
+        BUDGETS_SELF=0), each host busy (the reference 2.09-2.25 ms, Spotify 100-137%), so not judged. Try 7 (04:27, after Spotify
+        read under 15% three times) `FAIL 1`, one host busy line only; try 8 (04:55) `OK: fred world budgets: 194 screens (194 with
+        fred world art) ... self-tests on plan-before (62 checks)` (1381 s; the reference 1.06-1.56 ms; slowest insert 27.1 ms at 6x on
+        plan-avatar-rider, the season's 15 screens 21.7-26.4 ms, at most 703 FW nodes on a screen, the season's 677 and 24 running FW
+        animations; the costliest frame 1.38 ms on plan-wx-fred-snow). So every runkit step has ended OK on 2e8a018 with kit 7bb42cc
+        (budgets alone). The 53.7 ms at 6x in the log is the whole FW.scene's info line (no screen uses it; item 103 crops it).
     - Verdict for item 102: no app change (q102-kitty stays at 2e8a018, already on origin); every failure in these runs was the Mac's
       network or a busy host, the same on main's page, and each kit fix keeps its checks as they were (a window the network touched is
       read again; nothing a clean window shows is let through).
