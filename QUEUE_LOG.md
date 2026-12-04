@@ -5260,3 +5260,194 @@ Source: the owner in chat.
   (FORMER_V8, V8_NEAR, the cuff). `tools/runkit.sh` runs the item tests in item order, with items 91–93 and 95–100's tests (Mac
   Studio): 19 steps OK.
 - **Answer sheet:** 1,782 pass, 0 fail (new `tests/engine/crew.test.mjs`, 5 tests). Full kit passes. Cache v124.
+
+## 101 · Holidays and the birthday look (fred, Nov 5)
+- **The dates:** one look at a time by the device's local date and time now (the day the rider sees fred, not the planned ride's), as
+  calendar days (no clock time, no daylight saving). By FW.HOLIDAYS id (holSpans): new-year Dec 31 - Jan 1; valentines Feb 14;
+  st-patricks Mar 17; memorial-day the last Monday in May; july-4 Jul 4; labor-day the first Monday in September; halloween Oct 31
+  (the one Halloween look); thanksgiving the US one, the fourth Thursday in November; winter Dec 20-26; running-day the first
+  Wednesday in June; bike-to-work the third Friday in May (holNth); tour the announced dates (2026 Jul 4-26, 2027 Jul 2-25, 2028 Jun
+  24 - Jul 16), then the usual pattern, the first Saturday of July to the Sunday 22 days later (2029 Jul 7-29, 2030 Jul 6-28, 2031 Jul
+  5-27). spring: Easter Saturday and Sunday (Western Easter, the Anonymous Gregorian Computus, holEaster). Left out (no
+  computable date): tour-mountains, kona, indy-500; milestone is item 104's. birthday: settings.birthday's month and day, Feb 29 on
+  Feb 28 in other years (on Feb 29 in a leap year), nothing when empty, no new field. race-day: a race in Races dated today. The
+  five-year table (HOL_TABLE, 2026-2031): Lunar New Year Feb 17, Feb 6, Jan 26, Feb 13, Feb 3, Jan 23; Diwali Nov 8, Oct 28, Oct 17,
+  Nov 5, Oct 25, Nov 13; Hanukkah's first day Dec 5, Dec 25, Dec 13, Dec 2, Dec 21, Dec 10, the look from 16:00 the evening before
+  (HOL_EVE) through the eighth day; Eid al-Fitr Mar 20, Mar 9, Feb 26, Feb 14, Feb 4, Jan 24 and Eid al-Adha May 27, May 16, May 5,
+  Apr 24, Apr 13, Apr 2. 16:00 because the app knows no place's sunset and it is before December sunset in nearly every US city
+  (Boston 4:11 pm, Seattle 4:16 pm, New York 4:28 pm): a fixed hour, the same on every device and testable. The research's 39 rows
+  (probe101/dates-research.json) were each confirmed by both checks (dates-check-a.json and -b.json: 39 of 39, no date disputed; check
+  b's seven "disagreements" and two of check a's three (ICU's chinese calendar for Lunar New Year 2027 and 2030) are dissenting
+  sources or tools the checks rejected; check a's third is an error it upheld, the 2026 Tour row's description of the last stage, not
+  its dates). The table's sources (101.1): Item 101's five-year table (index.html HOL_TABLE, 2026-2031; research Nov 23, 2026, every
+  row confirmed by two independent checks, probe101/dates-research.json, dates-check-a.json and -b.json). Lunar New Year, the first
+  day of the lunar year in China time (UTC+8): the Hong Kong Observatory's Gregorian-lunar conversion tables (hko.gov.hk,
+  T2026e-T2031e) and timeanddate.com (Spring Festival); checked by a new-moon computation in UTC+8 (Meeus ch. 49; astronomy-engine),
+  lunar-javascript, travelchinaguide.com, officeholidays.com and Wikipedia (Node's ICU chinese calendar is a day off in 2027 and 2030
+  and is not used); Korea and Vietnam can differ by a day. Diwali, the main day (Lakshmi Puja), the US date: drikpanchang.com (New
+  York, Los Angeles), timeanddate.com's US listing, AstroSage (New York) and calendardate.com (2031); checked by a Pradosh-Kaal
+  computation for US cities and New Delhi, prokerala.com and hindutone.com; India keeps it a day later in 2027, 2030 and 2031, and
+  sunrise-tithi panchangs (daanyam.in, shreekundli.com) give India's date for some US cities. Hanukkah, its first day (the look from
+  16:00 the evening before, through the eighth day): hebcal.com (page and API), timeanddate.com and the US Naval Observatory's
+  observances API; checked by ICU's hebrew calendar and a Dershowitz-Reingold computation. Eid al-Fitr and Eid al-Adha, the first day
+  of each, one look ("Eid Mubarak"): the Umm al-Qura calendar (R.H. van Gent, Utrecht University: principal-days table 1447-1450 and
+  converter data 1451-1452; the hijridate table from ummulqura.org.sa) and the Fiqh Council of North America's calendar, which agrees
+  every year; 2026 as observed (Saudi announcements); checked by ICU's islamic-umalqura, the AlAdhan API (UAQ) and an Umm al-Qura rule
+  at Mecca; every later year is a forecast that moon sighting can move a day (the USNO API, timeanddate and the tabular calendar are a
+  day later in some years; moonsighting.com gives Feb 3 for Eid al-Fitr 2030). Tour de France: the organisers' dates as reported by AP
+  (NBC Sports, Fox Sports, ESPN), the City of Edinburgh Council, Cycling Weekly, Cyclingnews, BikeRadar and francsjeux.com (with ASO's
+  @LeTour post for 2028); checked by Wikipedia, cyclingstage.com and tuttobiciweb.it; letour.fr could not be read: confirm by hand;
+  2029-2031 not announced (the first Saturday of July to the Sunday 22 days later until they are). Easter is computed (the Anonymous
+  Gregorian Computus), checked against the US Naval Observatory and timeanddate for 2026-2031. tests/engine/holidays.test.mjs fails
+  from 2031-01-01 (less than 12 months left): add 2032 onward from new research then. q101 dates checks holAt against its own calendar
+  (the research rows, Gauss's Computus in Lichtenberg's form, nth weekdays by walking the month) on every day 2026-2031 at five hours,
+  with the care switch on and off (10,955 times each), and Easter 1900-2200.
+- **The order:** holAt: the care holidays (FW.HOLIDAYS' care:1: memorial-day, hanukkah, diwali, lunar-new-year, eid) > the rider's
+  birthday > the rider's race day > KOM Kitty (holKitty: item 102's slot, null now, under Holiday looks; q101 puts a stand-in Kitty
+  there through its hook) > the other holidays > the weather look. Ties inside a tier: the shorter span first (a day's own holiday
+  over a season), then FW.HOLIDAYS' order. Memorial Day weekend (Saturday to Monday) never shows a race look: a race on the Saturday
+  or Sunday gives the weather look (a birthday still shows), the Monday is Memorial Day, the Friday before is race day. The table's
+  overlaps in 2026-2031 fall on 17 days (q101 overlap and the engine test list them, and fail on a new one): the 4th of July over the
+  Tour (Jul 4 2026-2028: the shorter span); Hanukkah over the winter holidays (2027 Dec 25-26, 2028 Dec 20, 2030 Dec 21-26) and New
+  Year's (2027 Dec 31, 2028 Jan 1) by tier; Hanukkah's eve on a winter-holidays day (2027 Dec 24, 2030 Dec 20): the winter look until
+  16:00, Hanukkah from 16:00; Eid over Valentine's Day (2029 Feb 14) by tier. No two care holidays and no two holidays of the same
+  span meet in these years, so FW.HOLIDAYS' order decides nothing yet.
+- **The look:** wherever fred appears (item 98's weather card #rWeather and the run's #runWx, item 100's sky box #planSky), wxFred
+  dresses him in holCur()'s look instead of the weather's wear, the no-forecast cap included: FW.bird({wear, champ, ...col}) as the
+  bundle's holidays.html and review.html draw it, FW.HOLIDAYS' wear as shipped (New Year's party hat, horn and champagne; Valentine's
+  Day heart glasses and a heart gel; St. Patrick's Day a bowler; the 4th of July star glasses and a sparkler; Labor Day shades and
+  lemonade; Halloween the ghost; Thanksgiving the bib and a pie; the winter holidays a santa hat, sweater and lights; Global Running
+  Day a headband and shoes; Bike to Work Day a tie; the Tour its yellow; race day the bib; the birthday a party hat and cake).
+  The spring look: bunny ears and an egg. Memorial Day: a small flag pin on his chest. Hanukkah a scarf
+  and candle, Diwali a diya, Lunar New Year a lantern, Eid (both) a fanous. The sky stays the app's (the forecast's, or none); FW's
+  DECO and sky fields are not used. A key per look (`wx:hol:<id>`; data-look on the box), mounted by fwMount as item 98 mounts him:
+  kept through every render and Crunch, a new look cross-fading as a forecast change does; he moves when first seen in a look (still
+  by 9.5 s) and again only when it changes; a clear night keeps him still in it (`wx:hol:<id>:n`); still under Reduce Motion and with
+  Animate the world off. No new spot: fred at most once on screen. Chosen again at midnight and at 16:00 while the app is open
+  (holArm: a timer to whichever comes first, and at least once a minute, so a clock changed with the app in front is caught within a
+  minute; holTick draws nothing while the look is the same), when the app comes back to the front (visibilitychange, onAppOpen), and
+  when settings or races change (renderProfileRows, renderRaces: a sync, a restore, the Profile birthday, a race logged or deleted).
+  fred world v9 as item 100 inlined it: no bundle change (FW.HOLIDAYS has every id).
+- **The line:** holLine (HOL_LINE): real text, read in the box's region and on the card after the forecast; the art stays aria-hidden.
+  Titles only (item 76): Happy New Year, Happy Valentine's Day, Happy St. Patrick's Day, Happy 4th of July, Happy Labor Day, Happy
+  Halloween, Happy Thanksgiving, Happy holidays (winter), Global Running Day, Bike to Work Day, Tour de France, Race day, Happy
+  birthday. Happy Hanukkah, Happy Diwali, Happy Lunar New Year, Eid Mubarak (both Eids). Memorial Day is quiet:
+  "Memorial Day", no "Happy". The Easter weekend says "Happy spring", Saturday and Sunday, with Cultural and religious
+  holidays on or off: build check round 1 reversed the build's "Happy Easter" (3544779), as the design names the look Spring so it
+  isn't religious (holidays.js), a rider who turns those looks off is greeted by no faith, and it is true on Holy Saturday too. In the
+  box: p#planSkyH after item 100's line (its words, fit, dots and caps unchanged), bold 15 px, one piece (an inline-block span, as
+  item 100's .pvs-p): whole beside fred in the room his float keeps or whole under him, never "Happy" beside him and the name under
+  him. fred's room now ends 3 px above his feet (calc(var(--wxf) * 1.14 - 17px), was -14px, for both lines): a row's letters start 4
+  px or more below its top, so a row starting within 3 px of his feet is clear of him. Beside him at 375 and 390 px, 100%, and for
+  most shorter lines at 375 and 390 px, 150%; whole under him at 200%, and at 320 px, 100% for the three longest (St. Patrick's Day,
+  Lunar New Year, Valentine's Day: the box 18 px taller, 115 -> 132.8 px; q101 fit measures the last two); pushed down, a line starts
+  at the room's end, no lower. Item 100's line keeps every fit rule (q100 `OK (388 checks)` on this page). On the card: p.rwx-hol
+  after the reading (in the flow: the tiles follow it), right-aligned under fred's body, drawn up by holCardFit (--hol-up) to the
+  highest place at or under his feet where it meets no word or drawing of the reading: 4 px clear above and below, sideways 1.6em from
+  a word near its own size (the sub-line: never "by 10:30 Memorial Day" on one row) and 4 px from the big temperatures and drawings.
+  Too wide for the room there, it is narrowed (--hol-w) so it wraps with the day's name whole ("Happy" over the name at most; never
+  "Happy 4th / of July"). The band: where the sub-line stands in the way, the sub-line moves down under the line (--hol-band, its
+  padding-top), so the line stays at his feet. Failing both (FALL), it sits whole 4 px under the big temperatures, the sub-line under
+  it: where they wrap below his feet and the name does not fit beside them (375 and 390 px at 100%, 390 and 430 px at 150%), 31.5 px
+  under his feet at 100%, about 83 px at 150% (it was 115-118 px). Its box hugs its words (fit-content; the room to the reading's foot
+  is its bottom margin), so no word of the forecast lies under it. Where the reading is shorter than fred (the Mac's 13 px text: 430
+  px, the computer layout) it goes down to his feet. Fitted again by wxFitRows (a render, a resize, the text size) and when the look
+  changes; the entrance moves it with the reading; shown only where fred shows (item 98's container query). q101 card, 630 Chromium
+  cases (18 looks x 35 pages: 4 forecasts at 375-430 px, 100% and 150%, ride and run, and the kit's forecast at 320 px, 100% and 200%,
+  and 390 px, 200%): 126 with fred out (no line: 320 px, 375 px at 150%, 390 px at 200%), 377 at his feet (all 2 px; 137 "Happy" over
+  the name), 127 listed in FALL; since round 4 also 36 at a 13 px root (430 and 1440 px), at his feet; WebKit at 17 and 24 px roots
+  lists 48 (FALL_WK); an unlisted case fails. Over a sky the line takes the other words' feather (light and graphite); painted on top,
+  its glyphs read 15.4:1 and 17.9:1 (light box and card), 7.2:1 and 9.4:1 (graphite) against what is under them.
+- **Settings and data:** Settings › fred world (item 97's group) gains Holiday looks and Cultural and religious holidays (on) after
+  item 100's two rows, drawn the same way. settings.holidayLooks and settings.holidayCare are stored only once tapped (no
+  DEFAULT_SETTINGS entries) and synced key by key by item 96's code unchanged (each its own key and stamp; the other device's look
+  follows). Back up carries them and Restore takes a file's own values; a backup without them keeps this device's (as item 100's crew
+  switches). Holiday looks off: no holiday, birthday or race look (holAt returns before holKitty, so Kitty will be under it).
+  Cultural and religious holidays off: no Hanukkah, Diwali, Lunar New Year or Eid look (HOL_FAITH); Memorial Day is civic
+  (a care holiday for its tone) and stays under Holiday looks alone. Copy for troubleshooting: holidayCare is in DBG_DROP_SET (it
+  says something of the rider's beliefs, and no plan reads it), holidayLooks is not (as worldMotion and the crew switches); its
+  screen text leaves out the card's line and fred's art (review round 3: they gave the birthday, a race today, the care switch by the
+  line being there or not, and the bib "26"); main's own `Race day: <race> ...` in Why these numbers stays. The note above dbgDump
+  says so; the privacy note's "What's stored" is unchanged.
+- **Elsewhere:** print: fred and the sky out, the line kept without the feather (the box its two lines' height and padding, 77.5 px;
+  the card's line under the reading, left-aligned, no offset, narrowing or band: q101 freezes the screen's fit onto a print rule, as
+  a real print runs no script). Forced colours, light and dark: the art out, the box's edge kept, the line in CanvasText, no feather.
+  The computer layout: the look in the box under the ticket (1280 x 800), and after Crunch on the card beside the plan where it is
+  wide enough for fred (from 1440 px; at 1280 x 800 the card's column is 276 px and item 98's cut leaves him and the line out). A
+  translated page (review round 5): the page is lang="en" without translate="no", and Chrome's or Edge's Translate puts each text
+  node in two `<font>`; holCardFit read the line's first child as its text and threw on every fit, the line fell from fred's feet
+  (56.9 px under at 390 px) and fitAll stopped at wxFitRows. `at` now reads every text node's words, and a card whose fit throws
+  keeps its last fit and logs the error, so fitAll's later fits run. Not translate="no": the line is real text a translated page
+  should translate.
+- **Review:** two build check rounds, then review rounds 3-6: 32 problems (12, 10, 7, 1, 2, 0), each reproduced first, all real; 11
+  in the app (round 3's two Copy for troubleshooting findings are one bug), 19 in q101, one the kit's (q100's main section once main
+  had item 100) and one the bundle's (Thanksgiving's art). App fixes: the Easter weekend "Happy spring", switch on or off; fred's
+  room 3 px shorter (no "Happy" alone beside him at 200%); the card's line drawn up to his feet (it sat 27-117 px below him); the
+  date read each minute (a clock changed with the app in front left the wrong look up to 16 h) (round 1); the line 1.6em from the
+  sub-line; the day's name whole and the band (with 100°+ forecasts the line fell 115-118 px under fred, and narrowed widths split
+  the name); the box's line one piece (2); Copy for troubleshooting without the card's line and fred's art; the card's line box
+  hugging its words (a hit test on "70°" found it, and VoiceOver's touch exploration met "Happy Diwali" there) (3); the line down to
+  fred's feet where the reading is shorter than him, turned up by round 4's WebKit gap (4); the card's fit on a translated page (5);
+  none in 6. The q101 gaps, each closed by a check and a mutant shown to fail: the planned ride's date, a timer armed once a load, an
+  invisible line, the line with no forecast and at night, 7 of the 19 lines, holidayCare in the copy, the light feather (round 1);
+  print's offsets, a fit measured once, the run's card, midnight on the run, the entrance, the line's alpha (2); the line not painted
+  under the sky, 4 px from the big temperatures, the FALL cases' place, forced colours on the card (3); WebKit never judged at its
+  real roots (the Mac's 13 px, the iPhone's 17 px) (4); the box never changed in place from look to look (5). None was refuted: every
+  round's part in DECISIONS records each as real. Chosen in the rounds: 1.6em from the sub-line only (from "70°" too would send
+  common cases off his feet for no reading gain); the box's line one piece at every size, 320 px at 100% included (18 px taller
+  there: one rule, and "Happy Lunar New" beside him with "Year" under reads as two pieces); the card's line box covering no word
+  rather than a span with pointer-events (WebKit's accessibility hit test may not honour them).
+- **Kit step:** the whole kit on cbdae43, KIT_ITEMS unset: `kit: OK: 20 steps passed, 0 item tests skipped (11497 s)` on the first run
+  (q101 366 checks). Budgets passed then with the Mac quiet (179 screens, the frame judged on 69, the costliest 1.52 ms on
+  plan-hol-winter-card); the build and round 1 had no frame verdict (every FAIL "host busy ... not judged"), round 3 judged 14 of 17
+  screens (at most 2.09 ms) and round 4's first run all 17 (at most 2.3 ms; its four failures the self-tests' own host busy lines).
+  The build's 17 screens were each shot again and show what their names say; one added, plan-hol-lunar-new-year-card: the line right
+  under the big temperatures with the sub-line moved down under it (the band), which no card screen showed at any of the layout
+  audit's 12 sizes (31.5 px under fred's feet at 375 and 390 px, 100%; 82.4 px at 390 and 430 px, 150%). Not added: the Mac's 13 px
+  root, the translated page (q101 holds both) and the line box hugging its words (every card screen shows it). Layout's plan-saved
+  KNOWN_ON_MAIN entry came out: item 100's fix is on main (Crunch 8 px above the "Saved to Journal" strip at every width and text
+  size, on main's page and this one). Then mut101 whole (105 mutants, 7370 s): 104 failed; roomfull (fred's room back down to his
+  feet) passed: since round 2 made the line one piece it only pushes a line too wide for the room 3 px lower (14 of fit's cases) or
+  0.31 px (15 at 200%). q101 fit now checks where the line's piece starts: where the flow puts it or, pushed, at the room's end, 3 px
+  above his feet, no lower (the real page: drop 0 in all 62 fit cases and 1,316 probe cases); roomfull `FAIL 29`, q101 `OK (428
+  checks)`. No app change, no exemption.
+- **Sign-offs:** Mark's standing sign-off (Dec 3, 2026: "you always have my sign off") covers Memorial Day's quiet line (the line
+  "Memorial Day", no "Happy"; a small flag pin, the weather's sky) and the two choices logged for him, which ship as built: the
+  Easter weekend look on Saturday and Sunday with "Happy spring" (the build had "Happy Easter", and noted he might prefer Sunday
+  alone), and Memorial Day under Holiday looks only, not under Cultural and religious holidays. The review by someone who celebrates
+  (the Hanukkah, Diwali, Eid and Lunar New Year looks), which the item asked for before shipping, was not done: Mark waived it on
+  Dec 3, 2026 ("Ship without it"). The contact sheet is in Dropbox `00_T/handoff/item101-looks/` (index.html and 76 PNGs, 8.1 MB):
+  every look, 19 (the five that waited on a sign-off first, then the birthday, race day and the twelve others), as the app draws it
+  (a fixed clock on a day the look shows, Reduce Motion on, 430 px at 2x): the Plan's sky box before Crunch and the weather card
+  after it, on the ride (light) and the run (graphite), each with its line; the forecast stand-in says "Sunny" whatever the sky (the
+  index says so). Last rebuilt in build check round 2 (d257d2e); no later round drew a look or line differently at its size.
+- **For the design chat:** Thanksgiving reads as race day without its line (build check round 1): the app draws exactly what the
+  bundle's review.html draws, the bib "26" with the pie behind his tail, and only "Happy Thanksgiving" tells the day apart. A change
+  goes into the bundle's sources (BUNDLE FIXES), e.g. a Thanksgiving bib ("TROT" or a turkey mark) and the pie in front. For Mark and
+  the design chat; nothing written to handoff yet, no app change.
+- **Dates to watch:** Diwali's US date in 2027, 2030 and 2031 (a day before India's); every Eid from 2027 is an Umm al-Qura forecast
+  (sighting can move it a day); the Tour's 2026-2028 dates were not read on letour.fr (confirm by hand), and 2029-2031 follow the
+  pattern until announced; Lunar New Year is China time (by check b's own computation Korea is a day later in 2027 and 2028, Vietnam
+  a day earlier in 2030). The 2026 research row's description of the Tour's last stage (Thoiry-Paris) is wrong, its dates right; the
+  app holds only dates. The engine test fails from 2031-01-01: add 2032 onward then.
+- **Left:** where fred is not, neither is the look: after Crunch on a phone narrower than item 98's cut, and on the computer layout at
+  1280 x 800 (as items 98 and 100 decided; no new spot). KOM Kitty's slot is empty until item 102. q101's FALL (127) and FALL_WK (48)
+  lists are decisions: no closer place keeps the name whole. The catch in holCardFit has no mutant of its own (trthrow takes it out
+  with `at`). Not in q101: WebKit at 14, 19 and 21 px roots (the round 4 reviewers' 324 cases at 19 and 21 px passed on 51e26c3);
+  Chromium below 13 px not measured. On the computer layout q101 judges the card's line under cardRule at a 13 px root (every look)
+  and at 16 px for Diwali alone (the translate section, since round 5: 1440 x 900, before and after the rewrite): round 5's tests
+  reviewer measured 7ae53c1's page at 1440-1920 px, 16 px (30 cases, every line 2 px under his feet), and its deskup (the line never
+  drawn up there), not a confirmed finding, passed q101's card, webkit and desk sections (`OK (76 checks)`, before the translate
+  section existed). The contrast audit still drops covered text (item 100's deferral); q101 theme holds the line.
+- **Not changed (main too):** with "Partly cloudy" and 100°+ at 390 px, 150% text, item 98's sub-line ends with "10:30" alone on its
+  row on a plain day too; main's own open items in HANDOFF.md as item 100 left them.
+- **Not checked on a device:** a real Chrome or Edge Translate (headless Chromium cannot run it: q101 rewrites the page as Translate
+  does); VoiceOver (Chromium's accessibility tree reads the line); Safari on an iPhone or a Mac (Playwright's WebKit at 13, 17 and 24
+  px roots); a phone asleep over midnight (Playwright's clock); two real devices on Firestore (q91's stand-in).
+- **Kit:** new `kit2/q101/q101.test.mjs` (428 checks, about 12 min; 190 at the build; its main section: no holiday rows, no look and
+  no line on main or on item 100's page) and `q101/mut101.mjs` (105 mutated pages, each fails: 63 at the build, 25 from the check
+  rounds, 17 from the review rounds); 18 screens in `lib/screens.mjs` (`needs: '#prowBtn-holidaylooks'`, each with its own fixed
+  clock, skipped on main); q97 knows item 101 (184eddb); q98's self-test mutant 'key' takes item 101's key (856dce5); q100's main
+  section needs all of item 100 when main has it; the kit's wxHourly has a `cloud` option ("Partly cloudy"); layout's plan-saved
+  KNOWN_ON_MAIN entry is out. `tools/runkit.sh` runs q101 after q100, with items 91–93 and 95–101's tests (Mac Studio): 20 steps OK.
+- **Answer sheet:** 1,795 pass, 0 fail (new `tests/engine/holidays.test.mjs`, 13 tests). Full kit passes. Cache v125.
