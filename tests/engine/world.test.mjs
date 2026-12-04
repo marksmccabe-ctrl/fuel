@@ -1,8 +1,9 @@
 // Item 103 (fred, Nov 5): the Journal header's fourth look, the World. What is pure, run in the real page (index.html, Firebase off, no
 // network, as crew.test.mjs opens it) through a read-only hook: the looks (JHP_STYLES) and their normalising (jhpNorm: the World needs no
 // photo), the cut of fred world's scene (jwCrop: the art band's shape, Coach Ashley left out) and today's sky from the forecast cache
-// (jwSky: the ride nearest now; a clear night only near its ride) and two copies of the header meeting (jhpMerge: an older build's copy of
-// the World). The kit's q103 test checks the screens; this checks the rules.
+// (jwSky: the ride nearest now; a clear night only near its ride, a dawn ride's not after the morning), two copies of the header meeting
+// (jhpMerge: an older build's copy of the World) and a backup's header restored (jhpFromBackup: a World naming a photo it does not carry). The
+// kit's q103 test checks the screens; this checks the rules.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,7 +12,7 @@ import { chromium } from 'playwright';
 
 const SRC = fileURLToPath(new URL('../../index.html', import.meta.url));
 const URL0 = 'file://' + SRC;
-const HOOK = `Object.defineProperty(window,'__world',{configurable:true,get(){ return {JHP_STYLES, jhpNorm, jhpMerge, jwCrop, jwSky, wxSkyOf}; }});\n`;
+const HOOK = `Object.defineProperty(window,'__world',{configurable:true,get(){ return {JHP_STYLES, jhpNorm, jhpMerge, jhpFromBackup, jwCrop, jwSky, wxSkyOf}; }});\n`;
 function pageSource() {
   let s = readFileSync(SRC, 'utf8');
   const cfg = /const FIREBASE_CONFIG = \{[\s\S]*?\n\};/;
@@ -101,6 +102,25 @@ test('the sky now: the ride nearest now (a tie: the newest saved); an evening’
       noonNight: S({ [K(1200)]: night20 }, day, 600), afternoon: S({ [K(480)]: sun, [K(1200)]: night20 }, day, 900), soon: S({ [K(480)]: sun, [K(960)]: night16 }, day, 900),
       dark: S({ [K(480)]: sun, [K(1200)]: night20 }, day, 1260), late: S({ [K(480)]: sun }, day, 1290), tie: S({ ['A|' + day + '|08:00|120']: e(5, 480, { sky: 'snow', cond: 'Snow' }), ['B|' + day + '|08:00|120']: e(9, 480, { sky: 'cloudy', cond: 'Fog' }) }, day, 900) }; });
   assert.deepEqual(r, { nearest: 'rain', morning: 'sun', noonNight: 'day', afternoon: 'sun', soon: 'night', dark: 'night', late: 'sun', tie: 'fog' });
+});
+
+test('a clear night before dawn: the sky from 2 h before it until 2 h after it ends, then the day (round 2: not all afternoon); an evening’s until midnight', async () => {
+  const r = await page.evaluate(() => { const S = window.__world.jwSky, day = '2026-12-04', h = (st) => [st, st + 60].map(m => ({ min: m, temp: 52, kind: 'clear', isDay: 0 }));
+    const e = (st, en) => ({ ts: 1, wxAccepted: {}, wxLast: { startMin: st, endMin: en, maxF: 60, minF: 48, wind: 5, gust: 8, sky: 'night', cond: 'Clear', hours: h(st) } });
+    const dawn = { ['Carmel, IN|' + day + '|05:00|90']: e(300, 390) }, eve = { ['Carmel, IN|' + day + '|17:30|90']: e(1050, 1140) }, both = Object.assign({ ['Carmel, IN|' + day + '|08:00|120']: { ts: 2, wxAccepted: {}, wxLast: { startMin: 480, endMin: 600, maxF: 40, minF: 30, sky: 'snow', cond: 'Snow', hours: [] } } }, dawn);
+    return { at4: S(dawn, day, 240), in: S(dawn, day, 330), at7: S(dawn, day, 420), at840: S(dawn, day, 520), at12: S(dawn, day, 720), at15: S(dawn, day, 900), eve10: S(eve, day, 600), eve2130: S(eve, day, 1290), next: S(both, day, 720) }; });
+  assert.deepEqual(r, { at4: 'night', in: 'night', at7: 'night', at840: 'day', at12: 'day', at15: 'day', eve10: 'day', eve2130: 'night', next: 'snow' });
+});
+
+test('a backup’s World naming a photo it does not carry (Storage never set up): the World, this device’s own photo kept', async () => {
+  const r = await page.evaluate(() => { const B = window.__world.jhpFromBackup, d = h => ({ settings: { journalHeader: h } });
+    const w = { style: 'world', photoAt: 70, x: 20, y: 30, zoom: 2, updatedAt: 71 };
+    return { stripes: B(d(w), { style: 'stripes', updatedAt: 5 }), pst: B(d(w), { style: 'photo-stripes', photoAt: 40, x: 10, y: 90, zoom: 1.5, updatedAt: 41 }), same: B(d(w), { style: 'world', photoAt: 40, updatedAt: 41 }),
+      photo: B(d({ style: 'photo', photoAt: 70, updatedAt: 71 }), { style: 'stripes', updatedAt: 5 }) }; });
+  assert.equal(r.stripes.style, 'world'); assert.equal(r.stripes.photoAt, 0); assert.ok(r.stripes.updatedAt > 5);
+  assert.equal(r.pst.style, 'world'); assert.equal(r.pst.photoAt, 40); assert.deepEqual([r.pst.x, r.pst.y, r.pst.zoom], [10, 90, 1.5]); assert.ok(r.pst.updatedAt > 41);
+  assert.deepEqual(r.same, { style: 'world', photoAt: 40, updatedAt: 41 });
+  assert.deepEqual(r.photo, { style: 'stripes', updatedAt: 5 }); /* (item 91's own rule: a photo look naming a photo it does not carry: this device's) */
 });
 
 test('two copies of the header: an older build’s stripes copy of the World (the same stamp) is the World; a real change is newer', async () => {
