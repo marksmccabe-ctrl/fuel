@@ -4243,7 +4243,9 @@
    320 px phone one). Move and zoom frames the photo at the photo header's 230 px even while the World shows.
 2. **The layout** (no clean crew crop of the 200 px header shows any sky, and 103.2 asks for the forecast's sky): the World header is
    56 px of sky over a 200 px band of the art at its foot (256 px at 100% text; larger text grows it above the band as on the stripes).
-   The camera and + sit in the sky, off the crew. The band is the whole width on a phone and at most 440 px at the right end of a wider
+   The camera and + sit in the sky, off the crew. [Build check round 1: as built here the title sat at the header's foot over the front
+   row and larger text did not grow the header; now "My Journal" stands in the sky above the band beside the camera and +, and drops
+   under them as text grows, the header growing: "Build check round 1" (1) below.] The band is the whole width on a phone and at most 440 px at the right end of a wider
    header; on the computer layout (760 px timeline column) the sky spans the column and the crew stands at its right end, the art's left
    edge fading into the sky over 64 px. The band's top fades into the sky over 16 px (the near hill reads as a horizon). Photo is 230 px,
    Stripes 200, the World 256: for Mark.
@@ -4251,11 +4253,11 @@
    top at 510 (the far fans and their 4 loops out), right edge at 920 (Coach Ashley out of the SVG: no hidden figure; fred's wing tip
    meets the header's edge instead), at least 700 units wide (Ryan whole at 320 px), 400 tall otherwise, never past the scene's left
    edge: [140,510,780,400] at 390 x 200 (754 nodes, 27 loops; winter 797 and 30), [220,510,700,438] at 320, [60,510,860,400] at 430,
-   [40,510,880,400] on the computer layout. It shows the scene's fixed six: Ryan, Dustin, Chelsea, Heather (back), Katie and Bobby (front),
+   [40,510,880,400] on the computer layout [round 1: [70,510,850,386], the first stalk's stem out of the fade]. It shows the scene's fixed six: Ryan, Dustin, Chelsea, Heather (back), Katie and Bobby (front),
    all with recorded consent (docs/LEGAL.md "Crew likenesses"), and fred at the finish (with his champagne: the scene's own fred). Item
    100's five of the day can't be drawn by FW.scene (ask below). The front row's feet are under the Journal sheet's lip at some widths.
 4. **The sky**: today's forecast in this device's cache (fetchWeather's entries; the newest saved for today's local date, any ride or
-   place), its sky as the weather card picks it (wxSkyOf, ?sky= too): item 87's layer through wxSkySet in #jHero, unmasked, its colour
+   place [round 1: the ride nearest now; a clear night only from 2 h before its ride: (2) below]), its sky as the weather card picks it (wxSkyOf, ?sky= too): item 87's layer through wxSkySet in #jHero, unmasked, its colour
    washing to a lighter tint of itself; the fog layer drifts over the art. A clear night: a night-blue header and fred world's night
    ground (data-sky night, data-v night-dark on the spot: the scene's own colours for its hills and ground). None saved today: the day
    sky, the header's own day blue (#7FCBE8 to #CDEBF6). The cache is local, so two devices may show different skies. fred world's own sky
@@ -4264,7 +4266,7 @@
    'world:'+sky+':'+season+':'+crop); a forecast saved while the Journal shows cross-fades the sky in place (480 ms) and draws the art again;
    a cut changed by a resize after the World was seen comes in still (fwMount's new o.seen).
 5. **Show the crew off**: the stripes are drawn (no crew anywhere, as item 100's switch says), the World choice is off in the sheet (as
-   Photo is without a photo) and the saved style stays 'world', so the World comes back with the crew. The crew on the run's graphite
+   Photo is without a photo; [round 1] Stripes, the look drawn, is the one checked: (7) below) and the saved style stays 'world', so the World comes back with the crew. The crew on the run's graphite
    stays left out (item 100, provisional): the Journal has no graphite (html.run-theme is Plan's only), so the World is the same on the
    run's side.
 6. **The holiday looks**: the scene's season is item 101's look when holCur() is 'winter' or 'halloween' (the only ones it can wear), else
@@ -4272,7 +4274,7 @@
    101: the day named beside the art); every other look leaves the scene's fred with his champagne. KOM Kitty stays the sky box's.
 7. **The scrim** (103.3): "My Journal" on a black 58% panel reaching 6 px round its letters (radius 14, a soft 30% glow), white on the
    lightest pixel under its letters 4.5:1 or more on every sky (measured, not assumed); the camera's circle black 55% and the + an
-   ink-blue circle (#0B7399, white glyph 5.1:1), each with a 1.5 px white edge in a 3 px black 55% halo, so the button's edge reads 3:1
+   ink-blue circle (#0B7399, white glyph 5.1:1), each with a 1.5 px white edge in a 3 px black 55% halo [round 1: 2 px in 70%: (8) below], so the button's edge reads 3:1
    against any sky (the halo on the hot sun and the snow, the white edge on the night); 44 px targets kept. The compact bar keeps item
    90's blue bar with its stripes (no second drawing).
 8. **Room on the screen** (the bundle check's first problem; never loosening the kit's count): while the World is chosen, fwMount parks
@@ -4294,7 +4296,9 @@
    stand-in: it keeps the setting exactly as it came (raw 'world'), normalises it on read to the stripes and shows the stripes (with a
    photo: the stripes, the photo fetched and kept), its sheet shows three looks with Stripes chosen, and it writes nothing back (0 commits
    over pulls and the sheet opened and closed). It changes the World only when its rider changes the header there (a look, Choose photo,
-   Move and zoom, Remove photo): that is the newest edit, and item 91's rule makes it win on every device. The newer build does not guard
+   Move and zoom, Remove photo): that is the newest edit, and item 91's rule makes it win on every device. [Corrected in build check
+   round 1: it could also undo the World without a newer edit, when its rider had removed the photo offline before the newer device chose
+   a new photo and the World; the newer build now guards that case: (5) below.] The newer build does not guard
    against it (decided: it cannot tell an older device's deliberate choice from a stale one, and guarding would let an older device's
    rider never change the header).
 13. **Troubleshooting and privacy**: journalHeader is in DBG_DROP_SET (item 91), so the style never reaches the report; the privacy note
@@ -4366,3 +4370,138 @@ FW.scene for the World header (item 103), v10 or later, in the sources (world.js
   files (the manifest and fonts), as on main's page.
 - Contact sheet: probe103/looks/make.mjs -> Dropbox 00_T/handoff/item103-world/ (index.html and 47 PNGs: the ten skies on the ride and the
   run's side at 375 and 430 px, winter, Halloween, one frame in motion, 320 px / 200%, the Header sheet, the computer layout at 1280 and 1440).
+
+### Build check round 1 (Dec 4: the acceptance checks' 19 problems)
+
+Each was reproduced before it was fixed: the checkers' probes, logs and shots (probe103/check1-look, check1-data, check1-tests) read
+against the code, my own probes (probe103/fix1: the header's boxes, the left edge at cuts from 40 to 140, the buttons' edge), and
+the new q103 run on that page (app 6948391, fred103 sha1 73de1845, rebuilt as probe103/fix1/oldpage/null.html: each new check of an app
+problem fails there, below); the test gaps (11-18, and 19's hidden page) by their mutants, which the build step's q103 passed
+(probe103/check1-tests/q103runs) and the new one fails. All 19 are real; none was set aside. Each fixed (app 004e81f), each with a
+q103 check added or tightened, and each with a mut103 mutant that puts the old behaviour back (all FAIL).
+The decisions above stand except where this part says otherwise.
+
+#### What changed (decisions 2, 4, 5, 11 and 12 above are superseded where they differ)
+1. **The title never over the crew** (problems 1 and 2; replaces decision 2's "larger text grows it above the band", which was not what
+   was built: the title sat at the header's foot over Katie and Bobby). "My Journal" (and the day's line) now stand in the sky above the
+   200 px art band, never in it. The header is a wrapping flex row read upward (flex-flow: row wrap-reverse) with a 92 px spacer (::after)
+   for the camera and +: at 100% text the title fits beside them in the 56 px of sky over the band, so the header stays 256 px; when it
+   does not fit (150% at 320-390 px, 200% everywhere) the spacer takes a row of its own and the title drops under the buttons, so the
+   header grows (150%: 324 px at 320-390 px, 268 at 430 where the title still fits beside them; 200%: 436 at 320 px, 362 at
+   375-430; 1280 px at 200% text, where html.dk is off: 287); the band is unchanged at the foot. The day's line (winter, Halloween)
+   is a row of its own under the title and grows the header too (297 px on Dec 24 at 390 px / 100%). The scrim's 6 px reach stays
+   inside the title's own row (its bottom margin 0), so it never touches the band. On the computer layout the same (the title at the
+   top left, the crew at the right end).
+2. **The sky now** (problems 3 and 9; replaces decision 4's "the newest saved for today"; mine, logged for Mark): of today's saved
+   forecasts, the one whose ride window is nearest now (inside it: 0; a tie: the newest saved); a clear night only from 2 hours
+   (JW_DARK, 120 min) before its ride starts, so an evening ride looked up in the morning leaves the day sky, and at 15:00 a 20:00 night
+   gives way to the morning's sun. The app knows no sunset (as HOL_EVE says), so the reverse is not fixed: with only a morning sun saved,
+   the header stays sunny after dark (at 21:30: sun). That is the same day-blue picture the World shows with no forecast at any hour, so it
+   claims nothing new; a night shown at noon did. Weather (rain, snow, fog, clouds, heat, freeze, wind) carries all day from the nearest
+   ride.
+3. **Forced colours** (problem 4; decision 11): the World's screen rules are scoped to `@media screen and (forced-colors:none)`, so in
+   forced colours the header is exactly the stripes header (no scrim box, no halo fill, 200 px), as on main.
+4. **The computer layout's cut starts at 70** (problem 5; decision 3): jwCrop(w, h, f), f when the band's left edge fades (the band
+   narrower than the header): at most 850 units wide, so [70,510,850,386] at 440 x 200, the first stalk's stem (40-54) out of the SVG's
+   view and no seam in the 64 px fade. Phones unchanged.
+5. **An older build's copy of the World** (problem 6; corrects decision 12, which said the older build changes the World only when its
+   rider changes the header there): it can, without a newer edit, when its rider removed the photo offline before the newer device chose
+   a new photo and the World: back online it merged the account's World as the stripes (its jhpNorm knows no World) with the World's own
+   updatedAt and its larger goneAt, and wrote that up; the newer device took it on the tie. Now guarded in the newer build: jhpMerge
+   reads the stripes carrying the World's own stamp (the same updatedAt) as an older build's copy of the World and keeps the World (a
+   real change of look always gets a newer stamp, jhpStamp), with the larger goneAt; it writes the World back up, and the older build,
+   finding the same copy, writes nothing more: the two settle. What an older device does is otherwise as decision 12 says (it shows the
+   stripes and keeps the setting as it came; a look its rider picks there is the newest edit and wins).
+6. **One insert on the way back** (problem 7): jwRender works out the World's key before fwViews puts the parked drawings back; a parked
+   World whose sky, look or cut changed meanwhile is let go (and whether it was seen, for a re-cut that comes in still) instead of being
+   put back and drawn over in the same task.
+7. **Show the crew off** (problem 8; decision 5): the sheet now checks the look drawn (Stripes) and leaves the World unchecked and off;
+   the saved style stays 'world', so a tap on Stripes changes nothing (it is the look shown) and the World returns with the crew.
+8. **The buttons' edge** (found by problem 16's new cases): on the freezing sky (its frost lines round the + at 320-390 px) and the hot
+   sky at 320 px / 150% (the header taller, the sun's red rim behind the buttons) the edge read 2.86-2.94:1 with a 1.5 px white edge in
+   a 55% halo. Now a 2 px white edge in a 3 px black 70% halo: 4.18-5.77:1 on those skies (probe103/fix1/btn.log), the glyphs as before.
+9. **The sky's loops under the compact bar** (problem 19; mine): when the header is wholly under the app header and the compact bar
+   (jfDraw), #jHero gets .jw-cov and its sky layers' loops (item 87's rwx-) are paused in .mo-off's cascade layer, as off screen. Only
+   the sky layers: the art's own move keeps fwMount's clock (pausing #jWorld under it would let its rounds be cut mid-pose).
+10. The doc comments on the setting's shape (item 91's block and the header CSS's) name 'world' (problem 10).
+
+#### Not changed
+- Header heights: 256 px at 100% text is kept (the title beside the buttons); Mark still to look.
+- The test gaps (problems 11-18) were in q103 only; the app already did what they ask (the resize re-cut and its stillness, the 6-8 s
+  move, the night gradient and the unmasked layer, Move and zoom's 230 px, Halloween, AA on freeze and wind, no note on the World, the
+  compact bar's stripes and both fades). Problem 17's Remove photo question was already right on the World (it leaves out "The header
+  goes back to the stripes"); now checked.
+
+#### q103 (148 checks, was 122) and mut103 (60 mutants, was 37)
+- styles: the sheet's note empty on the World (no photo, a kept photo); Move and zoom's stage 230 px while the header is 256; Remove
+  photo's question on the World (recorded) never names the stripes; Show the crew off: Stripes checked and focused, the World unchecked
+  and off, a tap on either changes nothing.
+- cut: the computer layout's cut from 70 (jwCrop with the fade); a resize from 390 to 430 px: viewBox 60 510 860 400 (the band's shape),
+  a new key.
+- sky: the night's own gradient (#1B2A55 to #3D5288) on #jHero; every sky with a layer: .rwx-scene unmasked and filling the header;
+  the ride nearest now, an evening's clear night not the sky at 15:00 (its morning sun is; with no other, the day), one at 16:00 is,
+  and at 21:00.
+- aa: 10 skies (freeze and wind added) x 320/390/430 px x 100/150/200% = 90 cases; in each the title (and day's line) above the band
+  with no crew head under it, 256 px at 100% and taller at 150 and 200%, the band 200 px at the foot; 1280 px at 200% text;
+  winter (390 px 100%, 320 and 375 px 200%) and Halloween (390 px 100%, 320 px 200%): the line's words, 4.5:1, above the art.
+- The text measure (textAA): the letters' mask is now what turns lighter with the white letters by 90 or more (it was any change over
+  40: at 390 px the scrim's own anti-aliased bottom-left corner drew 40-50 lighter in one of the two shots, read as a letter, and the sky
+  2 px outside the scrim gave 2.5-3.1:1 although every letter sits on the scrim at 6:1); the page's running loops are held still for the
+  two shots. Nothing loosened: 4.5:1 against the brightest pixel within 4 px of a letter, as before.
+- media: in forced colours the title's and buttons' computed styles equal the stripes header's (390 and 1280 px).
+- desk: the band's mask, 16 px top and 64 px left gradients; scrolled to the end, the compact bar's stripes shown with item 90's colours.
+- motion: the move lasts 5.5 s or more (and still by 9.5 s); the page hidden: item 87's rwx- loops in #jHero paused, back when shown;
+  scrolled to the end (the header under the compact bar): .jw-cov, no rwx- or fw- loop running in #jHero, back at the top: running; a
+  resize after it settled: a new key, no move for 3 s; back to the Journal after a new sky saved on Plan: one World insert (the new
+  key), the parked one not put back.
+- sync: the older build's offline removal, then the newer device's new photo and World: the World stays on the newer device and the
+  account (the new photo kept), and the older build stops writing.
+- tests/engine/world.test.mjs: jwCrop with the fade, the sky now (nearest, the night's reach, after dark, the tie), jhpMerge's older
+  build copy (8 tests).
+- mut103.mjs: the round's mutants (titleover, nogrow, nightfar, newest, nonight, skymask, forcedscrim, deskseam, echo, putback,
+  crewcheck, noresize, resizemove, shortmove, nowxloop, nocover, movefit, sheetnote, confirmtext, nohalloween, freezeaa, barstripes,
+  noleftfade); the build step's 37 rewritten where the code they change moved (MOUNT, CROP, skykey, anyday, oldest, nofwm).
+- lib/screens.mjs wx103: the 'night' screens' forecast a clear night ride at 16:00 (within 2 h of the kit's 15:00).
+
+#### Runs (Dec 4, one at a time; probe103/fix1/runs/runs.sh, logs and summary.txt there)
+- App 004e81f, fred103/null.html sha1 a451dec4; main's page fred/null.html (b55b7a5) second where the step takes it.
+- q103 `OK: item 103: Journal header, the World (148 checks)` (362 s). On the build step's page (6948391, probe103/fix1/oldpage) the same
+  q103 ends `FAIL 23`: the crew-off sheet (2), the computer layout's cut (2), the sky now (3), AA and the title over the art (11: the
+  90 cases' AA and placement, the computer layout's four, winter's three and Halloween's two), forced colours (2), the compact bar's
+  sky loops (1), the insert on the way back (1), the older build's removal (1) (q103-oldpage.log): each new check of a real problem
+  fails where the problem was.
+- mut103: all 60 FAIL (probe103/fix1/runs/mut103.log, also appended to probe103/w/mut103.log; each log in probe103/mut103-<name>/):
+  the build step's 37 as before (cache 1, nostyle 8, reset 10, picker 3, rmstripes 3, pickworld 1, dropphoto 2, crewoff 2, nocrop 29,
+  ashley 12, slice 6, fans 14, fwsky 5, fwfog 5, nosky 11, skykey 4, anyday 1, oldest 3, nightday 3, nofade 1, nocache 2, noscrim 10,
+  tightscrim 8, nohalo 4, small 1, nohol 5, holline 5, noprint 2, noforced 2, deskwide 8, nopark 6, noseen 2, firstrender 1, nofwm 10,
+  syncdrop 1, nobackup 4, nocopy 1) and the round's 23: titleover 10, nogrow 7, nightfar 2, newest 1, nonight 1, skymask 9, forcedscrim
+  4, deskseam 4, echo 1, putback 1, crewcheck 2, noresize 2, resizemove 1, shortmove 1, nowxloop 1, nocover 1, movefit 1, sheetnote 2,
+  confirmtext 1, nohalloween 2, freezeaa 1, barstripes 2, noleftfade 2.
+- q91 `OK: q91 Journal: your own header photo (324 checks)`; q100 (main second) `OK (388 checks)`; q99 `OK (8650 checks)` (966 s); q98
+  in its parts `OK (253 checks)`, `OK (49)`, `OK (21)`; q97 `OK (128 checks)`; q101 midnight `OK (15 checks)`; q102 once `OK (21
+  checks)`.
+- motion on the 15 World screens `OK ... (27 checks)`; budgets on the 15 alone `OK: fred world budgets: 15 screens ... (host reference
+  1.17-1.36 ms, quiet at most 1.8) ... (62 checks)`: 754 FW nodes and 27 running (winter 797 and 30; 320 px / 200% 705 and 24), the
+  costliest frame 2.8 ms at 6x (winter), the slowest insert 40.9 ms at 6x (winter), 0 running with the page hidden; smoke `OK (14
+  checks)`; contrast on the 15 `OK (56 checks)`; layout 320 px `OK` (14 screens, 40 opened, no new failures), 390 px `OK` (15, 43);
+  inventory `OK: inventory nothing removed (7 checks)`; npm test in wt-q103: 1856 tests, 1809 pass, 0 fail, 47 todo
+  (tests/engine/world.test.mjs 8 pass).
+- The whole budgets walk alone (every kit screen): `FAIL 82` (1981 s), all 82 lines host busy (the host reference 1.97-2.36 ms a frame
+  at 6x, quiet at most 1.8: the Mac in use, load 3-4), none a node, loop, off-screen, hidden or insert failure: 797 FW nodes and 30
+  running at most (journal-world-winter), the slowest insert 42.1 ms at 6x of 3784 calls, 19 screens judged for the frame (the costliest
+  2.32 ms, journal-world-snow). The World screens' own run (above) ended OK; the whole walk is still for the kit step on a quiet Mac.
+- Probes for this round (probe103/fix1/, not kit steps): look.mjs (the header's boxes and shots at each width and text size), crops.mjs
+  (the computer layout's left edge at cuts from 40 to 140), btn.mjs (the buttons' edge per angle), aa.mjs, aa2.mjs and ana.mjs (where
+  the text measure found its brightest point), sc.mjs (the title's scroll scale at rest: none), chain1.sh and chain2.sh (the runs in
+  order), oldpage/ (the build step's page).
+- Contact sheet refreshed (the title moved): probe103/looks/make.mjs -> Dropbox 00_T/handoff/item103-world/ (index.html and 50 PNGs: the
+  earlier 47 redrawn, plus 375 px / 150%, Dec 24 at 375 px / 200% and the computer layout at 200%; the 320 px / 200% caption now says
+  what is built).
+
+#### For Mark (round 1)
+- The sky rule (2): the ride nearest now, a clear night only within 2 h of its ride; after dark with only a morning sun saved the header
+  stays sunny (as the no-forecast day sky does at any hour). Say if the World should rather show the plain day sky outside a ride's
+  hours, or if the app should learn sunset.
+- The header heights (1): 256 px at 100% text as before; with larger text the header grows (up to 436 px at 320 px / 200%), the art
+  always whole at its foot. Contact sheet: large-375-150, large-320-200, winter-375-200, desktop-1280-200.
+- The buttons' darker halo (8): 70% black round a 2 px white edge, on every sky.
