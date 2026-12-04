@@ -4167,8 +4167,9 @@
       - budgets alone on the same page and kit (runkit's step command; kit102/clean/budgets/): try 1 (02:10-02:41) `FAIL 87`, every line
         "host busy" (the reference 1.9-2.6 ms against 1.8; the owner's Spotify renderer at 100-180% CPU), nothing else failed. Then
         again.sh: each try waits for the Spotify renderer under 15% CPU (three readings 20 s apart, at most 2 h), runs budgets alone and
-        stops on OK or on any line that is not host busy. At 03:05 the renderer was still at 100-180% and no quiet try had run:
-        budgets has not yet ended OK alone on the final page and kit.
+        stops on OK or on any line that is not host busy. The renderer stayed at 100-180% from 02:10 to 03:51 (checked every 10
+        minutes), so no quiet try ran and the loop was stopped: budgets has not yet ended OK alone on the final page and kit. It is
+        to be run alone again with Spotify closed or idle.
     - Verdict for item 102: no app change (q102-kitty stays at 2e8a018, already on origin); every failure in these runs was the Mac's
       network or a busy host, the same on main's page, and each kit fix keeps its checks as they were (a window the network touched is
       read again; nothing a clean window shows is let through).
