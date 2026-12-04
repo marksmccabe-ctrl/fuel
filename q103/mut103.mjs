@@ -11,7 +11,7 @@ const rep = (s, a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw n
 const css = (s, rules) => rep(s, '@media (forced-colors:active){ #view-journal #jHero>:is(.rwx-scene,.rwx-fog),#view-journal .jw-art{display:none!important}', rules + '\n@media (forced-colors:active){ #view-journal #jHero>:is(.rwx-scene,.rwx-fog),#view-journal .jw-art{display:none!important}');
 const MOUNT = "fwMount(S, ()=>F.scene('jw', D.sea, {crop:D.c}), D.k, {cls:'fw-scene', seen}); }";
 const CROP = "function jwCrop(w, h, f){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(f ? 850 : 920, Math.max(700, Math.round(400*a))), H=Math.round(W/a); return [920-W, 510, W, H]; }";
-const FCB = '@media screen and (forced-colors:none){\n  #view-journal.jh-world .jhero{flex-flow:row wrap-reverse;justify-content:space-between;align-content:flex-start;align-items:center;min-height:256px;padding:6px 16px 200px;';
+const FCB = '@media screen and (forced-colors:none){\n  #view-journal.jh-world .jhero{flex-flow:row wrap-reverse;justify-content:space-between;align-content:flex-start;align-items:center;min-height:calc(var(--jw-band,200px) + 80px);padding:6px 16px calc(var(--jw-band,200px) + 24px);';
 const SKY = "  return b ? wxSkyOf(b.wxLast) || 'night' : 'day'; }";
 const M = [
   ['cache', 'cache', s => rep(s, "const APP_BUILD='fred-shell-v127';", "const APP_BUILD='fred-shell-v126';")],
@@ -28,7 +28,7 @@ const M = [
   ['ashley', 'cut', s => rep(s, CROP, "function jwCrop(w, h, f){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(f ? 850 : 960, Math.max(700, Math.round(400*a))), H=Math.round(W/a); return [960-W, 510, W, H]; }")],
   ['slice', 'cut', s => rep(s, CROP, "function jwCrop(w, h){ return [140, 510, 780, 400]; }")],
   ['fans', 'cut,budgets', s => rep(s, CROP, "function jwCrop(w, h, f){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(920, Math.max(700, Math.round(440*a))), H=Math.round(W/a); return [920-W, 470, W, H]; }")],
-  ['fwsky', 'cut', s => rep(s, '#jWorld.fw-scene{position:absolute;border-radius:0;background:transparent;--fw-sky-top:transparent;--fw-sky-bot:transparent}', '#jWorld.fw-scene{position:absolute;border-radius:0;background:transparent}')],
+  ['fwsky', 'cut', s => rep(s, '#jWorld.fw-scene{position:absolute;border-radius:0;background:linear-gradient(var(--fw-ground),var(--fw-ground)) bottom/100% 24px no-repeat;--fw-sky-top:transparent;--fw-sky-bot:transparent}', '#jWorld.fw-scene{position:absolute;border-radius:0;background:linear-gradient(var(--fw-ground),var(--fw-ground)) bottom/100% 24px no-repeat}')],
   ['fwfog', 'cut', s => rep(s, '#jWorld .fw-fog{display:none}', '')],
   // 103.2: the sky
   ['nosky', 'sky', s => rep(s, "wxSkySet(H, WX_SC[sky] ? sky : '', !!was && V.classList.contains('active'));", "wxSkySet(H, '', false);")],
@@ -48,7 +48,7 @@ const M = [
   // 103.4: print, forced colours, the computer layout
   ['noprint', 'media', s => rep(s, '@media print{ #view-journal #jHero>:is(.rwx-scene,.rwx-fog){display:none!important} }', '')],
   ['noforced', 'media', s => rep(s, '@media (forced-colors:active){ #view-journal #jHero>:is(.rwx-scene,.rwx-fog),#view-journal .jw-art{display:none!important} #view-journal.jh-world .jhero{min-height:200px} #view-journal.jh-world .jhero .jh-stripes{display:block!important} }', '')],
-  ['deskwide', 'desk,cut', s => rep(s, 'width:min(100%,440px);height:200px;', 'width:100%;height:200px;')],
+  ['deskwide', 'desk,cut', s => rep(s, 'width:min(100%,440px,calc(var(--jw-band,200px) * 2.2));', 'width:100%;')],
   // the views not showing parked; motion
   ['nopark', 'park,once,budgets', s => rep(s, 'function fwViews(on){ FWPON=!!on; fwUnpark(!on); if(on) fwPark(); }', 'function fwViews(on){ FWPON=false; fwUnpark(true); }')],
   ['noseen', 'park,motion', s => rep(s, 'FWM.set(el, r); if(!o.seen) fwmArm(el, r); }', 'FWM.set(el, r); fwmArm(el, r); }')],
@@ -59,9 +59,9 @@ const M = [
   ['nobackup', 'backup', s => rep(s, "function backupData(){ const d={app:'bluebird-fuel', version:1, kind:'all', exported:new Date().toISOString(), settings, ", "function backupData(){ const d={app:'bluebird-fuel', version:1, kind:'all', exported:new Date().toISOString(), settings:Object.assign({}, settings, {journalHeader:Object.assign({}, settings.journalHeader, {style:'stripes'})}), ")],
   ['nocopy', 'backup', s => rep(s, "'bikeTombs','journalHeader','weightLb',", "'bikeTombs','weightLb',")],
   // build check round 1 (each a gap the acceptance check found, put back as it was or as the checker built it)
-  ['titleover', 'aa', s => rep(s, FCB, '@media screen and (forced-colors:none){\n  #view-journal.jh-world .jhero{min-height:256px;')], /* the title at the header's foot, over the front row */
-  ['nogrow', 'aa', s => css(s, '#view-journal.jh-world .jhero{height:256px!important}')], /* larger text: the header kept at 256 px, the title over the art */
-  ['nightfar', 'sky', s => rep(s, "if(!wxSkyOf(w) && s-now>JW_DARK) return;", "")], /* an evening's clear night the sky all day */
+  ['titleover', 'aa', s => rep(s, FCB, '@media screen and (forced-colors:none){\n  #view-journal.jh-world .jhero{min-height:calc(var(--jw-band,200px) + 80px);padding-bottom:calc(var(--jw-band,200px) + 24px);')], /* the title at the header's foot, over the front row */
+  ['nogrow', 'aa', s => css(s, '#view-journal.jh-world .jhero{height:280px!important}')], /* larger text: the header kept at 256 px, the title over the art */
+  ['nightfar', 'sky', s => rep(s, "if(!wxSkyOf(w) && (s-now>JW_DARK || (f<720 && now-f>JW_DARK))) return;", "")], /* an evening's clear night the sky all day */
   ['newest', 'sky', s => rep(s, "if(!b || d<bd || (d===bd && (+e.ts||0)>(+b.ts||0))){ b=e; bd=d; } });", "if(!b || (+e.ts||0)>(+b.ts||0)){ b=e; bd=d; } });")], /* the newest saved, whatever its time */
   ['nonight', 'sky', s => rep(s, '#view-journal.jh-world[data-jw-sky=night] .jhero{background:linear-gradient(180deg,#1B2A55,#3D5288)}', '')],
   ['skymask', 'sky', s => rep(s, '#view-journal.jh-world #jHero>.rwx-scene{bottom:0;height:auto;-webkit-mask-image:none;mask-image:none}', '#view-journal.jh-world #jHero>.rwx-scene{bottom:0;height:auto}')],
@@ -70,7 +70,7 @@ const M = [
   ['echo', 'sync', s => rep(s, ", w.style==='stripes' && o.style==='world' && o.updatedAt===w.updatedAt ? {style:'world'} : {})); }", ")); }")], /* an older build's stripes copy of the World undoes it */
   ['putback', 'motion', s => rep(s, 'if(gone) FWP.delete(S);', '')], /* back to the Journal: the stale parked World put back, then drawn over */
   ['crewcheck', 'styles', s => rep(s, "inp.checked=(h.style==='world' && !jwCan() ? 'stripes' : h.style)===v;", 'inp.checked=h.style===v;')], /* Show the crew off: the World checked while the stripes show */
-  ['noresize', 'cut,motion', s => rep(s, "if('ResizeObserver' in window) new ResizeObserver(()=>{ if($('view-journal').classList.contains('jh-world')) jwSoon(); }).observe($('jWorld'));", '')],
+  ['noresize', 'cut,motion', s => rep(s, "{ const ro=()=>{ if($('view-journal').classList.contains('jh-world')) jwSoon(); }; if('ResizeObserver' in window){ const o=new ResizeObserver(ro); o.observe($('jWorld')); o.observe($('jHero')); } addEventListener('resize', ro); }", '')],
   ['resizemove', 'motion', s => rep(s, "const seen=r ? !r.due && !r.s && pre(r.k)===pre(D.k) : !!gone && gone.seen && pre(gone.k)===pre(D.k);", 'const seen=false;')],
   ['shortmove', 'motion', s => rep(s, MOUNT, MOUNT.slice(0, -2) + " if(!JW.mo){ JW.mo=new MutationObserver(()=>{ if(S.classList.contains('fwm-go') && !JW.mt) JW.mt=setTimeout(()=>{ JW.mt=0; const q=FWM.get(S); if(q) fwmRest(S, q); }, 1500); }); JW.mo.observe(S, {attributes:true, attributeFilter:['class']}); } }")], /* the move cut to 1.5 s */
   ['nowxloop', 'motion', s => rep(s, "wxSkySet(H, WX_SC[sky] ? sky : '', !!was && V.classList.contains('active')); wxLoop(H); }", "wxSkySet(H, WX_SC[sky] ? sky : '', !!was && V.classList.contains('active')); }")],
@@ -81,7 +81,23 @@ const M = [
   ['nohalloween', 'aa', s => rep(s, "function jwSeason(){ const L=holCur(); return L && (L.id==='winter' || L.id==='halloween') ? L.id : ''; }", "function jwSeason(){ const L=holCur(); return L && L.id==='winter' ? L.id : ''; }")],
   ['freezeaa', 'aa', s => css(s, '#view-journal.jh-world:is([data-jw-sky=freeze],[data-jw-sky=wind]) .jhero .jh-t{background:transparent!important;box-shadow:none!important}')],
   ['barstripes', 'desk', s => css(s, '#view-journal.jh-world .jh-cbar .jh-cst{display:none}')],
-  ['noleftfade', 'desk', s => rep(s, '@media screen and (min-width:441px){ #view-journal.jh-world .jw-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 16px),linear-gradient(90deg,transparent,#000 64px);mask-composite:intersect} }', '')],
+  ['noleftfade', 'desk', s => rep(s, '@media screen{ #view-journal.jh-world #jHero.jw-lf .jw-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 16px),linear-gradient(90deg,transparent,#000 64px);mask-composite:intersect} }', '')],
+  // build check round 2 (each an app problem the acceptance check found, put back as it was, or a test gap the checker's mutant showed)
+  ['feetlap', 'cut,aa', s => css(s, '#view-journal.jh-world .jw-art{bottom:-24px!important}')], /* the band's foot under the list's lap: the front row's feet hidden */
+  ['snowtop', 'sky', s => rep(s, s.slice(s.indexOf('@media screen and (forced-colors:none) and (prefers-reduced-motion:reduce){ #view-journal.jh-world #jHero .rwx-fl{'), s.indexOf(' /* still: the snow and the rain stand where they fall')), '')], /* Reduce Motion: the flakes and drops wait above the header's top */
+  ['precipunder', 'sky', s => rep(s, '#view-journal.jh-world #jHero :is(.rwx-fl,.rwx-rd,.rwx-stk,.rwx-leafw){z-index:2}', '')], /* the snow, rain and wind behind the art (the 56 px of sky alone) */
+  ['noband', 'aa', s => rep(s, 'B=Math.max(100, Math.min(200, Math.floor((bot-(H.getBoundingClientRect().top+scrollY)-rows-JW_LIP-64)/10)*10));', 'B=200;')], /* the band always 200 px: the header past the first screen at large text */
+  ['holscrim', 'aa', s => css(s, '#view-journal.jh-world .jw-hol:not([hidden]){background:rgba(0,0,0,.58)!important;border-radius:12px} #view-journal.jh-world .jw-hol>span{background:none!important;box-shadow:none!important}')], /* the day's line's scrim across the whole header */
+  ['dawnnight', 'sky', s => rep(s, 'if(!wxSkyOf(w) && (s-now>JW_DARK || (f<720 && now-f>JW_DARK))) return;', 'if(!wxSkyOf(w) && s-now>JW_DARK) return;')], /* a dawn ride's clear night the sky all afternoon */
+  ['clock', 'sky', s => rep(s, 'function holTick(){ const H=holNow(); holArm(); jwSoon(); if(', 'function holTick(){ const H=holNow(); holArm(); if(')], /* the World not following the clock */
+  ['skyleft', 'styles', s => rep(s, "if(!on){ if(JW.sky){ wxSkySet(H, '', false); wxLoop(H); delete V.dataset.jwSky; JW.sky=''; }", "if(!on){ if(JW.sky){ delete V.dataset.jwSky; JW.sky=''; }")], /* the sky left over the stripes */
+  ['btnband', 'aa', s => css(s, '@media screen and (forced-colors:none){ #view-journal.jh-world .jhero :is(.jh-cam,.jh-add){top:auto;bottom:110px} }')], /* the camera and + over the crew */
+  ['worldphoto', 'styles', s => rep(s, "if(v!=='stripes' && v!=='world' && !(h.photoAt>0)){", "if(v!=='stripes' && v!=='world' && h.style!=='world' && !(h.photoAt>0)){")], /* Photo on the World with no photo: the stripes, no picker */
+  ['nightground', 'sky', s => rep(s, "if(sky==='night'){ S.dataset.sky='night'; S.dataset.v='night-dark'; }", "if(sky==='night'){ S.dataset.sky='night'; }")], /* a clear night on the day's pale ground */
+  ['phonefade', 'cut', s => rep(s, "pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px)}", "pointer-events:none}")], /* no top fade on phones */
+  ['backupworld', 'backup', s => rep(s, "if(B.photoAt>0){ if(B.style!=='world') return prev; const P=jhpNorm(prev); return P.style==='world' ? prev : jhpNorm(Object.assign({}, P, {style:'world', updatedAt:jhpStamp(P)})); }", 'if(B.photoAt>0) return prev;')], /* a World naming a photo it doesn't carry: this device's header kept */
+  ['focusdrop', 'sync', s => rep(s, "ain && (a.disabled || a.closest('[hidden]') || !m.contains(document.activeElement))", "m.contains(document.activeElement) && (document.activeElement.disabled || document.activeElement.closest('[hidden]'))")], /* the focus read after the looks are turned off: lost */
+  ['stripesonly', 'styles', s => rep(s, " || (v==='stripes' && h.style==='world' && !jwCan())) return;", ') return;')], /* Stripes only forgets the World kept with the crew off */
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut103.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 for (const [name, only, f] of M) {

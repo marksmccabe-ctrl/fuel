@@ -8,23 +8,30 @@
 //            and Photo + stripes come back with no new pick; Remove photo on the World keeps the World; Choose photo on the World shows
 //            the photo (Photo); Show the crew off: the stripes drawn, the sheet checking Stripes and the World off (the choice kept), on
 //            again: the World; titles only: the sheet's note empty on the World (no photo, a kept photo); Remove photo's question on the
-//            World never says the header goes back to the stripes; Move and zoom frames a kept photo at the photo header's 230 px
+//            World never says the header goes back to the stripes; Move and zoom frames a kept photo at the photo header's 230 px; (round 2)
+//            Photo and Photo + stripes tapped on the World with no photo: the file picker, the World kept; Show the crew off: Stripes only
+//            changes nothing either; the World left (Stripes, Show the crew off) with motion: no sky layer or loop left over the stripes
 //   cut      103.2: FW.scene cut by opt.crop (jwCrop of the art band's measured size: the slice trims nothing), what is outside the cut not
 //            in the SVG: every figure, fan, stalk and icon group in it meets the drawing's box, Coach Ashley not in it, the back row's
 //            four and the front row's two, fred once; fred world's own sky see-through, its fog out, no sparkles; the band at the
-//            header's foot (200 px, the whole width on a phone, at most 440 px at the right end on the computer layout, cut from 70 there:
-//            the first stalk's stem out of its fade); a resize (390 to 430 px): cut again to the new band, its shape the band's
+//            header's foot (200 px over the list's 24 px lap, the ground's colour there; the whole width on a phone, at most 440 px at the
+//            right end on the computer layout, cut from 70 there: the first stalk's stem out of its fade); no figure under the list's lap
+//            (round 2: the front row's feet were); the top fade on phones too; a resize (390 to 430 px): cut again to the new band
 //   sky      103.2: today's sky from the forecast cache: each kind the weather card picks (sun, partly cloudy as sun, heat, freeze, wind,
 //            clouds, fog, rain, snow, a clear night) and the day sky with none saved today (yesterday's ignored); of today's, the ride
 //            nearest now (a tie: the newest saved); a clear night only from 2 h before its ride (an evening ride looked up in the day:
 //            not the sky); the layer item 87's (wxSkySet: .rwx-scene's data-k), unmasked and filling the header, the same as the app's
-//            wxSkyOf; the night's own gradient; the sky changing while the Journal shows: the layer cross-fades, the art drawn again (a
-//            new key) only then (the same sky saved again: kept)
+//            wxSkyOf; the night's own gradient and fred world's night ground (data-v night-dark); a dawn ride's clear night not the sky
+//            after the morning, an evening's after it; the app open across 14:00 and midnight (holTick: the sky now, Halloween's look and
+//            line); Reduce Motion: each sky's own marks in the open sky (snow, rain and wind over the crew too); the sky changing while
+//            the Journal shows: the layer cross-fades, the art drawn again (a new key) only then (the same sky saved again: kept)
 //   aa       103.3: "My Journal" (and the day's line) white on its scrim 4.5:1 or more against the brightest of what is under its letters;
 //            the camera's and the +'s glyphs 3:1 on their circles, and each circle (or its white edge) 3:1 against the sky round it; on
 //            every sky (sun, heat, freeze, wind, snow, fog, clouds, rain, night, day) at 320, 390 and 430 px with 100, 150 and 200% text,
 //            on the run's side, and on the computer layout; 44 px targets kept; the title (and the day's line) in the sky above the art
-//            band, no crew head under them; 256 px at 100% text, taller at 150 and 200% (the band unchanged); winter and Halloween
+//            band, no crew head under them, the camera and + above the band; 280 px at 100% text, taller at 150 and 200% (the band 200 px,
+//            shorter only where the header would leave the first journal row off the first screen: jwBand); winter and Halloween, the
+//            day's line on a scrim its words' width
 //   once     fred at most once on screen: the World's fred, no other fred drawn and shown (the Plan's parked), phone and computer layout
 //   media    103.4: print and forced colours: the stripes header (200 px, the stripes shown), the art, the sky and the scrim out; in
 //            forced colours the title and the camera as Stripes draws them (no scrim box, no halo fill)
@@ -45,8 +52,11 @@
 //            opened and closed); a look its rider then picks there is the newest edit and wins on both (logged); the World with a photo
 //            on the older build: the stripes, the photo kept; the older build's rider removed the photo offline, then the newer device
 //            chose a new photo and the World: back online, the older build's copy (the stripes, the World's own stamp) never undoes the
-//            World (jhpMerge), and both devices settle
-//   backup   Back up / Restore carry the World (with and without a photo)
+//            World (jhpMerge), and both devices settle; the sheet open with the World focused, Show the crew off on the other device: the
+//            focus stays in the sheet (Stripes), Escape closes it; logged: the older build restoring a backup holding the World writes the
+//            stripes with a fresh stamp, every device takes it
+//   backup   Back up / Restore carry the World (with and without a photo); a World naming a photo it does not carry: the World, the
+//            device's own photo kept
 //   copy     the troubleshooting copy leaves the header out (item 91's journalHeader in DBG_DROP_SET)
 //   main     (with [main null.html]) main's page: three looks, no World
 // Q103_ONLY=section,section runs some sections.
@@ -93,9 +103,14 @@ function entry(kind, ts, at) { const k = KINDS[kind], night = kind === 'night', 
 const cacheKey = (date, start = '08:00', place = 'Carmel, IN') => place + '|' + date + '|' + start + '|120';
 const cacheOf = (kind, date = DAY) => kind === 'day' ? {} : { 'bluebird.wxcache.v1': { [cacheKey(date, kind === 'night' ? '16:00' : '08:00')]: entry(kind, Date.parse(date + 'T07:00:00-07:00')) } };
 
+/* in the page (window.__q103ink): each figure the World draws (the crew's svg.fw-person-svg, fred's bird) with its ink box, the union of its
+   drawn parts' boxes (defs, clip paths and rims left out: build check round 2's feet, measured as the checker's sweep did) */
+const INK = () => { window.__q103ink = () => { const svg = document.querySelector('#jWorld svg'); if (!svg) return [];
+  const inkOf = root => { let u = null; for (const c of root.querySelectorAll('path,circle,ellipse,rect,polygon,line,polyline')) { if (c.closest('defs,clipPath,mask,.fw-rim') || c.classList.contains('fw-rim') || getComputedStyle(c).display === 'none') continue; const r = c.getBoundingClientRect(); if (!r.width && !r.height) continue; u = u ? { l: Math.min(u.l, r.left), t: Math.min(u.t, r.top), r: Math.max(u.r, r.right), b: Math.max(u.b, r.bottom) } : { l: r.left, t: r.top, r: r.right, b: r.bottom }; } return u; };
+  return [...svg.querySelectorAll('svg.fw-person-svg, g.fw-hover svg.fw-bird-svg')].map(e => ({ fred: !!e.closest('g.fw-hover'), box: inkOf(e) })).filter(f => f.box); }; };
 const openW = (o = {}) => open(o.file || HOOKED, Object.assign({ athlete: 'A', browser, motion: false, repo: REPO, now: NOW, settle: 600 }, o, {
   settings: Object.assign({}, o.world === false ? {} : WORLD, o.settings || {}), storage: Object.assign({}, cacheOf(o.sky || 'sun', o.date), o.storage || {}), route: o.route || (() => null) }))
-  .then(x => { if (!o.noErrs) ERRS.push(x.errors); x.p.on('dialog', d => d.accept()); return x; });
+  .then(async x => { if (!o.noErrs) ERRS.push(x.errors); x.p.on('dialog', d => d.accept()); await x.ctx.addInitScript(INK); await x.p.evaluate(INK); return x; });
 const tab = async (p, v) => { await p.click('nav.tabs button[data-view=' + v + ']'); await until(() => p.evaluate(v => document.getElementById('view-' + v).classList.contains('active'), v)); await settle(p, 150); };
 const sheet = async p => { if (!(await p.$eval('#jHdr', m => m.classList.contains('open')))) { await tab(p, 'journal'); await p.click('#jhCam'); await until(() => p.$eval('#jHdr', m => m.classList.contains('open'))); await sleep(350); } };
 const sheetDone = async p => { await p.click('#jhpDone'); await until(() => p.$eval('#jHdr', m => !m.classList.contains('open'))); await sleep(150); };
@@ -106,6 +121,21 @@ const W = p => p.evaluate(() => { const V = document.getElementById('view-journa
   return { on: V.classList.contains('jh-world'), photo: V.classList.contains('jh-photo'), sky: V.dataset.jwSky || null, heroSky: H.dataset.sky || null, layers: L.map(l => l.dataset.k + (l.classList.contains('rwx-out') ? ':out' : '')), drawn: !!svg, vb: svg ? svg.getAttribute('viewBox') : null,
     key: r ? r.k : Q && Q.FWP.has(S) ? Q.FWP.get(S).k : null, parked: !!(Q && Q.FWP.has(S)), go: !!(S && S.classList.contains('fwm-go')), nodes: S ? S.querySelectorAll('*').length : 0, spotSky: S ? S.dataset.sky || null : null, hh: Math.round(H.getBoundingClientRect().height), stripes: getComputedStyle(H.querySelector('.jh-stripes')).display }; });
 const ready = (p, sky, ms = 15000) => until(async () => { const w = await W(p); return w.on && w.drawn && w.sky === sky && !w.layers.some(x => x.endsWith(':out')) ? w : null; }, ms);
+/* the sky's own marks in the header's open sky: two shots of #jHero (the marks shown, then hidden: every part of the sky's layer but its colour
+   wash, and the fog layer's), the pixels that differ outside the title's and the day's line's boxes, the buttons' (6 px round) and the list's
+   lap; parts: the flakes or drops (.rwx-fl, .rwx-rd) whose middle lies there */
+const marks = async p => { const g = await p.evaluate(() => { const H = document.getElementById('jHero'), hr = H.getBoundingClientRect(), bx = e => { const r = e.getBoundingClientRect(); return [r.left - hr.left, r.top - hr.top, r.right - hr.left, r.bottom - hr.top]; };
+    const out = [...[H.querySelector('.jh-t'), H.querySelector('.jw-hol')].filter(e => e && !e.hidden && e.getClientRects().length).map(bx), ...['#jhCam', '#jNoteAdd'].map(q => { const b = bx(document.querySelector(q)); return [b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6]; }), [0, hr.height - 24, hr.width, hr.height]];
+    const open = (x, y) => x >= 0 && y >= 0 && x < hr.width && y < hr.height && !out.some(b => x >= b[0] && x < b[2] && y >= b[1] && y < b[3]);
+    const parts = [...H.querySelectorAll('.rwx-fl, .rwx-rd')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && open((r.left + r.right) / 2 - hr.left, (r.top + r.bottom) / 2 - hr.top); }).length;
+    const sv = document.querySelector('#jWorld svg'); return { box: { x: hr.left, y: hr.top, width: hr.width, height: Math.min(hr.height, innerHeight - hr.top) }, out, parts, band: sv ? sv.getBoundingClientRect().top - hr.top : hr.height }; });
+  const a = await p.screenshot({ clip: g.box });
+  await p.evaluate(() => { const st = document.createElement('style'); st.id = 'q103mk'; st.textContent = '#jHero>.rwx-scene>.rwx-layer>:not(.rwx-bg),#jHero>.rwx-fog *{visibility:hidden!important}'; document.head.append(st); }); await sleep(80);
+  const b = await p.screenshot({ clip: g.box }); await p.evaluate(() => document.getElementById('q103mk').remove());
+  const [px, pxBand] = await p.evaluate(async ([A, B, dec, out, band]) => { const f = eval(dec), s = await f(A), u = await f(B); let n = 0, nb = 0;
+    for (let y = 0; y < u.h; y++) for (let x = 0; x < u.w; x++) { if (out.some(b => x >= b[0] && x < b[2] && y >= b[1] && y < b[3])) continue; const j = (y * u.w + x) * 4; if (Math.abs(s.d[j] - u.d[j]) + Math.abs(s.d[j + 1] - u.d[j + 1]) + Math.abs(s.d[j + 2] - u.d[j + 2]) > 40) { n++; if (y >= band + 16) nb++; } }
+    return [n, nb]; }, [a.toString('base64'), b.toString('base64'), decode, g.out, g.band]);
+  return { px, pxBand, parts: g.parts }; };
 const hidePage = (p, hidden) => p.evaluate(h => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => h }); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => h ? 'hidden' : 'visible' }); document.dispatchEvent(new Event('visibilitychange')); }, hidden);
 const appOpen = async p => { await hidePage(p, true); await p.evaluate(() => { const D = Date.now; window.__q103now = D; Date.now = () => D() + 31 * 60e3; }); await hidePage(p, false); await p.evaluate(() => { Date.now = window.__q103now; }); };
 const running = p => p.evaluate(() => document.getAnimations().filter(a => String(a.animationName || '').startsWith('fw-') && a.playState === 'running').length);
@@ -189,8 +219,13 @@ section('styles', async () => {
   await reload(p); await tab(p, 'journal'); w = await ready(p, 'sun'); h = await header(p);
   ok(!!w && h.style === 'world', 'a reload keeps the World', { h, w });
   // the looks with no photo: Stripes, the World again, Photo (item 91: choose a photo first)
-  await pick(p, 'stripes'); w = await W(p); ok(!w.on && !w.drawn && w.stripes === 'block' && (await header(p)).style === 'stripes', 'no photo: Stripes from the World (the art let go)', w);
+  await pick(p, 'stripes'); w = await W(p); ok(!w.on && !w.drawn && w.stripes === 'block' && !w.layers.length && !w.heroSky && (await header(p)).style === 'stripes', 'no photo: Stripes from the World (the art and the sky let go)', w);
   await pick(p, 'world'); ok(!!(await ready(p, 'sun')) && (await header(p)).style === 'world', 'no photo: the World again', await W(p));
+  // Photo and Photo + stripes tapped on the World with no photo: item 91's choose a photo first (the file picker), the World kept meanwhile
+  // (build check round 2: never sent to the stripes without a picker)
+  for (const v of ['photo', 'photo-stripes']) { const u0 = (await header(p)).updatedAt; chooser = 0; await p.click('#jHdr label[data-jhp-st="' + v + '"]', { force: true }); await sleep(600);
+    const h2 = await header(p), w2 = await W(p), c2 = await p.evaluate(() => [...document.querySelectorAll('#jhpStyles input:checked')].map(i => i.value));
+    ok(chooser === 1 && h2.style === 'world' && h2.updatedAt === u0 && w2.on && w2.drawn && J(c2) === J(['world']), 'no photo: ' + v + ' tapped on the World opens the file picker (choose a photo first) and keeps the World', { chooser, h2, c2, w: { on: w2.on, drawn: w2.drawn } }); }
   await sheetDone(p);
   // with a photo
   await choose(p, PHOTO); h = await until(async () => { const x = await header(p); return x && x.photoAt > 0 ? x : null; }, 30000);
@@ -202,7 +237,7 @@ section('styles', async () => {
   await p.click('#jhpMoveBtn'); await until(() => p.$eval('#jHdrMove', m => m.classList.contains('open'))); await sleep(400);
   const mz = await p.evaluate(() => ({ stage: document.getElementById('jhpStage').offsetHeight, hero: Math.round(document.getElementById('jHero').getBoundingClientRect().height) }));
   await p.click('#jhpMCancel'); await until(() => p.$eval('#jHdrMove', m => !m.classList.contains('open'))); await sleep(300);
-  ok(mz.stage === 230 && mz.hero >= 256, 'Move and zoom on the World frames the kept photo at the photo header’s 230 px (not the World’s ' + mz.hero + ')', mz);
+  ok(mz.stage === 230 && mz.hero >= 280, 'Move and zoom on the World frames the kept photo at the photo header’s 230 px (not the World’s ' + mz.hero + ')', mz);
   chooser = 0; await pick(p, 'photo'); h = await header(p); w = await W(p);
   ok(chooser === 0 && h.style === 'photo' && h.photoAt === at && w.photo && !w.on, 'Photo again from the World: no new pick, the same photo', { chooser, h });
   await pick(p, 'photo-stripes'); h = await header(p); ok(h.style === 'photo-stripes' && h.photoAt === at && (await p.$eval('#view-journal', v => v.className)).includes('jh-pst'), 'Photo + stripes from there', h);
@@ -220,9 +255,18 @@ section('styles', async () => {
   const u0 = (await header(p)).updatedAt; await p.click('#jHdr label[data-jhp-st="stripes"]'); await sleep(300); await p.click('#jHdr label[data-jhp-st="world"]', { force: true }); await sleep(300); /* (its input is disabled: a tap on its look) */
   { const h2 = await header(p), w2 = await W(p), c2 = await p.evaluate(() => [...document.querySelectorAll('#jhpStyles input:checked')].map(i => i.value));
     ok(h2.style === 'world' && h2.updatedAt === u0 && !w2.on && J(c2) === J(['stripes']), 'Show the crew off: a tap on Stripes (the look drawn) or on the World changes nothing (the World can’t be drawn, the choice kept)', { h2, c2 }); }
+  // Stripes only (the sheet's row) while the World is kept and can't be drawn: as the ticked Stripes look, nothing changes (build check round 2)
+  { const u1 = (await header(p)).updatedAt; await p.click('#jhpStripes'); await sleep(400); const h3 = await header(p);
+    ok(h3.style === 'world' && h3.updatedAt === u1, 'Show the crew off: Stripes only changes nothing either (the World kept, as the ticked Stripes look)', h3); }
   await sheetDone(p);
   await p.evaluate(() => { window.__q103.settings.crewShow = true; window.__q103.jwRender(); }); await pick(p, 'world'); ok(!!(await ready(p, 'sun')), 'Show the crew on: the World again', await W(p));
   await sheetDone(p); await o.close();
+  // with motion: leaving the World (for Stripes, or by Show the crew off) takes its sky with it: no layer, nothing of item 87's loops running
+  // in the header over the stripes (build check round 2)
+  for (const how of ['stripes', 'crew off']) { const x = await openW({ sky: 'rain', motion: true }); const q = x.p; await tab(q, 'journal'); await ready(q, 'rain'); await sleep(600); const on = await rwxIn(q);
+    if (how === 'stripes') { await pick(q, 'stripes'); await sheetDone(q); } else await q.evaluate(() => { window.__q103.settings.crewShow = false; window.__q103.jwRender(); });
+    await sleep(700); const w3 = await W(q), left = await rwxIn(q), sc = await q.evaluate(() => { const S = document.querySelector('#jHero>.rwx-scene'); return S ? S.children.length : 0; });
+    ok(on > 0 && !w3.on && w3.stripes === 'block' && !w3.layers.length && !w3.heroSky && left === 0 && sc === 0, 'motion on: the World left (' + how + '): the stripes with no sky over them (' + on + ' rwx- loops before, ' + left + ' after)', { on, w3, left, sc }); await x.close(); }
 });
 
 /* ---------------------------------------------------------------- 103.2: the cut */
@@ -232,8 +276,10 @@ const cutOf = p => p.evaluate(() => { const Q = window.__q103, S = document.getE
   const parts = []; [4, 7, 9, 11, 13, 14, 15].forEach(i => svg.querySelectorAll(':scope>g.fw-L').forEach(g => { if (g.style.getPropertyValue('--fw-i').trim() === String(i)) [...g.children].forEach(c => parts.push({ i, cls: c.getAttribute('class') || c.tagName, meets: meets(c) })); }));
   const lay = i => [...svg.querySelectorAll(':scope>g.fw-L')].filter(g => g.style.getPropertyValue('--fw-i').trim() === String(i));
   const fog = svg.querySelector('.fw-fog'), stop = svg.querySelector('linearGradient stop');
-  const whole = Q.jwCrop(Math.round(S.offsetWidth / 10) * 10, S.offsetHeight, S.offsetWidth < S.parentNode.offsetWidth);
-  return { vb, want: whole, box: [Math.round(R.width), Math.round(R.height)], spot: [S.offsetWidth, S.offsetHeight], right: Math.round(H.right - R.right), bottom: Math.round(H.bottom - R.bottom), aspect: [+(vb[2] / vb[3]).toFixed(3), +(R.width / R.height).toFixed(3)],
+  const whole = Q.jwCrop(Math.round(S.offsetWidth / 10) * 10, Math.round(R.height), S.offsetWidth < S.parentNode.offsetWidth), sr = S.getBoundingClientRect(), sheet = document.getElementById('jSheet').getBoundingClientRect();
+  const figs = window.__q103ink(), cs = getComputedStyle(S);
+  return { vb, want: whole, box: [Math.round(R.width), Math.round(R.height)], spot: [S.offsetWidth, S.offsetHeight], right: Math.round(H.right - R.right), bottom: Math.round(H.bottom - R.bottom), spotBottom: Math.round(H.bottom - sr.bottom), svgTop: Math.round(R.top - sr.top),
+    lap: Math.round(H.bottom - sheet.top), strip: [cs.backgroundImage, cs.backgroundSize, cs.backgroundPosition], mask: cs.maskImage, figs: figs.length, feet: Math.round(Math.max(...figs.map(f => f.box.b)) - sheet.top), aspect: [+(vb[2] / vb[3]).toFixed(3), +(R.width / R.height).toFixed(3)],
     parts, outside: parts.filter(x => !x.meets).map(x => x.i + ':' + x.cls), back: lay(9).reduce((n, g) => n + g.children.length, 0), front: lay(14).reduce((n, g) => n + [...g.children].filter(c => /fw-vm/.test(c.getAttribute('class') || '')).length, 0),
     l13: lay(13).flatMap(g => [...g.children].map(c => c.getAttribute('class'))), freds: svg.querySelectorAll('g.fw-hover').length, sparkles: svg.querySelectorAll('.fw-sparkles,.fw-tw').length, sun: svg.querySelectorAll('.fw-sun,.fw-bunting').length,
     fog: fog ? getComputedStyle(fog).display : 'none', skyStop: stop ? getComputedStyle(stop).stopColor : null, nodes: S.querySelectorAll('*').length, fwhole: (() => { const d = document.createElement('div'); d.innerHTML = FW.scene('q', '', {}); return d.querySelectorAll('*').length; })(),
@@ -247,7 +293,9 @@ section('cut', async () => {
     ok(c.back === 4 && c.front === 2 && J(c.l13) === J(['fw-hover fw-p1']) && c.freds === 1, w + ' px: the back row’s four, the front row’s two, fred; Coach Ashley not in the SVG', { back: c.back, front: c.front, l13: c.l13 });
     ok(c.nodes === c.fcut && c.nodes < c.fwhole * .55, w + ' px: the drawing is FW.scene cut (' + c.nodes + ' nodes; the whole scene ' + c.fwhole + ')', c);
     ok(c.fog === 'none' && /rgba\(0, 0, 0, 0\)|transparent/.test(c.skyStop) && !c.sparkles && !c.sun, w + ' px: fred world’s own sky see-through, its fog out, no sparkles, sun or bunting (the sky is the app’s)', { fog: c.fog, stop: c.skyStop, sp: c.sparkles });
-    ok(c.box[1] === 200 && c.right === 0 && c.bottom === 0 && (desk ? c.box[0] === 440 : c.box[0] === w), w + ' px: the art a 200 px band at the header’s foot, ' + (desk ? 'at the right end of the timeline column, 440 px' : 'the whole width'), c);
+    ok(c.box[1] === 200 && c.right === 0 && c.bottom === 24 && c.svgTop === 0 && c.spotBottom === 0 && c.spot[1] === 224 && c.lap === 24 && /linear-gradient/.test(c.strip[0]) && /24px/.test(c.strip[1]) && (desk ? c.box[0] === 440 : c.box[0] === w), w + ' px: the art a 200 px band standing on the header’s last 24 px (the list’s lap: the ground’s colour there), ' + (desk ? 'at the right end of the timeline column, 440 px' : 'the whole width'), { box: c.box, bottom: c.bottom, spot: c.spot, lap: c.lap, strip: c.strip });
+    ok(c.figs === 7 && c.feet <= 0, w + ' px: no crew figure (nor fred) reaches under the list’s rounded top: the lowest ink ' + (-c.feet) + ' px above it (build check round 2: the front row’s feet were under it)', { figs: c.figs, feet: c.feet });
+    { const g = String(c.mask).split(/,\s*(?=linear-gradient)/); ok(desk ? g.length === 2 && g.some(x => /^linear-gradient\(90deg/.test(x)) : g.length === 1 && !/90deg/.test(g[0]) && /^linear-gradient\(rgba\(0, 0, 0, 0\), rgb\(0, 0, 0\) 16px\)$/.test(g[0]), w + ' px: the band’s top fades into the sky over 16 px' + (desk ? ' (and its left edge over 64)' : ' (a phone: no left fade, the band the whole width)'), c.mask); }
     await o.close();
   }
   // a resize: the band cut again to its new shape (390 to 430 px: jwCrop(430, 200)), a new key
@@ -264,11 +312,12 @@ section('sky', async () => {
     const o = await openW({ sky: k }); const p = o.p; await tab(p, 'journal'); const w = await ready(p, WANT[k]);
     const app = await p.evaluate(() => { const Q = window.__q103, all = JSON.parse(localStorage.getItem(Q.WX_CACHE_KEY) || '{}'), e = Object.values(all)[0]; return Q.wxSkyOf(e.wxLast) || 'night'; });
     const wantL = k === 'night' ? [] : [WANT[k]];
-    const look = await p.evaluate(() => { const H = document.getElementById('jHero'), sc = H.querySelector(':scope>.rwx-scene'), hr = H.getBoundingClientRect(), r = sc && sc.getBoundingClientRect(), cs = sc && getComputedStyle(sc);
-      return { bg: getComputedStyle(H).backgroundImage, sc: sc ? { mask: cs.maskImage, wmask: cs.webkitMaskImage, top: Math.round(r.top - hr.top), bottom: Math.round(hr.bottom - r.bottom), left: Math.round(r.left - hr.left), width: Math.round(r.width - hr.width) } : null }; });
+    const look = await p.evaluate(() => { const H = document.getElementById('jHero'), sc = H.querySelector(':scope>.rwx-scene'), hr = H.getBoundingClientRect(), r = sc && sc.getBoundingClientRect(), cs = sc && getComputedStyle(sc), S = document.getElementById('jWorld');
+      const sv = S.querySelector('svg'), g = sv && [...sv.querySelectorAll(':scope>g.fw-L')].find(x => x.style.getPropertyValue('--fw-i').trim() === '6'), gr = g && g.querySelector(':scope>rect');
+      return { v: S.dataset.v || null, ground: gr ? getComputedStyle(gr).fill : null, bg: getComputedStyle(H).backgroundImage, sc: sc ? { mask: cs.maskImage, wmask: cs.webkitMaskImage, top: Math.round(r.top - hr.top), bottom: Math.round(hr.bottom - r.bottom), left: Math.round(r.left - hr.left), width: Math.round(r.width - hr.width) } : null }; });
     const scOK = k === 'night' ? !look.sc || look.sc.top === 0 : !!look.sc && look.sc.mask === 'none' && /^none$|^$/.test(look.sc.wmask || 'none') && look.sc.top === 0 && look.sc.bottom === 0 && look.sc.left === 0 && look.sc.width === 0;
-    const bgOK = k === 'night' ? /rgb\(27, 42, 85\).*rgb\(61, 82, 136\)/.test(look.bg) : true;
-    ok(!!w && J(w.layers) === J(wantL) && app === WANT[k] && (k === 'night' ? w.spotSky === 'night' : !w.spotSky) && scOK && bgOK, k + ': the sky as the weather card picks it (' + WANT[k] + '), item 87’s layer' + (k === 'night' ? ' (none: a clear night, its night-blue gradient, fred world’s night ground)' : ' unmasked, filling the header'), { w, app, look });
+    const bgOK = k === 'night' ? /rgb\(27, 42, 85\).*rgb\(61, 82, 136\)/.test(look.bg) && look.v === 'night-dark' && look.ground === 'rgb(74, 84, 120)' : look.v === null && look.ground !== 'rgb(74, 84, 120)'; /* (the night: fred world's night ground, data-v night-dark: its ground #4A5478, build check round 2) */
+    ok(!!w && J(w.layers) === J(wantL) && app === WANT[k] && (k === 'night' ? w.spotSky === 'night' : !w.spotSky) && scOK && bgOK, k + ': the sky as the weather card picks it (' + WANT[k] + '), item 87’s layer' + (k === 'night' ? ' (none: a clear night, its night-blue gradient, fred world’s night ground: data-v night-dark, the ground rgb(74, 84, 120))' : ' unmasked, filling the header'), { w, app, look });
     await o.close();
   }
   { const o = await openW({ sky: 'day' }); const p = o.p; await tab(p, 'journal'); const w = await ready(p, 'day'); const bg = await p.$eval('#jHero', h => getComputedStyle(h).backgroundImage);
@@ -281,9 +330,32 @@ section('sky', async () => {
   { const at = (k, st, hh) => [cacheKey(DAY, String(Math.floor(st / 60)).padStart(2, '0') + ':00'), entry(k, Date.parse(DAY + 'T' + hh + ':00:00-07:00'), st)];
     const C = (...e) => ({ 'bluebird.wxcache.v1': Object.fromEntries(e) });
     const cases = [['nearest', C(at('rain', 840, '06'), at('snow', 480, '12')), NOW, 'rain'], ['evening', C(at('sun', 480, '07'), at('night', 1200, '12')), NOW, 'sun'],
-      ['evening only', C(at('night', 1200, '12')), NOW, 'day'], ['soon', C(at('sun', 480, '07'), at('night', 960, '12')), NOW, 'night'], ['after dark', C(at('sun', 480, '07'), at('night', 1200, '12')), DAY + 'T21:00:00-07:00', 'night']];
+      ['evening only', C(at('night', 1200, '12')), NOW, 'day'], ['soon', C(at('sun', 480, '07'), at('night', 960, '12')), NOW, 'night'], ['after dark', C(at('sun', 480, '07'), at('night', 1200, '12')), DAY + 'T21:00:00-07:00', 'night'],
+      /* a clear night before dawn (05:00-07:00) is the sky until 2 h after it ends, then the day, not all afternoon (build check round 2); an
+         evening's (17:00-19:00) stays after it (until midnight); a dawn ride and a morning's rain at noon: the rain */
+      ['dawn ride, after it', C(at('night', 300, '04')), DAY + 'T08:30:00-07:00', 'night'], ['dawn ride, at noon', C(at('night', 300, '04')), DAY + 'T12:00:00-07:00', 'day'], ['dawn ride, at 15:00', C(at('night', 300, '04')), NOW, 'day'],
+      ['evening ride, after it', C(at('night', 1020, '12')), DAY + 'T21:30:00-07:00', 'night'], ['dawn ride and a morning’s rain, at noon', C(at('night', 300, '04'), at('rain', 480, '07')), DAY + 'T12:00:00-07:00', 'rain']];
     for (const [lab, st, now, want] of cases) { const o = await openW({ sky: 'day', storage: st, now }); const p = o.p; await tab(p, 'journal'); const w = await ready(p, want, 8000);
-      ok(!!w, 'the sky now: ' + lab + ' (' + now.slice(11, 16) + '): ' + want, await W(p)); await o.close(); } }
+      ok(!!w, 'the sky now: ' + lab + ' (' + now.slice(11, 16) + '): ' + want, await W(p)); await o.close(); }
+    // the World follows the clock with the app left open (holTick's minute tick and midnight; build check round 2): at 13:59 an evening's
+    // clear night (16:00) is not the sky yet, within the next minute's tick it is; past midnight into Oct 31 the day's rain is yesterday's
+    // (the day sky) and Halloween's dress and line come (holArm: 250 ms after midnight)
+    { const o = await openW({ sky: 'day', storage: C(at('sun', 480, '07'), at('night', 960, '12')), now: DAY + 'T13:59:22-07:00' }); const p = o.p; await tab(p, 'journal'); const w0 = await ready(p, 'sun', 8000);
+      const w1 = await ready(p, 'night', 75000), clock = await p.evaluate(() => new Date().toTimeString().slice(0, 8));
+      ok(!!w0 && !!w1, 'the app open across 14:00: the sun at 13:59, the 16:00 clear night by ' + clock + ' (the minute’s tick)', { w0, w1, clock }); await o.close(); }
+    { const o = await openW({ sky: 'rain', date: '2026-10-30', now: '2026-10-30T23:59:42-07:00' }); const p = o.p; await tab(p, 'journal'); const w0 = await ready(p, 'rain', 8000);
+      const w1 = await until(async () => { const w = await W(p), l = await p.evaluate(() => { const e = document.querySelector('#jHero .jw-hol'); return e && !e.hidden ? e.textContent : ''; }); return w.on && w.drawn && w.sky === 'day' && /^world:day:halloween:/.test(w.key || '') && l === 'Happy Halloween' ? Object.assign(w, { l }) : null; }, 40000, 250);
+      ok(!!w0 && !!w1, 'the app open across midnight into Oct 31: yesterday’s rain gives way to the day sky, the scene in Halloween’s dress and "Happy Halloween" (' + (w1 && w1.key) + ')', { w0: w0 && w0.key, w1, now: await p.evaluate(() => String(new Date()).slice(0, 24)) }); await o.close(); } }
+  // under Reduce Motion each sky shows something of its own in the header's open sky (not under the title, the day's line, the buttons or the
+  // list's lap): its marks (every part of its layer but the colour wash, and its fog) drawn there, measured from pixels with and without
+  // them (build check round 2: a snow day showed no snow, its flakes waiting above the header's top); snow and rain at least 3 flakes or
+  // drops' worth, standing over the crew too
+  { const o = await openW({ sky: 'day' }); const p = o.p; await tab(p, 'journal'); await ready(p, 'day'); const got = {};
+    for (const k of ['sun', 'heat', 'freeze', 'wind', 'clouds', 'fog', 'rain', 'snow']) {
+      await p.evaluate(([e, key]) => { localStorage.setItem(window.__q103.WX_CACHE_KEY, JSON.stringify({ [key]: e })); window.__q103.jwRender(); }, [entry(k, Date.now()), cacheKey(DAY, '08:00')]); await ready(p, WANT[k]); await settle(p, 150);
+      got[k] = await marks(p); }
+    const bad = Object.entries(got).filter(([k, m]) => !(m.px >= (k === 'snow' || k === 'rain' ? 60 : 40) && (k !== 'snow' && k !== 'rain' || m.parts >= 3) && (k !== 'snow' && k !== 'rain' && k !== 'wind' || m.pxBand >= 30)));
+    ok(!bad.length, 'Reduce Motion: each sky’s own marks show in the header’s open sky, the snow, rain and wind over the crew too (' + Object.entries(got).map(([k, m]) => k + ' ' + m.px + ' px (' + m.pxBand + ' over the crew)' + (m.parts ? ', ' + m.parts + ' in the open' : '')).join('; ') + ')', bad); await o.close(); }
   // the forecast changing while the Journal shows: the sky cross-fades, the art drawn again only then
   { const o = await openW({ sky: 'sun', motion: true }); const p = o.p; await tab(p, 'journal'); await ready(p, 'sun'); await sleep(400);
     await p.evaluate(() => { window.__q103s = document.querySelector('#jWorld svg'); });
@@ -298,12 +370,23 @@ section('sky', async () => {
 });
 
 /* ---------------------------------------------------------------- 103.3: AA over every sky */
-/* where the words stand: the title's (and the day's line's) box, scrim included, against the art band and each crew head's drawing (.fw-ch-head) */
-const place = p => p.evaluate(() => { const H = document.getElementById('jHero'), A = document.getElementById('jWorld').getBoundingClientRect(), hr = H.getBoundingClientRect(), bx = e => e.getBoundingClientRect();
+/* where the words stand: the title's (and the day's line's) box, scrim included, against the art band (its drawing: #jWorld's svg) and each
+   crew head's drawing (.fw-ch-head); the camera's and the +'s circles against the band's top (decision 2: in the sky, off the crew); the
+   lowest figure's ink against the list's rounded top (#jSheet); the first screen: the band's height by jwBand's rule (200 px, shorter only
+   where the header would leave less than 64 px of the list over the tab bar, to 100) and how much of the first journal row shows */
+const place = p => p.evaluate(() => { const H = document.getElementById('jHero'), S = document.getElementById('jWorld'), svg = S.querySelector('svg'), A = (svg || S).getBoundingClientRect(), hr = H.getBoundingClientRect(), bx = e => e.getBoundingClientRect();
   const words = [H.querySelector('.jh-t'), H.querySelector('.jw-hol')].filter(e => e && !e.hidden && e.getClientRects().length).map(bx);
   const heads = [...document.querySelectorAll('#jWorld .fw-ch-head')].map(bx).filter(b => b.width > 0);
   const under = heads.map(h => Math.max(0, ...words.map(t => Math.max(0, Math.min(h.right, t.right) - Math.max(h.left, t.left)) * Math.max(0, Math.min(h.bottom, t.bottom) - Math.max(h.top, t.top)) / (h.width * h.height))));
-  return { hh: Math.round(hr.height), art: [Math.round(A.top - hr.top), Math.round(A.height), Math.round(hr.bottom - A.bottom)], low: Math.max(...words.map(t => t.bottom)) - A.top, heads: heads.length, under: +Math.max(0, ...under).toFixed(3) }; });
+  const btns = ['#jhCam>span', '#jNoteAdd>span'].map(q => bx(document.querySelector(q))), sheet = bx(document.getElementById('jSheet')), figs = window.__q103ink ? window.__q103ink() : [];
+  const nav = document.querySelector('nav.tabs'), nr = nav && nav.getBoundingClientRect(), ch = document.documentElement.clientHeight, navTop = nr && nr.height && nr.top > ch / 2 ? nr.top : ch, row = document.querySelector('#jSheet .jh-row');
+  const band = Math.round(A.height), rows = Math.round(hr.height) - band - 24, want = Math.max(100, Math.min(200, Math.floor((navTop - (hr.top + scrollY) - rows - 24 - 64) / 10) * 10));
+  return { hh: Math.round(hr.height), art: [Math.round(A.top - hr.top), band, Math.round(hr.bottom - A.bottom)], low: Math.max(...words.map(t => t.bottom)) - A.top, heads: heads.length, under: +Math.max(0, ...under).toFixed(3),
+    btn: +Math.max(...btns.map(b => b.bottom - S.getBoundingClientRect().top)).toFixed(1), btns: btns.map(b => [Math.round(b.top), Math.round(b.bottom)]), figs: figs.length, feet: figs.length ? Math.round(Math.max(...figs.map(f => f.box.b)) - sheet.top) : null,
+    band, want, wide: Math.round(A.width), lf: H.classList.contains('jw-lf'), navTop: Math.round(navTop), bottom: Math.round(hr.bottom), rowShows: row ? Math.round(Math.min(navTop, row.getBoundingClientRect().bottom) - row.getBoundingClientRect().top) : null }; });
+/* the place rules every case keeps: the words above the band, no head under them, the buttons above the band, no figure under the list's
+   lap, the band at its foot over the lap, its height jwBand's (a shorter band narrower than the header, its left edge fading) */
+const placeOK = pl => pl.heads === 6 && pl.under === 0 && pl.low <= .5 && pl.btn <= 0 && pl.figs === 7 && pl.feet <= 0 && pl.art[2] === 24 && pl.band === pl.want && (pl.band === 200 || pl.lf);
 section('aa', async () => {
   const skies = ['sun', 'heat', 'freeze', 'wind', 'snow', 'fog', 'clouds', 'rain', 'night', 'day'], bad = [], badP = [];
   let n = 0;
@@ -316,25 +399,29 @@ section('aa', async () => {
       const t = await textAA(p, '#jHero .jh-t'), cam = await btnAA(p, '#jhCam'), add = await btnAA(p, '#jNoteAdd'); n++;
       const r = { w, sc, k, t, cam, add };
       if (!(t >= 4.5 && cam.glyph >= 3 && cam.edge >= 3 && add.glyph >= 3 && add.edge >= 3 && cam.w >= 44 && cam.h >= 44 && add.w >= 44 && add.h >= 44)) bad.push(r);
-      const pl = await place(p); if (!(pl.heads === 6 && pl.under === 0 && pl.low <= .5 && pl.art[1] === 200 && pl.art[2] === 0 && (sc === 1 ? pl.hh === 256 : pl.hh > 256))) badP.push({ w, sc, k, pl });
+      const pl = await place(p); if (!(placeOK(pl) && (sc === 1 ? pl.hh === 280 && pl.band === 200 : pl.hh > 280) && pl.rowShows >= 40)) badP.push({ w, sc, k, pl });
     }
     await o.close();
   }
   ok(!bad.length && n === 90, 'the title 4.5:1 on its scrim, the camera’s and the +’s glyphs and circles 3:1, 44 px targets: 10 skies at 320 / 390 / 430 px and 100 / 150 / 200% text (' + n + ' cases)', bad.slice(0, 6));
-  ok(!badP.length && n === 90, 'the title in the sky above the art band, no crew head under it; 256 px at 100% text, taller at 150 and 200% (the band 200 px at the foot): ' + n + ' cases', badP.slice(0, 6));
+  ok(!badP.length && n === 90, 'the title in the sky above the art band, no crew head under it, the camera and + above the band (off the crew), no figure under the list’s lap; 280 px at 100% text (the band 200 px over the lap’s 24), taller at 150 and 200% (the band 200 px, shorter only where the first journal row would not show: 40 px or more of it shows): ' + n + ' cases', badP.slice(0, 6));
   // the run's side (no graphite on the Journal: the run's theme is Plan's), the computer layout, the day's line (winter)
   { const o = await openW({ sky: 'sun', query: '?sky=sun', settings: { sport: 'run' } }); const p = o.p; await tab(p, 'journal'); await ready(p, 'sun');
     const r = { run: await p.evaluate(() => [document.documentElement.classList.contains('sport-run'), document.documentElement.classList.contains('run-theme')]), t: await textAA(p, '#jHero .jh-t'), cam: await btnAA(p, '#jhCam'), add: await btnAA(p, '#jNoteAdd') };
     ok(r.run[0] && !r.run[1] && r.t >= 4.5 && r.cam.edge >= 3 && r.add.edge >= 3 && r.cam.glyph >= 3 && r.add.glyph >= 3, 'the run’s side: AA as on the ride (the Journal has no graphite)', r); await o.close(); }
   for (const [w, h, k, sc] of [[1280, 800, 'sun', 1], [1440, 900, 'snow', 1], [1280, 800, 'night', 1], [1280, 800, 'sun', 2]]) { const o = await openW({ width: w, height: h, sky: k, scale: sc }); const p = o.p; await tab(p, 'journal'); await ready(p, k);
     const r = { dk: await p.evaluate(() => document.documentElement.classList.contains('dk')), t: await textAA(p, '#jHero .jh-t'), cam: await btnAA(p, '#jhCam'), add: await btnAA(p, '#jNoteAdd'), pl: await place(p) };
-    ok((sc > 1 || r.dk) && r.t >= 4.5 && r.cam.edge >= 3 && r.add.edge >= 3 && r.cam.glyph >= 3 && r.add.glyph >= 3 && r.pl.under === 0 && r.pl.low <= .5, w + ' px (' + (sc > 1 ? 'at 200% text: html.dk off there' : 'the computer layout') + '), ' + k + ': AA, the title above the art', r); await o.close(); }
-  for (const [sea, day, line, sc, w0] of [['winter', '2026-12-24', 'Happy holidays', 1, 390], ['winter', '2026-12-24', 'Happy holidays', 2, 320], ['winter', '2026-12-24', 'Happy holidays', 2, 375], ['halloween', '2026-10-31', 'Happy Halloween', 1, 390], ['halloween', '2026-10-31', 'Happy Halloween', 2, 320]]) {
-    const o = await openW({ sky: 'snow', now: day + 'T10:00:00' + (sea === 'winter' ? '-08:00' : '-07:00'), date: day, width: w0, height: w0 === 320 ? 568 : 844, scale: sc }); const p = o.p; await tab(p, 'journal'); await ready(p, 'snow');
-    const L = await p.evaluate(() => { const e = document.querySelector('#jHero .jw-hol'); return e ? { t: e.textContent, shown: !e.hidden && e.getClientRects().length > 0, aria: !e.closest('[aria-hidden="true"]') } : { t: null, shown: false }; });
+    ok((sc > 1 || r.dk) && r.t >= 4.5 && r.cam.edge >= 3 && r.add.edge >= 3 && r.cam.glyph >= 3 && r.add.glyph >= 3 && placeOK(r.pl), w + ' px (' + (sc > 1 ? 'at 200% text: html.dk off there' : 'the computer layout') + '), ' + k + ': AA, the title and the buttons above the art, no figure under the list’s lap', r); await o.close(); }
+  // (the day's line: its scrim the words' width, build check round 2; 320 x 568 and 375 x 667 at 200%: the first screen keeps the list, the
+  // band shorter (jwBand), the crew whole in it)
+  for (const [sea, day, line, sc, w0, h0] of [['winter', '2026-12-24', 'Happy holidays', 1, 390, 844], ['winter', '2026-12-24', 'Happy holidays', 2, 320, 568], ['winter', '2026-12-24', 'Happy holidays', 2, 375, 844], ['winter', '2026-12-24', 'Happy holidays', 2, 375, 667], ['winter', '2026-12-24', 'Happy holidays', 1, 1280, 800], ['halloween', '2026-10-31', 'Happy Halloween', 1, 390, 844], ['halloween', '2026-10-31', 'Happy Halloween', 2, 320, 568]]) {
+    const o = await openW({ sky: 'snow', now: day + 'T10:00:00' + (sea === 'winter' ? '-08:00' : '-07:00'), date: day, width: w0, height: h0, scale: sc }); const p = o.p; await tab(p, 'journal'); await ready(p, 'snow');
+    const L = await p.evaluate(() => { const e = document.querySelector('#jHero .jw-hol'); if (!e) return { t: null, shown: false }; const r = document.createRange(); r.selectNodeContents(e); const tw = Math.max(...[...r.getClientRects()].map(x => x.width));
+      const sc = [e, ...e.querySelectorAll('*')].filter(x => getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)').map(x => Math.round(x.getBoundingClientRect().width));
+      return { t: e.textContent, shown: !e.hidden && e.getClientRects().length > 0, aria: !e.closest('[aria-hidden="true"]'), text: Math.round(tw), scrims: sc }; });
     const t = L.shown ? await textAA(p, '#jHero .jw-hol') : null, tt = await textAA(p, '#jHero .jh-t');
-    const k = (await W(p)).key, pl = await place(p);
-    ok(L.t === line && L.shown && L.aria && t >= 4.5 && tt >= 4.5 && new RegExp('^world:snow:' + sea + ':').test(k) && pl.under === 0 && pl.low <= .5 && pl.hh > 256, sea + ' (' + day + ', ' + w0 + ' px / ' + sc * 100 + '%): the scene in its ' + sea + ' dress, the day named in real text under the title, 4.5:1, both above the art (the header grows)', { L, t, tt, k, pl }); await o.close(); }
+    const k = (await W(p)).key, pl = await place(p), fit = L.scrims && L.scrims.length === 1 && L.scrims[0] <= L.text + 22;
+    ok(L.t === line && L.shown && L.aria && t >= 4.5 && tt >= 4.5 && new RegExp('^world:snow:' + sea + ':').test(k) && placeOK(pl) && pl.hh > 280 && fit && pl.rowShows >= 40, sea + ' (' + day + ', ' + w0 + ' x ' + h0 + ' / ' + sc * 100 + '%): the scene in its ' + sea + ' dress, the day named in real text under the title on a scrim its words’ width (' + (L.scrims || []).join() + ' px for ' + L.text + '), 4.5:1, both above the art (the header grows), ' + (pl.band < 200 ? 'the band ' + pl.band + ' px (the list keeps the first screen: ' : 'the band 200 px (') + pl.rowShows + ' px of its first row shown)', { L, t, tt, k, pl }); await o.close(); }
 });
 
 /* ---------------------------------------------------------------- fred once; titles only */
@@ -362,7 +449,7 @@ section('media', async () => {
     await p.emulateMedia({ media: 'print' }); await sleep(200); const pr = await mediaLook(p);
     await p.emulateMedia({ media: 'screen', forcedColors: 'active' }); await sleep(200); const fc = await mediaLook(p);
     await p.emulateMedia({ media: 'screen', forcedColors: 'none' }); await sleep(150); const back = await mediaLook(p);
-    ok(scr.stripes === 'none' && scr.art === 'block' && scr.sky === 'block' && scr.h === 256, w + ' px, the screen: the World (no stripes, the art and the sky, 256 px)', scr);
+    ok(scr.stripes === 'none' && scr.art === 'block' && scr.sky === 'block' && scr.h === 280, w + ' px, the screen: the World (no stripes, the art and the sky, 280 px)', scr);
     ok(pr.stripes === 'block' && pr.art === 'none' && pr.sky === 'none' && pr.fog === 'none' && pr.h === 200 && /rgba\(0, 0, 0, 0\)/.test(pr.bg), w + ' px, print: the stripes header (200 px, the stripes, the title’s halo; no art, sky or scrim)', pr);
     ok(fc.stripes === 'block' && fc.art === 'none' && fc.sky === 'none' && fc.fog === 'none' && fc.h === 200, w + ' px, forced colours: the stripes header (the art and the sky out)', fc);
     ok(J(back) === J(scr), w + ' px: back on the screen as before', back); await o.close();
@@ -506,10 +593,19 @@ section('sync', async () => {
     const got = await converge([A.p, B.p], async () => { const h = await header(B.p); return h && h.style === 'world' ? h : null; });
     await tab(B.p, 'journal'); const wb = await ready(B.p, 'rain');
     ok(!!got && !!wb, 'B (the same build) shows the World, under its own sky (its own forecast: rain)', { got, wb });
+    // A's sheet open with the World focused; B turns Show the crew off: A's World look goes off under the focus, which stays in the sheet (the
+    // look now chosen, Stripes) and Escape still closes it (build check round 2: Chromium drops the focus of a control it disables at once)
+    await sheet(A.p); await A.p.focus('#jHdr input[value=world]'); const f0 = await A.p.evaluate(() => document.activeElement.value);
+    await B.p.evaluate(() => document.getElementById('prowBtn-crewshow').click());
+    const off = await converge([A.p, B.p], () => A.p.evaluate(() => JSON.parse(localStorage.getItem('bluebird.settings.v2')).crewShow === false && document.querySelector('#jHdr input[value=world]').disabled)); await sleep(800);
+    const f1 = await A.p.evaluate(() => { const a = document.activeElement, m = document.getElementById('jHdr'); return { in: m.contains(a), v: a.value || a.id || a.tagName, chk: (document.querySelector('#jhpStyles input:checked') || {}).value }; });
+    await A.p.keyboard.press('Escape'); await sleep(400); const shut = await A.p.$eval('#jHdr', m => !m.classList.contains('open'));
+    ok(f0 === 'world' && !!off && f1.in && f1.v === 'stripes' && f1.chk === 'stripes' && shut, 'the sheet open with the World focused, Show the crew turned off on the other device: the focus moves to Stripes (the look drawn) in the sheet, and Escape closes it', { f0, off, f1, shut });
     await A.close(); await B.close(); }
   // the older build: main's page (v126, three looks) as device B
   if (!MAIN) { console.log('  note: sync older build: no main page given'); return; }
-  const OLDD = path.join(path.dirname(PAGE), 'q103-old'); fs.mkdirSync(OLDD, { recursive: true }); fs.copyFileSync(MAIN, path.join(OLDD, 'null.html')); const { sync: OLD } = buildPages(path.join(OLDD, 'null.html')); /* (main's page beside its own sync copy) */
+  const OLDD = path.join(path.dirname(PAGE), 'q103-old'); fs.mkdirSync(OLDD, { recursive: true }); { const m = fs.readFileSync(MAIN, 'utf8'), k = m.indexOf("\n'use strict';\n"); fs.writeFileSync(path.join(OLDD, 'null.html'), k < 0 ? m : m.slice(0, k + 14) + "\nObject.defineProperty(window,'__q103o',{configurable:true,get(){ return {backupData, restoreAll}; }});\n" + m.slice(k + 14)); }
+  const { sync: OLD } = buildPages(path.join(OLDD, 'null.html')); /* (main's page beside its own sync copy; its Back up and Restore handed out) */
   { const be = new Backend(); const A = await openSync(NEW, be, { label: 'A', browser }), B = await openSync(OLD, be, { label: 'B', browser, athlete: null }); ERRS.push(A.errors, B.errors); await netWatch([A.p, B.p]); await sleep(1500);
     const cloud = () => { const d = be.fs.get('users/u1'); return d && d.settings ? d.settings.journalHeader : null; }, bCommits = () => be.log.filter(x => x.page === 'B' && /mock\/commit/.test(x.url)).length;
     await pick(A.p, 'world'); await sheetDone(A.p); await until(() => cloud() && cloud().style === 'world', 20000); const cw = JSON.parse(JSON.stringify(cloud()));
@@ -527,6 +623,18 @@ section('sync', async () => {
     await choose(B.p, PHOTO); const hb = await until(async () => { const h = await header(B.p); return h && h.photoAt > 0 ? h : null; }, 30000);
     const ra = await converge([A.p, B.p], async () => { const h = await header(A.p); return h && h.style === 'photo' && h.photoAt === hb.photoAt ? h : null; });
     ok(!!hb && !!ra, 'a look the older device’s rider picks there (a new photo) is the newest edit: the newer device follows (logged)', { hb, ra });
+    await A.close(); await B.close(); }
+  // the older build restoring a backup that holds the World (its own Back up, made holding the World it received; one made on item 103 is the
+  // same): its restore reads 'world' as the stripes and stamps it fresh, a pick the newer build cannot tell from its rider's, so every device
+  // takes the stripes (logged: DECISIONS Item 103, build check round 2; the World chosen again brings it back)
+  { const be = new Backend(); const A = await openSync(NEW, be, { label: 'A', browser }), B = await openSync(OLD, be, { label: 'B', browser, athlete: null }); ERRS.push(A.errors, B.errors); await netWatch([A.p, B.p]); await sleep(1500);
+    [A, B].forEach(o => o.p.on('dialog', d => d.accept())); const cloud = () => { const d = be.fs.get('users/u1'); return d && d.settings ? d.settings.journalHeader : null; };
+    await pick(A.p, 'world'); await sheetDone(A.p); await until(() => cloud() && cloud().style === 'world', 20000); const cw = JSON.parse(JSON.stringify(cloud()));
+    const got = await converge([B.p], async () => { const h = await header(B.p); return h && h.style === 'world' ? h : null; });
+    const d = await B.p.evaluate(() => JSON.parse(JSON.stringify(window.__q103o.backupData()))); await B.p.evaluate(d => window.__q103o.restoreAll(d), d); await sleep(1500);
+    const hb = await header(B.p), ha = await converge([A.p, B.p], async () => { const h = await header(A.p); return h && h.style === 'stripes' ? h : null; }, 30000);
+    console.log('  log: the older build restoring a backup holding the World (' + J(d.settings.journalHeader) + '): it saves ' + J(hb) + ', the newer device ' + J(ha) + ', the account ' + J(cloud()));
+    ok(!!got && d.settings.journalHeader.style === 'world' && hb && hb.style === 'stripes' && hb.updatedAt > cw.updatedAt && !!ha && ha.updatedAt === hb.updatedAt && cloud().style === 'stripes', 'logged: the older build restoring a backup that holds the World writes the stripes with a fresh stamp, and every device takes it (the newer build can’t tell it from a pick)', { cw, hb, ha, cloud: cloud() });
     await A.close(); await B.close(); }
   { const be = new Backend(); const A = await openSync(NEW, be, { label: 'A', browser }); ERRS.push(A.errors); await netWatch([A.p]); await sleep(1200);
     await choose(A.p, PHOTO); const h1 = await until(async () => { const h = await header(A.p); return h && h.photoAt > 0 ? h : null; }, 30000); await until(() => !!be.st.get('users/u1/journal-header.jpg'), 20000);
@@ -575,6 +683,14 @@ section('backup', async () => {
   const o3 = await openW({ world: false }); const p3 = o3.p; await p3.evaluate(d => window.__q103.restoreAll(d), d2);
   const r3 = await until(async () => { const x = await header(p3), i = await idbPhoto(p3); return x && x.style === 'world' && x.photoAt > 0 && i ? { x, i: i.at } : null; }, 20000);
   await tab(p3, 'journal'); ok(!!r3 && !!(await ready(p3, 'sun')), 'Restore of the World with a photo: the World shown, the photo kept for Photo', r3);
+  // a World backup naming a photo it does not carry (made on a device that never got the photo: Storage never set up, q91's no-bucket mode):
+  // the World needs none, so it is restored, and a device's own photo and framing stay (build check round 2: it kept the device's header)
+  { const d3 = JSON.parse(JSON.stringify(d)); d3.settings.journalHeader = { style: 'world', photoAt: 1793000000000, x: 20, y: 30, zoom: 2, updatedAt: 1793000000001 }; delete d3.headerPhoto;
+    const o4 = await openW({ world: false }); const p4 = o4.p; await p4.evaluate(d => window.__q103.restoreAll(d), d3); await sleep(600); await tab(p4, 'journal'); const h4 = await header(p4), w4 = await ready(p4, 'sun');
+    await pick(p, 'photo-stripes'); await sheetDone(p); const hp = await header(p); await p.evaluate(d => window.__q103.restoreAll(d), d3); await sleep(800); await tab(p, 'journal'); const h5 = await header(p), i5 = await idbPhoto(p), w5 = await ready(p, 'sun');
+    ok(h4 && h4.style === 'world' && !(h4.photoAt > 0) && !!w4, 'Restore of a World naming a photo it doesn’t carry, on a device on the stripes: the World', h4);
+    ok(hp.style === 'photo-stripes' && h5 && h5.style === 'world' && h5.photoAt === hp.photoAt && h5.x === hp.x && h5.zoom === hp.zoom && i5 && i5.at === hp.photoAt && !!w5, 'the same on a device with Photo + stripes and its own photo: the World, its own photo and framing kept', { hp, h5, i5: i5 && i5.at });
+    await o4.close(); }
   const dump = await p.evaluate(() => window.__q103.dbgDump());
   ok(typeof dump === 'string' && dump.length > 200 && !/journalHeader|"world"/.test(dump), 'the troubleshooting copy leaves the header out (item 91: journalHeader in DBG_DROP_SET)', dump.slice(0, 120));
   await o.close(); await o2.close(); await o3.close();
