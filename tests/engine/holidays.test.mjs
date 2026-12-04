@@ -3,6 +3,8 @@
 // the real page (index.html, Firebase off, no network, as crew.test.mjs opens it) through a read-only hook. Every expected date here is
 // worked out by this file on its own (a walk over the calendar for the nth weekdays) or taken from the research rows (the five-year table
 // and Easter: the US Naval Observatory and timeanddate, checked twice), never from the app. The kit's q101 test checks the screens.
+// Item 102 fills KOM Kitty's slot (Jan 2 - Mar 6, id 'kom'): a holiday under it inside the season (Valentine's Day, every year) gives
+// 'kom' here; tests/engine/kitty.test.mjs checks the season itself.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -53,6 +55,7 @@ const iso = (y, m, d) => new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 
 const add = (s, n) => { const t = new Date(s + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
 function nth(y, m, dow, n) { const L = []; for (let d = 1; d <= 31; d++) { const t = new Date(Date.UTC(y, m - 1, d)); if (t.getUTCMonth() !== m - 1) break; if (t.getUTCDay() === dow) L.push(t.toISOString().slice(0, 10)); } return n > 0 ? L[n - 1] : L[L.length - 1]; }
 function range(a, b) { const L = []; for (let s = a; s <= b; s = add(s, 1)) L.push(s); return L; }
+const KOM = d => d.slice(5) >= '01-02' && d.slice(5) <= '03-06', CARE_IDS = ['memorial-day', 'hanukkah', 'diwali', 'lunar-new-year', 'eid']; /* item 102: KOM Kitty's season, over the other holidays */
 // every day each holiday covers in year y (its days that start in y), as the item and its decisions give them
 function expected(y) {
   const E = EASTER[y - 2026], tour = TOUR[y] || (() => { const s = nth(y, 7, 6, 1); return [s, add(s, 22)]; })();
@@ -120,7 +123,8 @@ test('each holiday shows on its days and not the day before or after (alone: eve
         assert.deepEqual(got.slice(0, 2), [true, true], `${id} on ${day}`);
         assert.ok(got.slice(2).every(v => !v), `${id} not on the day before or after ${day}: ${JSON.stringify(cases.slice(2))}`);
         const pick = await at(cases.slice(0, 1));
-        assert.ok(pick[0] === id || OVER.has(day), `${id} is the look on ${day} (${pick[0]})`);
+        const w = KOM(day) && !CARE_IDS.includes(id) ? 'kom' : id; /* (item 102: inside the season Kitty's tier is over the other holidays) */
+        assert.ok(pick[0] === w || OVER.has(day), `${w} is the look on ${day} (${pick[0]})`);
       }
     }
   }
@@ -194,7 +198,7 @@ test('the birthday: its month and day; Feb 29 on Feb 29 in a leap year and Feb 2
     ['2026-09-14', 12, B('')], ['2026-09-14', 12, {}], ['2026-09-14', 12, B('09-14')], ['2026-09-14', 12, B('1980-9-14')],
     ['2026-09-14', 0, B('1980-09-14')], ['2026-09-14', 23, B('1980-09-14')],
   ]);
-  assert.deepEqual(got, ['birthday', '', '', 'birthday', '', '', 'birthday', 'birthday', 'birthday', '', 'birthday', 'birthday', '', '', '', '', '', 'birthday', 'birthday']);
+  assert.deepEqual(got, ['birthday', '', '', 'birthday', 'kom', 'kom', 'birthday', 'birthday', 'birthday', 'kom', 'birthday', 'birthday', 'kom', '', '', '', '', 'birthday', 'birthday']); /* (item 102: a day in late February or March 1-6 with no birthday is KOM Kitty's season) */
 });
 
 test('the switches: Holiday looks off: no look at all; Cultural and religious holidays off: no Hanukkah, Diwali, Lunar New Year or Eid (Memorial Day stays)', async () => {
@@ -204,7 +208,7 @@ test('the switches: Holiday looks off: no look at all; Cultural and religious ho
     ['2026-11-08', 12, noCare], ['2026-12-06', 12, noCare], ['2027-02-06', 12, noCare], ['2026-03-20', 12, noCare], ['2026-05-27', 12, noCare], ['2026-05-25', 12, noCare],
     ['2027-12-25', 12, noCare], ['2028-01-01', 12, noCare], ['2029-02-14', 12, noCare], ['2026-10-31', 12, noCare], ['2027-12-24', 17, noCare],
   ]);
-  assert.deepEqual(got, ['', '', '', '', '', '', '', '', '', '', 'memorial-day', 'winter', 'new-year', 'valentines', 'halloween', 'winter']);
+  assert.deepEqual(got, ['', '', '', '', '', '', '', 'kom', '', '', 'memorial-day', 'winter', 'new-year', 'kom', 'halloween', 'winter']); /* (item 102: Lunar New Year off is KOM Kitty's season; Valentine's Day 2029 with Eid off too) */
   const F = await page.evaluate(() => window.__hol.HOL_FAITH);
   assert.deepEqual(F.slice().sort(), ['diwali', 'eid', 'hanukkah', 'lunar-new-year']);
 });
