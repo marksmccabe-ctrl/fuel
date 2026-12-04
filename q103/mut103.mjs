@@ -28,7 +28,7 @@ const M = [
   ['ashley', 'cut', s => rep(s, CROP, "function jwCrop(w, h, f){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(f ? 850 : 960, Math.max(700, Math.round(400*a))), H=Math.round(W/a); return [960-W, 510, W, H]; }")],
   ['slice', 'cut', s => rep(s, CROP, "function jwCrop(w, h){ return [140, 510, 780, 400]; }")],
   ['fans', 'cut,budgets', s => rep(s, CROP, "function jwCrop(w, h, f){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(920, Math.max(700, Math.round(440*a))), H=Math.round(W/a); return [920-W, 470, W, H]; }")],
-  ['fwsky', 'cut', s => rep(s, '#jWorld.fw-scene{position:absolute;border-radius:0;background:linear-gradient(var(--fw-ground),var(--fw-ground)) bottom/100% 24px no-repeat;--fw-sky-top:transparent;--fw-sky-bot:transparent}', '#jWorld.fw-scene{position:absolute;border-radius:0;background:linear-gradient(var(--fw-ground),var(--fw-ground)) bottom/100% 24px no-repeat}')],
+  ['fwsky', 'cut', s => rep(s, '#jWorld.fw-scene{position:absolute;border-radius:0;background:transparent;--fw-sky-top:transparent;--fw-sky-bot:transparent}', '#jWorld.fw-scene{position:absolute;border-radius:0;background:transparent}')],
   ['fwfog', 'cut', s => rep(s, '#jWorld .fw-fog{display:none}', '')],
   // 103.2: the sky
   ['nosky', 'sky', s => rep(s, "wxSkySet(H, WX_SC[sky] ? sky : '', !!was && V.classList.contains('active'));", "wxSkySet(H, '', false);")],

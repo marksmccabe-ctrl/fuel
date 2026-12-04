@@ -14,7 +14,7 @@
 //   cut      103.2: FW.scene cut by opt.crop (jwCrop of the art band's measured size: the slice trims nothing), what is outside the cut not
 //            in the SVG: every figure, fan, stalk and icon group in it meets the drawing's box, Coach Ashley not in it, the back row's
 //            four and the front row's two, fred once; fred world's own sky see-through, its fog out, no sparkles; the band at the
-//            header's foot (200 px over the list's 24 px lap, the ground's colour there; the whole width on a phone, at most 440 px at the
+//            header's foot (200 px over the list's 24 px lap; the whole width on a phone, at most 440 px at the
 //            right end on the computer layout, cut from 70 there: the first stalk's stem out of its fade); no figure under the list's lap
 //            (round 2: the front row's feet were); the top fade on phones too; a resize (390 to 430 px): cut again to the new band
 //   sky      103.2: today's sky from the forecast cache: each kind the weather card picks (sun, partly cloudy as sun, heat, freeze, wind,
@@ -293,7 +293,7 @@ section('cut', async () => {
     ok(c.back === 4 && c.front === 2 && J(c.l13) === J(['fw-hover fw-p1']) && c.freds === 1, w + ' px: the back row’s four, the front row’s two, fred; Coach Ashley not in the SVG', { back: c.back, front: c.front, l13: c.l13 });
     ok(c.nodes === c.fcut && c.nodes < c.fwhole * .55, w + ' px: the drawing is FW.scene cut (' + c.nodes + ' nodes; the whole scene ' + c.fwhole + ')', c);
     ok(c.fog === 'none' && /rgba\(0, 0, 0, 0\)|transparent/.test(c.skyStop) && !c.sparkles && !c.sun, w + ' px: fred world’s own sky see-through, its fog out, no sparkles, sun or bunting (the sky is the app’s)', { fog: c.fog, stop: c.skyStop, sp: c.sparkles });
-    ok(c.box[1] === 200 && c.right === 0 && c.bottom === 24 && c.svgTop === 0 && c.spotBottom === 0 && c.spot[1] === 224 && c.lap === 24 && /linear-gradient/.test(c.strip[0]) && /24px/.test(c.strip[1]) && (desk ? c.box[0] === 440 : c.box[0] === w), w + ' px: the art a 200 px band standing on the header’s last 24 px (the list’s lap: the ground’s colour there), ' + (desk ? 'at the right end of the timeline column, 440 px' : 'the whole width'), { box: c.box, bottom: c.bottom, spot: c.spot, lap: c.lap, strip: c.strip });
+    ok(c.box[1] === 200 && c.right === 0 && c.bottom === 24 && c.svgTop === 0 && c.spotBottom === 0 && c.spot[1] === 224 && c.lap === 24 && (desk ? c.box[0] === 440 : c.box[0] === w), w + ' px: the art a 200 px band standing on the header’s last 24 px (the list’s lap), ' + (desk ? 'at the right end of the timeline column, 440 px' : 'the whole width'), { box: c.box, bottom: c.bottom, spot: c.spot, lap: c.lap, strip: c.strip });
     ok(c.figs === 7 && c.feet <= 0, w + ' px: no crew figure (nor fred) reaches under the list’s rounded top: the lowest ink ' + (-c.feet) + ' px above it (build check round 2: the front row’s feet were under it)', { figs: c.figs, feet: c.feet });
     { const g = String(c.mask).split(/,\s*(?=linear-gradient)/); ok(desk ? g.length === 2 && g.some(x => /^linear-gradient\(90deg/.test(x)) : g.length === 1 && !/90deg/.test(g[0]) && /^linear-gradient\(rgba\(0, 0, 0, 0\), rgb\(0, 0, 0\) 16px\)$/.test(g[0]), w + ' px: the band’s top fades into the sky over 16 px' + (desk ? ' (and its left edge over 64)' : ' (a phone: no left fade, the band the whole width)'), c.mask); }
     await o.close();
@@ -416,7 +416,7 @@ section('aa', async () => {
   // band shorter (jwBand), the crew whole in it)
   for (const [sea, day, line, sc, w0, h0] of [['winter', '2026-12-24', 'Happy holidays', 1, 390, 844], ['winter', '2026-12-24', 'Happy holidays', 2, 320, 568], ['winter', '2026-12-24', 'Happy holidays', 2, 375, 844], ['winter', '2026-12-24', 'Happy holidays', 2, 375, 667], ['winter', '2026-12-24', 'Happy holidays', 1, 1280, 800], ['halloween', '2026-10-31', 'Happy Halloween', 1, 390, 844], ['halloween', '2026-10-31', 'Happy Halloween', 2, 320, 568]]) {
     const o = await openW({ sky: 'snow', now: day + 'T10:00:00' + (sea === 'winter' ? '-08:00' : '-07:00'), date: day, width: w0, height: h0, scale: sc }); const p = o.p; await tab(p, 'journal'); await ready(p, 'snow');
-    const L = await p.evaluate(() => { const e = document.querySelector('#jHero .jw-hol'); if (!e) return { t: null, shown: false }; const r = document.createRange(); r.selectNodeContents(e); const tw = Math.max(...[...r.getClientRects()].map(x => x.width));
+    const L = await p.evaluate(() => { const e = document.querySelector('#jHero .jw-hol'); if (!e) return { t: null, shown: false }; const tn = document.createTreeWalker(e, NodeFilter.SHOW_TEXT).nextNode(), r = document.createRange(); if (tn) r.selectNodeContents(tn); const tw = Math.max(0, ...[...r.getClientRects()].map(x => x.width)); /* (the words alone: their text node) */
       const sc = [e, ...e.querySelectorAll('*')].filter(x => getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)').map(x => Math.round(x.getBoundingClientRect().width));
       return { t: e.textContent, shown: !e.hidden && e.getClientRects().length > 0, aria: !e.closest('[aria-hidden="true"]'), text: Math.round(tw), scrims: sc }; });
     const t = L.shown ? await textAA(p, '#jHero .jw-hol') : null, tt = await textAA(p, '#jHero .jh-t');
