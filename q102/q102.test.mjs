@@ -78,8 +78,9 @@
 //   webkit   WebKit (the iPhone's engine): both phases at 320 px / 200% and 390 px / 17 px; the Mac's own 13 px text (no override) on the
 //            computer layout (1280, 1440) and at 390 / 430 px, and 430 px at 15 px, with the birthday's takeover (the party hat over his
 //            spot): drawn, the fit rules, the speed lines, no errors
-//   main     (with [main null.html]) main and item 101's page (Q102_PREV, default ../../fred101/null.html): no Kitty, no season line, Jan 3
-//            and Feb 2
+//   main     (with [main null.html]) main before item 102 and item 101's page (Q102_PREV, default ../../fred101/null.html): no Kitty,
+//            no season line, Jan 3 and Feb 2; main with item 102 (merged as b55b7a5, v126) has all of it: the chase on Jan 3 and the
+//            takeover on Feb 2 in the box, live, Kitty and fred drawn, the season line word for word and shown
 // Q102_ONLY=section,section runs some sections.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -760,7 +761,16 @@ section('webkit', async () => {
 section('main', async () => {
   for (const [what, pg] of [['main', MAIN], ['item 101\'s page', PREV && fs.existsSync(PREV) ? PREV : null]]) {
     if (!pg) { console.log('  note: no ' + what + ' given: its check is skipped'); continue; }
-    for (const d of ['2027-01-03', '2027-02-02']) { const x = await open(pg, { athlete: 'A', browser, now: at(d), route: WX, query: '?sky=sun', repo: REPO, settle: 1500 }), p = x.p;
+    for (const [d, phase] of [['2027-01-03', 'chase'], ['2027-02-02', 'takeover']]) { const x = await open(pg, { athlete: 'A', browser, now: at(d), route: WX, query: '?sky=sun', repo: REPO, settle: 1500 }), p = x.p;
+      if (what === 'main' && await p.evaluate(() => document.documentElement.innerHTML.includes('const KOM_LINE='))) {
+        /* item 102 on main (merged as b55b7a5, v126, Dec 4 2026): main has all of it, not a part: on Jan 3 the chase and on Feb 2 the
+           takeover in the box, live, Kitty's spot drawn in that phase beside fred's, the season line word for word and shown (item
+           101's page, PREV, still has none of it) */
+        const build = await p.evaluate(() => +((/fred-shell-v(\d+)/.exec(document.documentElement.innerHTML) || [])[1] || 0));
+        const b = await until(() => p.evaluate(([L, ph]) => { const W = document.getElementById('planSky'), K = document.getElementById('planSkyK'), k = W && W.querySelector(':scope>.rwx-kom[data-k="' + ph + '"] svg'), f = W && W.querySelector(':scope>.rwx-fred:not(.rwx-out) svg');
+          const line = K ? K.textContent.replace(/\s+/g, ' ').trim() : null; return !!W && W.dataset.wx === 'live' && W.dataset.kom === ph && !!k && !!f && line === L && K.getClientRects().length > 0 && { kom: W.dataset.kom, line, kitty: k.getAttribute('class') }; }, [LINE, phase]), 20000);
+        ok(build >= 126 && !!b, 'main: item 102 merged (v' + build + '): on ' + d + ' the ' + phase + ' in the box, Kitty and fred drawn, "' + LINE + '" shown', { build, b });
+        await x.close(); continue; }
       const m = await p.evaluate(() => ({ kom: document.querySelectorAll('[data-kom],.rwx-kom,#planSkyK,.fw-kitty-svg,.fw-bike-svg').length, box: !!document.getElementById('planSky') }));
       ok(!m.kom, what + ': no Kitty and no season line on ' + d + ' (the item 102 screens skip there)', m); await x.close(); } }
 });

@@ -4199,3 +4199,18 @@
         Chromium; a quieter host (Ethernet, or AirDrop off) would take them away at the source. For Mark (HANDOFF open items).
       - The budgets self-test "one scene moving" reads a host spike, quiet when read alone, as "the screen pushed it up" even when its
         trace shows the screen still (clean run 2); left as decided.
+- Merge (Dec 4): Mark's standing sign-off (Dec 3, 2026: "you always have my sign off") covers the season's look as the contact sheet
+  shows it and the five choices logged for him (Kitty and the chase on the run's graphite as on the ride; Valentine's Day never
+  showing its look; the still pose and the chase's size; the season line one step smaller at 320 px / 200%; the takeover past the
+  screen there with a place of several words), all in QUEUE_LOG. Main (item 101, f3d8c1e) was merged into q102-kitty first (89eeb04:
+  QUEUE.md, QUEUE_LOG.md and data/ only), the log written on it (1ae41b1), then merged (main b55b7a5, v126): the merge's tree is
+  q102-kitty 1ae41b1's, and index.html, sw.js and tests/ are 2e8a018's (the kit step's page); npm test 1801 pass, 0 fail on main.
+  GitHub's answer-sheet run on b55b7a5 passed its answer sheet, but its Pages deploy step failed on GitHub's side ("Fetching artifact
+  metadata failed ... re-run the deployment at a later time"), so the site kept v125 until the next deploy (the news job's dispatch of
+  answer-sheet.yml, or a re-run of the failed job).
+  - fred/null.html is now main with item 102 (b55b7a5, v126, sha1 1f7e5aa7, the same index.html as fred102's 2e8a018; the pages
+    before it kept as fred/null-f3d8c1e-v125.html and fred/null-a2d78ab-v124.html), so item 102's 15 screens run on main from here
+    on. q102's main section taught: main before item 102 and item 101's page have none of it; main with item 102 has all of it, not a
+    part (on Jan 3 the chase and on Feb 2 the takeover in the box, live, Kitty's spot in that phase and fred drawn, the season line word
+    for word and shown; detected by the app's KOM_LINE). On the new main: q102 main `OK (5 checks)`; a copy of main with the line's
+    "Mar 7" made "Apr 7" `FAIL 2`; the f3d8c1e main `OK (5 checks)`; q97-q101's main sections OK.

@@ -280,6 +280,10 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   shots agree; a column stands only once two reads agree (six reads at most, none confirmed fails as not read). Its self-test is q102
   section kpaint (7 checks; the old measure FAIL 7). On 2e8a018 with that kit, q102 alone (runkit's step command) gave `OK (347 checks)`
   3 of 3 (642-645 s), and kinkpaint and kinkshift `FAIL 4`. A "kpaint note" line in q102's log is a case read more than twice, with why.
+  The clean run (kit 7bb42cc, Dec 3-4): every step OK on 2e8a018, budgets alone once Spotify was quiet (194 screens, 62 checks). Merged
+  Dec 4 (main b55b7a5, v126): fred/null.html is now main with item 102 (sha1 1f7e5aa7, the same index.html as fred102's 2e8a018; the
+  pages before it kept as fred/null-f3d8c1e-v125.html and fred/null-a2d78ab-v124.html), so the 15 run on main from here on, and q102's
+  main section needs all of item 102 when main has it (DECISIONS.md Item 102, Merge).
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with
