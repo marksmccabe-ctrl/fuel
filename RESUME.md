@@ -247,7 +247,9 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   pass, contrast 179 screens, layout 166 (482 opened) at 320/375/430 and 179 (521) at 390, inventory nothing removed, motion 187 (56
   checks), budgets 179 (OK on the first run, the Mac quiet), q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650,
   q100 388, q101 366. No app change and no exemption in the kit step; the plan-saved KNOWN_ON_MAIN entry out. On main's page the 18
-  print `skipped (needs #prowBtn-holidaylooks)`.
+  printed `skipped (needs #prowBtn-holidaylooks)` until item 101 merged on Dec 3 (main f3d8c1e, v125): fred/null.html is now main
+  with item 101 (sha1 20b4dbd0, rebuilt Dec 4; the old page kept as fred/null-a2d78ab-v124.html), so the 18 run on main from here on,
+  and q101's main section needs all of item 101 when main has it (DECISIONS.md Item 101, Merge).
 - Item 102 brings 15 screens (needs 'css:#planSky .pvs-k', the season line's rule; each with its own fixed clock, Reduce Motion on as
   every kit screen, so each is the still pose): plan-kom-chase (Jan 3 2027) and -takeover (Feb 2 2027), -takeover-lunar-new-year,
   -takeover-birthday, -chase-birthday, -takeover-valentines and -takeover-valentines-card (the card after Crunch in the weather look),

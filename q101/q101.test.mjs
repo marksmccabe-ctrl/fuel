@@ -76,7 +76,9 @@
 //            midnight); at most 30 running fred world animations with the busiest looks; still under Reduce Motion and with Animate the
 //            world off (the New Year's champagne too)
 //   desk     the computer layout: the look in the box (1280 x 800), and on the card beside the plan after Crunch (1440 x 900), one fred
-//   main     (with [main null.html]) main has no holiday rows and no look; item 100's page (Q101_PREV, default ../../fred100/null.html) too
+//   main     (with [main null.html]) main before item 101 has no holiday rows and no look; main with item 101 (merged as f3d8c1e, v125)
+//            has all of it: on Diwali the box's look and line, the card's after Crunch, both switches on; item 100's page (Q101_PREV,
+//            default ../../fred100/null.html) has none
 //   (item 102's page: dates and overlap read holAt with the real KOM Kitty season, 'kom' Jan 2 - Mar 6 over the other holidays; the
 //   screen sections open a copy with Kitty's slot empty, so item 101's own box and card rules hold on the season's days; q102 the rest)
 // Q101_ONLY=section,section runs some sections. Q101_DUMP=<file> appends the card section's measurements there (one JSON line a case).
@@ -811,7 +813,19 @@ section('desk', async () => {
 section('main', async () => {
   for (const [what, pg] of [['main', MAIN], ['item 100\'s page', PREV && fs.existsSync(PREV) ? PREV : null]]) {
     if (!pg) { console.log('  note: no ' + what + ' given: its check is skipped'); continue; }
-    const x = await open(pg, { athlete: 'A', browser, now: at('2026-11-08'), route: WX, query: '?sky=sun', repo: REPO, settle: 1500 }), p = x.p; await crunch(p); await sleep(600);
+    const x = await open(pg, { athlete: 'A', browser, now: at('2026-11-08'), route: WX, query: '?sky=sun', repo: REPO, settle: 1500 }), p = x.p;
+    if (what === 'main' && await p.evaluate(() => !!document.getElementById('prowBtn-holidaylooks'))) {
+      /* item 101 on main (merged as f3d8c1e, v125, Dec 3 2026; item 102's log): main has all of it, not a part: on Diwali the box
+         live with the look and its line, the card's look and line after Crunch, Settings › fred world's two switches on (item 100's
+         page, PREV, still has none of it) */
+      const build = await p.evaluate(() => +((/fred-shell-v(\d+)/.exec(document.documentElement.innerHTML) || [])[1] || 0));
+      const box = await until(() => p.evaluate(() => { const W = document.getElementById('planSky'), H = document.getElementById('planSkyH'); return !!W && W.dataset.wx === 'live' && !!W.querySelector(':scope>.rwx-fred:not(.rwx-out) svg') && W.dataset.look === 'diwali' && !!H && H.getClientRects().length > 0 && { look: W.dataset.look, line: H.textContent }; }), 20000);
+      await crunch(p); await sleep(600);
+      const card = await until(() => p.evaluate(() => { const W = document.getElementById('rWeather'), H = W && W.querySelector('.rwx-hol'); return !!W && W.dataset.look === 'diwali' && !!H && getComputedStyle(H).display !== 'none' && H.getClientRects().length > 0 && { look: W.dataset.look, line: H.textContent }; }), 6000);
+      await toSettings(p); const s = await swOf(p);
+      ok(build >= 125 && !!box && box.line === LINES.diwali && !!card && card.line === LINES.diwali && s.holidaylooks === 'true on' && s.holidaycare === 'true on', 'main: item 101 merged (v' + build + '): on Diwali the box\'s look and "' + LINES.diwali + '", the card\'s after Crunch, both switches on', { build, box, card, s });
+      await x.close(); continue; }
+    await crunch(p); await sleep(600);
     const m = await p.evaluate(() => ({ rows: !!document.getElementById('prowBtn-holidaylooks'), look: document.querySelectorAll('[data-look]').length, line: document.querySelectorAll('.rwx-hol,#planSkyH').length }));
     ok(!m.rows && !m.look && !m.line, what + ': no holiday rows, no look, no line on Diwali (the item 101 screens skip there)', m); await x.close(); }
 });

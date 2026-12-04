@@ -3561,6 +3561,16 @@
     bundle's, for the design chat); the dates chosen on purpose (Diwali's US date, Eid from 2027 a forecast, Lunar New Year in China
     time, the Tour 2029-2031 by the pattern); q101's FALL and FALL_WK lists are decisions (build check round 2, review round 4); main's
     own bugs in HANDOFF.md's open items. Next: log item 101 and merge it after the sign-offs.
+- Merge (Dec 3): Mark's standing sign-off (Dec 3, 2026: "you always have my sign off") covers Memorial Day's quiet line and the two
+  logged choices (Easter weekend "Happy spring" on Saturday and Sunday; Memorial Day under Holiday looks only); the review by someone
+  who celebrates was not done: Mark waived it on Dec 3, 2026 ("Ship without it"). Both are in QUEUE_LOG. Logged on q101-holidays
+  (f73c621) and merged (main f3d8c1e, v125): the merge differs from q101-holidays f73c621 only by main's own commits (the news and
+  ironman data); npm test 1795 pass, 0 fail on main; the answer-sheet run and the live sw.js (`fred-shell-v125`) checked.
+  - fred/null.html is now main with item 101 (f3d8c1e, v125, sha1 20b4dbd0: the same index.html as fred101's cbdae43; the old page
+    kept as fred/null-a2d78ab-v124.html), so item 101's 18 screens run on main from here on. q101's main section taught: main before
+    item 101 has none of it; main with item 101 has all of it, not a part (on Diwali the box's look and "Happy Diwali", the card's after
+    Crunch, both switches on); item 100's page still none. On the new main: q101 main `OK (3 checks)`; a copy of main with the line
+    misspelt `FAIL 1`; the old main `OK (3 checks)`; q97-q100 and q102's main sections OK.
 
 ## Item 102 · KOM Kitty season (cache v126)
 - Build (item 102's build step, Mac Studio, 2026-12-01; q102-kitty in wt-q102 from q101-holidays cbdae43, stacked: it merges right
