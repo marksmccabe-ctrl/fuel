@@ -4620,6 +4620,10 @@ checker's mutant in mut103 (the app already did what they ask).
   the costliest frame 2.72 ms at 6x (snow: its flakes over the crew; was 2.34-2.8), the slowest insert 41.5 ms at 6x (winter); smoke `OK
   (14 checks)`; layout 320 px `OK` (14 screens, 40 opened, no new failures), 390 px `OK`; npm test in wt-q103: 1858 tests, 1811 pass, 0
   fail, 47 todo (world.test.mjs 10).
+- The whole budgets walk alone (every kit screen): first `FAIL 1` (1839 s, budgetsall-1.log), one host busy line (run-before, the host
+  reference 1.6-1.9 ms, quiet at most 1.8), no node, loop, off-screen, hidden or insert failure; again alone: `OK: fred world budgets: 209
+  screens (209 with fred world art) ... (host reference 1.07-1.51 ms, quiet at most 1.8) ... (62 checks)` (1537 s). The whole walk has now
+  ended OK in one run (round 1's was left for the kit step).
 - On b4c66c0 (the same app but the ground strip c1c0338 took out; one at a time): q103 `OK (177 checks)`; q91 `OK (324)`; q100 (main
   second) `OK (388)`; q99 `OK (8650)` (961 s); q98 in its parts `OK (253)`, `OK (49)`, `OK (21)`; q97 `OK (128)`; q101 midnight `OK (15)`;
   q102 once `OK (21)`; motion `OK (27)`; budgets on the 15 `OK (62)`; smoke `OK (14)`; contrast `FAIL 1` (the strip, above); layout 320
