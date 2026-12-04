@@ -4099,3 +4099,84 @@
     - Open: none from the finding. Everything open after the kit step fix stands.
   - Kit step, every mutant once (Mac Studio, 2026-12-03; fred102 = 2e8a018, sha1 1f7e5aa7, kit 4952f33): mut102 all, 91 mutants, all
     built (DRY=1) and all FAIL (1 to 73 FAIL lines each), 7232 s, one at a time; none needed work (probe102/kit/w/mut102.log, mutrun.sh).
+  - Kit step: clean run (Mac Studio, 2026-12-03; fred102 = 2e8a018, sha1 1f7e5aa7 throughout; no app change; files in kit102/q96/ and
+    kit102/clean/):
+    - q96 refocus, run 4's one failure ("a weigh-in row edited with the keyboard keeps the focus ...", pulls 5, the focus held). The
+      section alone (Q96_ONLY=refocus, runkit's q96 command, one at a time; summary.txt): 15 on fred102: 14 OK, 1 FAIL in another way
+      (run 10: flushed false, pulls 0, no race name, 125 s); 15 on main's page (fred/null.html, Q96_REPO the main checkout, read only):
+      15 OK; with q102's whole test running beside it, 5 + 5 OK.
+    - The cause, both ways, is the Mac's network, not the app and not item 101 or 102 (neither touched sync; main is the same):
+      - A probe copy (probe.mjs: each page's online / offline events and a timeline) saw the drop every 2 minutes, on both pages at
+        once, offline then online 0.5-0.6 s later (4 in 30 runs on fred102, 2 in 15 on main). On main's page one landed in the second
+        check's window (15.4-16.0 s): FAIL, pulls 5, the focus held, the same failure on main.
+      - The online event makes A pull (syncWake), once 10 s have passed since its last pull (SYNC_PULL_GAP). A forced 0.6 s blip 1.5 s
+        into the first window gives run 4's line exactly on both pages ({"w0":"row q96w2","flushed":true,"pulls":5,"raceName":"From
+        B","lb":171.5,"after":"row q96w2"}); 8 s after the last pull it gives no pull.
+      - Run 10: both pages offline (forced, 60 s from 2 s in) gives its first line exactly (flushed false, pulls 0, no race name): the
+        app's flush and pull wait while offline, as they should. The fixed test later caught it for real (fix102 run 8: both pages
+        offline at the start, online at 117.8 s).
+    - Verdict: a flake in the test. Its "A never pulled" and "flushed" checks assumed the host's network holds. Fixed in the kit (kit
+      7f9cddf): each page records its online / offline events, and whether it is offline, from just after it opened to the last read; an
+      attempt that saw any runs again from the start (a new backend and pages), up to three; the checks are the last attempt's,
+      unchanged; a rerun is logged as a "refocus note". A forced blip in attempt 1: run again, OK (fred102 and main). A mutant with
+      syncFocusBack a no-op (kit102/q96/mut-nofocus): FAIL 2, "after":"BODY" both times. The fixed section 10 + 10 times: all OK, three
+      real network events caught and run again.
+    - Clean run 1 (kit 7f9cddf; runkit-20261203-154557-73016): answer, smoke, contrast and layout-320 OK; layout-375 `FAIL 1`, plan-sky-sun
+      not reached at 200% (the box never "live" in 20 s). Stopped by hand at layout-390 (a full run was due again anyway).
+      - plan-sky-sun alone at 375 px, 60 times on each page with a blank-page watcher (kit102/clean/sky/): 119 OK; the one FAIL (fred102,
+        all three text sizes, 62 s) started at 16:32:13, the second the watcher saw the drop.
+      - The cause (launch.mjs, browsers launched one after another for 290 s): a Chromium up during the drop can miss the network's
+        return and report offline, with no online event, until the next change; one launched 3 s after the drop started offline for
+        good. Item 100's box shows no live forecast offline, as decided. Main's page the same. Playwright's setOffline(false) does not
+        shield a page (pin.mjs: both contexts saw every drop).
+      - Fixed in the kit (ce62791): openScreen opens a screen once more when it could not be reached while its page reported offline
+        and the screen did not take itself offline (plan-sky-offline does): after a new page in that browser reports online again (at
+        most 180 s), with a "net note" in the log. The screen must still be reached and pass every check. Self-test (selftest.mjs, a
+        browser whose pages start offline for 30 s): the old opener FAIL, the new one reached after the note, on fred102 and main;
+        plan-sky-offline never opens again; a 250 s outage still FAIL.
+    - Clean run 2 (kit ce62791; runkit-20261203-170533-4947): `kit: FAIL 2 of 21 steps (0 item tests skipped, 12812 s)`. q96 OK (101
+      checks; no refocus note), the four layouts OK (no net note), q102 OK (347). The two:
+      - budgets `FAIL 1`, a self-test: "the walk's frame on one screen with one scene moving (89 running) ...: not judged, the reference
+        1.63/2.94, 1.86/1.69, 1.74/1.88 next to it and 1.76 alone: the screen pushed it up", while its own trace shows the screen moved
+        0 ms through every reference read: the host's noise (a 2.94 spike), read quiet alone. The host busy gate, not the item; budgets
+        is rerun alone (below). My route monitor (a `date` per routing message) was still running then; it was stopped at 19:05.
+      - q100 `FAIL 1`: "100.1: the line kept in place ... (2 writes)", the selection kept. The network again: offline, item 100's box shows
+        no live forecast (as decided) and writes its line, then writes it back on online. A forced 0.6 s blip in the 8 tab switches
+        gives that line exactly on fred102 and on main's page; without it, 0 writes. Fixed in the kit (687ebc8): the page's own trusted
+        online / offline events (the online the test dispatches is not one) are recorded through the window; a window that saw one is
+        measured again once the box is live, at most three times, with a "net note"; the check unchanged. A forced blip in window 1:
+        measured again, 0 writes, OK on both pages; mutant r3-linehtml (every render writes the line) still FAIL (9 writes).
+    - Clean run 3 (kit 687ebc8; runkit-20261203-205121-70347): answer, smoke, contrast, the four layouts and inventory OK; motion
+      `FAIL 1`: "load on-load: div#toast · transition opacity · before the first tap or key (load) ... on load-desktop". Stopped by hand in
+      budgets (a full run was due again anyway).
+      - load-desktop is signed in on the fake cloud, and the app's offline handler shows "Offline · your changes will sync" (fading in)
+        when the network drops: right, and the same on main's page. A forced 0.6 s blip on that load gives the line exactly on fred102 and
+        main; without it, OK.
+      - Fixed in the kit (7bb42cc): an init script records the page's own trusted online / offline events from its first line and
+        whether it started offline; a load state any of whose views saw one is loaded again, at most three times, with a "net note"; only
+        the attempt kept is judged, by the same rules. A blip on attempt 1: loaded again, OK on both pages; a blip on all three: judged,
+        FAIL; a mutant with the app's own toast 2.5 s after load (kit102/clean/motion/mut-loadtoast): FAIL on all three views, no note.
+        The whole load pass on fred102: OK, one real drop caught (load-races offline at the start, loaded again).
+    - Clean run 4, the final page and kit (kit 7bb42cc; runkit-20261203-223519-93321; kit102/clean/runkit-4.txt): `kit: FAIL 1 of 21
+      steps (0 item tests skipped, 12913 s)`, every step OK but budgets, whose one failure was a host busy line: "plan-hol-winter-card ·
+      host busy · the page · frame not judged: the host reference read 1.92/1.9, 1.95/1.67, 1.67/1.88 ms ... (quiet at most 1.8; the
+      screen held still ...)". The rest: answer 1801 pass, 0 fail; smoke 14; contrast 194 screens (414 checks); layout OK at 320, 375,
+      390 and 430; inventory nothing removed; motion 202 screens (56 checks); q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98
+      321, q99 8650, q100 388, q101 428, q102 347. No net note or refocus note in it (no drop hit a guarded window); q102's kpaint notes
+      as usual (74 takeover cases in 150 reads).
+      - budgets alone on the same page and kit (runkit's step command; kit102/clean/budgets/): try 1 (02:10-02:41) `FAIL 87`, every line
+        "host busy" (the reference 1.9-2.6 ms against 1.8; the owner's Spotify renderer at 100-180% CPU), nothing else failed. Then
+        again.sh: each try waits for the Spotify renderer under 15% CPU (three readings 20 s apart, at most 2 h), runs budgets alone and
+        stops on OK or on any line that is not host busy. At 03:05 the renderer was still at 100-180% and no quiet try had run:
+        budgets has not yet ended OK alone on the final page and kit.
+    - Verdict for item 102: no app change (q102-kitty stays at 2e8a018, already on origin); every failure in these runs was the Mac's
+      network or a busy host, the same on main's page, and each kit fix keeps its checks as they were (a window the network touched is
+      read again; nothing a clean window shows is let through).
+    - Open:
+      - q96's typing, untyped (Moderate, units) and metric checks assume "A never pulled" through a window the same way and have no
+        network guard yet; they passed in every runkit log so far. The item tests' own openers (not openScreen) do not reopen a page the
+        network left offline either.
+      - The Mac Studio's network drops (every 2 minutes, wifip2pd: the Wi-Fi peer-to-peer daemon, AirDrop / Continuity) reach headless
+        Chromium; a quieter host (Ethernet, or AirDrop off) would take them away at the source. For Mark (HANDOFF open items).
+      - The budgets self-test "one scene moving" reads a host spike, quiet when read alone, as "the screen pushed it up" even when its
+        trace shows the screen still (clean run 2); left as decided.
