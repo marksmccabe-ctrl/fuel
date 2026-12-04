@@ -426,9 +426,13 @@ const CFG = {
   expect: EXPECT.map(o => ({ kind: o.kind, name: o.name.source, sel: o.sel })),
 };
 // a browser whose every context (the screens', the seeds') gets the instrument first
+/* (item 102's kit step clean run) the page's own online / offline events from its first script (trusted ones only) and whether it
+   started offline: the Mac's network drops out for about 0.5 s every 2 minutes, and a signed-in page (load-desktop) then shows the
+   app's "Offline · your changes will sync" toast, which fades in before any tap (the same on main's page) */
+const NETREC = () => { window.__monet = navigator.onLine ? [] : ['offline at the start']; for (const e of ['online', 'offline']) addEventListener(e, ev => { if (ev.isTrusted) window.__monet.push(e); }); };
 async function instrumentedBrowser() {
   const b = await chromium.launch(), nc = b.newContext.bind(b);
-  b.newContext = async (...a) => { const ctx = await nc(...a); await ctx.addInitScript(INSTR, CFG); return ctx; };
+  b.newContext = async (...a) => { const ctx = await nc(...a); await ctx.addInitScript(INSTR, CFG); await ctx.addInitScript(NETREC); return ctx; };
   return b;
 }
 
@@ -629,24 +633,37 @@ async function loads() {
       if (ONLY && !ONLY.test(L.name)) continue;
       STAT.load.states++;
       const s = Object.assign({}, L, { go: async () => {} });
-      const o = await openScreen(PAGE, s, { browser: b, motion: true });
-      try {
-        const p = o.p, url = p.url().split('?')[0];
-        for (const v of L.views) {
-          const nm = L.name + (v ? '?view=' + v : '');
-          if (v) { await p.goto(url + '?view=' + v); await p.waitForLoadState('load'); }
-          await p.waitForTimeout(1500);
-          await step(p, 'scroll (no tap)');
-          await scrollThrough(p, 320);
-          await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(600);
-          const E = await evs(p);
-          C.ok(!E.live, nm + ': no tap or key reached the page (the gate stays shut)', E.live);
-          judgeEvents('load', nm, 'load', E);
-          if (DEBUG) console.log('  ... load ' + nm + ': ' + E.ev.length + ' events');
-          if (first) { first = false; await selfTest(p, 'load', nm); }
-        }
-        if (o.errors.length) add('load', L.name, { rule: 'errors', sel: '', name: 'page errors', detail: o.errors.slice(0, 3).join(' | ') });
-      } finally { await o.close(); }
+      /* (kit step clean run) a load the network touched (NETREC: an online or offline event in any of its views, or a page offline) is
+         loaded again, at most three times, with a 'net note'; only the attempt kept is judged, by the same rules */
+      for (let t = 1; ; t++) {
+        const o = await openScreen(PAGE, s, { browser: b, motion: true }), R = [];
+        let net = [];
+        try {
+          const p = o.p, url = p.url().split('?')[0];
+          for (const v of L.views) {
+            const nm = L.name + (v ? '?view=' + v : '');
+            if (v) { await p.goto(url + '?view=' + v); await p.waitForLoadState('load'); }
+            await p.waitForTimeout(1500);
+            await step(p, 'scroll (no tap)');
+            await scrollThrough(p, 320);
+            await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(600);
+            const E = await evs(p);
+            net = net.concat(await p.evaluate(() => (window.__monet || ['no record']).concat(navigator.onLine ? [] : ['offline at the end'])).then(a => a.map(x => (v || 'home') + ': ' + x)));
+            R.push([nm, E]);
+            if (first) { first = false; await selfTest(p, 'load', nm); }
+          }
+          if (!net.length || t === 3) {
+            for (const [nm, E] of R) {
+              C.ok(!E.live, nm + ': no tap or key reached the page (the gate stays shut)', E.live);
+              judgeEvents('load', nm, 'load', E);
+              if (DEBUG) console.log('  ... load ' + nm + ': ' + E.ev.length + ' events');
+            }
+            if (o.errors.length) add('load', L.name, { rule: 'errors', sel: '', name: 'page errors', detail: o.errors.slice(0, 3).join(' | ') });
+          }
+        } finally { await o.close(); }
+        if (!net.length || t === 3) break;
+        console.log('  net note: ' + L.name + ' attempt ' + t + ' saw the network change (' + net.join(', ') + '): loaded again');
+      }
     }
   } finally { await b.close(); }
 }
