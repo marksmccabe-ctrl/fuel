@@ -6261,25 +6261,57 @@ html.jl-clip{overflow-y:auto} html.jl-clip>body{overflow-x:clip} /* while a list
 #view-journal.jh-photo:not(.jh-pst) #jHero.jm-arm .jh-ph{opacity:0}
 #view-journal.jh-photo:not(.jh-pst) #jHero.jm-go .jh-ph{transition:opacity calc(400 * var(--t-ms)) var(--ease-out)!important}
 #view-journal .jh-ph.jhp-in{animation:jhp-fade calc(400 * var(--t-ms)) var(--ease-out) both} @keyframes jhp-fade{from{opacity:0}} /* a photo that arrives after the header is on screen (a second device's download) fades in too */
-/* the Header sheet: Done · Header, the three thumbnails (one radio group), one box (Choose photo · Move and zoom · Stripes only), Remove photo */
+/* ---------- q103 (item 103): the World header (#view-journal.jh-world; the script: jwRender). For the screen, never in forced colours or on
+   paper (there: the stripes header). 56 px of sky over a 200 px band of fred world's art at the header's foot (the camera and + in the
+   sky, off the crew; large text grows the header above the band, as on the stripes). The sky is item 87's layers (#jHero>.rwx-scene
+   filling the header, unmasked, its colour washing down to a lighter tint of itself behind the art; .rwx-fog drifting over the art);
+   none (the day: no forecast saved today) is the header's day blue, a clear night a night blue. The art (#jWorld) spans a phone's
+   header, at most 440 px at the right end of a wider one, its top edge (and its left edge, where it stops short of the header's) fading
+   into the sky; fred world's own sky see-through and its fog out (FW draws the characters and the ground). "My Journal" (and the look's
+   line on a winter or Halloween day) on a black 56% scrim: white on the lightest art or sky under it stays 4.5:1 or more. The camera's
+   circle black 55% (its white glyph at least 3.9:1 over white) and the + an ink-blue circle (#0B7399, its white glyph 5.1:1), each
+   with a white edge: the circle reads 3:1 on a light sky, the edge on the night. The compact bar keeps item 90's stripes ---------- */
+#view-journal .jw-art,#view-journal .jw-hol{display:none}
+@media screen{
+  #view-journal.jh-world .jhero{min-height:256px;isolation:isolate;background:linear-gradient(180deg,#7FCBE8,#CDEBF6)}
+  #view-journal.jh-world[data-jw-sky=night] .jhero{background:linear-gradient(180deg,#1B2A55,#3D5288)}
+  #view-journal.jh-world .jhero .jh-stripes{display:none}
+  #view-journal.jh-world .jw-art{display:block;position:absolute;right:0;bottom:0;z-index:1;width:min(100%,440px);height:200px;margin:0;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px)}
+  #jWorld.fw-scene{position:absolute;border-radius:0;background:transparent;--fw-sky-top:transparent;--fw-sky-bot:transparent} /* (fwMount's o.cls 'fw-scene': the bundle's own box rules undone, its sky see-through) */
+  #jWorld .fw-fog{display:none} /* the app's fog only (item 87's layer over the art) */
+  #view-journal.jh-world #jHero>.rwx-scene{bottom:0;height:auto;-webkit-mask-image:none;mask-image:none}
+  #view-journal.jh-world #jHero .rwx-bg{background:linear-gradient(180deg,var(--wx-c) 0%,color-mix(in srgb,var(--wx-c) 45%,#fff) 100%)}
+  #view-journal.jh-world #jHero>.rwx-fog{z-index:2}
+  #view-journal.jh-world .jhero .jh-t{z-index:3;align-self:flex-start;max-width:calc(100% + 16px);margin:-4px -8px;padding:4px 8px;border-radius:12px;background:rgba(0,0,0,.56);box-shadow:0 0 12px 4px rgba(0,0,0,.28);text-shadow:none}
+  #view-journal.jh-world .jw-hol:not([hidden]){display:block;position:relative;z-index:3;align-self:flex-start;max-width:calc(100% + 16px);margin:10px -8px -4px;padding:3px 8px;border-radius:10px;background:rgba(0,0,0,.56);color:#fff;font:600 .9375rem/1.3 var(--font);overflow-wrap:anywhere}
+  #view-journal.jh-world .jhero :is(.jh-cam,.jh-add){z-index:4}
+  #view-journal.jh-world .jhero .jh-cam>span{background:rgba(0,0,0,.55);box-shadow:0 0 0 1.5px #fff}
+  #view-journal.jh-world .jhero .jh-add>span{background:#0B7399;color:#fff;box-shadow:0 0 0 1.5px #fff}
+  #view-journal.jh-world .jhero :is(.jh-add,.jh-cam):focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--c-black)}
+}
+@media screen and (min-width:441px){ #view-journal.jh-world .jw-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 16px),linear-gradient(90deg,transparent,#000 64px);mask-composite:intersect} } /* the band stops short of the header: its left edge fades too (WebKit's prefixed composite: the left fade alone) */
+@media (forced-colors:active){ #view-journal #jHero>:is(.rwx-scene,.rwx-fog),#view-journal .jw-art{display:none!important} #view-journal.jh-world .jhero{min-height:200px} #view-journal.jh-world .jhero .jh-stripes{display:block!important} }
+@media print{ #view-journal #jHero>:is(.rwx-scene,.rwx-fog){display:none!important} }
+/* the Header sheet: Done · Header, the three thumbnails (one radio group; q103: four), one box (Choose photo · Move and zoom · Stripes only), Remove photo */
 #jHdr .jhp-sheet{background:var(--bg);padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px));container-type:inline-size}
 #jHdr .jhp-top,#jHdrMove .jhp-top{display:grid;grid-template-columns:minmax(min-content,1fr) minmax(0,auto) minmax(min-content,1fr);align-items:center;gap:8px;margin:0 0 10px}
 :is(#jHdr,#jHdrMove) .jhp-top h2{margin:0;font:700 1.0625rem/1.3 var(--font);color:var(--text);text-align:center;overflow-wrap:normal}
 :is(#jHdr,#jHdrMove) .jhp-tb{min-width:44px;min-height:44px;margin:0;padding:0 4px;border:0;background:none;color:var(--on-blue);font:400 1.0625rem/1.2 var(--font);white-space:nowrap;cursor:pointer}
 :is(#jHdr,#jHdrMove) .jhp-tb:first-child{justify-self:start;text-align:left} :is(#jHdr,#jHdrMove) .jhp-tb:last-child{justify-self:end;text-align:right;font-weight:700}
-#jHdr .jhp-fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px;padding:4px 4px 0;border:0;min-width:0}
+#jHdr .jhp-fs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px;padding:4px 4px 0;border:0;min-width:0}
 #jHdr .jhp-th{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;cursor:pointer;font:600 .8125rem/1.25 var(--font);color:var(--text);text-align:center}
 #jHdr .jhp-tv{position:relative;display:block;height:70px;border-radius:12px;overflow:hidden;background:var(--c-blue)}
 #jHdr .jhp-tv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 #jHdr .jhp-tv svg.jhp-tst{position:absolute;top:0;right:0;height:100%;width:auto;aspect-ratio:390 / 200;max-width:none} #jHdr [data-jhp-st="photo-stripes"] svg.jhp-tst{aspect-ratio:390 / 230}
 #jHdr .jhp-tv .jhp-tsh{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(0,0,0,.35))}
+#jHdr .jhp-tv.jhp-tw{background:linear-gradient(180deg,#7FCBE8,#CDEBF6)} #jHdr .jhp-tw svg{position:absolute;inset:0;width:100%;height:100%} /* q103: the World's own little picture (not fred world's art): sky, hills, the beam */
 #jHdr .jhp-tnp{display:none} #jHdr .jhp-tv.jhp-none{background:var(--track)} #jHdr .jhp-tv.jhp-none .jhp-tnp{position:absolute;inset:0;display:grid;place-items:center;color:var(--text-2)} #jHdr .jhp-tv.jhp-none .li{width:24px;height:24px} #jHdr .jhp-tv.jhp-none :is(img,.jhp-tsh,.jhp-tst){display:none}
 #jHdr .jhp-th:has(input:checked) .jhp-tv{outline:2.5px solid var(--on-blue);outline-offset:2px}
 #jHdr .jhp-th:has(input:focus-visible) .jhp-tv{outline:3px solid var(--c-black);outline-offset:2px}
 #jHdr .jhp-th:has(input:disabled){cursor:default;color:var(--text-2)}
 #jHdr .jhp-ck{position:absolute;top:6px;right:6px;display:none;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--on-blue);color:#fff} #jHdr .jhp-ck svg{width:14px;height:14px}
 #jHdr .jhp-th:has(input:checked) .jhp-ck{display:grid} /* the chosen one also has a check: not by colour alone */
-@container (max-width:9.5rem){ #jHdr .jhp-fs{grid-template-columns:repeat(2,minmax(0,1fr))} } @container (max-width:6rem){ #jHdr .jhp-fs{grid-template-columns:minmax(0,1fr)} } /* larger text only (a 390 px phone at 100% is about 21rem, at 200% 10.5rem: the picture's three in a row): the looks two to a row, at iOS's largest sizes on a 320 px phone one, so a one-word caption is never wider than its look */
+@container (max-width:17rem){ #jHdr .jhp-fs{grid-template-columns:repeat(2,minmax(0,1fr))} } @container (max-width:6rem){ #jHdr .jhp-fs{grid-template-columns:minmax(0,1fr)} } /* q103: the four looks in a row at 100% (a 320 px phone is about 18rem, a 390 one 22rem); larger text (150% on a 430 px phone is about 16.6rem): two to a row, at iOS's largest sizes on a 320 px phone one, so a one-word caption is never wider than its look */
 @container (max-width:7.5rem){ #jHdr .jhp-top h2{grid-row:2;grid-column:1 / -1} #jHdr .jhp-top>#jhpDone{grid-row:1;grid-column:3} } /* the same sizes: "Header" gets its own row under Done when the two no longer fit side by side */
 :is(#jHdr) .jhp-box{margin:0 0 14px;padding:0;border:1.5px solid var(--chip-line);border-radius:var(--r-panel);background:var(--panel);overflow:clip}
 #jHdr .jhp-row{display:flex;align-items:center;width:100%;min-height:48px;margin:0;padding:8px 16px;border:0;border-radius:0;background:none;color:var(--text);font:400 1.0625rem/1.3 var(--font);text-align:left;cursor:pointer}
@@ -7310,7 +7342,7 @@ if(/\/settings\/?(index\.html)?$/.test(location.pathname)) location.replace(loca
        (icon, label, grey count, chevron; a group with nothing in it is left out, All entries never). Each group opens its list: ‹ Journal ·
        its name · its count, Rows | Cards, the entries in month boxes. No All | Sessions | Notes switch, no What fred noticed fold. -->
   <div class="jhero" id="jHero">
-    <div class="jh-ph" aria-hidden="true"><img alt="" decoding="async"></div><div class="jh-shade" aria-hidden="true"></div>
+    <div class="jh-ph" aria-hidden="true"><img alt="" decoding="async"></div><div class="jh-shade" aria-hidden="true"></div><div class="jw-art" id="jWorld" aria-hidden="true"></div><!-- q103 (item 103): the World: fred world's scene cut to the crew (a fwMount spot) -->
     <svg class="jh-stripes" viewBox="0 0 390 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon class="jh-s1" points="107,200 175,200 318,0 249,0"/><polygon class="jh-s2" points="197,200 245,200 425,0 330,0"/></svg>
     <h2 class="jh-t">My Journal</h2>
     <button type="button" class="jh-cam" id="jhCam" aria-label="Header photo" aria-haspopup="dialog" aria-expanded="false"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.4-2h5.6l1.4 2h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.4"/></svg></span></button>
@@ -7752,12 +7784,12 @@ if(/\/settings\/?(index\.html)?$/.test(location.pathname)) location.replace(loca
 </div></div>
 
 <!-- r1017 (item 91, PDF p.8): the camera on the Journal header opens Header: three thumbnails (one radio group: Photo · Photo + stripes ·
-     Stripes), one box (Choose photo · Move and zoom · Stripes only), Remove photo once a photo exists, a quiet note, Done. Move and zoom is a
+     Stripes; q103: World, a fourth), one box (Choose photo · Move and zoom · Stripes only), Remove photo once a photo exists, a quiet note, Done. Move and zoom is a
      full-screen sheet over it: the header's exact shape, drag / pinch / arrow keys, Zoom and position sliders; Done saves, Cancel or Escape drops it -->
 <div class="modal jhp-modal" id="jHdr"><div class="sheet jhp-sheet" role="dialog" aria-modal="true" aria-labelledby="jhpT">
   <div class="jne-grab" aria-hidden="true"></div>
   <div class="jhp-top"><span aria-hidden="true"></span><h2 id="jhpT">Header</h2><button type="button" class="jhp-tb" id="jhpDone">Done</button></div>
-  <fieldset class="jhp-fs" id="jhpStyles"><legend class="sr">Header style</legend><label class="jhp-th" data-jhp-st="photo"><input type="radio" class="sr" name="jhpStyle" value="photo"><span class="jhp-tv"><img alt="" decoding="async"><span class="jhp-tsh"></span><span class="jhp-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="jhp-tl">Photo</span></label><label class="jhp-th" data-jhp-st="photo-stripes"><input type="radio" class="sr" name="jhpStyle" value="photo-stripes"><span class="jhp-tv"><img alt="" decoding="async"><span class="jhp-tsh"></span><svg class="jhp-tst" viewBox="0 0 390 200" preserveAspectRatio="none" aria-hidden="true" focusable="false" style="opacity:.82"><polygon class="jh-s1" points="107,200 175,200 318,0 249,0"/><polygon class="jh-s2" points="197,200 245,200 425,0 330,0"/></svg><span class="jhp-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="jhp-tl">Photo + stripes</span></label><label class="jhp-th" data-jhp-st="stripes"><input type="radio" class="sr" name="jhpStyle" value="stripes"><span class="jhp-tv"><svg class="jhp-tst" viewBox="0 0 390 200" aria-hidden="true" focusable="false"><polygon class="jh-s1" points="107,200 175,200 318,0 249,0"/><polygon class="jh-s2" points="197,200 245,200 425,0 330,0"/></svg><span class="jhp-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="jhp-tl">Stripes</span></label></fieldset>
+  <fieldset class="jhp-fs" id="jhpStyles"><legend class="sr">Header style</legend><label class="jhp-th" data-jhp-st="photo"><input type="radio" class="sr" name="jhpStyle" value="photo"><span class="jhp-tv"><img alt="" decoding="async"><span class="jhp-tsh"></span><span class="jhp-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="jhp-tl">Photo</span></label><label class="jhp-th" data-jhp-st="photo-stripes"><input type="radio" class="sr" name="jhpStyle" value="photo-stripes"><span class="jhp-tv"><img alt="" decoding="async"><span class="jhp-tsh"></span><svg class="jhp-tst" viewBox="0 0 390 200" preserveAspectRatio="none" aria-hidden="true" focusable="false" style="opacity:.82"><polygon class="jh-s1" points="107,200 175,200 318,0 249,0"/><polygon class="jh-s2" points="197,200 245,200 425,0 330,0"/></svg><span class="jhp-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="jhp-tl">Photo + stripes</span></label><label class="jhp-th" data-jhp-st="stripes"><input type="radio" class="sr" name="jhpStyle" value="stripes"><span class="jhp-tv"><svg class="jhp-tst" viewBox="0 0 390 200" aria-hidden="true" focusable="false"><polygon class="jh-s1" points="107,200 175,200 318,0 249,0"/><polygon class="jh-s2" points="197,200 245,200 425,0 330,0"/></svg><span class="jhp-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="jhp-tl">Stripes</span></label><label class="jhp-th" data-jhp-st="world"><input type="radio" class="sr" name="jhpStyle" value="world"><span class="jhp-tv jhp-tw"><svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path fill="#CBE8E2" d="M0 40C20 33 40 36 60 37C80 38 100 32 120 34V70H0Z"/><path fill="#B5DDBF" d="M0 46C30 41 60 44 80 43C100 42 110 44 120 42V70H0Z"/><path fill="#FBF6EA" d="M0 50H120V70H0Z"/><path fill="#179BCC" d="M66 10H90L92 64H64Z" opacity=".55"/><circle cx="77" cy="50" r="9" fill="#5FC3E4" stroke="#2F2A28" stroke-width="1.6"/><circle cx="40" cy="47" r="4" fill="#F6B9D6" stroke="#2F2A28" stroke-width="1.2"/><circle cx="52" cy="47" r="4" fill="#BFDC6A" stroke="#2F2A28" stroke-width="1.2"/><circle cx="28" cy="48" r="4" fill="#88D2D9" stroke="#2F2A28" stroke-width="1.2"/></svg><span class="jhp-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="jhp-tl">World</span></label></fieldset>
   <div class="jhp-box"><button type="button" class="jhp-row" id="jhpChoose">Choose photo</button><button type="button" class="jhp-row" id="jhpMoveBtn" aria-haspopup="dialog">Move and zoom</button><button type="button" class="jhp-row" id="jhpStripes">Stripes only</button></div>
   <div class="jhp-box" id="jhpRmBox" hidden><button type="button" class="jhp-row jhp-rm" id="jhpRemove">Remove photo</button></div>
   <p class="jhp-note" id="jhpNote" role="status"></p>
@@ -10126,6 +10158,7 @@ document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ AOPEN.h
 const FW_MOVE_MS=6000, FW_SETTLE_MS=8000; /* the round's rule a): about 6-8 s of idle motion, then a still pose */
 const FWM=new Map(); /* spot -> {h: its html, n: its drawing's first node, k: its key, c: its wrapper classes, s: still, lv: loopWhileVisible's stop, iv: inView's stop, due: waits to be seen, pl: seen in the page; go: its move about to start, m: moving (.fwm-go), t: the move's timer, g / gs: its play time (gs: when it last went on playing, null while paused), st: its play time at the FW_MOVE_MS step, se: its loops' own time there (a frame behind st), a: its loops already timed} */
 let FWIO=null, FWCO=null; /* FWIO: the spots that wait to be seen, at threshold 0: inView is armed only while one is on the screen at all. FWCO: each spot's class attribute: a render that rewrote it gets fwMount's classes back, and a spot paused (.mo-off) or playing again pauses or restarts its move's clock */
+const FWP=new Map(); let FWPON=false; /* q103: the parked spots (fwViews): spot -> {d: its drawing (an FW string, or the function that builds it), k: its key, o: {cls, still}, seen: seen in this app open} */
 const FWQ=[], FWA=new Set(), FWT=new WeakMap(); let FWMO=null; /* FWQ: the spots mounted in this task (fwmSweep, after it, spares them); FWMO: from a spot mounted before it was put in until fwmSweep, what this code puts in the page (FWA: spots it put in, never seen there before); FWT: each loop's timing as the stylesheet wrote it */
 const fwOn=()=>!reducedMotion() && settings.worldMotion!==false;
 function fwGate(){ const on=fwOn(); document.documentElement.classList.toggle('fw-anim', on); FWM.forEach((r,el)=>{ el.classList.toggle('fw-rm', !on); if(!on) fwmRest(el, r); }); }
@@ -10135,7 +10168,7 @@ function fwmOut(el, r){ return !el.isConnected && (r.pl || LV.p.has(el) || !LV.m
 function fwmIn(rs){ FWM.forEach((r,x)=>{ if(!r.pl && rs.some(m=>[...m.addedNodes].some(d=>d.contains(x)))){ r.pl=true; FWA.add(x); } }); } /* FWMO's records: put in the page, even if a render took it out again before anything saw it there */
 function fwmSweep(){ const n=new Set(FWQ.splice(0)); if(FWMO){ fwmIn(FWMO.takeRecords()); FWMO.disconnect(); FWMO=null; } const a=new Set(FWA); FWA.clear();
   FWM.forEach((r,x)=>{ if(x.isConnected) r.pl=true; else if((!n.has(x) || a.has(x)) && fwmOut(x, r)) fwmDrop(x, r); }); /* once the code mounting spots is done: spots a render took out of the page are let go; not those it mounted (a render that empties its box, then mounts and puts back each spot, has the later ones out only for a moment), unless it put one in and took it out again (a render run twice: the first spot) */
-  n.forEach(x=>{ const r=FWM.get(x); if(r && r.m && x.isConnected) fwmTime(x, r); }); } /* a moving spot a render took out and put back: its loops, made anew by the browser, carry on where the old ones were, before a frame shows them */
+  n.forEach(x=>{ const r=FWM.get(x); if(r && r.m && x.isConnected) fwmTime(x, r); }); if(FWPON) fwPark(); } /* (q103: a drawing a view not showing got meanwhile, while the World is chosen: parked) */ /* a moving spot a render took out and put back: its loops, made anew by the browser, carry on where the old ones were, before a frame shows them */
 function fwmDress(el, r){ const c=el.classList; ['fwm', ...r.c].forEach(k=>c.toggle(k, true)); c.toggle('fw-rm', !fwOn()); c.toggle('fwm-go', !!r.m); if(el.getAttribute('aria-hidden')!=='true') el.setAttribute('aria-hidden', 'true'); } /* the spot's own state, back after a render wrote its className whole (toggle with a force: no change, no new mutation record) */
 function fwmKeep(el, r){ fwmDress(el, r); if(!LV.m.has(el)) r.lv=loopWhileVisible(el, true); } /* kept: its classes as fwMount set them; loopWhileVisible let go of the spot (out of the page a frame or more, or out while another registered): registered again */
 function fwmUnarm(el, r){ if(r.iv) r.iv(); r.iv=null; r.due=false; if(FWIO) FWIO.unobserve(el); }
@@ -10161,7 +10194,10 @@ function fwmA(a, r){ r.a.add(a); const e=a.effect; let t=e && FWT.get(a); if(e &
   a.currentTime=fwmClock(r); if(r.st) fwmEnd(a, r.se); const c=e.getComputedTiming(); if(c.localTime>=c.endTime) a.cancel(); } /* each loop keeps its own phase (the bundle's offsets: crew never move in step) and waits in its rest pose (the still one) until that phase reaches its round's start (a bob, a bounce, a blink: one round ends where it starts), so nothing jumps from the still pose; then it plays only the whole rounds that end by FW_SETTLE_MS (item 98: fred's 4 s blink, offset 1.1 s, had a second round cut at 8 s and snapped), so a loop with none (the scene's 20 s fw-shafts) stays at rest. A loop that has played its rounds comes off its part at once (cancel: the part's rest pose, as .fwm-go off gives it; made anew at the next move; one made anew with none left goes before a frame: Chromium drew it once mid-round, as if endless, before its finish event): Chromium shows a finished loop that was cut short in a mid-round pose once it is paused (.mo-off: off screen or the page hidden, between the 6 s step and the 8 s end), so fred came back on screen in that pose for a frame and snapped to rest. Its time is the move's: one made anew carries on where the one it replaces was, and after the step ends where that one ended (r.se, the old loops' own time at the step: by the clock, a frame later, a 2 s bob whose round ended at 6 s got one more round and came back mid-round, item 98). (A back-and-forth loop would wait for mid-swing, iterationStart .5: the v4 bundle has none since its 17:29 build, every loop ends where it starts; kept for a later bundle) */
 function fwmEnd(a, at){ const e=a.effect, t=e.getTiming(), T=FWT.get(a), d=+t.duration, s=t.iterationStart||0, p=s+(at-t.delay)/d; if(!(d>0) || !T || T.iterations!==Infinity || !(p>=s)) return; const i=Math.floor(p);
   e.updateTiming({iterations:Math.min(t.iterations, (/^alternate/.test(t.direction) ? i+(p-i<.5 ? .5 : 1.5) : i+1)-s)}); } /* the round it is in at play time at ends there, or sooner: never past the last whole round fwmA gave it. One still waiting keeps the rounds fwmA gave it. (A back-and-forth loop would stop mid-swing, halfway through a round: none in the bundle now) */
-function fwMount(el, draw, key, o={}){ if(!el) return; const old=FWM.get(el), fn=typeof draw==='function', cls=String(o.cls||'').split(/\s+/).filter(Boolean);
+function fwMount(el, draw, key, o={}){ if(!el) return; const P=FWP.get(el); if(P){ const k=key!=null ? String(key) : typeof draw==='function' ? null : String(draw==null ? '' : draw); FWP.delete(el);
+    if(draw && FWPON && el.isConnected && !fwmView(el)){ if(k===P.k && String(o.cls||'')===P.o.cls && !!o.still===P.o.still) return void FWP.set(el, P); const d=k==null ? String(draw()||'') : draw; FWP.set(el, {d, k:k==null ? d : k, o:{cls:String(o.cls||''), still:!!o.still}, seen:!!o.seen}); return; } /* q103: parked: only what it will show when its view shows (a new look moves then) */
+    if(draw && k===P.k){ if(typeof draw==='function' && typeof P.d==='string') draw=P.d; o=Object.assign({}, o, {seen:o.seen || P.seen}); } } /* back: the drawing it had, still if it was seen in this app open */
+  const old=FWM.get(el), fn=typeof draw==='function', cls=String(o.cls||'').split(/\s+/).filter(Boolean);
   if(FWQ.push(el)===1) Promise.resolve().then(fwmSweep); /* spots a render took out of the page: let go once this code is done, not now (it may be putting them back one by one) */
   const same=old && (!old.n || old.n.parentNode===el) && old.c.join(' ')===cls.join(' ') && old.s===!!o.still; /* (a render that emptied the spot: drawn again) */
   if(same && key!=null && (fn || draw) && old.k===String(key)) return fwmKeep(el, old); /* the same look: kept, not drawn again */
@@ -10174,8 +10210,20 @@ function fwMount(el, draw, key, o={}){ if(!el) return; const old=FWM.get(el), fn
   el.innerHTML=html; el.classList.add('fwm', ...cls); el.setAttribute('aria-hidden', 'true'); el.classList.toggle('fw-rm', !fwOn()); el.addEventListener('animationstart', fwmStart);
   if(!FWCO && 'MutationObserver' in window) FWCO=new MutationObserver(rs=>rs.forEach(m=>{ const x=m.target, r=FWM.get(x); if(r){ fwmDress(x, r); fwmPace(x, r); } })); if(FWCO) FWCO.observe(el, {attributes:true, attributeFilter:['class']});
   if(!el.isConnected && !FWMO && 'MutationObserver' in window){ FWMO=new MutationObserver(fwmIn); FWMO.observe(document.documentElement, {childList:true, subtree:true}); } /* mounted before it is put in: this code may put it in and take it out again before anything sees it there */
-  const r={h:html, n:el.firstElementChild, k, c:cls, s:!!o.still, lv:loopWhileVisible(el, true), iv:null, due:false, pl:el.isConnected, m:false, t:0, g:0, gs:null, st:0, a:new WeakSet()}; FWM.set(el, r); fwmArm(el, r); } /* (paused or not until loopWhileVisible's first word, which comes before inView's: still until seen, so no layout is read for it) */
-onAppOpen(()=>FWM.forEach((r,el)=>{ if(!el.isConnected) return fwmDrop(el, r); fwmRest(el, r); fwmArm(el, r); })); /* a new app open: each kept drawing moves once more when it is next seen; one out of the page is let go, put in or not (the render that mounted it is long done) */
+  const r={h:html, n:el.firstElementChild, k, c:cls, s:!!o.still, lv:loopWhileVisible(el, true), iv:null, due:false, pl:el.isConnected, m:false, t:0, g:0, gs:null, st:0, a:new WeakSet()}; FWM.set(el, r); if(!o.seen) fwmArm(el, r); } /* (q103, o.seen: put back, or cut again, after it was seen in this app open: still until the next one, as a kept drawing) */ /* (paused or not until loopWhileVisible's first word, which comes before inView's: still until seen, so no layout is read for it) */
+onAppOpen(()=>{ FWM.forEach((r,el)=>{ if(!el.isConnected) return fwmDrop(el, r); fwmRest(el, r); fwmArm(el, r); }); FWP.forEach(p=>{ p.seen=false; }); });
+/* q103 (item 103): room for the World header. While it is chosen (fwViews(true): the header drawn or not) the drawings of the views not
+   showing are parked: each spot emptied and fwMount's record of it kept (FWP: its drawing, key, wrapper classes and whether it was seen in
+   this app open), so a screen holds only its own art (the round's budget: 1,200 FW nodes on a screen; the World's cut alone is about
+   700, the Plan's crew and freds up to 609 more), the World's own when its view is not showing. Its view showing again puts it back as
+   it was: the same drawing (no build), and still if it was seen in this app open (rule a: it moves again only when what it shows changes;
+   a new app open lets it move once more), else it moves when first seen. A fwMount call for a parked spot only notes what it will show
+   (a new key: it moves when back); '' lets it go. A spot a view not showing gets meanwhile is parked once the code mounting it is done
+   (fwmSweep). The World not chosen: everything back, nothing parked (fwViews(false)). Not in a view (the header's avatar): never parked */
+function fwmView(el){ const v=el.closest('.view'); return !v || v.classList.contains('active'); }
+function fwPark(){ FWM.forEach((r,el)=>{ if(!el.isConnected || fwmView(el)) return; FWP.set(el, {d:r.h, k:r.k, o:{cls:r.c.join(' '), still:r.s}, seen:!r.due}); fwmDrop(el, r); el.textContent=''; el.classList.remove('fwm', 'fw-rm', 'fwm-go'); }); }
+function fwUnpark(all){ FWP.forEach((p,el)=>{ if(!el.isConnected){ FWP.delete(el); return; } if(all || fwmView(el)) fwMount(el, p.d, p.k, p.o); }); } /* (fwMount takes it out of FWP and puts its drawing back, still if seen) */
+function fwViews(on){ FWPON=!!on; fwUnpark(!on); if(on) fwPark(); } /* a new app open: each kept drawing moves once more when it is next seen; one out of the page is let go, put in or not (the render that mounted it is long done) */
 try{ const q=matchMedia('(prefers-reduced-motion: reduce)'); if(q.addEventListener) q.addEventListener('change', fwGate); else q.addListener(fwGate); }catch(x){}
 fwGate();
 /* ---------- item 99: Your rider. settings.rider holds the bundle's rider fields (FW.RIDER_DEFAULT: skin, hair, helmet, glasses, kit ...).
@@ -10501,7 +10549,7 @@ function copyText(text, okMsg){ // called straight from the tap: writeText first
    (settings.rider, and the Closet card's strip that draws it); item 101: Cultural and religious holidays (settings.holidayCare: says
    something of the rider's beliefs, and no plan reads it), and the weather card's day line and fred's art out of the screen text (with the
    copy's date they would give the birthday, a race today, or the care switch: the line there or not on a care holiday). */
-const APP_BUILD='fred-shell-v126'; // = sw.js CACHE (the kit checks)
+const APP_BUILD='fred-shell-v127'; // = sw.js CACHE (the kit checks)
 const DBG_ERRS=[];
 window.addEventListener('error', e=>{ DBG_ERRS.push({t:new Date().toISOString(), msg:String(e.message||e.error||'error'), at:(e.filename||'').split('/').pop()+':'+(e.lineno||'')}); if(DBG_ERRS.length>20) DBG_ERRS.shift(); });
 window.addEventListener('unhandledrejection', e=>{ DBG_ERRS.push({t:new Date().toISOString(), msg:'promise: '+String(e.reason && (e.reason.message||e.reason))}); if(DBG_ERRS.length>20) DBG_ERRS.shift(); });
@@ -10663,6 +10711,7 @@ function goTo(view){
   document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
   $('hdrTitle').textContent=VIEW_TITLE[view]||'fred';
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active', v.id==='view-'+view)); hdrSubRender(); hdrAlign();
+  if(window.__jhp) jwRender(); /* q103: with the World chosen, the art of the views not showing is parked and the new view's put back; the World drawn when the Journal shows */
   if(view==='profile' && !settings.profileSeen){ settings.profileSeen=true; save(KEYS.settings, settings); updateSummaries(); }
   if(view==='races') renderRaces(); // countdowns and age groups follow today's date and the Profile birthday
   if(view==='news') newsRender(); // q15
@@ -12229,7 +12278,7 @@ function holNow(){ let R=[]; try{ R=races; }catch(e){} /* (before the Races code
   return {k:(L && !L.kom ? L.id : '')+'|'+(K ? K.phase : ''), L:L && !L.kom ? L : null, K}; } /* q102: Kitty's tier won (a plain day or Valentine's Day in the season): fred wears the weather look; the box's season apart */
 function holCur(){ if(!HOLC){ HOLC=holNow(); holArm(); } return HOLC.L; }
 function holKom(){ holCur(); return HOLC.K; } /* q102: KOM Kitty's season now (the box's), or null */
-function holTick(){ const H=holNow(); holArm(); if(HOLC && HOLC.k===H.k) return; HOLC=H; ['planSky','rWeather','runWx'].forEach(id=>{ const W=$(id); if(W && W.querySelector(':scope>.rwx-g')) wxFred(W, true); }); } /* a new look: each fred there dressed again (cross-fading with motion, as a forecast change); the same look: nothing */
+function holTick(){ const H=holNow(); holArm(); jwSoon(); if(HOLC && HOLC.k===H.k) return; HOLC=H; ['planSky','rWeather','runWx'].forEach(id=>{ const W=$(id); if(W && W.querySelector(':scope>.rwx-g')) wxFred(W, true); }); } /* a new look: each fred there dressed again (cross-fading with motion, as a forecast change); the same look: nothing */
 function holSoon(){ if(holSoon.t) return; holSoon.t=setTimeout(()=>{ holSoon.t=0; holTick(); }, 0); }
 function holArm(){ clearTimeout(holArm.t); const n=new Date(), h=n.getHours()>=HOL_EVE, a=new Date(n.getFullYear(), n.getMonth(), n.getDate()+(h ? 1 : 0), h ? 0 : HOL_EVE); holArm.t=setTimeout(holTick, Math.min(a-n+250, 6e4)); } /* the next midnight or HOL_EVE, whichever comes first, and at least once a minute: a clock or time zone changed with the app in front, or a timer late after sleep, moves no timer, so the date is read again each minute (holTick does nothing while the look is the same) */
 function holLine(W, g, L){ if(!g) return; const box=W.id==='planSky', t=L ? L.line : ''; let P=g.querySelector(box ? ':scope>.pvs-h' : ':scope>.rwx-hol');
@@ -12429,7 +12478,7 @@ const CREW_NAMES=['Ryan','Dustin','Chelsea','Bobby','Anne','Heather','Luke','Mar
 const CREW_ROOM=8; /* px clear of the tab bar at the end of the scroll */
 function crewDay(d=new Date()){ return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/864e5); } /* the local date as a day number (no clock time, no DST) */
 function crewOf(day){ const n=CREW_NAMES.length, s=((day*5)%n+n)%n; return [0,1,2,3,4].map(k=>(s+k)%n); }
-function crewRender(){ const U=$('planCrew'), F=window.FW; if(!U) return; const on=settings.crewShow!==false && !!(F && F.friend && F.FRIENDS && F.FRIENDS.length>=CREW_NAMES.length);
+function crewRender(){ const U=$('planCrew'), F=window.FW; jwSoon(); /* q103: Show the crew decides the World header too */ if(!U) return; const on=settings.crewShow!==false && !!(F && F.friend && F.FRIENDS && F.FRIENDS.length>=CREW_NAMES.length);
   if(!on){ if(U.dataset.k){ U.querySelectorAll('.crew-a').forEach(a=>fwMount(a, '')); U.textContent=''; delete U.dataset.k; } U.hidden=true; return; } /* turned off: no art kept */
   const ids=crewOf(crewDay()), k=ids.join(','), names=settings.crewNames===true;
   if(U.dataset.k!==k){ U.querySelectorAll('.crew-a').forEach(a=>fwMount(a, '')); U.textContent=''; U.dataset.k=k; /* a new day: its five */
@@ -14790,7 +14839,7 @@ $('wxLocMe').addEventListener('click',()=>{
 /* ---------- cached forecasts, date sanity ---------- */
 const WX_CACHE_KEY='bluebird.wxcache.v1';
 function wxCacheGet(key){ try{ const all=JSON.parse(localStorage.getItem(WX_CACHE_KEY)||'{}'); return all[key]||null; }catch(e){ return null; } }
-function wxCachePut(key, obj){ try{ const all=JSON.parse(localStorage.getItem(WX_CACHE_KEY)||'{}'); const keys=Object.keys(all); if(keys.length>12) delete all[keys[0]]; all[key]=obj; localStorage.setItem(WX_CACHE_KEY, JSON.stringify(all)); }catch(e){} }
+function wxCachePut(key, obj){ try{ const all=JSON.parse(localStorage.getItem(WX_CACHE_KEY)||'{}'); const keys=Object.keys(all); if(keys.length>12) delete all[keys[0]]; all[key]=obj; localStorage.setItem(WX_CACHE_KEY, JSON.stringify(all)); }catch(e){} jwSoon(); } /* q103: today's forecast is the World header's sky */
 // Offline, the same ride saved under another form of the key still counts (keys are "place|date|start|minutes", plus "|lat,lon" for a
 // picked place). A pick matches a saved forecast within ~1 km; otherwise (typed text, or a forecast saved without coordinates) the
 // same place text in any letter case, or the place a forecast was looked up as ("Carmel, IN" from a ZIP or a pick). Newest wins.
@@ -15760,12 +15809,12 @@ try{ const q=matchMedia('(prefers-reduced-motion: reduce)'), f=e=>{ if(e.matches
    set up (no bucket, no rules) or offline the photo works on this device and in Back up / Restore, and the sheet says so quietly.
    Remove photo (asks) deletes it here and in Storage; Delete my account deletes it in Storage before Firestore; an account switch and an
    erase clear this device's copy. Back up / Restore carries it (re-encoded on restore, at most 1 MB accepted). ---------- */
-const JHP_STYLES=['stripes','photo','photo-stripes'], JHP_MAX=400*1024, JHP_SIDE=1600, JHP_Q=.82, JHP_IN_MAX=1024*1024, JHP_FILE='journal-header.jpg';
+const JHP_STYLES=['stripes','photo','photo-stripes','world'], JHP_MAX=400*1024, JHP_SIDE=1600, JHP_Q=.82, JHP_IN_MAX=1024*1024, JHP_FILE='journal-header.jpg';
 const JHP={cur:null, ready:false, url:'', urlAt:0, bmp:null, bmpAt:0, run:false, again:false, wait:0, back:0, later:false, err:'', nob:null, st:null, stN:0, idb:null, scT:0, scK:'', scN:0, scC:null, busy:false, pick:false, pend:'', op:null, shown:false, note:'', inT:0};
 function jhpDef(){ return {style:'stripes', x:50, y:50, zoom:1, updatedAt:0, photoAt:0, goneAt:0}; }
 function jhpNorm(h){ const d=jhpDef(); if(!h || typeof h!=='object') return d; const n=(v,lo,hi,df)=>{ v=+v; return Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.round(v*100)/100)) : df; }, at=v=>{ v=+v; return Number.isFinite(v) && v>0 ? Math.round(v) : 0; };
   const o={style:JHP_STYLES.includes(h.style) ? h.style : 'stripes', x:n(h.x,0,100,50), y:n(h.y,0,100,50), zoom:n(h.zoom,1,3,1), updatedAt:at(h.updatedAt), photoAt:at(h.photoAt), goneAt:at(h.goneAt)};
-  if(o.photoAt && o.photoAt<=o.goneAt) o.photoAt=0; if(!o.photoAt) Object.assign(o, {style:'stripes', x:50, y:50, zoom:1}); return o; } /* (a photo no newer than a removal is gone; no photo: the stripes, as Remove photo leaves it, so a look edited on another device before it heard of a Remove never names a photo that is not there) */
+  if(o.photoAt && o.photoAt<=o.goneAt) o.photoAt=0; if(!o.photoAt) Object.assign(o, o.style==='world' ? {} : {style:'stripes'}, {x:50, y:50, zoom:1}); return o; } /* (a photo no newer than a removal is gone; no photo: the stripes, as Remove photo leaves it, so a look edited on another device before it heard of a Remove never names a photo that is not there. q103: the World needs no photo, so it is never sent back to the stripes for having none) */
 function jhpGet(){ return jhpNorm(settings.journalHeader); }
 function jhpStamp(h){ return Math.max(Date.now(), (h && h.updatedAt || 0)+1, (h && h.photoAt || 0)+1, (h && h.goneAt || 0)+1); }
 function jhpSet(h){ settings.journalHeader=jhpNorm(h); save(KEYS.settings, settings); }
@@ -15780,18 +15829,18 @@ async function jhpPut(rec){ JHP.cur=rec; try{ await jhpIdb('readwrite', o=>o.put
 async function jhpDrop(){ JHP.cur=null; JHP.scC=null; try{ await jhpIdb('readwrite', o=>{ o.delete('scrim'); return o.delete('photo'); }); }catch(e){} }
 async function jhpBoot(){ let v=null, sc=null; try{ v=await jhpIdb('readonly', o=>o.get('photo')); sc=await jhpIdb('readonly', o=>o.get('scrim')); }catch(e){} if(!JHP.ready){ JHP.cur=v && v.buf && +v.at>0 ? v : null; JHP.scC=(Array.isArray(sc) ? sc : [sc]).filter(x=>x && typeof x.k==='string').slice(0, 4); } JHP.ready=true; jhpRender(); jhpKick(true); } /* (scrim: the last tints measured, so an app open, or the screen turning back, does not measure again) */
 function jhpLocal(h=jhpGet()){ return !!(h.photoAt>0 && JHP.cur && JHP.cur.at===h.photoAt); }
-function jhpShown(){ const h=jhpGet(); return h.style!=='stripes' && jhpLocal(h) ? h : null; }
+function jhpShown(){ const h=jhpGet(); return h.style!=='stripes' && h.style!=='world' && jhpLocal(h) ? h : null; } /* (q103: the World shows no photo; one kept for Photo stays in Storage and here) */
 function jhpUrl(){ const c=JHP.cur; if(!c) return ''; if(!JHP.url || JHP.urlAt!==c.at){ if(JHP.url) URL.revokeObjectURL(JHP.url); JHP.url=URL.createObjectURL(new Blob([c.buf], {type:'image/jpeg'})); JHP.urlAt=c.at; } return JHP.url; }
 function jhpPos(img, h){ img.style.objectPosition=h.x+'% '+h.y+'%'; img.style.transformOrigin=h.x+'% '+h.y+'%'; img.style.transform=h.zoom>1 ? 'scale('+h.zoom+')' : ''; }
 // the header and the compact bar: the style's look with the photo (or the stripes while this device has no copy of it)
-function jhpRender(){ const V=$('view-journal'); if(!V) return; const h=jhpGet(), s=jhpShown(), wait=!JHP.ready && h.style!=='stripes' && h.photoAt>0, on=!!(s || wait), u=s ? jhpUrl() : '';
+function jhpRender(){ const V=$('view-journal'); if(!V) return; const h=jhpGet(), s=jhpShown(), wait=!JHP.ready && h.style!=='stripes' && h.style!=='world' && h.photoAt>0, on=!!(s || wait), u=s ? jhpUrl() : '';
   const was=V.classList.contains('jh-photo') && JHP.shown; V.classList.toggle('jh-photo', on); V.classList.toggle('jh-pst', on && h.style==='photo-stripes'); JHP.shown=!!s;
   V.querySelectorAll('#jHero .jh-ph img, #jFold .jh-cph img').forEach(img=>{ if(u){ if(img.getAttribute('src')!==u) img.src=u; jhpPos(img, h); } else if(img.hasAttribute('src')){ img.removeAttribute('src'); img.removeAttribute('style'); } });
   const ph=V.querySelector('#jHero .jh-ph'); if(s && !was && JHP.ready && V.classList.contains('active') && motionOK() && h.style==='photo' && !$('jHero').classList.contains('jm-arm')){ clearTimeout(JHP.inT); ph.classList.remove('jhp-in'); moFlush(ph); ph.classList.add('jhp-in'); JHP.inT=setTimeout(()=>ph.classList.remove('jhp-in'), 460); } /* a photo that arrives on screen (a second device's download) fades in: after a tap (before one, as on any load, it is just there), and on Photo only (on Photo + stripes only the stripes move) */
   if(!s){ V.style.removeProperty('--jh-a'); V.style.removeProperty('--jh-ca'); JHP.scK=''; JHP.scN++; } else jhpScrimSoon();
   if(JHM.on && !(jhpLocal(h) && h.photoAt===JHM.at)){ jhpMoveClose(false); jhpNoteSet('Your header photo changed on another device.'); } /* Move and zoom was framing a photo that is no longer the header's: it closes, nothing saved onto the new one */
   else if(JHM.on){ $('jhpStage').querySelector('svg').style.display=h.style==='photo-stripes' ? '' : 'none'; const r=jhpMoveR(); if(!JHM.pts.size && !JHM.gs && r.x===JHM.x0 && r.y===JHM.y0 && r.zoom===JHM.z0) Object.assign(JHM, {x:h.x, y:h.y, z:h.zoom, x0:h.x, y0:h.y, z0:h.zoom}); jhpMoveSoon(); } /* the same photo's look or crop changed on another device: the preview follows (its crop too, while the rider has not moved it here) */
-  jfSoon(); if($('jHdr').classList.contains('open')) jhpSheetDraw(); }
+  jwRender(); jfSoon(); if($('jHdr').classList.contains('open')) jhpSheetDraw(); }
 /* ---------- the adaptive scrim (jhpScrim): white "My Journal" stays AA over any photo. Measured on the photo itself at its full resolution
    (at least the screen's pixels) under the title's text box, as this header shows it (its width, 230 px, the crop, the fade, and on Photo +
    stripes the stripes at 82%, slid as far as the scroll's parallax takes them under the title), each pixel the mean of its 3 × 3 so one stray
@@ -15895,7 +15944,7 @@ async function jhpProcess(file){
   return {buf:out.buffer.slice(out.byteOffset, out.byteOffset+out.byteLength), w, h}; }
 async function jhpPick(file){ if(!file || JHP.busy) return; JHP.busy=true; jhpNoteSet('Getting your photo ready…'); jhpSheetDraw();
   let p=null; try{ p=await jhpProcess(file); }catch(e){ JHP.busy=false; jhpNoteSet('That photo couldn’t be opened. Try another one (a JPEG or PNG works everywhere).'); jhpSheetDraw(); jhpRefocus(); return; }
-  const h=jhpGet(), at=jhpStamp(h), first=!(h.photoAt>0), st=JHP.pend || (h.style==='stripes' ? 'photo' : h.style); JHP.pend='';
+  const h=jhpGet(), at=jhpStamp(h), first=!(h.photoAt>0), st=JHP.pend || (h.style==='stripes' || h.style==='world' ? 'photo' : h.style); JHP.pend=''; /* (q103: a photo chosen on the World shows it, as on the stripes) */
   JHP.pick=true; try{ await jhpPut({buf:p.buf, at, w:p.w, h:p.h, up:''}); jhpSet(Object.assign({}, h, {style:st, x:50, y:50, zoom:1, photoAt:at, updatedAt:at})); }finally{ JHP.pick=false; } /* (while it is written, a Storage step leaves this device's copy alone: an older download landing then does not replace it) */
   JHP.busy=false; jhpNoteSet(''); jhpRender(); jhpKick(); toast(first ? 'Your photo is the header now' : 'New header photo'); jhpRefocus(); }
 function jhpRefocus(){ const m=$('jHdr'); if(m.classList.contains('open') && !$('jHdrMove').classList.contains('open') && !m.contains(document.activeElement)){ const c=$('jhpStyles').querySelector('input:checked'); (c && !c.disabled ? c : $('jhpChoose')).focus({preventScroll:true}); } } /* (focus left the sheet while the photo was made ready: on the look now chosen) */
@@ -15981,7 +16030,7 @@ function jhpNoteDraw(){ const n=$('jhpNote'); let t=JHP.note; const h=jhpGet();
   if(n.textContent!==t) n.textContent=t; } /* (only a change is written: a screen reader hears each note once) */
 function jhpSheetDraw(){ const m=$('jHdr'), h=jhpGet(), has=h.photoAt>0, loc=jhpLocal(h), u=loc ? jhpUrl() : '';
   m.querySelectorAll('.jhp-th').forEach(l=>{ const v=l.dataset.jhpSt, inp=l.querySelector('input'), tv=l.querySelector('.jhp-tv'), img=tv.querySelector('img');
-    inp.checked=h.style===v; inp.disabled=v!=='stripes' && !has; if(img){ tv.classList.toggle('jhp-none', !u); if(u){ if(img.getAttribute('src')!==u) img.src=u; jhpPos(img, h); } else img.removeAttribute('src');
+    inp.checked=h.style===v; inp.disabled=v==='world' ? !jwCan() : v!=='stripes' && !has; /* q103: the World needs no photo (off while Show the crew is off) */ if(img){ tv.classList.toggle('jhp-none', !u); if(u){ if(img.getAttribute('src')!==u) img.src=u; jhpPos(img, h); } else img.removeAttribute('src');
       if(!tv.querySelector('.jhp-tnp')) tv.insertAdjacentHTML('afterbegin', '<span class="jhp-tnp" aria-hidden="true">'+LI('<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.4-2h5.6l1.4 2h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.4"/>')+'</span>'); } });
   const ch=$('jhpChoose'); if(JHP.busy) ch.setAttribute('aria-disabled', 'true'); else ch.removeAttribute('aria-disabled'); /* (not disabled: a focused button that is disabled drops the focus out of the sheet) */ { const mb=$('jhpMoveBtn'); if(!loc || JHP.busy) mb.setAttribute('aria-disabled', 'true'); else mb.removeAttribute('aria-disabled'); } /* item 95: aria-disabled like Choose photo, so a photo arriving from another device does not drop the focus out of the sheet */ $('jhpRmBox').hidden=!has; jhpNoteDraw();
   const a=document.activeElement; if(m.classList.contains('open') && !$('jHdrMove').classList.contains('open') && m.contains(a) && (a.disabled || a.closest('[hidden]'))){ const c=$('jhpStyles').querySelector('input:checked'); (c && !c.disabled ? c : $('jhpChoose')).focus({preventScroll:true}); } } /* (a change from another device turned off or hid the control with the focus: the browser would drop the focus out of the sheet, and Escape with it; it goes to the look now chosen) */
@@ -15990,10 +16039,10 @@ function jhpSheetOpen(op){ const m=$('jHdr'); if(m.classList.contains('open')) r
   setTimeout(()=>{ const f=m.querySelector('input[name=jhpStyle]:checked:not(:disabled)') || $('jhpChoose'); if(m.classList.contains('open') && !$('jHdrMove').classList.contains('open')) f.focus({preventScroll:true}); }, 60); }
 function jhpSheetClose(){ const m=$('jHdr'); if(!m.classList.contains('open')) return; if($('jHdrMove').classList.contains('open')) jhpMoveClose(); m.classList.remove('open'); document.documentElement.classList.remove('jne-lock'); rfInertPage(null); jfSoon();
   jhpCams().forEach(b=>b.setAttribute('aria-expanded','false')); if(!JHP.busy) JHP.note=''; const o=JHP.op; JHP.op=null; if(o && o.isConnected && o.focus) o.focus({preventScroll:true}); }
-function jhpStyle(v){ const h=jhpGet(); if(!JHP_STYLES.includes(v) || h.style===v) return; if(v!=='stripes' && !(h.photoAt>0)){ JHP.pend=v; $('jhpFile').click(); jhpSheetDraw(); return; }
+function jhpStyle(v){ const h=jhpGet(); if(!JHP_STYLES.includes(v) || h.style===v || (v==='world' && !jwCan())) return; if(v!=='stripes' && v!=='world' && !(h.photoAt>0)){ JHP.pend=v; $('jhpFile').click(); jhpSheetDraw(); return; }
   jhpSet(Object.assign({}, h, {style:v, updatedAt:jhpStamp(h)})); jhpRender(); jhpSheetDraw(); }
-async function jhpRemove(){ const h=jhpGet(); if(!(h.photoAt>0)) return; if(!confirm('Remove your header photo? It’s deleted from this device and from your account. The header goes back to the stripes.')) return;
-  const g=Math.max(h.goneAt, h.photoAt, JHP.cur ? JHP.cur.at : 0); jhpSet(Object.assign({}, h, {style:'stripes', x:50, y:50, zoom:1, photoAt:0, goneAt:g, updatedAt:jhpStamp(h)}));
+async function jhpRemove(){ const h=jhpGet(); if(!(h.photoAt>0)) return; if(!confirm('Remove your header photo? It’s deleted from this device and from your account.'+(h.style==='world' ? '' : ' The header goes back to the stripes.'))) return;
+  const g=Math.max(h.goneAt, h.photoAt, JHP.cur ? JHP.cur.at : 0); jhpSet(Object.assign({}, h, {style:h.style==='world' ? 'world' : 'stripes', x:50, y:50, zoom:1, photoAt:0, goneAt:g, updatedAt:jhpStamp(h)})); /* (q103: the World stays: it never had the photo) */
   await jhpDrop(); jhpRender(); jhpKick(); toast('Header photo removed'); if($('jHdr').classList.contains('open')){ const c=$('jhpStyles').querySelector('input:checked'); (c && !c.disabled ? c : $('jhpChoose')).focus({preventScroll:true}); } } /* (Remove photo is gone: focus on the look now chosen) */
 /* ---------- Move and zoom: the header's exact shape (its width here, 230 px); drag, pinch (a trackpad's too), arrow keys and + / −, three
    sliders a screen reader can use. Only the preview's own picture moves while it is worked (once a frame); Done saves x, y and zoom; Cancel
@@ -16057,6 +16106,53 @@ function jhpMoveInit(){ const st=$('jhpStage');
   [['jhpZoom','z'],['jhpX','x'],['jhpY','y']].forEach(([id,k])=>$(id).addEventListener('input', e=>{ JHM[k]=+e.target.value; jhpMoveClamp(); jhpMoveSoon(); }));
   $('jhpMDone').addEventListener('click', ()=>jhpMoveClose(true)); $('jhpMCancel').addEventListener('click', ()=>jhpMoveClose(false));
   $('jHdrMove').addEventListener('keydown', e=>{ if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); jhpMoveClose(false); } }); }
+/* ---------- q103 (item 103): the World header (settings.journalHeader.style 'world': item 91's fourth look; it needs no photo, and a photo
+   kept for Photo stays here and in Storage until item 91's Remove photo, so Photo and Photo + stripes come back without a new upload).
+   The header is the sky over fred's world (#view-journal.jh-world, the look: the CSS block "q103"): item 87's living sky (wxSkySet's
+   layers in #jHero, as the weather card and the Plan's sky box draw it; its loops paused off screen: wxLoop) from today's forecast in this
+   device's cache (jwSky: the newest saved today, as the card picks its sky; a clear night is the night; none saved today: the day, the
+   header's own day sky), and fred world's scene (FW.scene) cut to the crew's part in #jWorld, a fwMount spot: opt.crop, so what lies
+   outside the cut is left out of the SVG. The cut (jwCrop): the back row's four (Ryan, Dustin, Chelsea, Heather), Katie and Bobby in
+   front and fred at the finish, the scene's fixed six (item 100's five of the day can't be drawn by it); its top at 510 (the far fans and
+   their loops out) and its right edge at 920, so Coach Ashley is left out of the SVG (her rough box reaches fred's: any cut keeping all
+   of his wing draws her hidden; his wing tip meets the edge instead). The art is a 200 px band at the header's foot, the whole width on
+   a phone and at most 440 px at its right end on a wider header (the computer layout's timeline column: the sky spans it, the crew stands
+   at its right end), its top and left edges fading into the sky; the cut takes the band's shape (measured), so the slice trims nothing.
+   fred world's own sky is made see-through and its fog left out (the app's fog drifts over the art); FW draws the characters and the
+   ground only. Keyed on the sky, the season (item 101's winter and Halloween looks, the only ones the scene can wear) and the cut: drawn
+   again, and moving again, only when what it shows changes (a cut changed by a resize after it was seen comes in still). Built after the
+   first paint; moves 6-8 s when first seen in an app open (fwMount), still under Reduce Motion and with Animate the world off; nothing
+   runs while the Journal is not shown (its spot is parked: fwViews). Show the crew off: the stripes (no crew drawn anywhere), the choice
+   kept. Print and forced colours: the stripes. ---------- */
+const JW={sky:'', p:false, pq:0, t:0, w:0, h:0};
+function jwCan(){ const F=window.FW; return settings.crewShow!==false && !!(F && typeof F.scene==='function'); }
+function jwOn(){ return jhpGet().style==='world' && jwCan(); }
+function jwToday(d=new Date()){ const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+// today's sky from the forecast cache (fetchWeather's entries, keyed place|date|start|minutes[|lat,lon]): the newest saved for today, its sky
+// as the weather card picks it (wxSkyOf, ?sky= too); a clear night 'night'; none saved today 'day'
+function jwSky(all, today=jwToday()){ let b=null; Object.keys(all||{}).forEach(k=>{ const e=all[k], m=/\|(\d{4}-\d{2}-\d{2})\|[^|]*\|[^|]*(?:\|-?[\d.]+,-?[\d.]+)?$/.exec(k); if(m && m[1]===today && e && e.wxLast && (!b || (+e.ts||0)>(+b.ts||0))) b=e; });
+  return b ? wxSkyOf(b.wxLast) || 'night' : 'day'; }
+function jwSkyNow(){ let all={}; try{ all=JSON.parse(localStorage.getItem(WX_CACHE_KEY)||'{}')||{}; }catch(e){} return jwSky(all); }
+// the cut for an art band w × h px, in the scene's 1600 × 900 units: the band's shape (the slice trims nothing), its top at 510 and right
+// edge at 920, at least 700 units wide (a narrow phone: Ryan kept whole on the left), 400 tall otherwise
+function jwCrop(w, h){ const a=Math.max(1, w)/Math.max(1, h), W=Math.max(700, Math.round(400*a)), H=Math.round(W/a); return [920-W, 510, W, H]; }
+function jwSeason(){ const L=holCur(); return L && (L.id==='winter' || L.id==='halloween') ? L.id : ''; }
+function jwHol(){ const L=holCur(), sea=jwSeason(); return sea && L ? L.line : ''; } /* the look's line (item 101: the day named in real text beside the art) */
+function jwRender(){ const V=$('view-journal'), H=$('jHero'), S=$('jWorld'), F=window.FW; if(!V || !H || !S) return; const on=jwOn(); clearTimeout(JW.t); JW.t=0;
+  V.classList.toggle('jh-world', on); fwViews(on);
+  let P=H.querySelector(':scope>.jw-hol'); const t=on ? jwHol() : ''; if(t && !P){ P=document.createElement('p'); P.className='jw-hol'; H.querySelector('.jh-t').after(P); } if(P && P.textContent!==t) P.textContent=t; if(P) P.hidden=!t;
+  if(!on){ if(JW.sky){ wxSkySet(H, '', false); wxLoop(H); delete V.dataset.jwSky; JW.sky=''; } if(FWM.has(S) || FWP.has(S)) fwMount(S, ''); return; }
+  const sky=jwSkyNow(), was=JW.sky; if(sky!==was){ JW.sky=sky; V.dataset.jwSky=sky; wxSkySet(H, WX_SC[sky] ? sky : '', !!was && V.classList.contains('active')); wxLoop(H); } /* (a forecast that changes while the Journal shows cross-fades its sky in place, as the card's) */
+  if(sky==='night'){ S.dataset.sky='night'; S.dataset.v='night-dark'; } else { delete S.dataset.sky; delete S.dataset.v; }
+  if(!V.classList.contains('active')) return; if(!JW.p) return jwFirst(); /* drawn when the Journal shows, after the first paint */
+  const w=Math.round(S.offsetWidth/10)*10, h=S.offsetHeight; if(!(w>0 && h>0)) return; const c=jwCrop(w, h), sea=jwSeason(), k='world:'+sky+':'+sea+':'+c.join(','), r=FWM.get(S);
+  const seen=!!r && !r.due && !r.s && r.k.split(':').slice(0, 3).join(':')===k.split(':').slice(0, 3).join(':'); /* the same sky and look cut again (a resize) after it was seen: still */
+  fwMount(S, ()=>F.scene('jw', sea, {crop:c}), k, {cls:'fw-scene', seen}); }
+function jwFirst(){ if(JW.pq) return; JW.pq=requestAnimationFrame(()=>{ JW.pq=setTimeout(()=>{ JW.pq=0; JW.p=true; jwRender(); }, 0); }); } /* (a frame, then a task: after it is painted) */
+function jwSoon(){ if(!window.__jhp || JW.t) return; JW.t=setTimeout(jwRender, 0); } /* (__jhp: this part of the script has run) */
+addEventListener('storage', e=>{ if(e.key===WX_CACHE_KEY || e.key==null) jwSoon(); }); /* a forecast saved in another window of the app */
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') jwSoon(); }); onAppOpen(jwSoon);
+if('ResizeObserver' in window) new ResizeObserver(()=>{ if($('view-journal').classList.contains('jh-world')) jwSoon(); }).observe($('jWorld'));
 /* wiring */
 jhpCams().forEach(b=>b.addEventListener('click', e=>jhpSheetOpen(e.currentTarget)));
 $('jhpDone').addEventListener('click', ()=>jhpSheetClose());
