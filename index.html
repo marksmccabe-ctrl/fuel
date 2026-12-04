@@ -6263,8 +6263,7 @@ html.jl-clip{overflow-y:auto} html.jl-clip>body{overflow-x:clip} /* while a list
 #view-journal .jh-ph.jhp-in{animation:jhp-fade calc(400 * var(--t-ms)) var(--ease-out) both} @keyframes jhp-fade{from{opacity:0}} /* a photo that arrives after the header is on screen (a second device's download) fades in too */
 /* ---------- q103 (item 103): the World header (#view-journal.jh-world; the script: jwRender). For the screen, never in forced colours or on
    paper (there: the stripes header, as Stripes draws it: none of the scrims). The sky over a 200 px band of fred world's art standing on the
-   header's last 24 px (the list's lap, item 90's .jh-sheet: the ground's own colour, so the band's foot is never under the list's rounded
-   top: build check round 2), the band shorter (to 100 px, narrower at the right end) where large text on a short screen would push the
+   header's last 24 px (the list's lap, item 90's .jh-sheet: the band's foot is never under the list's rounded top: build check round 2), the band shorter (to 100 px, narrower at the right end) where large text on a short screen would push the
    list off the first screen (jwBand); "My Journal" (and the day's line) in the sky above the band, never over the crew: at 100% text in the 56 px over it, beside the
    camera and + (a spacer their width beside the title: the header's flex lines wrap upward, so a title too wide for it drops under the
    buttons); larger text grows the header above the band, the band unchanged. The sky is item 87's layers (#jHero>.rwx-scene
@@ -6284,7 +6283,7 @@ html.jl-clip{overflow-y:auto} html.jl-clip>body{overflow-x:clip} /* while a list
   #view-journal.jh-world[data-jw-sky=night] .jhero{background:linear-gradient(180deg,#1B2A55,#3D5288)}
   #view-journal.jh-world .jhero .jh-stripes{display:none}
   #view-journal.jh-world .jw-art{display:block;position:absolute;right:0;bottom:0;z-index:1;box-sizing:border-box;width:min(100%,440px,calc(var(--jw-band,200px) * 2.2));height:calc(var(--jw-band,200px) + 24px);padding-bottom:24px;margin:0;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px)}
-  #jWorld.fw-scene{position:absolute;border-radius:0;background:linear-gradient(var(--fw-ground),var(--fw-ground)) bottom/100% 24px no-repeat;--fw-sky-top:transparent;--fw-sky-bot:transparent} /* (fwMount's o.cls 'fw-scene': the bundle's own box rules undone, its sky see-through; the drawing in the box's top, the ground's colour in its last 24 px, under the list's lap) */
+  #jWorld.fw-scene{position:absolute;border-radius:0;background:transparent;--fw-sky-top:transparent;--fw-sky-bot:transparent} /* (fwMount's o.cls 'fw-scene': the bundle's own box rules undone, its sky see-through; the drawing in the box's top 200 px, its last 24 under the list's lap) */
   #jWorld .fw-fog{display:none} /* the app's fog only (item 87's layer over the art) */
   #view-journal.jh-world #jHero>.rwx-scene{bottom:0;height:auto;-webkit-mask-image:none;mask-image:none}
   #view-journal.jh-world #jHero .rwx-bg{background:linear-gradient(180deg,var(--wx-c) 0%,color-mix(in srgb,var(--wx-c) 45%,#fff) 100%)}
