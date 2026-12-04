@@ -4349,6 +4349,14 @@ FW.scene for the World header (item 103), v10 or later, in the sources (world.js
 - mut103: all 37 mutants FAIL (probe103/w/mut103.log, each log in probe103/mut103-<name>/q103.log): cache 1, nostyle 8, reset 9, picker 3,
   rmstripes 2, pickworld 1, dropphoto 2, crewoff 2, nocrop 28, ashley 11, slice 5, fans 13, fwsky 5, fwfog 5, nosky 11, skykey 2, anyday 1,
   oldest 3, nightday 1, nofade 1, nocache 2, noscrim 6, tightscrim 5, nohalo 4, small 1, nohol 1, holline 1, noprint 2, noforced 2, deskwide 6,
-  nopark 6, noseen 1, firstrender 1, nofwm 8, syncdrop 2, nobackup 4, nocopy 1.
+  nopark 6, noseen 1, firstrender 1, nofwm 8, syncdrop 2, nobackup 4, nocopy 1. nohol and holline first failed on a throw (the day's
+  line missing); q103 now reads its absence as a failure of the check itself (cac62ca): both `FAIL 2` again, and q103 aa on the item
+  page `OK (8 checks)`.
+- The whole budgets walk alone (every kit screen, 209): `FAIL 79` (1983 s), all 79 lines host busy (the host reference 2.0-2.9 ms a frame
+  at 6x, quiet at most 1.8: the Mac in use), no node, loop, off-screen, background or insert failure; the World screens in it as alone
+  (754 nodes, 27 running, 1.62 ms a frame at 6x for journal-world-sun, the slowest insert 39.4 ms). Rerun below.
+- WebKit (probe103/design/webkit.mjs, not a kit step): the World drawn at 390 and 320 px and on the computer layout (both fades, the cut
+  as in Chromium), moving when first seen and still with nothing running by 8 s; no errors but WebKit's own refusals of the copy's local
+  files (the manifest and fonts), as on main's page.
 - Contact sheet: probe103/looks/make.mjs -> Dropbox 00_T/handoff/item103-world/ (index.html and 47 PNGs: the ten skies on the ride and the
   run's side at 375 and 430 px, winter, Halloween, one frame in motion, 320 px / 200%, the Header sheet, the computer layout at 1280 and 1440).
