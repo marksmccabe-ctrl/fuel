@@ -29,6 +29,7 @@ const photo = n => path.join(PH, n);
 const { sync: SYNC, nob: NOB } = buildPages(PAGE);
 fs.mkdirSync(SHOTS, { recursive: true });
 const SRC = fs.readFileSync(PAGE, 'utf8');
+const W103 = /\nfunction jwRender\(/.test(SRC) && SRC.includes('id="jWorld"'); /* item 103's page: the Header sheet has a fourth look (World) */
 
 // a local page (Firebase off) whose requests are recorded too
 async function local(o = {}) { const rec = []; const r = await open(PAGE, Object.assign({ athlete: 'A', browser }, o, { route: (q, u) => { rec.push({ page: 'local', url: u, method: q.request().method(), body: q.request().postDataBuffer() || Buffer.alloc(0) }); return null; } })); ALL_REQ.push(rec); return r; }
@@ -106,7 +107,8 @@ section('sheet', async () => {
   ok(sh.open && sh.title === 'Header' && sh.role === 'dialog' && sh.lab === 'jhpT', 'sheet titled Header, a dialog', sh);
   const grab = await p.evaluate(() => { const g = document.querySelector('#jHdr .jne-grab'), r = g.getBoundingClientRect(), t = document.getElementById('jhpT').getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), bg: getComputedStyle(g).backgroundColor, above: r.bottom <= t.top }; });
   ok(grab.w === 38 && grab.h === 5 && grab.bg !== 'rgba(0, 0, 0, 0)' && grab.above, 'a grab bar above "Header" (PDF p.8, as on New entry)', grab);
-  ok(sh.names.join('|') === 'Photo|Photo + stripes|Stripes' && sh.vals.join('|') === 'photo|photo-stripes|stripes' && sh.radios.every(t => t === 'radio') && sh.legend === 'Header style', 'three thumbnails: one radio group Photo · Photo + stripes · Stripes', sh);
+  /* item 103 adds a fourth look, World, after Stripes (on a page that has it: its art's spot, #jWorld, and jwRender) */
+  ok(sh.names.join('|') === 'Photo|Photo + stripes|Stripes' + (W103 ? '|World' : '') && sh.vals.join('|') === 'photo|photo-stripes|stripes' + (W103 ? '|world' : '') && sh.radios.every(t => t === 'radio') && sh.legend === 'Header style', (W103 ? 'four thumbnails (item 103): one radio group Photo · Photo + stripes · Stripes · World' : 'three thumbnails: one radio group Photo · Photo + stripes · Stripes'), sh);
   ok(sh.hts.every(h => h === 70) && sh.rad.every(r => r === '12px'), 'thumbnails 70 px tall, radius 12', sh);
   const rule = /#jHdr \.jhp-th:has\(input:checked\) \.jhp-tv\{outline:2\.5px solid var\(--on-blue\);outline-offset:2px\}/.test(SRC); /* (Chromium draws outlines in whole px: the rule is what the item names) */
   ok(sh.checked.join() === 'stripes' && rule && sh.outline[0] === 'solid' && parseFloat(sh.outline[1]) >= 2 && sh.outline[2] === 'rgb(11, 115, 153)' && sh.outline[3] === '2px', 'Stripes is the default; the chosen one outlined 2.5 px var(--on-blue), 2 px offset', { rule, o: sh.outline });
@@ -637,11 +639,13 @@ section('small', async () => {
       await p.evaluate(r => { document.documentElement.style.fontSize = r + 'px'; }, rp); await p.waitForTimeout(250); await p.click('#jhCam'); await p.waitForTimeout(400);
       res.push(Object.assign({ root: rp }, await p.evaluate(() => { const S = document.querySelector('#jHdr .jhp-sheet'), th = [...document.querySelectorAll('#jHdr .jhp-th')], D = document.getElementById('jhpDone').getBoundingClientRect(), t = document.createRange(); t.selectNodeContents(document.getElementById('jhpT'));
         const out = th.map(l => { const b = l.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(l.querySelector('.jhp-tl')); return [...rg.getClientRects()].filter(q => q.left < b.left - 1 || q.right > b.right + 1).map(q => Math.round(q.right - b.right)); }).flat();
-        return { cols: [3, 3, 2, 1][new Set(th.map(e => Math.round(e.getBoundingClientRect().top))).size], out, sw: S.scrollWidth, cw: S.clientWidth, dsw: document.scrollingElement.scrollWidth, vw: document.documentElement.clientWidth, title: [...t.getClientRects()].every(q => q.right <= D.left + 1 || q.top >= D.bottom - 1) }; })));
+        const n = new Set(th.map(e => Math.round(e.getBoundingClientRect().top))).size; return { cols: n ? Math.ceil(th.length / n) : 0, rows: n, out, sw: S.scrollWidth, cw: S.clientWidth, dsw: document.scrollingElement.scrollWidth, vw: document.documentElement.clientWidth, title: [...t.getClientRects()].every(q => q.right <= D.left + 1 || q.top >= D.bottom - 1) }; })));
       if (rp === 53) await p.screenshot({ path: path.join(SHOTS, 'sheet-' + w + '-53px.png') });
       await p.click('#jhpDone'); await p.waitForTimeout(250);
     }
-    ok(res.every(r => !r.out.length && r.sw <= r.cw && r.dsw <= r.vw && r.title) && res.every(r => r.root > (w > 320 ? 32 : 25.6) || r.cols === 3), w + ' px, text ' + roots.join(', ') + ' px: the Header sheet’s captions each inside its look, no sideways scroll, "Header" clear of Done (three looks to a row up to ' + (w > 320 ? '200%' : '160%') + ')', res);
+    /* item 103: four looks; all four in a row at 100% (as the picture's three), two to a row from 150% to 200%, then two or one */
+    const colsOk = r => W103 ? (r.root <= 16 ? r.cols === 4 && r.rows === 1 : r.root <= 32 ? r.cols === 2 && r.rows === 2 : r.cols >= 1) : (r.root > (w > 320 ? 32 : 25.6) || r.cols === 3);
+    ok(res.every(r => !r.out.length && r.sw <= r.cw && r.dsw <= r.vw && r.title) && res.every(colsOk), w + ' px, text ' + roots.join(', ') + ' px: the Header sheet’s captions each inside its look, no sideways scroll, "Header" clear of Done (' + (W103 ? 'item 103: the four looks in a row at 100%, two to a row up to 200%' : 'three looks to a row up to ' + (w > 320 ? '200%' : '160%')) + ')', res);
     ok(o.errors.length === 0, w + ' px larger text sheet: no errors', o.errors); await o.close();
   }
   // Move and zoom's title is the header's: the same lines, place and width at any text size (390 px at 200% and at iOS's largest, 53 px;

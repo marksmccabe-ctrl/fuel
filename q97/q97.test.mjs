@@ -116,7 +116,10 @@ const LATER = [{ item: 98, has: /\nfunction wxFred\(/, spots: ['.rwx-fred'], fns
   { item: 101, has: /\nfunction holAt\(/, spots: [], fns: ['holAt'] },
   // item 102: KOM Kitty season in the sky box: Kitty's own spot (.rwx-kom, komSpot mounts him; fred's chase and peek are wxFred's, item 98's
   // spot); holKitty reads FW.komPhase and FW.KOM_SEASON
-  { item: 102, has: /\nfunction komSpot\(/, spots: ['.rwx-kom'], fns: ['holKitty', 'komSpot'] }].filter(l => l.has.test(SRC));
+  { item: 102, has: /\nfunction komSpot\(/, spots: ['.rwx-kom'], fns: ['holKitty', 'komSpot'] },
+  // item 103: the World header on the Journal: its art's spot (#jWorld, jwRender mounts FW.scene cut to the crew; jwCan asks for FW.scene), and
+  // fwUnpark, the plumbing's own call that puts a parked drawing back (while the World is chosen the views not showing are parked)
+  { item: 103, has: /\nfunction jwRender\(/, spots: ['#jWorld'], fns: ['jwCan', 'jwRender', 'fwUnpark'] }].filter(l => l.has.test(SRC));
 const LATER_SPOTS = LATER.flatMap(l => l.spots), LATER_FNS = LATER.flatMap(l => l.fns);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function until(fn, ms = 15000, step = 100) { const t = Date.now(); let v; while (Date.now() - t < ms) { try { v = await fn(); } catch (e) { v = null; } if (v) return v; await sleep(step); } return v; }

@@ -4207,7 +4207,8 @@
   q102-kitty 1ae41b1's, and index.html, sw.js and tests/ are 2e8a018's (the kit step's page); npm test 1801 pass, 0 fail on main.
   GitHub's answer-sheet run on b55b7a5 passed its answer sheet, but its Pages deploy step failed on GitHub's side ("Fetching artifact
   metadata failed ... re-run the deployment at a later time"), so the site kept v125 until the next deploy (the news job's dispatch of
-  answer-sheet.yml, or a re-run of the failed job).
+  answer-sheet.yml, or a re-run of the failed job). The news job did it: its daily commit 46ad8f0 (11:27Z) dispatched answer-sheet.yml on
+  main, which passed and deployed; the live sw.js read `fred-shell-v126` at 06:30 EST (11:30Z) and the live page holds KOM_LINE.
   - fred/null.html is now main with item 102 (b55b7a5, v126, sha1 1f7e5aa7, the same index.html as fred102's 2e8a018; the pages
     before it kept as fred/null-f3d8c1e-v125.html and fred/null-a2d78ab-v124.html), so item 102's 15 screens run on main from here
     on. q102's main section taught: main before item 102 and item 101's page have none of it; main with item 102 has all of it, not a

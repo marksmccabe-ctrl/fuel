@@ -163,6 +163,7 @@ const ON_LOAD_OK = [
   { item: '88.6', kind: 'script', name: /^text$/, sel: '#volRoot [data-mo-live]', why: 'Volume: the numbers count up as their box enters (part of the entrance)' },
   { item: '88.8', kind: 'animation', name: /^vol-breathe$/, sel: '.vol-sdot.busy', why: 'Volume: the Strava dot breathes while a sync runs' },
   { item: '90.1-2', kind: 'transition', name: /^(opacity|transform|rotate)$/, sel: '#jHero.jm-go, #jGroups.jm-go', why: 'the Journal’s entrance: the stripes sweep, the title, the + and the badge pop, the rows rise' },
+  { item: '103', kind: 'animation', name: /^rwx-/, sel: '#jHero>.rwx-scene, #jHero>.rwx-fog', why: 'the Journal’s World header: item 87’s living sky from today’s forecast, its loops as on the weather box (the round’s rule b)' },
   { item: '97', kind: 'animation', name: /^fw-/, sel: '.fwm.fwm-go', why: 'fred world: a drawing put in a spot by fwMount moves for 6-8 s the first time it is seen in an app open (the round rule a), before any tap (rule c: the gate is Reduce Motion off and Animate the world on)' },
 ];
 // the classes the script puts on for one move and takes off after it (and the attributes): none may be left on under Reduce Motion
