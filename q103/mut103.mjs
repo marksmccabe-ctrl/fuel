@@ -9,8 +9,9 @@ const KIT = path.dirname(new URL(import.meta.url).pathname), MAIN = process.env.
 const src = fs.readFileSync(SRC, 'utf8'), sw = fs.readFileSync(path.join(path.dirname(SRC), 'sw.js'), 'utf8');
 const rep = (s, a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error('mutant: ' + JSON.stringify(a.slice(0, 80)) + ' found ' + n + ' times'); return s.replace(a, () => b); };
 const css = (s, rules) => rep(s, '@media (forced-colors:active){ #view-journal #jHero>:is(.rwx-scene,.rwx-fog),#view-journal .jw-art{display:none!important}', rules + '\n@media (forced-colors:active){ #view-journal #jHero>:is(.rwx-scene,.rwx-fog),#view-journal .jw-art{display:none!important}');
-const MOUNT = "fwMount(S, ()=>F.scene('jw', sea, {crop:c}), k, {cls:'fw-scene', seen}); }";
-const CROP = "function jwCrop(w, h){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(920, Math.max(700, Math.round(400*a))), H=Math.round(W/a); return [920-W, 510, W, H]; }";
+const MOUNT = "fwMount(S, ()=>F.scene('jw', D.sea, {crop:D.c}), D.k, {cls:'fw-scene', seen}); }";
+const CROP = "function jwCrop(w, h, f){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(f ? 850 : 920, Math.max(700, Math.round(400*a))), H=Math.round(W/a); return [920-W, 510, W, H]; }";
+const FCB = '@media screen and (forced-colors:none){\n  #view-journal.jh-world .jhero{flex-flow:row wrap-reverse;justify-content:space-between;align-content:flex-start;align-items:center;min-height:256px;padding:6px 16px 200px;';
 const SKY = "  return b ? wxSkyOf(b.wxLast) || 'night' : 'day'; }";
 const M = [
   ['cache', 'cache', s => rep(s, "const APP_BUILD='fred-shell-v127';", "const APP_BUILD='fred-shell-v126';")],
@@ -23,17 +24,17 @@ const M = [
   ['dropphoto', 'styles', s => rep(s, "jhpSet(Object.assign({}, h, {style:v, updatedAt:jhpStamp(h)})); jhpRender(); jhpSheetDraw(); }", "jhpSet(Object.assign({}, h, {style:v, updatedAt:jhpStamp(h)}, v==='world' ? {photoAt:0, goneAt:Math.max(h.goneAt, h.photoAt)} : {})); jhpRender(); jhpSheetDraw(); }")],
   ['crewoff', 'styles', s => rep(s, "function jwCan(){ const F=window.FW; return settings.crewShow!==false && ", "function jwCan(){ const F=window.FW; return ")],
   // 103.2: the cut
-  ['nocrop', 'cut', s => rep(s, MOUNT, "fwMount(S, ()=>F.scene('jw', sea, {}), k, {cls:'fw-scene', seen}); }")],
-  ['ashley', 'cut', s => rep(s, CROP, "function jwCrop(w, h){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(960, Math.max(700, Math.round(400*a))), H=Math.round(W/a); return [960-W, 510, W, H]; }")],
+  ['nocrop', 'cut', s => rep(s, MOUNT, "fwMount(S, ()=>F.scene('jw', D.sea, {}), D.k, {cls:'fw-scene', seen}); }")],
+  ['ashley', 'cut', s => rep(s, CROP, "function jwCrop(w, h, f){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(f ? 850 : 960, Math.max(700, Math.round(400*a))), H=Math.round(W/a); return [960-W, 510, W, H]; }")],
   ['slice', 'cut', s => rep(s, CROP, "function jwCrop(w, h){ return [140, 510, 780, 400]; }")],
-  ['fans', 'cut,budgets', s => rep(s, CROP, "function jwCrop(w, h){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(920, Math.max(700, Math.round(440*a))), H=Math.round(W/a); return [920-W, 470, W, H]; }")],
+  ['fans', 'cut,budgets', s => rep(s, CROP, "function jwCrop(w, h, f){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(920, Math.max(700, Math.round(440*a))), H=Math.round(W/a); return [920-W, 470, W, H]; }")],
   ['fwsky', 'cut', s => rep(s, '#jWorld.fw-scene{position:absolute;border-radius:0;background:transparent;--fw-sky-top:transparent;--fw-sky-bot:transparent}', '#jWorld.fw-scene{position:absolute;border-radius:0;background:transparent}')],
   ['fwfog', 'cut', s => rep(s, '#jWorld .fw-fog{display:none}', '')],
   // 103.2: the sky
   ['nosky', 'sky', s => rep(s, "wxSkySet(H, WX_SC[sky] ? sky : '', !!was && V.classList.contains('active'));", "wxSkySet(H, '', false);")],
-  ['skykey', 'sky,motion', s => rep(s, "k='world:'+sky+':'+sea+':'+c.join(',')", "k='world:'+sea+':'+c.join(',')")],
-  ['anyday', 'sky', s => rep(s, "if(m && m[1]===today && e && e.wxLast", "if(m && e && e.wxLast")],
-  ['oldest', 'sky', s => rep(s, "(!b || (+e.ts||0)>(+b.ts||0))) b=e; });", "(!b || (+e.ts||0)<(+b.ts||0))) b=e; });")],
+  ['skykey', 'sky,motion', s => rep(s, "k:'world:'+sky+':'+sea+':'+c.join(',')", "k:'world:'+sea+':'+c.join(',')")],
+  ['anyday', 'sky', s => rep(s, "if(!m || m[1]!==today || !w) return;", "if(!m || !w) return;")],
+  ['oldest', 'sky', s => rep(s, "(d===bd && (+e.ts||0)>(+b.ts||0))){ b=e; bd=d; } });", "(d===bd && (+e.ts||0)<(+b.ts||0))){ b=e; bd=d; } });")],
   ['nightday', 'sky', s => rep(s, SKY, "  return b ? wxSkyOf(b.wxLast) || 'day' : 'day'; }")],
   ['nofade', 'sky', s => rep(s, "wxSkySet(H, WX_SC[sky] ? sky : '', !!was && V.classList.contains('active'));", "wxSkySet(H, WX_SC[sky] ? sky : '', false);")],
   ['nocache', 'sky', s => rep(s, "localStorage.setItem(WX_CACHE_KEY, JSON.stringify(all)); }catch(e){} jwSoon(); }", "localStorage.setItem(WX_CACHE_KEY, JSON.stringify(all)); }catch(e){} }")],
@@ -52,11 +53,35 @@ const M = [
   ['nopark', 'park,once,budgets', s => rep(s, 'function fwViews(on){ FWPON=!!on; fwUnpark(!on); if(on) fwPark(); }', 'function fwViews(on){ FWPON=false; fwUnpark(true); }')],
   ['noseen', 'park,motion', s => rep(s, 'FWM.set(el, r); if(!o.seen) fwmArm(el, r); }', 'FWM.set(el, r); fwmArm(el, r); }')],
   ['firstrender', 'motion', s => rep(s, "const JW={sky:'', p:false,", "const JW={sky:'', p:true,")],
-  ['nofwm', 'motion', s => rep(s, MOUNT, "if(S.dataset.k!==k){ S.dataset.k=k; S.innerHTML=F.scene('jw', sea, {crop:c}); S.classList.add('fw-scene'); } }")],
+  ['nofwm', 'motion', s => rep(s, MOUNT, "if(S.dataset.k!==D.k){ S.dataset.k=D.k; S.innerHTML=F.scene('jw', D.sea, {crop:D.c}); S.classList.add('fw-scene'); } }")],
   // sync, backup, the troubleshooting copy
   ['syncdrop', 'sync', s => rep(s, "function jhpDocMerge(d, other){ if(!d || (!d.journalHeader && !other)) return d;", "function jhpDocMerge(d, other){ if(d && d.journalHeader && d.journalHeader.style==='world') d=Object.assign({}, d, {journalHeader:Object.assign({}, d.journalHeader, {style:'stripes'})}); if(!d || (!d.journalHeader && !other)) return d;")],
   ['nobackup', 'backup', s => rep(s, "function backupData(){ const d={app:'bluebird-fuel', version:1, kind:'all', exported:new Date().toISOString(), settings, ", "function backupData(){ const d={app:'bluebird-fuel', version:1, kind:'all', exported:new Date().toISOString(), settings:Object.assign({}, settings, {journalHeader:Object.assign({}, settings.journalHeader, {style:'stripes'})}), ")],
   ['nocopy', 'backup', s => rep(s, "'bikeTombs','journalHeader','weightLb',", "'bikeTombs','weightLb',")],
+  // build check round 1 (each a gap the acceptance check found, put back as it was or as the checker built it)
+  ['titleover', 'aa', s => rep(s, FCB, '@media screen and (forced-colors:none){\n  #view-journal.jh-world .jhero{min-height:256px;')], /* the title at the header's foot, over the front row */
+  ['nogrow', 'aa', s => css(s, '#view-journal.jh-world .jhero{height:256px!important}')], /* larger text: the header kept at 256 px, the title over the art */
+  ['nightfar', 'sky', s => rep(s, "if(!wxSkyOf(w) && s-now>JW_DARK) return;", "")], /* an evening's clear night the sky all day */
+  ['newest', 'sky', s => rep(s, "if(!b || d<bd || (d===bd && (+e.ts||0)>(+b.ts||0))){ b=e; bd=d; } });", "if(!b || (+e.ts||0)>(+b.ts||0)){ b=e; bd=d; } });")], /* the newest saved, whatever its time */
+  ['nonight', 'sky', s => rep(s, '#view-journal.jh-world[data-jw-sky=night] .jhero{background:linear-gradient(180deg,#1B2A55,#3D5288)}', '')],
+  ['skymask', 'sky', s => rep(s, '#view-journal.jh-world #jHero>.rwx-scene{bottom:0;height:auto;-webkit-mask-image:none;mask-image:none}', '#view-journal.jh-world #jHero>.rwx-scene{bottom:0;height:auto}')],
+  ['forcedscrim', 'media', s => rep(s, '@media screen and (forced-colors:none){\n  #view-journal.jh-world .jhero{', '@media screen{\n  #view-journal.jh-world .jhero{')], /* the scrim and halos kept in forced colours */
+  ['deskseam', 'cut', s => rep(s, 'const c=jwCrop(w, h, S.offsetWidth<S.parentNode.offsetWidth), sea', 'const c=jwCrop(w, h), sea')], /* the computer layout's cut from 40: the stem in the fade */
+  ['echo', 'sync', s => rep(s, ", w.style==='stripes' && o.style==='world' && o.updatedAt===w.updatedAt ? {style:'world'} : {})); }", ")); }")], /* an older build's stripes copy of the World undoes it */
+  ['putback', 'motion', s => rep(s, 'if(gone) FWP.delete(S);', '')], /* back to the Journal: the stale parked World put back, then drawn over */
+  ['crewcheck', 'styles', s => rep(s, "inp.checked=(h.style==='world' && !jwCan() ? 'stripes' : h.style)===v;", 'inp.checked=h.style===v;')], /* Show the crew off: the World checked while the stripes show */
+  ['noresize', 'cut,motion', s => rep(s, "if('ResizeObserver' in window) new ResizeObserver(()=>{ if($('view-journal').classList.contains('jh-world')) jwSoon(); }).observe($('jWorld'));", '')],
+  ['resizemove', 'motion', s => rep(s, "const seen=r ? !r.due && !r.s && pre(r.k)===pre(D.k) : !!gone && gone.seen && pre(gone.k)===pre(D.k);", 'const seen=false;')],
+  ['shortmove', 'motion', s => rep(s, MOUNT, MOUNT.slice(0, -2) + " if(!JW.mo){ JW.mo=new MutationObserver(()=>{ if(S.classList.contains('fwm-go') && !JW.mt) JW.mt=setTimeout(()=>{ JW.mt=0; const q=FWM.get(S); if(q) fwmRest(S, q); }, 1500); }); JW.mo.observe(S, {attributes:true, attributeFilter:['class']}); } }")], /* the move cut to 1.5 s */
+  ['nowxloop', 'motion', s => rep(s, "wxSkySet(H, WX_SC[sky] ? sky : '', !!was && V.classList.contains('active')); wxLoop(H); }", "wxSkySet(H, WX_SC[sky] ? sky : '', !!was && V.classList.contains('active')); }")],
+  ['nocover', 'motion', s => rep(s, "if(h.classList.contains('jw-cov')!==cov) h.classList.toggle('jw-cov', cov); }", '}')], /* the sky's loops run under the compact bar */
+  ['movefit', 'styles', s => rep(s, "Hh=jhpGet().style==='world' ? 230 : Math.max(230, Math.round(hr.height || 230));", 'Hh=Math.max(230, Math.round(hr.height || 230));')],
+  ['sheetnote', 'styles', s => rep(s, "function jhpNoteDraw(){ const n=$('jhpNote'); let t=JHP.note; const h=jhpGet();", "function jhpNoteDraw(){ const n=$('jhpNote'); let t=JHP.note; const h=jhpGet(); if(!t && h.style==='world') t='The World shows your crew under today’s sky. Your photo is kept for Photo.';")],
+  ['confirmtext', 'styles', s => rep(s, "It’s deleted from this device and from your account.'+(h.style==='world' ? '' : ' The header goes back to the stripes.')", "It’s deleted from this device and from your account. The header goes back to the stripes.'")],
+  ['nohalloween', 'aa', s => rep(s, "function jwSeason(){ const L=holCur(); return L && (L.id==='winter' || L.id==='halloween') ? L.id : ''; }", "function jwSeason(){ const L=holCur(); return L && L.id==='winter' ? L.id : ''; }")],
+  ['freezeaa', 'aa', s => css(s, '#view-journal.jh-world:is([data-jw-sky=freeze],[data-jw-sky=wind]) .jhero .jh-t{background:transparent!important;box-shadow:none!important}')],
+  ['barstripes', 'desk', s => css(s, '#view-journal.jh-world .jh-cbar .jh-cst{display:none}')],
+  ['noleftfade', 'desk', s => rep(s, '@media screen and (min-width:441px){ #view-journal.jh-world .jw-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 16px),linear-gradient(90deg,transparent,#000 64px);mask-composite:intersect} }', '')],
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut103.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 for (const [name, only, f] of M) {
