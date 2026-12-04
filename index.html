@@ -6224,7 +6224,7 @@ html.jl-clip{overflow-y:auto} html.jl-clip>body{overflow-x:clip} /* while a list
 #view-journal.jl-out.jl-go .jh-ghost::after{transition:opacity var(--t-slow) var(--ease-out)!important}
 /* ---------- r1017 (item 91): Journal: your own header photo (fred, Oct 15: PDF p.8). A 40 px camera circle (black 35% on the stripes,
    45% over a photo; white line icon; 44 px to tap) left of the + on the header, 36 px on the compact bar. Styles (settings.journalHeader.style):
-   stripes (the default, item 83's header), photo, photo-stripes. With a photo on show (#view-journal.jh-photo) the header is 230 px: the photo
+   stripes (the default, item 83's header), photo, photo-stripes, world (item 103: the CSS block "q103"). With a photo on show (#view-journal.jh-photo) the header is 230 px: the photo
    full bleed (object-fit cover, object-position x% y%, scale(zoom) about the same point), a fade from transparent at 45% to black 35% at the
    bottom, "My Journal" with a soft shadow; Photo + stripes (.jh-pst) puts the two stripes over it at 82%. The title's own background is the
    adaptive scrim (--jh-a, black, 0 unless the photo under the letters is bright: the script measures it, jhpScrim); the compact bar shows the
@@ -6262,19 +6262,23 @@ html.jl-clip{overflow-y:auto} html.jl-clip>body{overflow-x:clip} /* while a list
 #view-journal.jh-photo:not(.jh-pst) #jHero.jm-go .jh-ph{transition:opacity calc(400 * var(--t-ms)) var(--ease-out)!important}
 #view-journal .jh-ph.jhp-in{animation:jhp-fade calc(400 * var(--t-ms)) var(--ease-out) both} @keyframes jhp-fade{from{opacity:0}} /* a photo that arrives after the header is on screen (a second device's download) fades in too */
 /* ---------- q103 (item 103): the World header (#view-journal.jh-world; the script: jwRender). For the screen, never in forced colours or on
-   paper (there: the stripes header). 56 px of sky over a 200 px band of fred world's art at the header's foot (the camera and + in the
-   sky, off the crew; large text grows the header above the band, as on the stripes). The sky is item 87's layers (#jHero>.rwx-scene
+   paper (there: the stripes header, as Stripes draws it: none of the scrims). The sky over a 200 px band of fred world's art at the header's
+   foot; "My Journal" (and the day's line) in the sky above the band, never over the crew: at 100% text in the 56 px over it, beside the
+   camera and + (a spacer their width beside the title: the header's flex lines wrap upward, so a title too wide for it drops under the
+   buttons); larger text grows the header above the band, the band unchanged. The sky is item 87's layers (#jHero>.rwx-scene
    filling the header, unmasked, its colour washing down to a lighter tint of itself behind the art; .rwx-fog drifting over the art);
    none (the day: no forecast saved today) is the header's day blue, a clear night a night blue. The art (#jWorld) spans a phone's
    header, at most 440 px at the right end of a wider one, its top edge (and its left edge, where it stops short of the header's) fading
    into the sky; fred world's own sky see-through and its fog out (FW draws the characters and the ground). "My Journal" (and the look's
    line on a winter or Halloween day) on a black 58% scrim reaching 6 px round the letters: white on the lightest art or sky under them
    stays 4.5:1 or more. The camera's circle black 55% (its white glyph at least 3.9:1 over white) and the + an ink-blue circle (#0B7399,
-   its white glyph 5.1:1), each with a white edge in a 3 px dark halo (black 55%): on any sky one of them reads 3:1 against it (the
-   halo on the hot sun and the snow, the white edge on the night). The compact bar keeps item 90's stripes ---------- */
+   its white glyph 5.1:1), each with a 2 px white edge in a 3 px dark halo (black 70%): on any sky one of them reads 3:1 against it (the
+   halo on the hot sun, the frost and the snow, the white edge on the night; build check round 1: 1.5 px and 55% read 2.9:1 on the
+   mid-toned freezing and hot skies). The compact bar keeps item 90's stripes ---------- */
 #view-journal .jw-art,#view-journal .jw-hol{display:none}
-@media screen{
-  #view-journal.jh-world .jhero{min-height:256px;isolation:isolate;background:linear-gradient(180deg,#7FCBE8,#CDEBF6)}
+@media screen and (forced-colors:none){
+  #view-journal.jh-world .jhero{flex-flow:row wrap-reverse;justify-content:space-between;align-content:flex-start;align-items:center;min-height:256px;padding:6px 16px 200px;isolation:isolate;background:linear-gradient(180deg,#7FCBE8,#CDEBF6)}
+  #view-journal.jh-world .jhero::after{content:'';order:1;flex:0 0 92px;height:max(50px,1.1em);font:800 2.125rem/1.1 var(--font)} /* (the camera's and the +'s room: beside the title when both fit, else a row of its own over it) */
   #view-journal.jh-world[data-jw-sky=night] .jhero{background:linear-gradient(180deg,#1B2A55,#3D5288)}
   #view-journal.jh-world .jhero .jh-stripes{display:none}
   #view-journal.jh-world .jw-art{display:block;position:absolute;right:0;bottom:0;z-index:1;width:min(100%,440px);height:200px;margin:0;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px)}
@@ -6283,16 +6287,17 @@ html.jl-clip{overflow-y:auto} html.jl-clip>body{overflow-x:clip} /* while a list
   #view-journal.jh-world #jHero>.rwx-scene{bottom:0;height:auto;-webkit-mask-image:none;mask-image:none}
   #view-journal.jh-world #jHero .rwx-bg{background:linear-gradient(180deg,var(--wx-c) 0%,color-mix(in srgb,var(--wx-c) 45%,#fff) 100%)}
   #view-journal.jh-world #jHero>.rwx-fog{z-index:2}
-  #view-journal.jh-world .jhero .jh-t{z-index:3;align-self:flex-start;max-width:calc(100% + 20px);margin:-6px -10px;padding:6px 10px;border-radius:14px;background:rgba(0,0,0,.58);box-shadow:0 0 14px 6px rgba(0,0,0,.3);text-shadow:none}
-  #view-journal.jh-world .jw-hol:not([hidden]){display:block;position:relative;z-index:3;align-self:flex-start;max-width:calc(100% + 20px);margin:14px -10px -6px;padding:5px 10px;border-radius:12px;background:rgba(0,0,0,.58);box-shadow:0 0 10px 4px rgba(0,0,0,.3);color:#fff;font:600 .9375rem/1.3 var(--font);overflow-wrap:anywhere}
+  #view-journal.jh-world .jhero .jh-t{z-index:3;max-width:calc(100% + 20px);margin:-6px -10px 0;padding:6px 10px;border-radius:14px;background:rgba(0,0,0,.58);box-shadow:0 0 14px 6px rgba(0,0,0,.3);text-shadow:none}
+  #view-journal.jh-world .jw-hol:not([hidden]){display:block;position:relative;z-index:3;order:-1;flex:0 0 calc(100% + 20px);max-width:calc(100% + 20px);margin:6px -10px 5px;padding:5px 10px;border-radius:12px;background:rgba(0,0,0,.58);box-shadow:0 0 10px 4px rgba(0,0,0,.3);color:#fff;font:600 .9375rem/1.3 var(--font);overflow-wrap:anywhere}
   #view-journal.jh-world .jhero :is(.jh-cam,.jh-add){z-index:4}
-  #view-journal.jh-world .jhero .jh-cam>span{background:rgba(0,0,0,.55);box-shadow:0 0 0 1.5px #fff,0 0 0 4.5px rgba(0,0,0,.55)}
-  #view-journal.jh-world .jhero .jh-add>span{background:#0B7399;color:#fff;box-shadow:0 0 0 1.5px #fff,0 0 0 4.5px rgba(0,0,0,.55)}
+  #view-journal.jh-world .jhero .jh-cam>span{background:rgba(0,0,0,.55);box-shadow:0 0 0 2px #fff,0 0 0 5px rgba(0,0,0,.7)}
+  #view-journal.jh-world .jhero .jh-add>span{background:#0B7399;color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 5px rgba(0,0,0,.7)}
   #view-journal.jh-world .jhero :is(.jh-add,.jh-cam):focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--c-black)}
 }
 @media screen and (min-width:441px){ #view-journal.jh-world .jw-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 16px),linear-gradient(90deg,transparent,#000 64px);mask-composite:intersect} } /* the band stops short of the header: its left edge fades too (WebKit's prefixed composite: the left fade alone) */
 @media (forced-colors:active){ #view-journal #jHero>:is(.rwx-scene,.rwx-fog),#view-journal .jw-art{display:none!important} #view-journal.jh-world .jhero{min-height:200px} #view-journal.jh-world .jhero .jh-stripes{display:block!important} }
 @media print{ #view-journal #jHero>:is(.rwx-scene,.rwx-fog){display:none!important} }
+@layer mo-off{html #jHero.jw-cov>:is(.rwx-scene,.rwx-fog),html #jHero.jw-cov>:is(.rwx-scene,.rwx-fog) *,html #jHero.jw-cov>:is(.rwx-scene,.rwx-fog) *::before,html #jHero.jw-cov>:is(.rwx-scene,.rwx-fog) *::after{animation-play-state:paused!important}} /* the World's sky under the compact bar (jfDraw's .jw-cov): its loops wait, as off screen (.mo-off's layer; the art's own move keeps fwMount's clock) */
 /* the Header sheet: Done · Header, the three thumbnails (one radio group; q103: four), one box (Choose photo · Move and zoom · Stripes only), Remove photo */
 #jHdr .jhp-sheet{background:var(--bg);padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px));container-type:inline-size}
 #jHdr .jhp-top,#jHdrMove .jhp-top{display:grid;grid-template-columns:minmax(min-content,1fr) minmax(0,auto) minmax(min-content,1fr);align-items:center;gap:8px;margin:0 0 10px}
@@ -15630,13 +15635,14 @@ onAppOpen(()=>{ if($('view-journal').classList.contains('active') && !JH.list){ 
 function jfSoon(){ if(!JF.q) JF.q=requestAnimationFrame(()=>{ JF.q=0; jfDraw(); }); }
 function jfAt(st){ const m=!reducedMotion(); return {tr:m && st>0 ? (-st*.45).toFixed(1)+'px 0' : '', sc:m && st>0 ? String(+(1-Math.min(st,120)/120*.12).toFixed(4)) : '', op:m ? Math.max(0, Math.min(1, (st-110)/45)) : st>130 ? 1 : 0}; } /* the stripes' slide, the title's scale and the bar's opacity at st px of fold (jfDraw; Back's picture of the home) */
 function jfDraw(){ const V=$('view-journal'), b=$('jFold'), h=$('jHero'), sv=h.querySelector('.jh-stripes'), t=h.querySelector('.jh-t'), on=V.classList.contains('active') && !JH.list && !h.hidden;
-  if(!on){ if(JF.on!==false){ JF.on=false; sv.style.translate=''; t.style.scale=''; b.classList.remove('jf-vis','on'); b.style.opacity=''; b.inert=true; document.documentElement.classList.remove('jf-on'); } return; }
+  if(!on){ if(JF.on!==false){ JF.on=false; sv.style.translate=''; t.style.scale=''; b.classList.remove('jf-vis','on'); b.style.opacity=''; b.inert=true; document.documentElement.classList.remove('jf-on'); h.classList.remove('jw-cov'); } return; }
   if(document.documentElement.classList.contains('rf-lock')) return; /* a sheet holds the page (its lock takes the app header out of its sticky place): the bar keeps its place under the header, placed again when the lock lifts */
   const hd=document.querySelector('body>header'), top=Math.max(0, Math.round(hd ? hd.getBoundingClientRect().bottom : 0)), r=h.getBoundingClientRect(), st=Math.max(0, top-r.top), f=jfAt(st);
   JF.on=true; sv.style.translate=f.tr; t.style.scale=f.sc;
   const op=f.op, act=st>130, k=[top, Math.round(r.left), Math.round(r.width)].join();
   if(k!==JF.k){ JF.k=k; b.style.top=top+'px'; b.style.left=Math.round(r.left)+'px'; b.style.width=Math.round(r.width)+'px'; }
-  b.style.opacity=op>0 && op<1 ? String(+op.toFixed(3)) : op ? '1' : ''; b.classList.toggle('jf-vis', op>0); if(b.inert===act){ b.inert=!act; b.classList.toggle('on', act); document.documentElement.classList.toggle('jf-on', act); } }
+  b.style.opacity=op>0 && op<1 ? String(+op.toFixed(3)) : op ? '1' : ''; b.classList.toggle('jf-vis', op>0); if(b.inert===act){ b.inert=!act; b.classList.toggle('on', act); document.documentElement.classList.toggle('jf-on', act); }
+  const cov=op>=1 && r.bottom<=top+b.offsetHeight+.5; if(h.classList.contains('jw-cov')!==cov) h.classList.toggle('jw-cov', cov); } /* q103: the header wholly under the app header and the compact bar: the World's sky loops paused (CSS "q103"), as off screen */
 window.addEventListener('scroll', ()=>{ if(JF.on || $('view-journal').classList.contains('active')) jfSoon(); }, {passive:true}); window.addEventListener('resize', jfSoon, {passive:true}); /* (a scroll on another page costs nothing) */
 if('ResizeObserver' in window){ const hd=document.querySelector('body>header'); if(hd) new ResizeObserver(()=>jfSoon()).observe(hd); } /* (larger text: a taller app header) */
 if(window.MutationObserver){ const H=document.documentElement; new MutationObserver(rs=>{ if(!H.classList.contains('rf-lock') && rs.some(x=>/(^|\s)rf-lock(\s|$)/.test(x.oldValue||''))) jfSoon(); }).observe(H, {attributes:true, attributeFilter:['class'], attributeOldValue:true}); } /* a sheet's lock lifted (any sheet): the bar placed again (a rotation or a render under it was not measured) */
@@ -15793,7 +15799,7 @@ try{ const q=matchMedia('(prefers-reduced-motion: reduce)'), f=e=>{ if(e.matches
 /* ---------- r1017 (item 91): Journal: your own header photo (the look: the CSS block "r1017 (item 91)"). Never sent to any AI: the only
    request that carries the photo is the account's own Storage upload (users/{uid}/journal-header.jpg); the troubleshooting copy leaves the
    setting out.
-   The setting: settings.journalHeader = {style:'stripes'|'photo'|'photo-stripes', x, y (object-position %), zoom (1–3), updatedAt, photoAt,
+   The setting: settings.journalHeader = {style:'stripes'|'photo'|'photo-stripes'|'world' (item 103: needs no photo; a kept one stays), x, y (object-position %), zoom (1–3), updatedAt, photoAt,
    goneAt} (jhpNorm). photoAt: when the photo on show was chosen (0: none), the id every device compares; goneAt: the newest photo the rider
    removed (a removal made offline names only the photo it saw, so it never takes a newer one from another device). It syncs with the
    settings; when two copies meet (syncMergeDocs) jhpMerge keeps the header with the newer photo (or the newer removal of one), and the
@@ -15821,7 +15827,8 @@ function jhpStamp(h){ return Math.max(Date.now(), (h && h.updatedAt || 0)+1, (h 
 function jhpSet(h){ settings.journalHeader=jhpNorm(h); save(KEYS.settings, settings); }
 // two copies of the header (this device's and the account's): the newer photo, or the newer removal of one, wins; the same photo: the newer edit
 function jhpMerge(a, b){ if(!a && !b) return a; if(!a || !b) return jhpNorm(a || b); const A=jhpNorm(a), B=jhpNorm(b), ka=Math.max(A.photoAt, A.goneAt), kb=Math.max(B.photoAt, B.goneAt);
-  const w=ka!==kb ? (ka>kb ? A : B) : (B.updatedAt>A.updatedAt ? B : A), g=Math.max(A.goneAt, B.goneAt); return jhpNorm(Object.assign({}, w, {goneAt:g})); }
+  const w=ka!==kb ? (ka>kb ? A : B) : (B.updatedAt>A.updatedAt ? B : A), o=w===A ? B : A, g=Math.max(A.goneAt, B.goneAt);
+  return jhpNorm(Object.assign({}, w, {goneAt:g}, w.style==='stripes' && o.style==='world' && o.updatedAt===w.updatedAt ? {style:'world'} : {})); } /* q103: the stripes with the World's own stamp is an older build's copy of the World (its jhpNorm knows no World; a real change of look always gets a newer stamp, jhpStamp): the World, so a removal or a pull merged there never undoes it here */
 function jhpDocMerge(d, other){ if(!d || (!d.journalHeader && !other)) return d; const m=jhpMerge(d.journalHeader, other); return JSON.stringify(m)===JSON.stringify(jhpNorm(d.journalHeader)) ? d : Object.assign({}, d, {journalHeader:m}); } /* (by value: Firestore hands a map's keys back sorted, so the cloud's own copy is read in the same key order as ours) */
 /* this device's copy */
 function jhpDb(){ if(!JHP.idb){ const p=new Promise((res, rej)=>{ if(!window.indexedDB) return rej(new Error('no indexedDB')); const q=indexedDB.open('fred-journal', 1); q.onupgradeneeded=()=>q.result.createObjectStore('header'); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); q.onblocked=()=>rej(new Error('blocked')); }); JHP.idb=p; p.catch(()=>{ if(JHP.idb===p) JHP.idb=null; }); } return JHP.idb; }
@@ -16031,7 +16038,7 @@ function jhpNoteDraw(){ const n=$('jhpNote'); let t=JHP.note; const h=jhpGet();
   if(n.textContent!==t) n.textContent=t; } /* (only a change is written: a screen reader hears each note once) */
 function jhpSheetDraw(){ const m=$('jHdr'), h=jhpGet(), has=h.photoAt>0, loc=jhpLocal(h), u=loc ? jhpUrl() : '';
   m.querySelectorAll('.jhp-th').forEach(l=>{ const v=l.dataset.jhpSt, inp=l.querySelector('input'), tv=l.querySelector('.jhp-tv'), img=tv.querySelector('img');
-    inp.checked=h.style===v; inp.disabled=v==='world' ? !jwCan() : v!=='stripes' && !has; /* q103: the World needs no photo (off while Show the crew is off) */ if(img){ tv.classList.toggle('jhp-none', !u); if(u){ if(img.getAttribute('src')!==u) img.src=u; jhpPos(img, h); } else img.removeAttribute('src');
+    inp.checked=(h.style==='world' && !jwCan() ? 'stripes' : h.style)===v; inp.disabled=v==='world' ? !jwCan() : v!=='stripes' && !has; /* q103: the World needs no photo (off while Show the crew is off) */ if(img){ tv.classList.toggle('jhp-none', !u); if(u){ if(img.getAttribute('src')!==u) img.src=u; jhpPos(img, h); } else img.removeAttribute('src');
       if(!tv.querySelector('.jhp-tnp')) tv.insertAdjacentHTML('afterbegin', '<span class="jhp-tnp" aria-hidden="true">'+LI('<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.4-2h5.6l1.4 2h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.4"/>')+'</span>'); } });
   const ch=$('jhpChoose'); if(JHP.busy) ch.setAttribute('aria-disabled', 'true'); else ch.removeAttribute('aria-disabled'); /* (not disabled: a focused button that is disabled drops the focus out of the sheet) */ { const mb=$('jhpMoveBtn'); if(!loc || JHP.busy) mb.setAttribute('aria-disabled', 'true'); else mb.removeAttribute('aria-disabled'); } /* item 95: aria-disabled like Choose photo, so a photo arriving from another device does not drop the focus out of the sheet */ $('jhpRmBox').hidden=!has; jhpNoteDraw();
   const a=document.activeElement; if(m.classList.contains('open') && !$('jHdrMove').classList.contains('open') && m.contains(a) && (a.disabled || a.closest('[hidden]'))){ const c=$('jhpStyles').querySelector('input:checked'); (c && !c.disabled ? c : $('jhpChoose')).focus({preventScroll:true}); } } /* (a change from another device turned off or hid the control with the focus: the browser would drop the focus out of the sheet, and Escape with it; it goes to the look now chosen) */
@@ -16110,46 +16117,61 @@ function jhpMoveInit(){ const st=$('jhpStage');
 /* ---------- q103 (item 103): the World header (settings.journalHeader.style 'world': item 91's fourth look; it needs no photo, and a photo
    kept for Photo stays here and in Storage until item 91's Remove photo, so Photo and Photo + stripes come back without a new upload).
    The header is the sky over fred's world (#view-journal.jh-world, the look: the CSS block "q103"): item 87's living sky (wxSkySet's
-   layers in #jHero, as the weather card and the Plan's sky box draw it; its loops paused off screen: wxLoop) from today's forecast in this
-   device's cache (jwSky: the newest saved today, as the card picks its sky; a clear night is the night; none saved today: the day, the
-   header's own day sky), and fred world's scene (FW.scene) cut to the crew's part in #jWorld, a fwMount spot: opt.crop, so what lies
+   layers in #jHero, as the weather card and the Plan's sky box draw it; its loops paused off screen (wxLoop) and while the compact bar
+   covers the header, jfDraw's .jw-cov) from today's forecast in this
+   device's cache (jwSky: the one saved today whose ride is nearest now, as the card picks its sky; a clear night is the night, only from
+   JW_DARK minutes before its ride (a ride after dark looked up in the day is not the sky at noon); none: the day, the header's own day
+   sky, at any hour, as the stripes are), and fred world's scene (FW.scene) cut to the crew's part in #jWorld, a fwMount spot: opt.crop, so what lies
    outside the cut is left out of the SVG. The cut (jwCrop): the back row's four (Ryan, Dustin, Chelsea, Heather), Katie and Bobby in
    front and fred at the finish, the scene's fixed six (item 100's five of the day can't be drawn by it); its top at 510 (the far fans and
    their loops out) and its right edge at 920, so Coach Ashley is left out of the SVG (her rough box reaches fred's: any cut keeping all
    of his wing draws her hidden; his wing tip meets the edge instead). The art is a 200 px band at the header's foot, the whole width on
    a phone and at most 440 px at its right end on a wider header (the computer layout's timeline column: the sky spans it, the crew stands
-   at its right end), its top and left edges fading into the sky; the cut takes the band's shape (measured), so the slice trims nothing.
+   at its right end), its top and left edges fading into the sky; the cut takes the band's shape (measured), so the slice trims nothing
+   (where its left edge fades, from 70: no stem half faded at its edge). "My Journal" and the day's line stand in the sky above the band
+   (the CSS), never over the crew.
    fred world's own sky is made see-through and its fog left out (the app's fog drifts over the art); FW draws the characters and the
    ground only. Keyed on the sky, the season (item 101's winter and Halloween looks, the only ones the scene can wear) and the cut: drawn
-   again, and moving again, only when what it shows changes (a cut changed by a resize after it was seen comes in still). Built after the
+   again, and moving again, only when what it shows changes (a cut changed by a resize after it was seen comes in still; a parked one
+   whose key changed meanwhile is let go, not put back to be drawn over). Built after the
    first paint; moves 6-8 s when first seen in an app open (fwMount), still under Reduce Motion and with Animate the world off; nothing
    runs while the Journal is not shown (its spot is parked: fwViews). Show the crew off: the stripes (no crew drawn anywhere), the choice
-   kept. Print and forced colours: the stripes. ---------- */
+   kept, the sheet checking the look drawn (Stripes) with the World off. Print and forced colours: the stripes. ---------- */
 const JW={sky:'', p:false, pq:0, t:0}; /* sky: the one drawn; p: the first paint seen; pq: waiting for it; t: jwSoon's timer */
 function jwCan(){ const F=window.FW; return settings.crewShow!==false && !!(F && typeof F.scene==='function'); }
 function jwOn(){ return jhpGet().style==='world' && jwCan(); }
 function jwToday(d=new Date()){ const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
-// today's sky from the forecast cache (fetchWeather's entries, keyed place|date|start|minutes[|lat,lon]): the newest saved for today, its sky
-// as the weather card picks it (wxSkyOf, ?sky= too); a clear night 'night'; none saved today 'day'
-function jwSky(all, today=jwToday()){ let b=null; Object.keys(all||{}).forEach(k=>{ const e=all[k], m=/\|(\d{4}-\d{2}-\d{2})\|[^|]*\|[^|]*(?:\|-?[\d.]+,-?[\d.]+)?$/.exec(k); if(m && m[1]===today && e && e.wxLast && (!b || (+e.ts||0)>(+b.ts||0))) b=e; });
+function jwMin(d=new Date()){ return d.getHours()*60+d.getMinutes(); }
+const JW_DARK=120; /* a clear night's ride is the sky from 2 h before it starts (the app knows no sunset: an evening ride looked up at 10 am leaves the day sky) */
+// the sky now from the forecast cache (fetchWeather's entries, keyed place|date|start|minutes[|lat,lon]): of today's, the one whose ride window
+// is nearest now (inside it: 0; a tie: the newest saved), its sky as the weather card picks it (wxSkyOf, ?sky= too); a clear night 'night' (one
+// starting more than JW_DARK minutes from now left out); none 'day'
+function jwSky(all, today=jwToday(), now=jwMin()){ let b=null, bd=0; Object.keys(all||{}).forEach(k=>{ const e=all[k], w=e && e.wxLast, m=/\|(\d{4}-\d{2}-\d{2})\|[^|]*\|[^|]*(?:\|-?[\d.]+,-?[\d.]+)?$/.exec(k); if(!m || m[1]!==today || !w) return;
+  const s=+w.startMin||0, f=Math.max(s, +w.endMin||0), d=now<s ? s-now : now>f ? now-f : 0; if(!wxSkyOf(w) && s-now>JW_DARK) return;
+  if(!b || d<bd || (d===bd && (+e.ts||0)>(+b.ts||0))){ b=e; bd=d; } });
   return b ? wxSkyOf(b.wxLast) || 'night' : 'day'; }
 function jwSkyNow(){ let all={}; try{ all=JSON.parse(localStorage.getItem(WX_CACHE_KEY)||'{}')||{}; }catch(e){} return jwSky(all); }
 // the cut for an art band w × h px, in the scene's 1600 × 900 units: the band's shape (the slice trims nothing), its top at 510 and right
 // edge at 920, at least 700 units wide (a narrow phone: Ryan kept whole on the left), 400 tall otherwise, never past the scene's left edge
-// (a band wider than 2.3:1, not drawn today: shorter)
-function jwCrop(w, h){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(920, Math.max(700, Math.round(400*a))), H=Math.round(W/a); return [920-W, 510, W, H]; }
+// (a band wider than 2.3:1, not drawn today: shorter); f: the band's left edge fades into the sky (the computer layout): the cut starts at 70,
+// right of the first corn stalk's stem (40-54), which stood as a faint seam in the fade
+function jwCrop(w, h, f){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(f ? 850 : 920, Math.max(700, Math.round(400*a))), H=Math.round(W/a); return [920-W, 510, W, H]; }
 function jwSeason(){ const L=holCur(); return L && (L.id==='winter' || L.id==='halloween') ? L.id : ''; }
 function jwHol(){ const L=holCur(), sea=jwSeason(); return sea && L ? L.line : ''; } /* the look's line (item 101: the day named in real text beside the art) */
+// the World's drawing for its spot as it is now: the cut of the band's measured size, the look, the key (null: the band not laid out)
+function jwKey(S, sky){ const w=Math.round(S.offsetWidth/10)*10, h=S.offsetHeight; if(!(w>0 && h>0)) return null; const c=jwCrop(w, h, S.offsetWidth<S.parentNode.offsetWidth), sea=jwSeason(); return {c, sea, k:'world:'+sky+':'+sea+':'+c.join(',')}; }
 function jwRender(){ const V=$('view-journal'), H=$('jHero'), S=$('jWorld'), F=window.FW; if(!V || !H || !S) return; const on=jwOn(); clearTimeout(JW.t); JW.t=0;
-  V.classList.toggle('jh-world', on); fwViews(on);
+  V.classList.toggle('jh-world', on); const sky=on ? jwSkyNow() : '', K=on && JW.p && V.classList.contains('active') ? jwKey(S, sky) : null, pk=FWP.get(S);
+  const gone=K && pk && pk.k!==K.k ? pk : null; if(gone) FWP.delete(S); /* parked, and its sky, look or cut changed meanwhile: let go, not put back only to be drawn over in the same task (one insert, not two) */
+  fwViews(on);
   let P=H.querySelector(':scope>.jw-hol'); const t=on ? jwHol() : ''; if(t && !P){ P=document.createElement('p'); P.className='jw-hol'; H.querySelector('.jh-t').after(P); } if(P && P.textContent!==t) P.textContent=t; if(P) P.hidden=!t;
   if(!on){ if(JW.sky){ wxSkySet(H, '', false); wxLoop(H); delete V.dataset.jwSky; JW.sky=''; } if(FWM.has(S) || FWP.has(S)) fwMount(S, ''); return; }
-  const sky=jwSkyNow(), was=JW.sky; if(sky!==was){ JW.sky=sky; V.dataset.jwSky=sky; wxSkySet(H, WX_SC[sky] ? sky : '', !!was && V.classList.contains('active')); wxLoop(H); } /* (a forecast that changes while the Journal shows cross-fades its sky in place, as the card's) */
+  const was=JW.sky; if(sky!==was){ JW.sky=sky; V.dataset.jwSky=sky; wxSkySet(H, WX_SC[sky] ? sky : '', !!was && V.classList.contains('active')); wxLoop(H); } /* (a forecast that changes while the Journal shows cross-fades its sky in place, as the card's) */
   if(sky==='night'){ S.dataset.sky='night'; S.dataset.v='night-dark'; } else { delete S.dataset.sky; delete S.dataset.v; }
   if(!V.classList.contains('active')) return; if(!JW.p) return jwFirst(); /* drawn when the Journal shows, after the first paint */
-  const w=Math.round(S.offsetWidth/10)*10, h=S.offsetHeight; if(!(w>0 && h>0)) return; const c=jwCrop(w, h), sea=jwSeason(), k='world:'+sky+':'+sea+':'+c.join(','), r=FWM.get(S);
-  const seen=!!r && !r.due && !r.s && r.k.split(':').slice(0, 3).join(':')===k.split(':').slice(0, 3).join(':'); /* the same sky and look cut again (a resize) after it was seen: still */
-  fwMount(S, ()=>F.scene('jw', sea, {crop:c}), k, {cls:'fw-scene', seen}); }
+  const D=K || jwKey(S, sky); if(!D) return; const r=FWM.get(S), pre=x=>x.split(':').slice(0, 3).join(':');
+  const seen=r ? !r.due && !r.s && pre(r.k)===pre(D.k) : !!gone && gone.seen && pre(gone.k)===pre(D.k); /* the same sky and look cut again (a resize, here or while parked) after it was seen: still */
+  fwMount(S, ()=>F.scene('jw', D.sea, {crop:D.c}), D.k, {cls:'fw-scene', seen}); }
 function jwFirst(){ if(JW.pq) return; JW.pq=1; const go=()=>{ if(JW.p) return; JW.p=true; JW.pq=0; setTimeout(jwRender, 0); };
   try{ if((PerformanceObserver.supportedEntryTypes||[]).includes('paint')){ if(performance.getEntriesByType('paint').length) return go(); const o=new PerformanceObserver(()=>{ o.disconnect(); go(); }); o.observe({type:'paint', buffered:true}); setTimeout(go, 3000); return; } }catch(e){}
   requestAnimationFrame(()=>requestAnimationFrame(go)); } /* the first paint reported (the browser's paint timing; without it two frames), then a task: never in the first render */

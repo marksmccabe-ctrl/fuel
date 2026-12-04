@@ -1,7 +1,8 @@
 // Item 103 (fred, Nov 5): the Journal header's fourth look, the World. What is pure, run in the real page (index.html, Firebase off, no
 // network, as crew.test.mjs opens it) through a read-only hook: the looks (JHP_STYLES) and their normalising (jhpNorm: the World needs no
 // photo), the cut of fred world's scene (jwCrop: the art band's shape, Coach Ashley left out) and today's sky from the forecast cache
-// (jwSky). The kit's q103 test checks the screens; this checks the rules.
+// (jwSky: the ride nearest now; a clear night only near its ride) and two copies of the header meeting (jhpMerge: an older build's copy of
+// the World). The kit's q103 test checks the screens; this checks the rules.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -10,7 +11,7 @@ import { chromium } from 'playwright';
 
 const SRC = fileURLToPath(new URL('../../index.html', import.meta.url));
 const URL0 = 'file://' + SRC;
-const HOOK = `Object.defineProperty(window,'__world',{configurable:true,get(){ return {JHP_STYLES, jhpNorm, jwCrop, jwSky, wxSkyOf}; }});\n`;
+const HOOK = `Object.defineProperty(window,'__world',{configurable:true,get(){ return {JHP_STYLES, jhpNorm, jhpMerge, jwCrop, jwSky, wxSkyOf}; }});\n`;
 function pageSource() {
   let s = readFileSync(SRC, 'utf8');
   const cfg = /const FIREBASE_CONFIG = \{[\s\S]*?\n\};/;
@@ -63,6 +64,9 @@ test('the cut: the band’s shape, its top at 510 and its right edge at 920 (Coa
   }
   const at = Object.fromEntries(r.map(([w, h, c]) => [w + 'x' + h, c]));
   assert.deepEqual(at['390x200'], [140, 510, 780, 400]); assert.deepEqual(at['430x200'], [60, 510, 860, 400]); assert.deepEqual(at['440x200'], [40, 510, 880, 400]); assert.deepEqual(at['320x200'], [220, 510, 700, 438]);
+  // a band whose left edge fades (the computer layout's 440 x 200): from 70, the first stalk's stem (40-54) out
+  assert.deepEqual(await page.evaluate(() => window.__world.jwCrop(440, 200, true)), [70, 510, 850, 386]);
+  assert.deepEqual(await page.evaluate(() => window.__world.jwCrop(390, 200, true)), [140, 510, 780, 400]);
 });
 
 test('the cut leaves Coach Ashley out of the SVG and keeps the six and fred whole in it', async () => {
@@ -73,7 +77,7 @@ test('the cut leaves Coach Ashley out of the SVG and keeps the six and fred whol
 });
 
 test('today’s sky: the newest forecast saved today, as the weather card picks it; a clear night; none: the day', async () => {
-  const r = await page.evaluate(() => { const S = window.__world.jwSky, h = (night) => [480, 540, 600].map(m => ({ min: m, temp: 60, kind: 'clear', isDay: night ? 0 : 1 }));
+  const r = await page.evaluate(() => { const S0 = window.__world.jwSky, S = (all, day) => S0(all, day, 540) /* (9:00, inside the 8:00 rides) */, h = (night) => [480, 540, 600].map(m => ({ min: m, temp: 60, kind: 'clear', isDay: night ? 0 : 1 }));
     const e = (ts, o, night) => ({ ts, wxAccepted: {}, wxLast: Object.assign({ startMin: 480, endMin: 600, maxF: 70, minF: 50, wind: 5, gust: 8, hours: h(night) }, o) });
     const day = '2026-12-04';
     return {
@@ -86,6 +90,27 @@ test('today’s sky: the newest forecast saved today, as the weather card picks 
       newest: S({ ['A|' + day + '|06:00|60']: e(5, { sky: 'snow', cond: 'Snow' }), ['B|' + day + '|09:00|60']: e(9, { sky: 'cloudy', cond: 'Cloudy' }), ['C|2026-12-03|09:00|60']: e(99, { sky: 'rain', cond: 'Rain' }), ['D|2026-12-05|09:00|60']: e(98, { sky: 'rain', cond: 'Rain' }) }, day),
       yesterday: S({ ['A|2026-12-03|08:00|120']: e(1, { sky: 'rain', cond: 'Rain' }) }, day) }; });
   assert.deepEqual(r, { none: 'day', junk: 'day', sun: 'sun', partly: 'sun', rain: 'rain', night: 'night', fog: 'fog', newest: 'clouds', yesterday: 'day' });
+});
+
+test('the sky now: the ride nearest now (a tie: the newest saved); an evening’s clear night only from 2 h before it', async () => {
+  const r = await page.evaluate(() => { const S = window.__world.jwSky, day = '2026-12-04', h = (st, night) => [st, st + 60, st + 120].map(m => ({ min: m, temp: 60, kind: 'clear', isDay: night ? 0 : 1 }));
+    const e = (ts, st, o, night) => ({ ts, wxAccepted: {}, wxLast: Object.assign({ startMin: st, endMin: st + 120, maxF: 70, minF: 50, wind: 5, gust: 8, hours: h(st, night) }, o) });
+    const sun = e(1, 480, { sky: 'clear', cond: 'Sunny' }), rain14 = e(0, 840, { sky: 'rain', cond: 'Rain' }), night20 = e(2, 1200, { sky: 'night', cond: 'Clear' }, true), night16 = e(2, 960, { sky: 'night', cond: 'Clear' }, true);
+    const K = (st) => 'Carmel, IN|' + day + '|' + String(st / 60).padStart(2, '0') + ':00|120';
+    return { nearest: S({ [K(480)]: sun, [K(840)]: rain14 }, day, 900), morning: S({ [K(480)]: sun, [K(840)]: rain14 }, day, 500),
+      noonNight: S({ [K(1200)]: night20 }, day, 600), afternoon: S({ [K(480)]: sun, [K(1200)]: night20 }, day, 900), soon: S({ [K(480)]: sun, [K(960)]: night16 }, day, 900),
+      dark: S({ [K(480)]: sun, [K(1200)]: night20 }, day, 1260), late: S({ [K(480)]: sun }, day, 1290), tie: S({ ['A|' + day + '|08:00|120']: e(5, 480, { sky: 'snow', cond: 'Snow' }), ['B|' + day + '|08:00|120']: e(9, 480, { sky: 'cloudy', cond: 'Fog' }) }, day, 900) }; });
+  assert.deepEqual(r, { nearest: 'rain', morning: 'sun', noonNight: 'day', afternoon: 'sun', soon: 'night', dark: 'night', late: 'sun', tie: 'fog' });
+});
+
+test('two copies of the header: an older build’s stripes copy of the World (the same stamp) is the World; a real change is newer', async () => {
+  const r = await page.evaluate(() => { const M = window.__world.jhpMerge;
+    return { echo: M({ style: 'stripes', updatedAt: 50, photoAt: 40, goneAt: 30 }, { style: 'world', updatedAt: 50, photoAt: 40 }), echo2: M({ style: 'world', updatedAt: 50, photoAt: 40 }, { style: 'stripes', updatedAt: 50, photoAt: 40, goneAt: 30 }),
+      gone: M({ style: 'stripes', updatedAt: 50, photoAt: 0, goneAt: 40 }, { style: 'world', updatedAt: 50, photoAt: 40 }), real: M({ style: 'stripes', updatedAt: 51, photoAt: 40 }, { style: 'world', updatedAt: 50, photoAt: 40 }),
+      photo: M({ style: 'photo', updatedAt: 50, photoAt: 40 }, { style: 'world', updatedAt: 49, photoAt: 40 }) }; });
+  assert.equal(r.echo.style, 'world'); assert.equal(r.echo.goneAt, 30); assert.equal(r.echo.photoAt, 40); assert.equal(r.echo2.style, 'world'); assert.equal(r.echo2.goneAt, 30);
+  assert.equal(r.gone.style, 'world'); assert.equal(r.gone.photoAt, 0); assert.equal(r.gone.goneAt, 40);
+  assert.equal(r.real.style, 'stripes'); assert.equal(r.photo.style, 'photo');
 });
 
 test('no page errors', () => { assert.deepEqual(errors, []); });
