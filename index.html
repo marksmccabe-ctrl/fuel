@@ -10169,7 +10169,7 @@ function fwmOut(el, r){ return !el.isConnected && (r.pl || LV.p.has(el) || !LV.m
 function fwmIn(rs){ FWM.forEach((r,x)=>{ if(!r.pl && rs.some(m=>[...m.addedNodes].some(d=>d.contains(x)))){ r.pl=true; FWA.add(x); } }); } /* FWMO's records: put in the page, even if a render took it out again before anything saw it there */
 function fwmSweep(){ const n=new Set(FWQ.splice(0)); if(FWMO){ fwmIn(FWMO.takeRecords()); FWMO.disconnect(); FWMO=null; } const a=new Set(FWA); FWA.clear();
   FWM.forEach((r,x)=>{ if(x.isConnected) r.pl=true; else if((!n.has(x) || a.has(x)) && fwmOut(x, r)) fwmDrop(x, r); }); /* once the code mounting spots is done: spots a render took out of the page are let go; not those it mounted (a render that empties its box, then mounts and puts back each spot, has the later ones out only for a moment), unless it put one in and took it out again (a render run twice: the first spot) */
-  n.forEach(x=>{ const r=FWM.get(x); if(r && r.m && x.isConnected) fwmTime(x, r); }); if(FWPON) fwPark(); } /* (q103: a drawing a view not showing got meanwhile, while the World is chosen: parked) */ /* a moving spot a render took out and put back: its loops, made anew by the browser, carry on where the old ones were, before a frame shows them */
+  n.forEach(x=>{ const r=FWM.get(x); if(r && r.m && x.isConnected) fwmTime(x, r); }); if(FWPON) fwPark(); } /* a moving spot a render took out and put back: its loops, made anew by the browser, carry on where the old ones were, before a frame shows them; q103: a drawing a view not showing got meanwhile, while the World is chosen: parked */
 function fwmDress(el, r){ const c=el.classList; ['fwm', ...r.c].forEach(k=>c.toggle(k, true)); c.toggle('fw-rm', !fwOn()); c.toggle('fwm-go', !!r.m); if(el.getAttribute('aria-hidden')!=='true') el.setAttribute('aria-hidden', 'true'); } /* the spot's own state, back after a render wrote its className whole (toggle with a force: no change, no new mutation record) */
 function fwmKeep(el, r){ fwmDress(el, r); if(!LV.m.has(el)) r.lv=loopWhileVisible(el, true); } /* kept: its classes as fwMount set them; loopWhileVisible let go of the spot (out of the page a frame or more, or out while another registered): registered again */
 function fwmUnarm(el, r){ if(r.iv) r.iv(); r.iv=null; r.due=false; if(FWIO) FWIO.unobserve(el); }
@@ -10212,7 +10212,7 @@ function fwMount(el, draw, key, o={}){ if(!el) return; const P=FWP.get(el); if(P
   if(!FWCO && 'MutationObserver' in window) FWCO=new MutationObserver(rs=>rs.forEach(m=>{ const x=m.target, r=FWM.get(x); if(r){ fwmDress(x, r); fwmPace(x, r); } })); if(FWCO) FWCO.observe(el, {attributes:true, attributeFilter:['class']});
   if(!el.isConnected && !FWMO && 'MutationObserver' in window){ FWMO=new MutationObserver(fwmIn); FWMO.observe(document.documentElement, {childList:true, subtree:true}); } /* mounted before it is put in: this code may put it in and take it out again before anything sees it there */
   const r={h:html, n:el.firstElementChild, k, c:cls, s:!!o.still, lv:loopWhileVisible(el, true), iv:null, due:false, pl:el.isConnected, m:false, t:0, g:0, gs:null, st:0, a:new WeakSet()}; FWM.set(el, r); if(!o.seen) fwmArm(el, r); } /* (q103, o.seen: put back, or cut again, after it was seen in this app open: still until the next one, as a kept drawing) */ /* (paused or not until loopWhileVisible's first word, which comes before inView's: still until seen, so no layout is read for it) */
-onAppOpen(()=>{ FWM.forEach((r,el)=>{ if(!el.isConnected) return fwmDrop(el, r); fwmRest(el, r); fwmArm(el, r); }); FWP.forEach(p=>{ p.seen=false; }); });
+onAppOpen(()=>{ FWM.forEach((r,el)=>{ if(!el.isConnected) return fwmDrop(el, r); fwmRest(el, r); fwmArm(el, r); }); FWP.forEach(p=>{ p.seen=false; }); }); /* a new app open: each kept drawing moves once more when it is next seen; one out of the page is let go, put in or not (the render that mounted it is long done); q103: a parked one too, when its view shows */
 /* q103 (item 103): room for the World header. While it is chosen (fwViews(true): the header drawn or not) the drawings of the views not
    showing are parked: each spot emptied and fwMount's record of it kept (FWP: its drawing, key, wrapper classes and whether it was seen in
    this app open), so a screen holds only its own art (the round's budget: 1,200 FW nodes on a screen; the World's cut alone is about
@@ -10224,7 +10224,7 @@ onAppOpen(()=>{ FWM.forEach((r,el)=>{ if(!el.isConnected) return fwmDrop(el, r);
 function fwmView(el){ const v=el.closest('.view'); return !v || v.classList.contains('active'); }
 function fwPark(){ FWM.forEach((r,el)=>{ if(!el.isConnected || fwmView(el)) return; FWP.set(el, {d:r.h, k:r.k, o:{cls:r.c.join(' '), still:r.s}, seen:!r.due}); fwmDrop(el, r); el.textContent=''; el.classList.remove('fwm', 'fw-rm', 'fwm-go'); }); }
 function fwUnpark(all){ FWP.forEach((p,el)=>{ if(!el.isConnected){ FWP.delete(el); return; } if(all || fwmView(el)) fwMount(el, p.d, p.k, p.o); }); } /* (fwMount takes it out of FWP and puts its drawing back, still if seen) */
-function fwViews(on){ FWPON=!!on; fwUnpark(!on); if(on) fwPark(); } /* a new app open: each kept drawing moves once more when it is next seen; one out of the page is let go, put in or not (the render that mounted it is long done) */
+function fwViews(on){ FWPON=!!on; fwUnpark(!on); if(on) fwPark(); }
 try{ const q=matchMedia('(prefers-reduced-motion: reduce)'); if(q.addEventListener) q.addEventListener('change', fwGate); else q.addListener(fwGate); }catch(x){}
 fwGate();
 /* ---------- item 99: Your rider. settings.rider holds the bundle's rider fields (FW.RIDER_DEFAULT: skin, hair, helmet, glasses, kit ...).
@@ -16125,7 +16125,7 @@ function jhpMoveInit(){ const st=$('jhpStage');
    first paint; moves 6-8 s when first seen in an app open (fwMount), still under Reduce Motion and with Animate the world off; nothing
    runs while the Journal is not shown (its spot is parked: fwViews). Show the crew off: the stripes (no crew drawn anywhere), the choice
    kept. Print and forced colours: the stripes. ---------- */
-const JW={sky:'', p:false, pq:0, t:0, w:0, h:0};
+const JW={sky:'', p:false, pq:0, t:0}; /* sky: the one drawn; p: the first paint seen; pq: waiting for it; t: jwSoon's timer */
 function jwCan(){ const F=window.FW; return settings.crewShow!==false && !!(F && typeof F.scene==='function'); }
 function jwOn(){ return jhpGet().style==='world' && jwCan(); }
 function jwToday(d=new Date()){ const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
