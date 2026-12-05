@@ -62,7 +62,10 @@
 //            push's first frame as the header (pixels; Stripes the control), its paints its own (every url(#) inside it), fred world's
 //            sky see-through and its fog out, the sky layer unmasked and the header's height, still; Back's the same; the band, its
 //            fade and the header's height kept across a list open and Back (844 x 390, 320 x 568 / 200%, 1280 x 800), in the picture
-//            and in the first frame back (Reduce Motion)
+//            and in the first frame back (Reduce Motion); (review round 4) a list left open across the Plan tab, then Back (320 px,
+//            Chromium and WebKit, and 375 px): the picture and the first frame back draw the World as the home (its fit, meet: the
+//            drawing put back from parking came back sliced); the screen turned while a list is open (390 x 844 to 844 x 390 and back,
+//            both engines): the picture carries the header's height, band and fade the home lands on
 //   sync     two devices (q91's Firebase stand-in): the World reaches the other device (its own sky), the header key alone; the older
 //            build (main's page, v126) receiving 'world': keeps it as it came, shows the stripes, writes nothing back (pulls, the sheet
 //            opened and closed); a look its rider then picks there is the newest edit and wins on both (logged); the World with a photo
@@ -562,6 +565,32 @@ section('ghost', async () => {
     await sleep(1300); const h1 = await homeRead(p);
     ok(open.hidden && open.band === h0.band && open.lf === h0.lf && !!back && back.h === h0.h && back.band === h0.band && back.lf === h0.lf && J(h1) === J(h0), w + ' x ' + h + ' / ' + sc * 100 + '% text, ' + (motion ? 'with motion' : 'Reduce Motion') + ': the band (' + h0.band + (h0.lf ? ', its left fade' : '') + ') kept while a list is open, and ' + (motion ? 'in the picture Back slides in' : 'in the first frame back') + ' (the header ' + h0.h + ' px)', { h0, open, back, h1 });
     await o.close(); }
+  // (review round 4) Back's picture (with motion) and the first frame back (Reduce Motion), read as they show: the header's height, band and
+  // fade, the drawing's fit (preserveAspectRatio) and fred's box in it
+  const fitRead = (p, ghost) => p.evaluate(g => { const r = g ? document.querySelector('#view-journal>.jh-ghost .jhero') : document.getElementById('jHero'); if (!r || !r.offsetHeight) return null; const v = r.querySelector('.jw-art>svg'), f = v && v.querySelector('svg.fw-bird-svg'), b = f && f.getBoundingClientRect();
+    return { h: Math.round(r.getBoundingClientRect().height), band: r.style.getPropertyValue('--jw-band'), lf: r.classList.contains('jw-lf'), par: v ? v.getAttribute('preserveAspectRatio') : null, fred: b ? Math.round(b.width) + 'x' + Math.round(b.height) : null }; }, ghost);
+  const backRead = async (p, motion) => { if (motion) { await p.click('#jBack'); await sleep(40); return fitRead(p, true); }
+    await p.evaluate(() => { window.__q103b = null; document.getElementById('jBack').click(); requestAnimationFrame(() => { window.__q103b = 1; }); }); await until(() => p.evaluate(() => window.__q103b), 3000, 5); return fitRead(p, false); };
+  const wk2 = await webkit.launch();
+  // a list left open across another tab: the World parked, and put back (the bundle's own string, its slice) while the header is hidden, keeps
+  // the fit jwRender set (320 px: meet; it came back sliced, the crew 12% larger and Ryan cut at the left edge, for the whole Back slide, then snapped)
+  for (const [eng, B, w, h, motion] of [['Chromium', browser, 320, 568, true], ['Chromium', browser, 320, 568, false], ['WebKit', wk2, 320, 568, true], ['Chromium', browser, 375, 667, true]]) {
+    const o = await openW({ browser: B, width: w, height: h, motion, settings: motion ? { worldMotion: false } : {}, noErrs: eng === 'WebKit' }); const p = o.p; await tab(p, 'journal'); await ready(p, 'sun'); await sleep(600); const h0 = await fitRead(p, false);
+    if (motion) { await p.mouse.click(4, 120); await sleep(250); }
+    await p.click('#jGroups [data-jh-open=all]'); await sleep(motion ? 1600 : 700); await tab(p, 'plan'); const parked = await p.evaluate(() => !document.querySelector('#jWorld>svg')); await tab(p, 'journal'); await sleep(300);
+    const back = await backRead(p, motion); await sleep(1300); const h1 = await fitRead(p, false);
+    ok(parked && !!h0 && !!back && h0.par === 'xMidYMax meet' && J(back) === J(h0) && J(h1) === J(h0), eng + ', ' + w + ' x ' + h + ', ' + (motion ? 'with motion' : 'Reduce Motion') + ': a list left open across the Plan tab, then Back: ' + (motion ? 'the picture Back slides in' : 'the first frame back') + ' draws the World as the home (' + h0.par + ', fred ' + h0.fred + '; read: ' + (back ? back.par + ', fred ' + back.fred : '-') + '; review round 4: put back sliced, the crew 12% larger, Ryan cut)', { h0, back, h1 });
+    if (eng === 'WebKit') ERRS.push(o.errors.filter(e => !/Not allowed to load local resource/.test(e))); await o.close(); }
+  // the screen turned while a list is open: Back's picture carries the band the home lands on (its height, band and fade; the old cut in it,
+  // drawn again as it lands, as a turn with the World shown: decision 6), not the old one for the whole slide and then a 70-80 px jump
+  for (const [eng, B, w0, h0s, w1, h1s, motion] of [['Chromium', browser, 390, 844, 844, 390, true], ['Chromium', browser, 844, 390, 390, 844, true], ['WebKit', wk2, 390, 844, 844, 390, true], ['Chromium', browser, 390, 844, 844, 390, false]]) {
+    const o = await openW({ browser: B, width: w0, height: h0s, motion, settings: motion ? { worldMotion: false } : {}, noErrs: eng === 'WebKit' }); const p = o.p; await tab(p, 'journal'); await ready(p, 'sun'); await sleep(600); const h0 = await fitRead(p, false);
+    if (motion) { await p.mouse.click(4, 120); await sleep(250); }
+    await p.click('#jGroups [data-jh-open=all]'); await sleep(motion ? 1600 : 700); await p.setViewportSize({ width: w1, height: h1s }); await sleep(1000);
+    const back = await backRead(p, motion); await sleep(1300); const h1 = await fitRead(p, false);
+    ok(!!h0 && !!back && !!h1 && h1.band !== h0.band && back.h === h1.h && back.band === h1.band && back.lf === h1.lf, eng + ', ' + w0 + ' x ' + h0s + ' turned to ' + w1 + ' x ' + h1s + ' with a list open, ' + (motion ? 'with motion' : 'Reduce Motion') + ': ' + (motion ? 'the picture Back slides in' : 'the first frame back') + ' has the header it lands on (' + (h1 ? h1.h + ' px, the band ' + h1.band + (h1.lf ? ', its left fade' : '') : '-') + '; read: ' + (back ? back.h + ' px, the band ' + back.band + (back.lf ? ', its left fade' : '') : '-') + '; review round 4: the old band, then a 70-80 px jump)', { h0, back, h1 });
+    if (eng === 'WebKit') ERRS.push(o.errors.filter(e => !/Not allowed to load local resource/.test(e))); await o.close(); }
+  await wk2.close();
 });
 
 /* ---------------------------------------------------------------- motion */

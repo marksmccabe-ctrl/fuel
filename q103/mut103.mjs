@@ -112,6 +112,9 @@ const M = [
   ['holoff', 'aa', s => rep(rep(s, 'function jwSeason(){ const L=holCur();', 'function jwSeason(){ const L=holAt(new Date(), {looks:true, care:settings.holidayCare!==false, birthday:settings.birthday, races:[]});'), 'function jwHol(){ const L=holCur(),', 'function jwHol(){ const L=holAt(new Date(), {looks:true, care:settings.holidayCare!==false, birthday:settings.birthday, races:[]}),')], /* Holiday looks off ignored by the World */
   ['dayblue', 'sky', s => rep(s, 'isolation:isolate;background:linear-gradient(180deg,#7FCBE8,#CDEBF6)}', 'isolation:isolate;background:linear-gradient(180deg,#1B2A55,#3D5288)}')], /* the day sky in the night's colours */
   ['plusblack', 'aa', s => rep(s, '#view-journal.jh-world .jhero .jh-add>span{background:#0B7399;', '#view-journal.jh-world .jhero .jh-add>span{background:rgba(0,0,0,.55);')], /* the + drawn like the camera */
+  // review round 4
+  ['parfit', 'ghost', s => rep(s, s.slice(s.indexOf('  fwViews(on); const v0=on && S.firstElementChild,'), s.indexOf('\n', s.indexOf('  fwViews(on); const v0=on && S.firstElementChild,'))), '  fwViews(on);')], /* the World put back from parking without its fit: a list left open across another tab, Back's picture sliced (320 px: the crew 12% larger, Ryan cut) */
+  ['turnband', 'ghost', s => rep(s, 'jlHome(k); return; } jwPre(); /* q103 */', 'jlHome(k); return; }')], /* the screen turned while a list is open: Back's picture the old band, then a 70-80 px jump */
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut103.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 for (const [name, only, f] of M) {
