@@ -4839,3 +4839,68 @@ the old behaviour back. The decisions above stand except where this part says ot
   showing the old cut in the new band (the portrait cut in the landscape band, or the reverse) for the slide (about 0.45 s), and the new
   cut is drawn a frame after it lands, a small shift of the crew (rv4fix/shots/shot-chromium-*-m1-1mid.png against -2landed.png). Building
   the new cut in the tap would break the 50 ms insert rule.
+
+### Review round 5 (Dec 5: the review's 3 confirmed findings, one app problem and two test gaps)
+
+Each was reproduced before it was fixed, on the round 4 page (app 302ef23, fred103 sha1 35dbf574), with the reviewers' probes copied to
+probe103/rv5fix (push.mjs: jhPush's task at 6x, 390 x 844, motion on; look.mjs: the slide frame by frame) and their mutant pages
+(probe103/rv-mut-rununpark, rv-mut-parkseen: q103 passed on both, 242 checks). The decisions above stand except where this part says
+otherwise.
+
+#### What changed
+1. **A list opened from the Journal home styles and lays out the picture of the home once** (finding 1, the perf lens; item 90's
+   jhPush, which item 103's round 3 made a full copy of the World, about 790 nodes). jhPush put the picture in first, then read the list
+   (jlBh, the rows' boxes: a layout with the copy in it), then added the slide's start classes (html.jl-clip changes the root's
+   overflow) and flushed: the copy styled and laid out again. Reproduced at 6x: the tap 82-90 ms with the World, 17-24 with Stripes.
+   Now the list is read and every start class is on before the picture goes in, then one flush (the order jhPull already used) and
+   jl-go: 52-60 ms (Stripes 16-20). The slide is frame for frame the same (picture x 0 to -91.1, list 390 to 64.5, both pages). The
+   skeptics split on whether the 50 ms insert rule covers a tap's task; the reorder costs nothing either way, so it is taken. What is
+   left of the World's share (the clone with its ids renamed, one style and layout of the copy) is 31-47 ms at 6x on this host.
+2. **Decision 8 on the run's side and the weather boxes** (finding 2, a test gap; the app was right). q103's park walk had no forecast
+   (openW's route answers nothing), so no weather box drew fred, and it never crunched a run: a fwUnpark that skipped #runWx (or
+   #rWeather) passed all of q103.
+3. **Decision 8's "else moving when first seen"** (finding 3, a test gap; the app was right). 'back on Plan' read the crew 800 ms after
+   the tap, still below the fold, and the only later check that wanted them moving went through an app open, which resets every parked
+   record's seen: fwPark noting seen:true for all passed all of q103.
+
+#### The checks (q103 248 checks, was 242; mut103 94 mutants, was 90)
+- park: after the Crunch the crew are 'due' (never seen), parked with seen false; back on Plan, scrolled to, they move within 2.5 s
+  (before any app open), then settle. With the kit's weatherRoute (07:00, ?sky=sun), a ride and a run: Crunch, the Journal, Plan:
+  every Plan drawing back (rwx-fred@planSky, rwx-fred@rWeather or @runWx, rRider, the crew), each as it was (seen: seen and still;
+  due: not seen yet), only the World parked; a run's Crunch tapped and the Journal 60 ms later: #runWx built anew while Plan is parked,
+  its fred parked with no drawing on the Journal, drawn back on Plan with every Plan drawing.
+- budgets: a list opened from the Journal home and Back with the World (motion, a phone): the picture goes in with the list read and
+  the start classes on, then exactly one forced layout and jl-go (DOMTokenList.add, append, getBoundingClientRect and offsetWidth
+  noted during the tap); at 6x the tap's cost over Stripes' (the medians of five) at most 50 ms, read once more when a slow window
+  puts it over (kit 6b9ad1a; the full run read 46.9 on a busy host, the section alone 30.8).
+- mut103: ghostorder (the picture in before the read and classes: FAIL 2, the order and 69.5 ms), rununpark (fwUnpark skips #runWx:
+  FAIL 2), rwxunpark (skips #rWeather: FAIL 1), parkseen (fwPark notes seen:true: FAIL 3).
+
+#### Runs (Dec 5, one at a time; probe103/rv5/runs.sh, logs and summary.txt in probe103/rv5/runs/)
+- Commits: app bd2c88f (q103-world); kit fcdfee7 (q103, mut103), 6b9ad1a (the tap's timing read once more), and this part with
+  HANDOFF's row.
+- The page: app bd2c88f, fred103/null.html sha1 d767e462; main's page fred/null.html (b55b7a5) second where the step takes it. Syntax:
+  every inline script of index.html parses (rv5fix/syn.mjs), sw.js, q103.test.mjs and mut103.mjs node --check; cache v127 kept.
+- q103 `OK: item 103: Journal header, the World (248 checks)` (778 s); after the timing re-read, its budgets section alone `OK: item
+  103: Journal header, the World (10 checks)` (q103-budgets.log).
+- q102 (Q102_HEAD=b55b7a5) `OK: item 102: KOM Kitty season (347 checks)`; q101 `OK: item 101: Holidays and the birthday look (428
+  checks)`; q100 `OK: item 100: Front page, the sky card and the crew (388 checks)`; q99 `OK: item 99: Your rider, and the rider on the
+  Closet card (8650 checks)` (967 s); q98 in its parts `OK (253 checks)`, `OK (49 checks)`, `OK (21 checks)`; q97 `OK: item 97: fred
+  world, the bundle, motion plumbing and switch (128 checks)`; q91 `OK: q91 Journal: your own header photo (324 checks)`; motion `OK:
+  motion audit: Reduce Motion still on 15 screens ... (27 checks)`; budgets (the 15) `OK: fred world budgets: 15 screens ... 4 ms a
+  frame (host reference 1.11-1.52 ms, quiet at most 1.8) and 50 ms an insert at 6x; self-tests on plan-before (62 checks)` (the host
+  quiet this time); smoke `OK: kit2 smoke: every tab opens, no errors (14 checks)`; contrast `OK: contrast AA on 15 screens, no new
+  solid colour blocks (0 known on main) (56 checks)`; layout 320 px `OK: layout audit, 320 px x 100%/150%/200% text, 1.2 min (1
+  checks)`, 390 px `OK: ... (1 checks)`; inventory `OK: inventory nothing removed (7 checks)`; npm test in wt-q103: 1858 tests, 1811
+  pass, 0 fail, 47 todo.
+- The whole budgets walk not run: the fix is jhPush's order (the Journal's list slide), not fwMount, the parking or anything shown
+  outside the Journal.
+- mut103, the round's four (probe103/rv5/runs/mut103.log, appended to probe103/w/mut103.log): ghostorder FAIL 2 (again FAIL 2 after the
+  timing re-read), rununpark FAIL 2, rwxunpark FAIL 1, parkseen FAIL 3. No other mutant patches the lines the fix changed (all 94
+  build); the whole mut103 was not rerun.
+- Contact sheet not rebuilt: the header at rest is unchanged.
+
+#### For Mark (round 5)
+- Opening a Journal list from the home with the World still costs more than with Stripes: at 6x about 45-65 ms against 15-19 (the
+  picture of the home is a copy of the World). The share over Stripes reads 31-47 ms, under the 50 ms rule but not by much on a busy
+  Mac; the next cut, if wanted, is the copy itself (reusing the hidden header's drawing for the picture instead of cloning it).
