@@ -4978,3 +4978,66 @@ is byte for byte its rule). The decisions above stand except where this part say
 #### For Mark (round 6)
 - The World's home now scrolls further than the Stripes home by what the World's header is over 200 px (80 px at 100% text, up to about
   170 at 200%), so it ends folded under the compact bar as Stripes does.
+
+### Review round 7 (Dec 5: the review's 1 confirmed finding, a look problem)
+
+Reproduced before it was fixed, on the round 6 page (app c2ad8c1, fred103 sha1 693487e7) with the reviewers' probe copied to probe103/rv7fix
+(scrimbtn.mjs, WebKit; Chromium agrees to 0.2 px): the title's scrim beside the buttons 0.6 px from the camera's circle at 375 x 667 / 23 px
+(4.4 px into its halo), 1.5 and 3.5 px at 428 and 430 / 28, 1.8 px under the circle at 320 / 18; a title dropped under them from 50 px, 4 px
+under the camera's circle (circles end at 54, halos at 59) at 320 / 19 and 21, and 3 px into the halos at 390 / 28. The decisions above stand
+except where this part says otherwise.
+
+#### What changed
+1. **The title's panel clear of the camera and the +** (finding 1, look). The title's scrim reaches 10 px right of and 6 px above its flex box
+   (margin -10, padding 10; margin-top -6), the buttons' halos 5 px past their circles; build check round 1's 92 px room and round 2's
+   clamp(50px, 1.1em, 56px) row counted neither. Now (CSS block "q103", screen and forced-colors:none): the header's flex gap 6px 12px (the
+   column gap counts when the row wraps, so a title beside the buttons ends its scrim by W-110, 3 px clear of the camera's halo at W-107);
+   the title's top margin 0 (6 px of sky over it beside the buttons: it sat flush with the header's top at large text); the buttons' row a
+   plain 50 px (no clamp); the day's line's top margin 0 (the row gap is its 6 px). A title under the buttons starts at 6 + 50 + 6 = 62 px, 3
+   px below both halos' foot. The 92 px room, the element ids and every saved shape are unchanged.
+   - 100% text: the header 280 px as before (the title row 50 px; the scrim 6.3 px from the top, was 3.3; its foot 0.3 px over the band, in
+     its own row). Chromium at 17 px: 282 (was 280: the title's 51.7 px row).
+   - Titles that only just fitted now drop under the buttons: 375 x 667 / 23 px 351 px (was 289), 428-430 / 28 363 (was 301), 390 / 24 354
+     (was 292); dropped titles sit 6 px lower than round 2's at 200% (56 px row with the 6 px reach: 50) and 12 px lower at 18-21 px (320 /
+     19: 342, was 330; 320 / 21: 347, was 335). 320 x 568 / 200% on Dec 24 and Oct 31: the band 100 px (the floor), 40 px of the first
+     journal row shown (was 46; q103's rule is 40 or more). The scroll room (--jw-x) and jwBand follow the laid-out rows.
+
+#### The checks (q103 256 checks, was 255; mut103 101 mutants, was 98)
+- aa, every place case (placeOK): the title's scrim (and the day's line's span) 2.5 px or more clear of both circles grown by their 5 px
+  halos (the boxes' separation); the aa matrix, the computer layout, the run's side and the day's line cases all carry it.
+- aa (new): iOS's Dynamic Type body sizes 17, 19, 21, 23, 28 (AX1) and 33 px (AX2) on 320, 375, 390, 428 and 430 px, Chromium and WebKit
+  (60 cases: the page opened once a size, the screen resized, jwBand measuring again), every place rule and 40 px of the first row.
+  The page reads 3 px of clearance under the buttons (every dropped title: 62 against 59) and 3.7-114 px beside them (the least at 320 /
+  17 px, rv7fix/scrimbtn.mjs: 8.7-8.8 px from the camera's circle).
+- placeOK's shorter band: narrower than the header with its left fade, or the header's whole width where 2.2 times its height spans it
+  (WebKit 320 x 568 / 28 px: the band 150, the art 320 wide, no fade, as jwRender sizes it; the rule had only met bands under 146 at 320).
+- mut103: scrimside (no column gap: FAIL 2), scrimdrop (no row gap, the title's -6 px top margin back: FAIL 7), scrimold (the round 6
+  page's three rules: FAIL 7); FCB (the header's rule, titleover's target) carries the new gap.
+
+#### Runs (Dec 5, one at a time; probe103/rv7/runs.sh, logs and summary.txt in probe103/rv7/runs/)
+- Commits: app 83185d7 (q103-world); kit fdbbb8c (q103, mut103), and this part with HANDOFF's row.
+- The page: app 83185d7, fred103/null.html sha1 2ce44d48; main's page fred/null.html (b55b7a5) second where the step takes it. Syntax: every
+  inline script of index.html parses (rv6fix/syn.mjs: OK 5 scripts), sw.js, q103.test.mjs and mut103.mjs node --check; cache v127 kept
+  (sw.js CACHE and APP_BUILD).
+- q103 `OK: item 103: Journal header, the World (256 checks)` (862 s); q102 (Q102_HEAD=b55b7a5) `OK: item 102: KOM Kitty season (347
+  checks)`; q101 `OK: item 101: Holidays and the birthday look (428 checks)`; q100 `OK: item 100: Front page, the sky card and the crew (388
+  checks)`; q99 `OK: item 99: Your rider, and the rider on the Closet card (8650 checks)`; q98 in its parts `OK (253 checks)`, `OK (49
+  checks)`, `OK (21 checks)`; q97 `OK: item 97: fred world, the bundle, motion plumbing and switch (128 checks)`; q91 `OK: q91 Journal: your
+  own header photo (324 checks)`; motion `OK: motion audit: Reduce Motion still on 15 screens, nothing moves before a tap (0 first loads +
+  every screen), only transform / opacity / bar widths animate (27 checks)`; budgets `OK: fred world budgets: 15 screens (15 with fred world
+  art), at most 1,200 FW nodes and 30 running FW animations, nothing running off screen or hidden, 4 ms a frame (host reference 1.13-1.41 ms,
+  quiet at most 1.8) and 50 ms an insert at 6x; self-tests on plan-before (62 checks)` (first time); smoke `OK: kit2 smoke: every tab opens,
+  no errors (14 checks)`; contrast `OK: contrast AA on 15 screens, no new solid colour blocks (0 known on main) (56 checks)`; layout 320 px
+  `OK: layout audit, 320 px x 100%/150%/200% text, 1.2 min (1 checks)`, 390 px `OK: layout audit, 390 px x 100%/150%/200% text, 1.3 min (1
+  checks)`; inventory `OK: inventory nothing removed (7 checks)`; npm test in wt-q103: 1858 tests, 1811 pass, 0 fail, 47 todo.
+- The whole budgets walk not run: the fix is the World header's CSS, not fwMount, the parking or anything shown outside the Journal.
+- mut103, the round's three and titleover (its source text, FCB, changed): scrimside FAIL 2, scrimdrop FAIL 7, scrimold FAIL 7, titleover
+  FAIL 4 (probe103/rv7/runs/mut103.log, appended to probe103/w/mut103.log). All 101 build (DRY); the whole mut103 was not rerun (the fix
+  touches the four rules only those mutants patch).
+- Contact sheet rebuilt (54 PNGs, Dropbox 00_T/handoff/item103-world/): the title 3 px lower at 100% text; large-320-200 the title's panel
+  under the buttons with sky between.
+
+#### For Mark (round 7)
+- The header heights at large text (the waiting list's): titles that only just fitted beside the camera and + now drop under them (375 px
+  at iOS's largest standard size, 23 px: 351 px, was 289; Plus and Pro Max at AX1: 363, was 301), and every dropped title sits 6-12 px
+  lower, its panel 3 px below the buttons' halos. 320 x 568 / 200% on Dec 24: the band 100 px and 40 px of the first row shown (was 46).
