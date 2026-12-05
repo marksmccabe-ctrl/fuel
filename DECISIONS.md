@@ -4767,3 +4767,75 @@ each a check added with the reviewer's mutant in mut103. The decisions above sta
   first-390x844, every phone shot). The lap's rounded corners still show the sky's foot.
 - A screen turned with the World showing: for one frame the old cut stands in the new band before the new one is drawn (turned on another
   view: one frame of sky only).
+
+### Review round 4 (Dec 5: the review's 4 confirmed findings, two defects seen by two lenses each)
+
+Each was reproduced before it was fixed, on the round 3 page (app 54d60d4, fred103 sha1 7fbe0fe2), with the reviewers' probes copied to
+probe103/rv4fix (lb.mjs: a list left open across the Plan tab, then Back, the World's fit and fred's box by frame; turnback.mjs: the screen
+turned while a list is open, then Back, the picture's and the home's height, band, fade and cut by frame; shots in rv4fix/shots). Both
+defects are real and item 103's own; both are fixed (302ef23), each with q103 checks that pass on the new page and a mut103 mutant that puts
+the old behaviour back. The decisions above stand except where this part says otherwise.
+
+#### What changed
+1. **The World put back from parking keeps its fit** (findings 1 and 3, the look and the state lens; round 3's (2) and decision 8). Round 3
+   set the drawing's preserveAspectRatio after fwMount, so the drawing kept in FWM / FWP is the bundle's own string ("xMidYMid slice").
+   A list left open while another tab shows: back on the Journal, fwViews(on) put that string back while the list hid the header, jwKey
+   had no size (null) and jwRender returned before it set the fit. Item 90's picture of the home cloned it: at 320 x 568 the crew drawn
+   about 12% larger and centred (fred 48 x 64 for 43 x 57, Ryan cut at the left edge, fred's cap at the right, the hills under the 22 px
+   top fade) for the whole Back slide (27-33 frames, both engines), then one frame of the real header the same, then a snap (Reduce Motion:
+   the first frame back); about 4% at 375 px, 2.5% at 390-430. Now jwRender notes the fit it sets with its drawing's key (JW.pa) and, right
+   after fwViews(on), before any return, sets it again on the drawing put back with that key. --jw-dt was already kept (on #jWorld).
+   The same steps now: the picture and every frame back "xMidYMax meet", fred 43 x 57 at 320 px (Chromium, WebKit, Reduce Motion).
+2. **Back measures a band the screen changed since** (findings 2 and 4; round 3's (5)). jwBand does nothing while a list hides the header
+   (round 3), so a screen turned (or a text size changed) while a list is open left the header's --jw-band and .jw-lf as they were, and
+   with motion jhPull's picture (jlGhost) cloned them before jlHome measured: 390 x 844 turned to 844 x 390, the picture 280 px (band 200,
+   no fade, a hard edge through the corn stalk) for the whole slide, the home landing at 200 px (WebKit 210): a 70-80 px jump; the
+   reverse turn the same the other way. Reduce Motion was right already (jlHome measures first). Now jwBand notes the screen and text size
+   it measured on (jwBz: innerWidth, the page's clientHeight, the root font size) and jhPull, on the motion path, calls jwPre: the World on,
+   the header hidden and that changed: the header shown for that task only, jwBand, hidden again (nothing paints it; its ResizeObserver
+   sees no change). The same screen: nothing, so an ordinary Back lays out the long list no more than before. The picture now has the
+   height, band and fade it lands on (Chromium 200 / 120 / fade, WebKit 210 / 130 / fade; reversed 280 / 200). The old cut stands in the
+   new band for the slide and is drawn again a frame after it lands (the new cut is not built in the tap: 35-44 ms at 6x on the 50 ms
+   rule; decision 6's frame, here the slide's 0.45 s).
+
+#### The checks (q103 242 checks, was 234; mut103 90 mutants, was 88)
+- ghost: a list left open across the Plan tab, then Back, at 320 x 568 (Chromium with motion and Reduce Motion, WebKit with motion) and
+  375 x 667 (Chromium): the World parked on Plan, and the picture Back slides in (or the first frame back) the home's height, band, fade,
+  fit (meet) and fred's box; landed the same. The screen turned while a list is open (390 x 844 to 844 x 390 and back, Chromium; the
+  first, WebKit; Reduce Motion): the band changed, and the picture (or the first frame back) has the height, band and fade it lands on.
+- mut103: parfit (no fit put back), turnband (no jwPre in jhPull). Both run the ghost section. The Reduce Motion read was first taken a
+  task after the frame (jwSoon had set the fit by then: parfit FAIL 3, that case passing); it is now read in the frame after the tap
+  (kit 9618c8b): parfit FAIL 4.
+
+#### Runs (Dec 5, one at a time; probe103/rv4/runs.sh, logs and summary.txt in probe103/rv4/runs/)
+- Commits: app 302ef23 (q103-world); kit ebc21c7 (q103, mut103), 9618c8b (the Reduce Motion read), and this part with HANDOFF's row.
+- The page: app 302ef23, fred103/null.html sha1 35dbf574; main's page fred/null.html (b55b7a5) second where the step takes it.
+- q103 `OK: item 103: Journal header, the World (242 checks)` (670 s); after the Reduce Motion read was tightened, the ghost section again:
+  `OK: item 103: Journal header, the World (26 checks)` (q103-ghost2.log).
+- q102 (Q102_HEAD=b55b7a5, as round 3) `OK: item 102: KOM Kitty season (347 checks)`; q101 `OK: item 101: Holidays and the birthday look
+  (428 checks)`; q100 `OK: item 100: Front page, the sky card and the crew (388 checks)`; q99 `OK: item 99: Your rider, and the rider on
+  the Closet card (8650 checks)` (979 s); q98 in its parts `OK (253 checks)`, `OK (49 checks)`, `OK (21 checks)`; q97 `OK: item 97: fred
+  world, the bundle, motion plumbing and switch (128 checks)`; q91 `OK: q91 Journal: your own header photo (324 checks)`; motion `OK:
+  motion audit: Reduce Motion still on 15 screens ... (27 checks)`; smoke `OK: kit2 smoke: every tab opens, no errors (14 checks)`;
+  contrast `OK: contrast AA on 15 screens, no new solid colour blocks (0 known on main) (56 checks)`; layout 320 px `OK: layout audit, 320
+  px x 100%/150%/200% text, 1.2 min (1 checks)`, 390 px `OK: ... (1 checks)`; inventory `OK: inventory nothing removed (7 checks)`; npm
+  test in wt-q103: 1858 tests, 1811 pass, 0 fail, 47 todo.
+- budgets (the 15) `FAIL 18` twice, alone the second time (781 s each): every failure a host busy line, none other (frame not judged; the
+  self-tests that need a quiet host). The host reference at the start 2.06, 2.1, 2.18 and 2.1, 2.19, 2.15 ms a frame at 6x (quiet at most
+  1.8), next to each screen 2.0-2.58; load 3.8-5.5, a Spotify renderer at 100-118% CPU the whole time (the owner's app, up 10 days), Time
+  Machine and suggestd for a while. What was judged held: 754 FW nodes, 27 running, 0 hidden; the World's insert at 6x 38.7-46.9 ms; q103's
+  own budgets section (its own gate) passed: the screen turned at 6x, each re-cut's insert 38.3, 35.5, 36.3, 32.5 ms. The host never went
+  quiet: the frame budgets want the kit step on a quiet Mac.
+- The whole budgets walk (jwRender's put-back after the parking): `FAIL 101` (1986 s), every one a host busy line (the reference at the
+  start 2.16, 2.3, 2.12 ms), none other.
+- mut103, the round's two and those whose code the fixes touch or sit beside (nopark, firstrender, putback, bandhidden, recutone): all FAIL
+  (probe103/rv4/runs/mut103.log, appended to probe103/w/mut103.log): nopark 7, firstrender 1, putback 1, bandhidden 7, recutone 2, parfit 3
+  then (the read tightened) 4, turnband 3. The whole mut103 was not rerun: the fixes add two lines and change no text any other mutant
+  patches (all 90 build: DRY=1).
+- Contact sheet not rebuilt: the header at rest is unchanged (only the picture of the home during Back and its first frame changed).
+
+#### For Mark (round 4)
+- The screen turned while a Journal list is open, then Back with motion: the picture of the home slides in at the height it lands on,
+  showing the old cut in the new band (the portrait cut in the landscape band, or the reverse) for the slide (about 0.45 s), and the new
+  cut is drawn a frame after it lands, a small shift of the crew (rv4fix/shots/shot-chromium-*-m1-1mid.png against -2landed.png). Building
+  the new cut in the tap would break the 50 ms insert rule.
