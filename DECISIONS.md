@@ -4644,3 +4644,126 @@ checker's mutant in mut103 (the app already did what they ask).
 - The sky rule (5): a dawn ride's clear night lasts until 2 h after it; an evening ride's until midnight (not the checker's symmetric 2 h).
 - (6): an older device restoring a backup that holds the World turns every device back to the stripes; the newer build can't tell it
   from a pick. Choosing the World again fixes it.
+
+### Review round 3 (Dec 4: the review's 11 confirmed findings, rounds 3 to 7)
+
+Each was reproduced before it was fixed, on the round 2 page (app c1c0338, fred103 sha1 b7bba256, rebuilt as probe103/rv3fix/old/null.html,
+the same sha1): the reviewers' and skeptics' probes and logs (probe103/rv3-look, rv3-state, rv3-a11y, rv3-perf, rv3-tests, rv3-verify) read
+against the code, and my own (probe103/rv3fix: ghost.mjs, the picture of the home frozen at the push's first frame against the home, and the
+Back's, in Chromium and WebKit; foot.mjs and shot320.mjs, the cut's foot, the ground against the list's top and the top fade at 320-1280 px;
+aopen.mjs, the app open on Plan after a Crunch; rv3-perf/recut.mjs, the reviewer's re-cut timing, run on the new page). All 11 are real;
+none was set aside (findings 1 and 5 are the same defect, seen by two lenses). Six are app problems, fixed (54d60d4), each with a q103 check
+that fails on the round 2 page and a mut103 mutant that puts the old behaviour back; five are test gaps (the app already did what they ask),
+each a check added with the reviewer's mutant in mut103. The decisions above stand except where this part says otherwise.
+
+#### What changed (decisions 1, 3 and 8 and round 2's (1), (3) and (7) are superseded where they differ)
+1. **Item 90's picture of the home draws the World** (findings 1 and 5, the look and the a11y lens). jlGhost's clone of the header removed
+   every id, the World's SVG's paint servers too (its gradients, masks, clip paths, patterns: 49 url(#...) references), so its paints named
+   the hidden header's and drew nothing (the crew on pale boxes, no finish line or blue beam behind fred); and the World's rules named
+   #jHero and #jWorld, which the clone lacks (fred world's own sky and fog back, the sky layer cut to 176 px and masked, the flakes behind
+   the crew, no left fade). For the whole slide (about 1 s opening a list, 0.44 s on Back), every time, in both engines. Now the clone's SVG
+   ids are renamed (jg-...) with every url(#...) and href pointing at them (only one picture exists at a time: jlLand removes it), the
+   other ids removed as before, its move (.fwm-go) off; and the World's rules name classes (#view-journal.jh-world .jw-art.fw-scene,
+   #view-journal .jw-art .fw-fog, .jhero>.rwx-scene / .rwx-bg / .rwx-fog, the snow, rain and wind's z-index, .jhero.jw-lf .jw-art, the
+   Reduce Motion rows), so the clone matches them. Measured at the push's first frame, 390 x 844: 931 of 99,840 px differ from the home
+   (Chromium, sun: the sky's loops), 558 (night), WebKit 371 and 0; the round 2 page 34,557-38,510.
+2. **The cut never past the scene's foot** (finding 2; corrects decision 3's "the band's own shape" and round 2's (1)). jwCrop kept the
+   cut at least 700 units wide and the band's shape, so a band narrower than 1.75:1 ran past y 900, where the scene ends: at 320 px
+   ([220,510,700,438]) the bottom 22 px of the drawing were empty, a stripe of the sky's foot across the whole width between the ground and
+   the list (11 px at 340, 5 px at 350-430, the sliver round 2 logged). Now the cut is at most 390 tall (its foot at 900); a cut narrower
+   than the band's shape (held at the foot, or the band a few px narrower than its 10 px step) is drawn the band's width and shorter
+   (preserveAspectRatio "xMidYMax meet", set by jwRender after fwMount: the drawing kept in FWM / FWP is the bundle's own string), its
+   ground on the band's foot; else the band's shape as before ("xMidYMax slice": any rounding off its top, not its foot). The top fade
+   starts at the drawing's top (--jw-dt on #jWorld: 22 px at 320, 11 at 340, 5 at 360-430, 0 on the computer layout), so the hills' cut
+   edge never shows. The cuts: [220,510,700,390] at 320 (the drawing 178 px), [140,510,780,390] at 390 (195 px), [60,510,860,390] at 430,
+   the computer layout's [70,510,850,386] unchanged; the same nodes and loops (nothing of the scene is below 900): 754 and 27, winter 797
+   and 30. The far fans stay out (the top stays at 510: decision 3).
+3. **Move and zoom on the World frames for the Photo header as it is** (finding 3; decision 1's "230 px"). The World framed at a literal
+   230, but the Photo header grows with the title (min-height 230): 256 at 320 and 360 px with 200% text, 293 at 390 px with 250% (iOS
+   accessibility sizes), so a crop framed on the World lost up to 21% of its width on Photo. Now jwPhotoH: the photo header's padding (64 +
+   42, item 83's .jhero) round the World's title's lines (the same font and width, so they wrap alike), at least 230, measured without
+   changing the look on screen (a class swap would restart the art's move and the sky's loops).
+4. **A World backup whose photo can't be restored** (finding 4; round 2's (7)). jhpFromBackup kept this device's header whenever the
+   backup carried a photo, waiting for jhpRestorePhoto, which on a photo that is not a JPEG or won't decode only showed its toast: the World
+   was lost. Now a World backup naming a photo is the World at once (this device's own photo and framing kept, stamped new), carried or not;
+   a photo that can be restored comes in over it as before. The photo looks keep item 91's rule.
+5. **The band never measured with the header hidden** (finding 6). A list open hides #jHero; the ResizeObserver then ran jwRender, whose
+   jwBand read 0 for its height: the band 200 px and its left fade lost (.jw-lf). Back showed that header (280 px at 844 x 390 for one frame
+   under Reduce Motion, or the whole slide in the picture), then jumped 60-80 px. Now jwBand does nothing while the header has no box, and
+   jlHome measures the band again as soon as the header shows (a screen turned while a list was open), in the first frame back.
+6. **A band of a new height is laid out a frame before its new cut** (finding 7). A turn of the screen (390 x 844 to 844 x 390: the band
+   200 to 120 px) laid out the page with the new band (jwBand, 21-30 ms at 6x) and built the new cut (35-44 ms) in one task: 65-67 ms at 6x
+   by the kit's insert reading, over the 50 ms rule. Now jwBand says whether it changed the band, and jwRender, when it did and a new
+   drawing would be built (the World shown or parked), lets the frame lay the band out and builds the cut in a task of its own (rAF, then
+   jwSoon; once: a second band change in a row builds at once); a parked World let go then is carried to that run (JW.gone) so a re-cut seen
+   in this app open still comes in still. Measured on the new page (the reviewer's recut.mjs, host reference 2.07-2.13 ms: busy): the
+   band's task 21-30 ms, each insert 34-44 ms with 0.2-2.4 ms of jwRender's work before it. For one frame the old cut shows in the new
+   band's shape, or (the screen turned on another view) the band shows the sky only.
+
+#### The test gaps (findings 8-12: the app already did what they ask)
+- 8 (parked spot's new look): the reviewer's parkkeep (a parked spot keeps its old drawing) passed all of q103. Now park: on the Journal
+  (Plan parked) Settings, Your rider, a coral jersey: the Closet strip's parked record holds the new key, Plan shows it. (The crew's names
+  route the finding offered can't catch it: the crew are keyed by place, 'crew:'+i.)
+- 9 (Holiday looks off): holoff passed. Now aa: Dec 24 and Oct 31 with the switch off: world:snow:: (754 nodes), no line; the switch
+  tapped in Settings: the plain dress, then the winter dress and its line again.
+- 10 (a new app open, parked): appopen passed. Now park: the World parked on Plan moves once more back on the Journal; the crew, seen and
+  settled, parked on the Journal, move once more back on Plan (after a Crunch the sky box is not shown: the crew scrolled into view).
+- 11 (the day sky's colours): dayblue passed. Now sky: linear-gradient(rgb(127, 203, 232), rgb(205, 235, 246)), data-jw-sky day.
+- 12 (the buttons' fills): plusblack passed. Now aa: the + rgb(11, 115, 153), the camera rgba(0, 0, 0, 0.55), both glyphs white, at
+  320 / 390 / 430 px x 100 / 150 / 200% and on the computer layout.
+
+#### The checks (q103 234 checks, was 177; mut103 88 mutants, was 75)
+- ghost (a new section): in Chromium and WebKit, the sun and the night (Stripes the control): the picture of the home opening a list and
+  on Back as the header (its paints its own, 49 of 49; fred world's sky see-through, its fog out, the sky layer unmasked and the header's
+  height, still), and at the push's first frame its pixels the home's (at most 3% for the sky's loops; Stripes 0.5%); the band, its fade
+  and the header's height kept across a list open and Back at 844 x 390 and 320 x 568 / 200% (Reduce Motion: the first frame back; with
+  motion: the picture) and 1280 x 800.
+- cut: at 320 (100 and 150% text), 340, 390, 430, 1280 and 1440 px the cut's foot at most 900, the ground rect's bottom on the list's top
+  (no sky under it), the top fade from the drawing's top; a cut held at the foot drawn meet; the resize's keys (390 tall).
+- styles: Move and zoom on the World at 320 and 360 px / 200% and 390 px / 250%: the Photo header's height (256, 256, 293), as Photo's own.
+- backup: a World backup with PNG bytes or a JPEG's first 22 bytes for its photo, on a device on the stripes and on one with Photo +
+  stripes: the World (its own photo and framing kept), the photo's toast.
+- budgets: the screen turned (390 x 844 to 844 x 390 and back, shown and met back from Plan) at 6x: no World drawing made in a jwRender run
+  whose jwBand changed the band, each insert (jwRender's work before the call, the build, the call, a forced layout) at most 50 ms (45.1,
+  41.7, 36.9, 34.4). The hook notes each World drawing's jwRender run (its lead, whether its band changed).
+- aa, sky, park: the gaps above.
+- tests/engine/world.test.mjs: jwCrop's foot at most 900 (the cuts above); jhpFromBackup's World carrying a photo (the World at once).
+- mut103.mjs: the round's 13 (ghostids, ghostcss, footcap, fadetop, mzlit, dmgbackup, bandhidden, recutone, parkkeep, appopen, holoff,
+  dayblue, plusblack); 16 rewritten where the code they change moved (MOUNT: nocrop, nofwm, shortmove; CROP: ashley; fwsky, fwfog, skymask,
+  snowtop, precipunder, noleftfade, phonefade, putback, movefit, backupworld; slice and fans unchanged, their CROP the new one).
+- q102 (the kit): its timer check diffed Q102_BASE..HEAD, which on q103-world reads item 103's lines too (jwFirst's and jwSoon's timers, in
+  the build since c1c0338): FAIL 1. Q102_HEAD (default HEAD) now ends those diffs; runs.sh passes b55b7a5 (main with item 102 merged), so
+  they read item 102's own lines (0 timers). Nothing loosened: on item 102's own branch the default is as before.
+
+#### Runs (Dec 4, one at a time; probe103/rv3/runs.sh, logs and summary.txt in probe103/rv3/runs/)
+- Commits: app 54d60d4 (q103-world); kit 7dca581 (q103, mut103), 4b91b8c (q102's Q102_HEAD), and this part with HANDOFF's row.
+- The page: app 54d60d4, fred103/null.html sha1 7fbe0fe2; main's page fred/null.html (b55b7a5) second where the step takes it.
+- q103 `OK: item 103: Journal header, the World (234 checks)` (627 s). On the round 2 page the new ghost and cut sections end `FAIL 26`
+  (the picture of the home: 8; the band across a list: 5; the cut's foot and its fade: 13).
+- q102 first `FAIL 1` (the timer check reading item 103's lines, above), then with Q102_HEAD `OK: item 102: KOM Kitty season (347 checks)`;
+  q101 `OK: item 101: Holidays and the birthday look (428 checks)`; q100 (main second) `OK (388 checks)`; q99 `OK (8650 checks)` (976 s);
+  q98 in its parts `OK (253 checks)`, `OK (49)`, `OK (21)`; q97 `OK (128 checks)`; q91 `OK (324 checks)`; motion `OK ... (27 checks)`;
+  budgets on the 15 `OK: fred world budgets: 15 screens ... (host reference 1.12-1.56 ms, quiet at most 1.8) ... (62 checks)`; smoke `OK
+  (14 checks)`; contrast `OK: contrast AA on 15 screens, no new solid colour blocks (0 known on main) (56 checks)`; layout 320 px `OK`,
+  390 px `OK`; inventory `OK: inventory nothing removed (7 checks)`; npm test in wt-q103: 1858 tests, 1811 pass, 0 fail, 47 todo.
+- The whole budgets walk (the parking's let-go changed): `OK: fred world budgets: 209 screens (209 with fred world art) ... (host
+  reference 1.08-1.51 ms, quiet at most 1.8) ... (62 checks)` (1536 s).
+- mut103, the whole of it (the round's changes reach code many of them patch): all 88 FAIL (probe103/rv3/runs/mut103.log, also appended to
+  probe103/w/mut103.log; 5921 s): cache 1, nostyle 8, reset 15, picker 3, rmstripes 4, pickworld 4, dropphoto 2, crewoff 4, nocrop 48, ashley
+  25, slice 14, fans 22, fwsky 7, fwfog 7, nosky 12, skykey 5, anyday 2, oldest 3, nightday 6, nofade 1, nocache 2, noscrim 12, tightscrim 9,
+  nohalo 3, small 1, nohol 8, holline 8, noprint 2, noforced 2, deskwide 14, nopark 7, noseen 2, firstrender 1, nofwm 10, syncdrop 1,
+  nobackup 8, nocopy 1, titleover 3, nogrow 9, nightfar 5, newest 1, nonight 1, skymask 10, forcedscrim 4, deskseam 4, echo 1, putback 1,
+  crewcheck 1, noresize 2, resizemove 1, shortmove 1, nowxloop 1, nocover 1, movefit 4, sheetnote 2, confirmtext 1, nohalloween 2, freezeaa 1,
+  barstripes 2, noleftfade 2, feetlap 26, snowtop 1, precipunder 1, noband 3, holscrim 7, dawnnight 2, clock 2, skyleft 3, btnband 12,
+  worldphoto 2, nightground 1, phonefade 10, backupworld 6, focusdrop 1, stripesonly 1, and the round's ghostids 8, ghostcss 4, footcap 6,
+  fadetop 10, mzlit 3, dmgbackup 4, bandhidden 5, recutone 2, parkkeep 1, appopen 1, holoff 3, dayblue 1, plusblack 5.
+- Contact sheet refreshed (the cut on the lap at every width): probe103/looks/make.mjs -> Dropbox 00_T/handoff/item103-world/ (index.html
+  and 54 PNGs: every shot redrawn, plus first-320x568, the whole first screen at 320 x 568 / 100% text; large-320-200's caption names the
+  ground on the list's top).
+
+#### For Mark (round 3)
+- The crew stands on the list's top at every width now: on phones the drawing is a little shorter than the band (195 of 200 px at 375-430,
+  178 at 320), with sky above the hills under the top fade; round 2's 5 px sliver of sky under the ground is gone (first-320x568,
+  first-390x844, every phone shot). The lap's rounded corners still show the sky's foot.
+- A screen turned with the World showing: for one frame the old cut stands in the new band before the new one is drawn (turned on another
+  view: one frame of sky only).
