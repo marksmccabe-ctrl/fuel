@@ -4904,3 +4904,77 @@ otherwise.
 - Opening a Journal list from the home with the World still costs more than with Stripes: at 6x about 45-65 ms against 15-19 (the
   picture of the home is a copy of the World). The share over Stripes reads 31-47 ms, under the 50 ms rule but not by much on a busy
   Mac; the next cut, if wanted, is the copy itself (reusing the hidden header's drawing for the picture instead of cloning it).
+
+### Review round 6 (Dec 5: the review's 3 confirmed findings, two app problems and one test gap)
+
+Each was reproduced before it was fixed, on the round 5 page (app bd2c88f, fred103 sha1 d767e462): the fold with the reviewers' probe
+copied to probe103/rv6fix (fold.mjs, WebKit: 414 x 896 / 28 px the list's top at 146 against the bar's foot at 117, 29 px of the crew's
+shoes, .jw-cov off; 430 x 932 / 32 px 38 px; Stripes -11), and q103's new fold check FAIL on that page in both engines; the tick by the
+new styles check (FAIL on tickpos, the old rule); the test gap with the reviewer's mutant page (q103's desk passed on it; mut103 maskadd
+is byte for byte its rule). The decisions above stand except where this part says otherwise.
+
+#### What changed
+1. **The World's header folds whole under the compact bar at the end of the scroll** (finding 1). Item 90's scroll room
+   (`#view-journal.active.jh-on{min-height:calc(100vh + 85px)}`, 195 px on the computer layout) folds a header up to about 304 px; the
+   World grows past that with large text and the day's line (357-369 px at 175-206% text, 339 on Dec 24 at 144%). jwBand now sets
+   `--jw-x` on #view-journal, the header's height with the band it sets over the stripes' 200 px (rows + band + the lap - 200; set on
+   every run, so again on the header's every resize: the text size, the day's line, the screen), and the CSS block "q103" (screen and
+   forced-colors:none only; print keeps item 90's min-height:0) adds it to both rules for `.jh-world`. The World ends as Stripes does:
+   the list's top at -11, the header's foot at 13 (WebKit), .jw-cov on. Leaving the World clears the variable. The first screen and
+   jwBand's 64 px rule do not change (the room is empty page under the foot).
+2. **The sheet's check on the World centred in its circle** (finding 2). `#jHdr .jhp-tw svg{position:absolute;inset:0;...}` (the World's
+   little picture) matched the check's svg too; the later `.jhp-ck svg` rule set its size, not its place, so it sat at the circle's
+   top-left (4 px up and left). The rule is now `#jHdr .jhp-tw>svg` (the picture's own svg; the check's is a grandchild).
+3. **The fades read in pixels** (finding 3, a test gap; the app was right). q103 read only the declared mask-image; a page whose two
+   masks were added, not intersected (both composite declarations dropped), declared the same images and passed, the band a hard-edged
+   box on the sky wherever .jw-lf is on.
+4. **Kit: the journal-world-compact-bar screen scrolls to 250** (lib/screens.mjs; jCompact takes the scroll). Its 320 was clamped to
+   item 90's 250 until now; with the World's own room it now folds the header wholly above the bar, where fwMount's gate and .jw-cov
+   rightly run nothing, and budgets' frame rule read "not measured with the screen's motion running" (FAIL 1, 0.04 ms, 0 moving). 250
+   is the pose rounds 1-5 measured (the bar whole, the World's foot under it, 27 moving: 1.77 ms); the end of the scroll is q103's.
+
+#### The checks (q103 255 checks, was 248; mut103 98 mutants, was 94)
+- fold (new): scrolled to the end, the list's top at or above the compact bar's foot, the header's foot too, .jw-cov on and the header
+  over 280 px: 414 x 896 / 175%, 430 x 932 / 200%, 440 x 956 / 206%, Dec 24 at 390 x 844 / 100% and 144%, 414 x 896 / 175%, 1280 x 800;
+  Chromium and WebKit; Stripes the control (414 x 896 / 175%).
+- styles: the sheet's check within 0.5 px of its circle's middle, 14 px, on each of the four looks (each radio checked in turn in the
+  DOM, then the World again), the World chosen: 390 px and 320 px / 200%, Chromium and WebKit.
+- desk: the art's fades read in pixels (fadeFx: #jHero shot with the art shown and hidden, every loop paused; the art's share in its
+  first 2 columns under the top fade against 70 px in, and in the drawing's first 2 rows from --jw-dt against 30 px down, each at most
+  15%; the page reads 2-3% at the left edge and 4-6% at the top, the mutant 125-160% and 80-100%), and maskComposite intersect or source-in, never add: 1280 and 1440 (Chromium), and
+  where .jw-lf is on: 844 x 390 and 1280 x 800 (WebKit), 320 x 568 / 200% (Chromium).
+- mut103: foldroom (the room's rule out: FAIL 1), foldvar (the rule kept, --jw-x never set: FAIL 1), tickpos (the descendant rule back:
+  FAIL 1), maskadd (the reviewer's rv-mut-maskadd: FAIL 5).
+
+#### Runs (Dec 5, one at a time; probe103/rv6/runs.sh, logs and summary.txt in probe103/rv6/runs/)
+- Commits: app c2ad8c1 (q103-world); kit 5496b74 (q103, mut103), ed54b23 (the compact-bar screen), and this part with HANDOFF's row.
+- The page: app c2ad8c1, fred103/null.html sha1 693487e7; main's page fred/null.html (b55b7a5) second where the step takes it. Syntax:
+  every inline script of index.html parses (rv6fix/syn.mjs: OK 5 scripts), sw.js, q103.test.mjs, mut103.mjs and lib/screens.mjs node
+  --check; cache v127 kept (sw.js CACHE and APP_BUILD).
+- q103 `OK: item 103: Journal header, the World (255 checks)` (817 s).
+- q102 first `FAIL 1` (its date decision read item 103's own setTimeouts as item 102's lines: run without Q102_HEAD, as round 5 notes);
+  with Q102_HEAD=b55b7a5 `OK: item 102: KOM Kitty season (347 checks)`.
+- q101 `OK: item 101: Holidays and the birthday look (428 checks)`; q100 `OK: item 100: Front page, the sky card and the crew (388
+  checks)`; q99 `OK: item 99: Your rider, and the rider on the Closet card (8650 checks)` (982 s); q98 in its parts `OK (253 checks)`,
+  `OK (49 checks)`, `OK (21 checks)`; q97 `OK: item 97: fred world, the bundle, motion plumbing and switch (128 checks)`; q91 `OK: q91
+  Journal: your own header photo (324 checks)`; smoke `OK: kit2 smoke: every tab opens, no errors (14 checks)`; inventory `OK:
+  inventory nothing removed (7 checks)`; npm test in wt-q103: 1858 tests, 1811 pass, 0 fail, 47 todo.
+- budgets: first `FAIL 1` (the compact-bar screen, change 4); after it, `FAIL 2` with the host loaded (load average 3.1-3.5; two
+  self-tests: the reference read 1.61-2.09 ms beside a moving screen, "the host busy: the screen pushed the reference up"; the
+  compact-bar screen measured, 1.77 ms); repeated alone: `OK: fred world budgets: 15 screens (15 with fred world art), at most 1,200
+  FW nodes and 30 running FW animations, nothing running off screen or hidden, 4 ms a frame (host reference 1.1-1.62 ms, quiet at most
+  1.8) and 50 ms an insert at 6x; self-tests on plan-before (62 checks)`.
+- Rerun after change 4 (the screen): motion `OK: motion audit: Reduce Motion still on 15 screens ... (27 checks)`; contrast `OK:
+  contrast AA on 15 screens, no new solid colour blocks (0 known on main) (56 checks)`; layout 320 px `OK: layout audit, 320 px x
+  100%/150%/200% text, 1.2 min (1 checks)`, 390 px `OK: ... (1 checks)` (each also OK before the change).
+- The whole budgets walk not run: the fix is the Journal home's scroll room and the sheet's check, not fwMount, the parking or anything
+  shown outside the Journal.
+- mut103, the round's four and the four whose lines the fix touched or whose sections changed (probe103/rv6/runs/mut103.log, appended
+  to probe103/w/mut103.log): foldroom FAIL 1, foldvar FAIL 1, tickpos FAIL 1, maskadd FAIL 5, skyleft FAIL 3, bandhidden FAIL 7,
+  titleover FAIL 3, noleftfade FAIL 7 (now also its pixels). All 98 build; the whole mut103 was not rerun.
+- Contact sheet rebuilt (54 PNGs, Dropbox 00_T/handoff/item103-world/): sheet-375.png shows the check centred; the header at rest is
+  unchanged.
+
+#### For Mark (round 6)
+- The World's home now scrolls further than the Stripes home by what the World's header is over 200 px (80 px at 100% text, up to about
+  170 at 200%), so it ends folded under the compact bar as Stripes does.
