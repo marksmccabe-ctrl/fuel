@@ -567,10 +567,11 @@ section('ghost', async () => {
     await o.close(); }
   // (review round 4) Back's picture (with motion) and the first frame back (Reduce Motion), read as they show: the header's height, band and
   // fade, the drawing's fit (preserveAspectRatio) and fred's box in it
-  const fitRead = (p, ghost) => p.evaluate(g => { const r = g ? document.querySelector('#view-journal>.jh-ghost .jhero') : document.getElementById('jHero'); if (!r || !r.offsetHeight) return null; const v = r.querySelector('.jw-art>svg'), f = v && v.querySelector('svg.fw-bird-svg'), b = f && f.getBoundingClientRect();
-    return { h: Math.round(r.getBoundingClientRect().height), band: r.style.getPropertyValue('--jw-band'), lf: r.classList.contains('jw-lf'), par: v ? v.getAttribute('preserveAspectRatio') : null, fred: b ? Math.round(b.width) + 'x' + Math.round(b.height) : null }; }, ghost);
-  const backRead = async (p, motion) => { if (motion) { await p.click('#jBack'); await sleep(40); return fitRead(p, true); }
-    await p.evaluate(() => { window.__q103b = null; document.getElementById('jBack').click(); requestAnimationFrame(() => { window.__q103b = 1; }); }); await until(() => p.evaluate(() => window.__q103b), 3000, 5); return fitRead(p, false); };
+  const FIT = () => { window.__q103fit = g => { const r = g ? document.querySelector('#view-journal>.jh-ghost .jhero') : document.getElementById('jHero'); if (!r || !r.offsetHeight) return null; const v = r.querySelector('.jw-art>svg'), f = v && v.querySelector('svg.fw-bird-svg'), b = f && f.getBoundingClientRect();
+    return { h: Math.round(r.getBoundingClientRect().height), band: r.style.getPropertyValue('--jw-band'), lf: r.classList.contains('jw-lf'), par: v ? v.getAttribute('preserveAspectRatio') : null, fred: b ? Math.round(b.width) + 'x' + Math.round(b.height) : null }; }; };
+  const fitRead = async (p, ghost) => { await p.evaluate(FIT); return p.evaluate(g => window.__q103fit(g), ghost); };
+  const backRead = async (p, motion) => { await p.evaluate(FIT); if (motion) { await p.click('#jBack'); await sleep(40); return fitRead(p, true); }
+    return p.evaluate(() => new Promise(r => { document.getElementById('jBack').click(); requestAnimationFrame(() => r(window.__q103fit(false))); })); }; /* (Reduce Motion: read in the frame after the tap, before any task: the frame Back paints first) */
   const wk2 = await webkit.launch();
   // a list left open across another tab: the World parked, and put back (the bundle's own string, its slice) while the header is hidden, keeps
   // the fit jwRender set (320 px: meet; it came back sliced, the crew 12% larger and Ryan cut at the left edge, for the whole Back slide, then snapped)
