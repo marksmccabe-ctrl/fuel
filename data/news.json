@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-05T04:07:09Z",
+  "updated_at": "2026-12-05T19:07:20Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-05T04:07:09Z",
+    "checked": "2026-12-05T19:07:20Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-05T04:07:09Z",
+    "checked": "2026-12-05T19:07:20Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-05T04:07:09Z",
+    "checked": "2026-12-05T19:07:20Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-05T04:07:09Z",
+    "checked": "2026-12-05T19:07:20Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-05T04:07:09Z",
+    "checked": "2026-12-05T19:07:20Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-05T04:07:09Z",
+    "checked": "2026-12-05T19:07:20Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-05T04:07:09Z",
+    "checked": "2026-12-05T19:07:20Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-05T04:07:09Z",
+    "checked": "2026-12-05T19:07:20Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 309,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-05T04:07:09Z",
+    "checked": "2026-12-05T19:07:20Z",
     "feed": "https://feed.podbean.com/HowTheyTrain/feed.xml",
     "items": 361,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-05T04:07:09Z",
+    "checked": "2026-12-05T19:07:20Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 246,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-05T04:07:09Z",
+    "checked": "2026-12-05T19:07:20Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 130,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-05T04:07:09Z",
+   "daily": "2026-12-05T19:07:20Z",
    "results": "2026-11-30T11:00:03Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1479,6 +1479,190 @@
   }
  ],
  "items": [
+  {
+   "id": "cyclingnews-fd15c3563f",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Tadej Pogačar’s season debut ‘should be UAE Tour’ confirms Mauro Gianetti",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/tadej-pogacars-season-debut-should-be-uae-tour-confirms-mauro-gianetti/",
+   "date": "2026-12-05",
+   "published": "2026-12-05T18:04:23Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-7bf45486f9",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Esports World Championships: Pawel Ścierski claims the elite men’s title for Poland",
+   "url": "https://www.cyclingnews.com/races/uci-esports-world-championships-2025/elite-men/results/",
+   "date": "2026-12-05",
+   "published": "2026-12-05T17:11:51Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-e5e03c9afd",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "I Love Running in Graveyards—But Is It Disrespectful?",
+   "url": "https://www.runnersworld.com/runners-stories/a74619891/running-in-cemeteries-etiquette/",
+   "date": "2026-12-05",
+   "published": "2026-12-05T15:52:14Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "cyclingnews-31eb72b02d",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Esports World Championships: Mary Kate McCarthy takes third straight elite women's title in dominant performance in Copenhagen",
+   "url": "https://www.cyclingnews.com/races/uci-esports-world-championships-2025/women/results/",
+   "date": "2026-12-05",
+   "published": "2026-12-05T15:13:23Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "runnersworld-578d8a2c4b",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "How to Train Your Running Weaknesses—and Get Yourself Ready to Race Faster",
+   "url": "https://www.runnersworld.com/training/a74600290/how-to-train-running-weaknesses/",
+   "date": "2026-12-05",
+   "published": "2026-12-05T12:00:00Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-77f91e5abd",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I’m not sure if there might be opportunities elsewhere' - Sepp Kuss opens the door to Visma-Lease a Bike departure in 2028",
+   "url": "https://www.cyclingnews.com/pro-cycling/transfers/im-not-sure-if-there-might-be-opportunities-elsewhere-sepp-kuss-opens-the-door-to-visma-lease-a-bike-departure-in-2028/",
+   "date": "2026-12-05",
+   "published": "2026-12-05T11:58:39Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-cf99cc38e9",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'The only solution is a collective solution' - David Lappartient says UCI is willing to work on reform with Collective Cycling Group",
+   "url": "https://www.cyclingnews.com/pro-cycling/the-only-solution-is-a-collective-solution-david-lappartient-says-uci-is-willing-to-work-on-reform-with-collective-cycling-group/",
+   "date": "2026-12-05",
+   "published": "2026-12-05T11:00:52Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "220-bdf0810d32",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Ironman triathletes, listen up: Here’s how long your off-season should last",
+   "url": "https://www.220triathlon.com/training/long-distance/how-long-should-your-off-season-last-if-you-re-an-ironman-triathlete",
+   "date": "2026-12-05",
+   "published": "2026-12-05T09:53:51Z",
+   "series": [
+    "IRONMAN"
+   ],
+   "category": "industry",
+   "sub": "Brands",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "cyclingnews-8069c84455",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Tour of Bright: Neve Parslow graduates on Tawonga as Mark O'Brien and Luke Plapp finish together after defending champion's furious chase knocks a few more seconds off the Strava KOM",
+   "url": "https://www.cyclingnews.com/pro-cycling/racing/tour-of-bright-neve-parslow-graduates-on-tawonga-as-mark-obrien-and-luke-plapp-finish-together-after-defending-champions-furious-chase-knocks-a-few-more-seconds-off-the-strava-kom/",
+   "date": "2026-12-05",
+   "published": "2026-12-05T08:21:46Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "220-48115f6d76",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "I took on the Alpsman extreme triathlon in Italy – one of Europe’s toughest races",
+   "url": "https://www.220triathlon.com/news/alpsman-ponte-di-legno-race-review",
+   "date": "2026-12-05",
+   "published": "2026-12-05T07:55:00Z",
+   "category": "industry",
+   "sub": "Pricing",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
   {
    "id": "slowtwitch-d3dcadff2f",
    "section": "commentary",
@@ -13091,7 +13275,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-04T11:27:27Z"
+   "links_checked": "2026-12-05T19:07:20Z"
   },
   "T100": {
    "F": {
@@ -13110,7 +13294,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-04T11:27:27Z"
+   "links_checked": "2026-12-05T19:07:20Z"
   },
   "Pro Series": {
    "F": {
