@@ -81,7 +81,9 @@
 //   main     (with [main null.html]) main before item 102 and item 101's page (Q102_PREV, default ../../fred101/null.html): no Kitty,
 //            no season line, Jan 3 and Feb 2; main with item 102 (merged as b55b7a5, v126) has all of it: the chase on Jan 3 and the
 //            takeover on Feb 2 in the box, live, Kitty and fred drawn, the season line word for word and shown
-// Q102_ONLY=section,section runs some sections.
+// Q102_ONLY=section,section runs some sections. Q102_BASE (cbdae43, main before item 102) and Q102_HEAD (HEAD) bound the git diffs that
+// read the item's lines: on a later item's branch Q102_HEAD is main's commit with item 102 merged (b55b7a5), so they read item 102's own
+// lines, not a later item's (item 103's jwFirst and jwSoon set timers of their own: q103 review round 3).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -93,7 +95,7 @@ const PAGE = path.resolve(process.argv[2] || '../../fred102/null.html'), MAIN = 
 const ONLY = (process.env.Q102_ONLY || '').split(',').filter(Boolean);
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const REPO = process.env.Q102_REPO || path.resolve(HERE, '../../wt-q102');
-const BASE = process.env.Q102_BASE || 'cbdae43';
+const BASE = process.env.Q102_BASE || 'cbdae43', TIP = process.env.Q102_HEAD || 'HEAD';
 const PREV = process.env.Q102_PREV === undefined ? path.resolve(HERE, '../../fred101/null.html') : process.env.Q102_PREV;
 const C = checker('q102 '), ok = C.ok, ERRS = [];
 const SRC = fs.readFileSync(PAGE, 'utf8');
@@ -339,7 +341,7 @@ section('cache', async () => {
 });
 
 section('icon', async () => {
-  let diff = null; try { diff = execFileSync('git', ['-C', REPO, 'diff', '--name-only', BASE, 'HEAD', '--', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'assets/icons', 'favicon.ico', 'apple-touch-icon.png'], { encoding: 'utf8' }).trim(); } catch (e) { diff = 'git: ' + e.message.split('\n')[0]; }
+  let diff = null; try { diff = execFileSync('git', ['-C', REPO, 'diff', '--name-only', BASE, TIP, '--', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'assets/icons', 'favicon.ico', 'apple-touch-icon.png'], { encoding: 'utf8' }).trim(); } catch (e) { diff = 'git: ' + e.message.split('\n')[0]; }
   ok(diff === '', '102.3: no app-icon change: manifest.webmanifest and the icon files as at ' + BASE + ' (item 101)', diff);
   const links = s => (s.match(/<link\b[^>]*\brel="(?:[^"]*icon[^"]*|manifest)"[^>]*>/g) || []).join('\n');
   const prev = PREV && fs.existsSync(PREV) ? fs.readFileSync(PREV, 'utf8') : null;
@@ -404,7 +406,7 @@ section('midnight', async () => {
   /* no second timer (the date decision: the season read only through item 101's holArm / holTick / holCur; build check round 1: a
      setInterval of the item's own passed): the item's lines of index.html add no timer, and on a season day the page sets the same
      setInterval delays as item 101's page on that day (its own page on a plain day when item 101's page is not given) */
-  let added = ''; try { added = execFileSync('git', ['-C', REPO, 'diff', '-U0', BASE, 'HEAD', '--', 'index.html'], { encoding: 'utf8', maxBuffer: 64 << 20 }).split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++')).join('\n'); } catch (e) { added = 'git: ' + e.message; }
+  let added = ''; try { added = execFileSync('git', ['-C', REPO, 'diff', '-U0', BASE, TIP, '--', 'index.html'], { encoding: 'utf8', maxBuffer: 64 << 20 }).split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++')).join('\n'); } catch (e) { added = 'git: ' + e.message; }
   const tm = added.match(/.{0,40}\b(setInterval|setTimeout|requestIdleCallback)\s*\(.{0,40}/g) || [];
   ok(added.length > 0 && !/^git:/.test(added) && !tm.length, 'the date decision: the item\'s lines of index.html set no timer of their own (no setInterval, setTimeout, requestIdleCallback)', tm.slice(0, 4));
   const intervals = async (pg, d, hook) => { const x = hook ? await openH(at(d), { settle: 300 }) : await open(pg, { athlete: 'A', browser, now: at(d), route: WX, query: '?sky=sun', repo: REPO, settle: 300 }), p = x.p;
@@ -733,7 +735,7 @@ section('copy', async () => {
 });
 
 section('wording', async () => {
-  let added = ''; try { added = execFileSync('git', ['-C', REPO, 'diff', '-U0', BASE, 'HEAD', '--', 'index.html'], { encoding: 'utf8', maxBuffer: 64 << 20 }).split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++')).join('\n'); } catch (e) { added = 'git: ' + e.message; }
+  let added = ''; try { added = execFileSync('git', ['-C', REPO, 'diff', '-U0', BASE, TIP, '--', 'index.html'], { encoding: 'utf8', maxBuffer: 64 << 20 }).split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++')).join('\n'); } catch (e) { added = 'git: ' + e.message; }
   const hits = (added.match(/.{0,40}(strava|segment|zwift).{0,40}/gi) || []);
   ok(added.length > 0 && !/^git:/.test(added) && !hits.length, '102.3: no Strava, segment or Zwift wording in the item\'s lines of index.html (' + added.split('\n').length + ' lines added since ' + BASE + ')', hits.slice(0, 5));
   for (const d of ['2027-01-03', '2027-02-02']) { const x = await openH(at(d)), p = x.p; await boxReady(p, phase(d)); const t = await p.locator('#planSky').ariaSnapshot(), v = await p.evaluate(() => document.getElementById('planSky').innerText);
