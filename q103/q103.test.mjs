@@ -13,6 +13,8 @@
 //            changes nothing either; the World left (Stripes, Show the crew off) with motion: no sky layer or loop left over the stripes;
 //            (review round 3) Move and zoom on the World frames for the Photo header as it is at large text (320 and 360 px at 200%,
 //            390 px at 250%: Photo's own height and its own Move and zoom), not a literal 230
+//            (review round 6) the sheet's check on the chosen look centred in its circle, each of the four looks (390 px, 320 px / 200%,
+//            Chromium and WebKit: the World's sat 4 px up and left, the World picture's rule on it)
 //   cut      103.2: FW.scene cut by opt.crop (jwCrop of the art band's measured size: the slice trims nothing), what is outside the cut not
 //            in the SVG: every figure, fan, stalk and icon group in it meets the drawing's box, Coach Ashley not in it, the back row's
 //            four and the front row's two, fred once; fred world's own sky see-through, its fog out, no sparkles; the band at the
@@ -44,6 +46,12 @@
 //            forced colours the title and the camera as Stripes draws them (no scrim box, no halo fill)
 //   desk     103.4: the computer layout (1280, 1440): the sky across the timeline column, the art at its right end (440 px), one fred,
 //            its top (16 px) and left (64 px) edges fading; the compact bar keeps item 90's stripes
+//            (review round 6) the fades read in pixels, not only the declared masks: the art shown and hidden, its share in its first 2
+//            columns and first 2 rows (from the drawing's top) near none of its share further in, and the masks composited (intersect,
+//            not added): 1280 and 1440, and where the band stops short of the header (.jw-lf) on 844 x 390 (WebKit), 320 x 568 / 200%
+//   fold     (review round 6) scrolled to the end, the header folds whole under the compact bar (the list's top at or above the bar's
+//            foot, .jw-cov) where it grows past item 90's scroll room: 414 x 896 / 175%, 430 x 932 / 200%, 440 x 956 / 206%, and with
+//            the day's line (Dec 24: 390 x 844 / 100 and 144%, 414 x 896 / 175%, 1280 x 800), Chromium and WebKit; Stripes the control
 //   motion   the World moves 5.5-9.5 s when first seen in an app open, at most 30 fred world animations; a re-render, the app
 //            back in front, Plan and back: still; a new sky: moves again; a new app open: once more; still under Reduce Motion and with
 //            Animate the world off; nothing of it running while the Journal is not shown or the page is hidden, nor the sky's loops
@@ -517,6 +525,21 @@ section('media', async () => {
     ok(J(fw) === J(fs0), w + ' px, forced colours: the World’s title and buttons drawn as the stripes header’s (no scrim box, no halo fill)', { world: fw, stripes: fs0 });
   }
 });
+/* the art's fades read in pixels (review round 6: a page whose masks were added, not intersected, declared the same images and passed): #jHero
+   shot as it is and with the art hidden, every loop paused (one moment of the sky); the two shots' difference, the art's share of each pixel:
+   in the art's first 2 columns (under its top fade) against 70 px in, and in the drawing's first 2 rows (from --jw-dt; past the left fade)
+   against 30 px down. A fade starts near nothing (about 2% of the share further in); a hard edge starts at full strength */
+const fadeFx = async p => { const g = await p.evaluate(() => { const H = document.getElementById('jHero').getBoundingClientRect(), S = document.getElementById('jWorld'), s = S.getBoundingClientRect(), cs = getComputedStyle(S), dt = parseFloat(cs.getPropertyValue('--jw-dt')) || 0;
+    return { box: { x: Math.round(H.left), y: Math.round(H.top), width: Math.round(H.width), height: Math.round(Math.min(H.bottom, innerHeight) - H.top) }, l: Math.round(s.left - H.left), r: Math.round(s.right - H.left), t: Math.round(s.top - H.top + dt), b: Math.round(Math.min(s.bottom - 24, innerHeight) - H.top), comp: cs.maskComposite || '', wcomp: cs.webkitMaskComposite || '' }; });
+  await p.evaluate(() => document.getAnimations().forEach(a => a.pause())); const a = await p.screenshot({ clip: g.box });
+  await p.evaluate(() => { document.getElementById('jWorld').style.visibility = 'hidden'; }); await sleep(80); const b = await p.screenshot({ clip: g.box });
+  await p.evaluate(() => { document.getElementById('jWorld').style.visibility = ''; document.getAnimations().forEach(a => a.play()); });
+  const v = await p.evaluate(async ([A, B, dec, g]) => { const px = eval(dec), s = await px(A), u = await px(B), d = (x, y) => { const j = (y * u.w + x) * 4; return Math.abs(s.d[j] - u.d[j]) + Math.abs(s.d[j + 1] - u.d[j + 1]) + Math.abs(s.d[j + 2] - u.d[j + 2]); };
+    const col = x0 => { let t = 0, k = 0; for (let x = x0; x < x0 + 2; x++) for (let y = g.t + 16; y < Math.min(g.b, u.h); y++) { t += d(x, y); k++; } return k ? +(t / k).toFixed(1) : -1; };
+    const row = y0 => { let t = 0, k = 0; for (let y = y0; y < y0 + 2; y++) for (let x = g.l + 70; x < Math.min(g.r, u.w); x++) { t += d(x, y); k++; } return k ? +(t / k).toFixed(1) : -1; };
+    return { left: col(g.l), in70: col(g.l + 70), top: row(g.t), in30: row(g.t + 30) }; }, [a.toString('base64'), b.toString('base64'), decode, g]);
+  return Object.assign(v, { comp: g.comp + (g.wcomp ? ' | ' + g.wcomp : '') }); };
+const fadeOK = fx => fx.in70 > 40 && fx.in30 > 40 && fx.left >= 0 && fx.top >= 0 && fx.left <= fx.in70 * .15 && fx.top <= fx.in30 * .15 && /^(intersect|source-in)(, (intersect|source-in))*$/.test(fx.comp.split(' | ')[0]);
 section('desk', async () => {
   for (const [w, h] of [[1280, 800], [1440, 900]]) {
     const o = await openW({ width: w, height: h, query: '?sky=sun' }); const p = o.p; await tab(p, 'journal'); await ready(p, 'sun');
@@ -531,8 +554,19 @@ section('desk', async () => {
     await p.evaluate(() => window.scrollTo(0, 1e5)); const bar = await until(() => p.evaluate(() => { const b = document.getElementById('jFold'); if (!b.classList.contains('jf-vis') || getComputedStyle(b).opacity !== '1') return null;
       const st = b.querySelector('.jh-cst'), f = s => getComputedStyle(document.querySelector(s)).fill; return { cst: getComputedStyle(st).display, w: Math.round(st.getBoundingClientRect().width), c: [f('#jFold .jh-c1'), f('#jFold .jh-c2')], s: [f('#jHero .jh-s1'), f('#jHero .jh-s2')] }; }), 6000);
     ok(!!bar && bar.cst === 'block' && bar.w > 0 && J(bar.c) === J(bar.s), w + ' px: the compact bar keeps item 90’s stripes on the World (its colours the stripes’)', bar);
+    await p.evaluate(() => window.scrollTo(0, 0)); await sleep(300); const fx = await fadeFx(p);
+    ok(fadeOK(fx), w + ' px: the fades drawn, not only declared: the art’s share in its first 2 columns ' + fx.left + ' and first 2 rows ' + fx.top + ' against ' + fx.in70 + ' and ' + fx.in30 + ' further in, the masks composited (' + fx.comp + '; review round 6: added, the band a hard-edged box on the sky)', fx);
     await o.close();
   }
+  // where the band stops short of the header on a phone (.jw-lf: the screen turned, a short band at large text): its left and top fades drawn
+  const wk = await webkit.launch();
+  for (const [eng, B, w, h, sc] of [['WebKit', wk, 844, 390, 1], ['Chromium', browser, 320, 568, 2], ['WebKit', wk, 1280, 800, 1]]) {
+    const o = await openW({ browser: B, width: w, height: h, scale: sc, noErrs: eng === 'WebKit' }); const p = o.p; await tab(p, 'journal'); await ready(p, 'sun'); await sleep(300);
+    const lf = await p.evaluate(() => [document.getElementById('jHero').classList.contains('jw-lf'), Math.round(document.getElementById('jWorld').getBoundingClientRect().width), Math.round(document.getElementById('jHero').getBoundingClientRect().width)]), fx = await fadeFx(p);
+    ok(lf[0] && lf[1] < lf[2] && fadeOK(fx), eng + ', ' + w + ' x ' + h + (sc > 1 ? ' / ' + sc * 100 + '%' : '') + ': the band (' + lf[1] + ' of ' + lf[2] + ' px) fades at its left edge and its top (' + fx.left + ' / ' + fx.in70 + ', ' + fx.top + ' / ' + fx.in30 + '; ' + fx.comp + ')', { lf, fx });
+    await o.close();
+  }
+  await wk.close();
 });
 
 /* ---------------------------------------------------------------- item 90's picture of the home on the World (review round 3) */
@@ -901,6 +935,42 @@ section('backup', async () => {
   const dump = await p.evaluate(() => window.__q103.dbgDump());
   ok(typeof dump === 'string' && dump.length > 200 && !/journalHeader|"world"/.test(dump), 'the troubleshooting copy leaves the header out (item 91: journalHeader in DBG_DROP_SET)', dump.slice(0, 120));
   await o.close(); await o2.close(); await o3.close();
+});
+
+/* ---------------------------------------------------------------- review round 6: the fold and the sheet's check */
+/* scrolled to the end, the header folds whole under the compact bar (item 90: even when the groups fit the screen), the World grown past the
+   stripes' 200 px by large text or the day's line as Stripes does (review round 6: item 90's fixed scroll room left 29-40 px of the crew's
+   shoes under the bar at 414-440 px with 175-206% text, 10 px on Dec 24 at 144%, and .jw-cov off) */
+section('fold', async () => {
+  const wk = await webkit.launch(), bad = [], seen = []; let n = 0;
+  for (const [eng, B] of [['Chromium', browser], ['WebKit', wk]]) for (const [w, h, sc, d24, world] of [[414, 896, 1.75], [430, 932, 2], [440, 956, 2.0625], [390, 844, 1.4375, 1], [414, 896, 1.75, 1], [390, 844, 1, 1], [1280, 800, 1, 1], [414, 896, 1.75, 0, false]]) {
+    const o = await openW(Object.assign({ browser: B, width: w, height: h, scale: sc, noErrs: eng === 'WebKit' }, world === false ? { world: false } : {}, d24 ? { now: '2026-12-24T10:00:00-08:00', date: '2026-12-24' } : {})); const p = o.p; await tab(p, 'journal'); if (world !== false) await ready(p, 'sun'); await sleep(300);
+    const hh = await p.evaluate(() => Math.round(document.getElementById('jHero').getBoundingClientRect().height));
+    await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await sleep(300);
+    const r = await until(() => p.evaluate(() => { const b = document.getElementById('jFold'); if (!b.classList.contains('jf-vis') || getComputedStyle(b).opacity !== '1') return null; const H = document.getElementById('jHero');
+      return { sy: Math.round(scrollY), hero: Math.round(H.getBoundingClientRect().bottom), sheet: Math.round(document.getElementById('jSheet').getBoundingClientRect().top), bar: Math.round(b.getBoundingClientRect().bottom), cov: H.classList.contains('jw-cov'), dk: document.documentElement.classList.contains('dk') }; }), 6000);
+    const c = { eng, w, h, sc, d24: !!d24, world: world !== false, hh, r }; n++; seen.push(eng[0] + w + '/' + sc + (d24 ? 'd' : '') + ':' + hh + (r ? '>' + r.sheet + '|' + r.bar : ''));
+    if (!(r && r.sheet <= r.bar && r.hero <= r.bar && r.cov && (world === false || hh > 280))) bad.push(c);
+    await o.close();
+  }
+  await wk.close();
+  ok(!bad.length && n === 16, 'scrolled to the end, the header folds whole under the compact bar (the list’s top at or above the bar’s foot, .jw-cov on): the World grown by large text (414 x 896 / 175%, 430 x 932 / 200%, 440 x 956 / 206%) and by the day’s line (Dec 24: 390 x 844 / 100 and 144%, 414 x 896 / 175%, 1280 x 800), Chromium and WebKit; Stripes the control (review round 6: the crew’s shoes stayed under the bar)', { bad: bad.slice(0, 6), seen });
+});
+/* the sheet's check on the chosen look, centred in its circle (review round 6: the World picture's rule matched the check's svg too: it sat 4 px
+   up and left on the World); each look's radio checked in turn (the DOM only: no change event, nothing saved), then the World again */
+section('styles', async () => {
+  const wk = await webkit.launch(), bad = []; let n = 0;
+  for (const [eng, B] of [['Chromium', browser], ['WebKit', wk]]) for (const [w, h, sc] of [[390, 844, 1], [320, 568, 2]]) {
+    const o = await openW({ browser: B, width: w, height: h, scale: sc, noErrs: eng === 'WebKit' }); const p = o.p; await sheet(p);
+    const r = await p.evaluate(() => { const L = [...document.querySelectorAll('#jHdr .jhp-th')], c0 = L.find(l => l.querySelector('input').checked), out = [];
+      for (const l of L) { l.querySelector('input').checked = true; const k = l.querySelector('.jhp-ck'), s = k && k.querySelector('svg'), a = k && k.getBoundingClientRect(), b = s && s.getBoundingClientRect();
+        out.push({ v: l.dataset.jhpSt, shown: !!a && a.width > 0, d: a && b ? [+(b.left + b.width / 2 - a.left - a.width / 2).toFixed(1), +(b.top + b.height / 2 - a.top - a.height / 2).toFixed(1)] : null, size: b ? Math.round(b.width) : 0, pos: s ? getComputedStyle(s).position : null }); }
+      if (c0) c0.querySelector('input').checked = true; return { first: c0 ? c0.dataset.jhpSt : null, out }; });
+    n++; if (!(r.first === 'world' && r.out.length === 4 && r.out.every(x => x.shown && x.d && Math.abs(x.d[0]) <= .5 && Math.abs(x.d[1]) <= .5 && x.size === 14))) bad.push({ eng, w, sc, r });
+    await o.close();
+  }
+  await wk.close();
+  ok(!bad.length && n === 4, 'the sheet’s check centred in its circle (within 0.5 px, 14 px) on each of the four looks, the World chosen: 390 px and 320 px / 200%, Chromium and WebKit (review round 6: the World’s sat 4 px up and left)', bad.slice(0, 4));
 });
 
 /* ---------------------------------------------------------------- main's page */

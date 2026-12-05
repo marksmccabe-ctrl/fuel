@@ -120,6 +120,11 @@ const M = [
   ['rununpark', 'park', s => rep(s, 'if(all || fwmView(el)) fwMount(el, p.d, p.k, p.o); });', "if(all || (fwmView(el) && !el.closest('#runWx'))) fwMount(el, p.d, p.k, p.o); });")], /* the run's weather box left empty after a Journal visit */
   ['rwxunpark', 'park', s => rep(s, 'if(all || fwmView(el)) fwMount(el, p.d, p.k, p.o); });', "if(all || (fwmView(el) && !el.closest('#rWeather'))) fwMount(el, p.d, p.k, p.o); });")], /* the ride's weather box left empty after a Journal visit */
   ['parkseen', 'park', s => rep(s, "o:{cls:r.c.join(' '), still:r.s}, seen:!r.due});", "o:{cls:r.c.join(' '), still:r.s}, seen:true});")], /* every parked spot noted as seen: a drawing never seen comes back still and never moves in that app open */
+  // review round 6
+  ['foldroom', 'fold', s => rep(s, "  #view-journal.active.jh-on.jh-world{min-height:calc(100vh + 85px + var(--jw-x,0px))} html.dk #view-journal.active.jh-on.jh-world{min-height:calc(100vh + 195px + var(--jw-x,0px))}", '')], /* item 90's fixed scroll room: the World's taller header never folds whole, the crew's shoes under the bar */
+  ['foldvar', 'fold', s => rep(s, "if(V.style.getPropertyValue('--jw-x')!==x) V.style.setProperty('--jw-x', x);", '')], /* the room's rule kept, its measure never set */
+  ['tickpos', 'styles', s => rep(s, '#jHdr .jhp-tw>svg{position:absolute;inset:0;width:100%;height:100%}', '#jHdr .jhp-tw svg{position:absolute;inset:0;width:100%;height:100%}')], /* the World picture's rule on the check's svg too: the tick 4 px up and left */
+  ['maskadd', 'desk', s => rep(s, '-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent var(--jw-dt,0px),#000 calc(var(--jw-dt,0px) + 16px)),linear-gradient(90deg,transparent,#000 64px);mask-composite:intersect} }', 'mask-image:linear-gradient(transparent var(--jw-dt,0px),#000 calc(var(--jw-dt,0px) + 16px)),linear-gradient(90deg,transparent,#000 64px)} }')], /* the masks added, not intersected: the same declared images, both fades lost (the reviewer's rv-mut-maskadd) */
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut103.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 for (const [name, only, f] of M) {
