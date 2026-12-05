@@ -55,26 +55,26 @@ test('normalising: the World needs no photo; every other photo look without one 
   assert.equal(r.none.style, 'stripes'); assert.equal(r.junk.style, 'stripes');
 });
 
-test('the cut: the band’s shape, its top at 510 and its right edge at 920 (Coach Ashley out), at least 700 units wide, inside the scene', async () => {
+test('the cut: the band’s shape, its top at 510 and its right edge at 920 (Coach Ashley out), at least 700 units wide, never past the scene’s foot (900: then 390 tall, the band’s width drawn shorter)', async () => {
   const sizes = []; for (let w = 280; w <= 440; w += 10) sizes.push([w, 200]); sizes.push([390, 150], [390, 260], [320, 256]);
   const r = await page.evaluate(S => S.map(([w, h]) => [w, h, window.__world.jwCrop(w, h)]), sizes);
   for (const [w, h, c] of r) {
     assert.equal(c[0] + c[2], 920, `${w}x${h}: right edge`); assert.equal(c[1], 510, `${w}x${h}: top`);
-    assert.ok(c[2] >= 700, `${w}x${h}: width ${c[2]}`); assert.ok(c[0] >= 0 && c[1] + c[3] <= 1200, `${w}x${h}: inside ${c}`);
-    assert.ok(Math.abs(c[2] / c[3] - w / h) / (w / h) < .01, `${w}x${h}: shape ${c[2] / c[3]} vs ${w / h}`);
+    assert.ok(c[2] >= 700, `${w}x${h}: width ${c[2]}`); assert.ok(c[0] >= 0 && c[1] + c[3] <= 900, `${w}x${h}: inside the scene, its foot at most 900 ${c}`);
+    assert.ok(c[3] === 390 ? c[2] / c[3] >= w / h * .99 : Math.abs(c[2] / c[3] - w / h) / (w / h) < .01, `${w}x${h}: shape ${c[2] / c[3]} vs ${w / h}`);
   }
   const at = Object.fromEntries(r.map(([w, h, c]) => [w + 'x' + h, c]));
-  assert.deepEqual(at['390x200'], [140, 510, 780, 400]); assert.deepEqual(at['430x200'], [60, 510, 860, 400]); assert.deepEqual(at['440x200'], [40, 510, 880, 400]); assert.deepEqual(at['320x200'], [220, 510, 700, 438]);
+  assert.deepEqual(at['390x200'], [140, 510, 780, 390]); assert.deepEqual(at['430x200'], [60, 510, 860, 390]); assert.deepEqual(at['440x200'], [40, 510, 880, 390]); assert.deepEqual(at['320x200'], [220, 510, 700, 390]); /* (review round 3: 438 at 320 ran 48 units past the scene's foot: 22 px of sky between the ground and the list) */
   // a band whose left edge fades (the computer layout's 440 x 200): from 70, the first stalk's stem (40-54) out
   assert.deepEqual(await page.evaluate(() => window.__world.jwCrop(440, 200, true)), [70, 510, 850, 386]);
-  assert.deepEqual(await page.evaluate(() => window.__world.jwCrop(390, 200, true)), [140, 510, 780, 400]);
+  assert.deepEqual(await page.evaluate(() => window.__world.jwCrop(390, 200, true)), [140, 510, 780, 390]);
 });
 
 test('the cut leaves Coach Ashley out of the SVG and keeps the six and fred whole in it', async () => {
   const r = await page.evaluate(() => { const c = window.__world.jwCrop(390, 200), d = document.createElement('div'); d.innerHTML = FW.scene('t', '', { crop: c }); const svg = d.querySelector('svg');
     const lay = i => [...svg.querySelectorAll(':scope>g.fw-L')].filter(g => g.style.getPropertyValue('--fw-i').trim() === String(i));
     return { l13: lay(13).flatMap(g => [...g.children].map(x => x.getAttribute('class'))), back: lay(9).reduce((n, g) => n + g.children.length, 0), front: lay(14).reduce((n, g) => n + [...g.children].filter(x => /fw-vm/.test(x.getAttribute('class') || '')).length, 0), vb: svg.getAttribute('viewBox') }; });
-  assert.deepEqual(r.l13, ['fw-hover fw-p1']); assert.equal(r.back, 4); assert.equal(r.front, 2); assert.equal(r.vb, '140 510 780 400');
+  assert.deepEqual(r.l13, ['fw-hover fw-p1']); assert.equal(r.back, 4); assert.equal(r.front, 2); assert.equal(r.vb, '140 510 780 390');
 });
 
 test('today’s sky: the newest forecast saved today, as the weather card picks it; a clear night; none: the day', async () => {
@@ -112,15 +112,18 @@ test('a clear night before dawn: the sky from 2 h before it until 2 h after it e
   assert.deepEqual(r, { at4: 'night', in: 'night', at7: 'night', at840: 'day', at12: 'day', at15: 'day', eve10: 'day', eve2130: 'night', next: 'snow' });
 });
 
-test('a backup’s World naming a photo it does not carry (Storage never set up): the World, this device’s own photo kept', async () => {
+test('a backup’s World naming a photo it does not carry (Storage never set up): the World, this device’s own photo kept; one carrying its photo: the World at once (review round 3)', async () => {
   const r = await page.evaluate(() => { const B = window.__world.jhpFromBackup, d = h => ({ settings: { journalHeader: h } });
     const w = { style: 'world', photoAt: 70, x: 20, y: 30, zoom: 2, updatedAt: 71 };
     return { stripes: B(d(w), { style: 'stripes', updatedAt: 5 }), pst: B(d(w), { style: 'photo-stripes', photoAt: 40, x: 10, y: 90, zoom: 1.5, updatedAt: 41 }), same: B(d(w), { style: 'world', photoAt: 40, updatedAt: 41 }),
-      photo: B(d({ style: 'photo', photoAt: 70, updatedAt: 71 }), { style: 'stripes', updatedAt: 5 }) }; });
+      photo: B(d({ style: 'photo', photoAt: 70, updatedAt: 71 }), { style: 'stripes', updatedAt: 5 }),
+      carried: B(Object.assign(d(w), { headerPhoto: { jpeg: 'AAAAAAAAAAAAAAAA' } }), { style: 'stripes', updatedAt: 5 }), photoCarried: B(Object.assign(d({ style: 'photo', photoAt: 70, updatedAt: 71 }), { headerPhoto: { jpeg: 'AAAAAAAAAAAAAAAA' } }), { style: 'stripes', updatedAt: 5 }) }; });
   assert.equal(r.stripes.style, 'world'); assert.equal(r.stripes.photoAt, 0); assert.ok(r.stripes.updatedAt > 5);
   assert.equal(r.pst.style, 'world'); assert.equal(r.pst.photoAt, 40); assert.deepEqual([r.pst.x, r.pst.y, r.pst.zoom], [10, 90, 1.5]); assert.ok(r.pst.updatedAt > 41);
   assert.deepEqual(r.same, { style: 'world', photoAt: 40, updatedAt: 41 });
   assert.deepEqual(r.photo, { style: 'stripes', updatedAt: 5 }); /* (item 91's own rule: a photo look naming a photo it does not carry: this device's) */
+  assert.equal(r.carried.style, 'world'); assert.ok(r.carried.updatedAt > 5); /* (review round 3: one carrying its photo too, the World at once; the photo, if it can be restored, comes in over it) */
+  assert.deepEqual(r.photoCarried, { style: 'stripes', updatedAt: 5 }); /* (a photo look carrying its photo: this device's until the photo is ready, item 91) */
 });
 
 test('two copies of the header: an older build’s stripes copy of the World (the same stamp) is the World; a real change is newer', async () => {
