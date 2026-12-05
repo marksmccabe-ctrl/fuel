@@ -11,7 +11,7 @@ const rep = (s, a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw n
 const css = (s, rules) => rep(s, '@media (forced-colors:active){ #view-journal #jHero>:is(.rwx-scene,.rwx-fog),#view-journal .jw-art{display:none!important}', rules + '\n@media (forced-colors:active){ #view-journal #jHero>:is(.rwx-scene,.rwx-fog),#view-journal .jw-art{display:none!important}');
 const MOUNT = "fwMount(S, ()=>F.scene('jw', D.sea, {crop:D.c}), D.k, {cls:'fw-scene', seen});";
 const CROP = "function jwCrop(w, h, f){ const a=Math.max(1, w)/Math.max(1, h), W=Math.min(f ? 850 : 920, Math.max(700, Math.round(400*a))), H=Math.min(390, Math.round(W/a)); return [920-W, 510, W, H]; }";
-const FCB = '@media screen and (forced-colors:none){\n  #view-journal.jh-world .jhero{flex-flow:row wrap-reverse;justify-content:space-between;align-content:flex-start;align-items:center;min-height:calc(var(--jw-band,200px) + 80px);padding:6px 16px calc(var(--jw-band,200px) + 24px);';
+const FCB = '@media screen and (forced-colors:none){\n  #view-journal.jh-world .jhero{flex-flow:row wrap-reverse;justify-content:space-between;align-content:flex-start;align-items:center;gap:6px 12px;min-height:calc(var(--jw-band,200px) + 80px);padding:6px 16px calc(var(--jw-band,200px) + 24px);';
 const SKY = "  return b ? wxSkyOf(b.wxLast) || 'night' : 'day'; }";
 const M = [
   ['cache', 'cache', s => rep(s, "const APP_BUILD='fred-shell-v127';", "const APP_BUILD='fred-shell-v126';")],
@@ -125,6 +125,10 @@ const M = [
   ['foldvar', 'fold', s => rep(s, "if(V.style.getPropertyValue('--jw-x')!==x) V.style.setProperty('--jw-x', x);", '')], /* the room's rule kept, its measure never set */
   ['tickpos', 'styles', s => rep(s, '#jHdr .jhp-tw>svg{position:absolute;inset:0;width:100%;height:100%}', '#jHdr .jhp-tw svg{position:absolute;inset:0;width:100%;height:100%}')], /* the World picture's rule on the check's svg too: the tick 4 px up and left */
   ['maskadd', 'desk', s => rep(s, '-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent var(--jw-dt,0px),#000 calc(var(--jw-dt,0px) + 16px)),linear-gradient(90deg,transparent,#000 64px);mask-composite:intersect} }', 'mask-image:linear-gradient(transparent var(--jw-dt,0px),#000 calc(var(--jw-dt,0px) + 16px)),linear-gradient(90deg,transparent,#000 64px)} }')], /* the masks added, not intersected: the same declared images, both fades lost (the reviewer's rv-mut-maskadd) */
+  // review round 7
+  ['scrimside', 'aa', s => rep(s, 'align-items:center;gap:6px 12px;min-height', 'align-items:center;gap:6px 0;min-height')], /* no gap beside the buttons: a title that just fits runs its scrim into the camera's halo (375 / 23 px: 0.6 px from its circle) */
+  ['scrimdrop', 'aa', s => rep(rep(s, 'align-items:center;gap:6px 12px;min-height', 'align-items:center;gap:0 12px;min-height'), 'max-width:calc(100% + 20px);margin:0 -10px;padding:6px 10px;border-radius:14px', 'max-width:calc(100% + 20px);margin:-6px -10px 0;padding:6px 10px;border-radius:14px')], /* a title under the buttons: its scrim from 50 px, 4 px under the circles (320 / 19-23 px) */
+  ['scrimold', 'aa', s => rep(rep(rep(s, 'align-items:center;gap:6px 12px;min-height', 'align-items:center;min-height'), 'max-width:calc(100% + 20px);margin:0 -10px;padding:6px 10px;border-radius:14px', 'max-width:calc(100% + 20px);margin:-6px -10px 0;padding:6px 10px;border-radius:14px'), 'max-width:calc(100% + 20px);margin:0 -10px 5px;color:#fff', 'max-width:calc(100% + 20px);margin:6px -10px 5px;color:#fff')], /* the review's page: the 92 px room and the 50 px row alone (both) */
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut103.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 for (const [name, only, f] of M) {

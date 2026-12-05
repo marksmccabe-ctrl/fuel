@@ -40,7 +40,9 @@
 //            shorter only where the header would leave the first journal row off the first screen: jwBand); winter and Halloween, the
 //            day's line on a scrim its words' width; (review round 3) the + an ink-blue circle (#0B7399) and the camera's black 55%,
 //            white glyphs (decision 7); Holiday looks off on Dec 24 and Oct 31: the scene's plain dress, no line; the switch tapped in
-//            Settings: the World drawn again without the dress, and with it when tapped back
+//            Settings: the World drawn again without the dress, and with it when tapped back; (review round 7) every case: the title's scrim
+//            (and the day's line's) 2.5 px or more clear of the camera's and the +'s circles grown by their 5 px halos, and iOS's text
+//            sizes (17-33 px) on 320-430 px, Chromium and WebKit: the title beside the buttons or under them, never on them
 //   once     fred at most once on screen: the World's fred, no other fred drawn and shown (the Plan's parked), phone and computer layout
 //   media    103.4: print and forced colours: the stripes header (200 px, the stripes shown), the art, the sky and the scrim out; in
 //            forced colours the title and the camera as Stripes draws them (no scrim box, no halo fill)
@@ -426,13 +428,18 @@ const place = p => p.evaluate(() => { const H = document.getElementById('jHero')
   const under = heads.map(h => Math.max(0, ...words.map(t => Math.max(0, Math.min(h.right, t.right) - Math.max(h.left, t.left)) * Math.max(0, Math.min(h.bottom, t.bottom) - Math.max(h.top, t.top)) / (h.width * h.height))));
   const btns = ['#jhCam>span', '#jNoteAdd>span'].map(q => bx(document.querySelector(q))), sheet = bx(document.getElementById('jSheet')), figs = window.__q103ink ? window.__q103ink() : [];
   const nav = document.querySelector('nav.tabs'), nr = nav && nav.getBoundingClientRect(), ch = document.documentElement.clientHeight, navTop = nr && nr.height && nr.top > ch / 2 ? nr.top : ch, row = document.querySelector('#jSheet .jh-row');
+  const halos = btns.map(b => [b.left - 5, b.top - 5, b.right + 5, b.bottom + 5]), scrims = [H.querySelector('.jh-t'), H.querySelector('.jw-hol>span')].filter(e => e && e.getClientRects().length).map(bx);
   const band = Math.round(A.height), rows = Math.round(hr.height) - band - 24, want = Math.max(100, Math.min(200, Math.floor((navTop - (hr.top + scrollY) - rows - 24 - 64) / 10) * 10));
   return { hh: Math.round(hr.height), art: [Math.round(A.top - hr.top), band, Math.round(hr.bottom - A.bottom)], low: Math.max(...words.map(t => t.bottom)) - A.top, heads: heads.length, under: +Math.max(0, ...under).toFixed(3),
     btn: +Math.max(...btns.map(b => b.bottom - S.getBoundingClientRect().top)).toFixed(1), btns: btns.map(b => [Math.round(b.top), Math.round(b.bottom)]), figs: figs.length, feet: figs.length ? Math.round(Math.max(...figs.map(f => f.box.b)) - sheet.top) : null,
-    band, want, wide: Math.round(A.width), lf: H.classList.contains('jw-lf'), navTop: Math.round(navTop), bottom: Math.round(hr.bottom), rowShows: row ? Math.round(Math.min(navTop, row.getBoundingClientRect().bottom) - row.getBoundingClientRect().top) : null }; });
+    band, want, wide: Math.round(A.width), lf: H.classList.contains('jw-lf'), navTop: Math.round(navTop), bottom: Math.round(hr.bottom), rowShows: row ? Math.round(Math.min(navTop, row.getBoundingClientRect().bottom) - row.getBoundingClientRect().top) : null,
+    hw: Math.round(hr.width), clr: +Math.min(...scrims.flatMap(t => halos.map(c => Math.max(c[0] - t.right, t.left - c[2], c[1] - t.bottom, t.top - c[3])))).toFixed(1), titleTop: Math.round(bx(H.querySelector('.jh-t')).top - hr.top) }; });
 /* the place rules every case keeps: the words above the band, no head under them, the buttons above the band, no figure under the list's
-   lap, the band at its foot over the lap, its height jwBand's (a shorter band narrower than the header, its left edge fading) */
-const placeOK = pl => pl.heads === 6 && pl.under === 0 && pl.low <= .5 && pl.btn <= 0 && pl.figs === 7 && pl.feet <= 0 && pl.art[2] === 24 && pl.band === pl.want && (pl.band === 200 || pl.lf);
+   lap, the band at its foot over the lap, its height jwBand's (a shorter band narrower than the header, its left edge fading, unless 2.2 times
+   its height spans the header: 150 px at 320 px, the whole width, no fade, as jwRender sizes it); (review round 7)
+   the title's scrim (and the day's line's) at least 2.5 px clear of the camera's and the +'s circles grown by their 5 px halo (clr: the boxes'
+   separation, negative where they meet) */
+const placeOK = pl => pl.clr >= 2.5 && pl.heads === 6 && pl.under === 0 && pl.low <= .5 && pl.btn <= 0 && pl.figs === 7 && pl.feet <= 0 && pl.art[2] === 24 && pl.band === pl.want && (pl.band === 200 || pl.lf || pl.wide === pl.hw && pl.band * 2.2 >= pl.hw);
 /* the buttons' own fills on the World (decision 7): the + ink-blue, the camera black 55%, each glyph white */
 const FILLS = ['rgb(11, 115, 153)', 'rgb(255, 255, 255)', 'rgba(0, 0, 0, 0.55)', 'rgb(255, 255, 255)'];
 const fills = p => p.evaluate(() => { const a = getComputedStyle(document.querySelector('#jNoteAdd>span')), c = getComputedStyle(document.querySelector('#jhCam>span')), g = getComputedStyle(document.querySelector('#jhCam svg')); return [a.backgroundColor, a.color, c.backgroundColor, g.color]; });
@@ -475,6 +482,27 @@ section('aa', async () => {
     const t = L.shown ? await textAA(p, '#jHero .jw-hol') : null, tt = await textAA(p, '#jHero .jh-t');
     const k = (await W(p)).key, pl = await place(p), fit = L.scrims && L.scrims.length === 1 && L.scrims[0] <= L.text + 22;
     ok(L.t === line && L.shown && L.aria && t >= 4.5 && tt >= 4.5 && new RegExp('^world:snow:' + sea + ':').test(k) && placeOK(pl) && pl.hh > 280 && fit && pl.rowShows >= 40, sea + ' (' + day + ', ' + w0 + ' x ' + h0 + ' / ' + sc * 100 + '%): the scene in its ' + sea + ' dress, the day named in real text under the title on a scrim its words’ width (' + (L.scrims || []).join() + ' px for ' + L.text + '), 4.5:1, both above the art (the header grows), ' + (pl.band < 200 ? 'the band ' + pl.band + ' px (the list keeps the first screen: ' : 'the band 200 px (') + pl.rowShows + ' px of its first row shown)', { L, t, tt, k, pl }); await o.close(); }
+});
+
+/* (review round 7) the title beside the camera and + or under them, never its scrim on their circles or halos: iOS's Dynamic Type body sizes
+   (17, 19, 21, 23 px; AX1 28, AX2 33) on 320, 375, 390, 428 and 430 px, Chromium and WebKit, the page opened once a size and the screen
+   resized (jwBand measures again); the scrim 2.5 px or more clear of both halos (the panel ran 2 px under the camera's circle at 320 / 18 px,
+   0.6 px from it at 375 / 23 and 428-430 / 28, and a dropped title's 4 px under the circles at 320 / 19-23: the 92 px room and the 50 px
+   row never counted the scrim's 10 px and 6 px reach), and every place rule kept */
+section('aa', async () => {
+  const wk = await webkit.launch(), bad = [], seen = []; let n = 0;
+  for (const [eng, B] of [['Chromium', browser], ['WebKit', wk]]) for (const f of [17, 19, 21, 23, 28, 33]) {
+    const o = await openW({ browser: B, width: 320, height: 568, scale: f / 16, noErrs: eng === 'WebKit' }); const p = o.p; await tab(p, 'journal'); await ready(p, 'sun');
+    for (const [w, h] of [[320, 568], [375, 667], [390, 844], [428, 926], [430, 932]]) {
+      await p.setViewportSize({ width: w, height: h }); await p.evaluate(() => window.scrollTo(0, 0)); await sleep(350); await ready(p, 'sun'); await settle(p, 150);
+      const pl = await place(p), root = await p.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize)); n++;
+      seen.push(eng[0] + w + '/' + f + ':' + pl.clr + (pl.titleTop < 50 ? 'b' : 'd'));
+      if (!(root === f && placeOK(pl) && pl.rowShows >= 40)) bad.push({ eng, w, f, root, pl });
+    }
+    await o.close();
+  }
+  await wk.close();
+  ok(!bad.length && n === 60, 'the title’s scrim beside or under the camera and +, 2.5 px or more clear of both circles’ 5 px halos, every place rule kept: iOS text sizes 17 / 19 / 21 / 23 / 28 / 33 px on 320 / 375 / 390 / 428 / 430 px, Chromium and WebKit (' + n + ' cases; review round 7: the panel ran under the camera’s circle and halo)', { bad: bad.slice(0, 6), seen });
 });
 
 /* (review round 3) Holiday looks off (decision 6: the scene's season '' then): on Dec 24 and Oct 31 the plain dress, no day's line; the switch
