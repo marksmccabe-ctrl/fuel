@@ -53,11 +53,17 @@
 //   park     while the World is chosen the views not showing hold no art (Plan's sky fred, crew, card fred and Closet strip parked), and
 //            come back as they were (still when seen in this app open); the World not chosen: nothing parked; (review round 3) a new
 //            app open: the parked drawings move once more when their view shows (the World parked on Plan; Plan's on the Journal); a
-//            parked spot given a new look (the Closet strip's jersey, changed in Settings): its record holds it, Plan shows it
+//            parked spot given a new look (the Closet strip's jersey, changed in Settings): its record holds it, Plan shows it; (review
+//            round 5) a drawing parked before it was ever seen (the crew below the fold) moves when first scrolled to back on Plan; with
+//            a forecast, a ride's and a run's Plan (the weather box's fred in #rWeather, #runWx) back as they were after the Journal,
+//            and a run's results built while Plan is parked (Crunch, then the Journal at once): its fred parked, then drawn on Plan
 //   budgets  on the Journal with the World (after a Crunch, the crew on; the computer layout; signed in with a built rider): at most
 //            1,200 FW nodes on the page and 30 running FW animations (winter, the busiest look); the World's insert at 6x at most 50 ms;
 //            (review round 3) the screen turned (the band 200 to 120 px and back, shown and met back from Plan) at 6x: each new cut in a
-//            task of its own, not the band's layout's, its insert (jwRender's work before the call too) at most 50 ms
+//            task of its own, not the band's layout's, its insert (jwRender's work before the call too) at most 50 ms; (review round 5)
+//            a list opened from the Journal home and Back with the World (item 90's picture, the World's copy): the list read and the
+//            slide's start classes on before the copy goes in, then one forced layout (no second pass of the copy); at 6x the tap's
+//            cost over Stripes' (the median of five) at most 50 ms
 //   ghost    (review round 3) item 90's picture of the home (jlGhost) on the World, Chromium and WebKit, the sun and the night: at the
 //            push's first frame as the header (pixels; Stripes the control), its paints its own (every url(#) inside it), fred world's
 //            sky see-through and its fog out, the sky layer unmasked and the header's height, still; Back's the same; the band, its
@@ -83,7 +89,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium, webkit } from 'playwright';
 import { checker, open, reload } from '../lib/open.mjs';
-import { settle } from '../lib/screens.mjs';
+import { settle, weatherRoute } from '../lib/screens.mjs';
 import { Backend } from '../q91/fbmock.mjs';
 import { buildPages, openSync, header, idbPhoto, choose } from '../q91/lib.mjs';
 
@@ -656,19 +662,27 @@ section('park', async () => {
   const o = await openW({ motion: true }); const p = o.p; await sleep(1500);
   await p.click('#calcBtn'); await until(() => p.evaluate(() => getComputedStyle(document.getElementById('results')).display !== 'none'), 30000); await sleep(9500);
   const plan = await p.evaluate(() => ({ spots: [...document.querySelectorAll('#view-plan .fwm')].filter(e => e.querySelector('svg')).map(e => e.id || e.className.split(' ')[0]), nodes: document.querySelectorAll('.fwm *').length }));
+  const crew = () => p.evaluate(() => { const e = document.querySelector('#view-plan .crew-a'); e.scrollIntoView({ block: 'center' }); return true; }), crewRec = () => p.evaluate(() => [...document.querySelectorAll('#view-plan .crew-a')].map(e => { const r = window.__q103.FWM.get(e); return r ? (r.m ? 'moving' : r.due ? 'due' : 'seen') : 'none'; }));
+  const crewGo = () => p.evaluate(() => document.querySelectorAll('#view-plan .crew-a.fwm-go').length + document.getAnimations().filter(a => String(a.animationName || '').startsWith('fw-') && a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest('#view-plan .crew-a')).length);
+  const due0 = await crewRec(); /* (review round 5: after the Crunch the crew sit below the fold, never seen in this app open) */
   await tab(p, 'journal'); await ready(p, 'sun');
-  const jr = await p.evaluate(() => ({ plan: document.querySelectorAll('#view-plan .fwm, #view-plan svg[class*="fw-"]').length, parked: [...window.__q103.FWP.keys()].map(e => e.id || e.className.split(' ')[0]), nodes: document.querySelectorAll('.fwm *').length }));
+  const jr = await p.evaluate(() => ({ plan: document.querySelectorAll('#view-plan .fwm, #view-plan svg[class*="fw-"]').length, parked: [...window.__q103.FWP.keys()].map(e => e.id || e.className.split(' ')[0]), nodes: document.querySelectorAll('.fwm *').length, crewSeen: [...window.__q103.FWP].filter(([e]) => e.matches('#view-plan .crew-a')).map(([, r]) => r.seen) }));
   ok(plan.spots.length >= 3 && jr.plan === 0 && jr.parked.length === plan.spots.length && jr.nodes <= 1200, 'the Journal with the World: the Plan’s drawings parked (' + plan.spots.length + ': ' + plan.spots.join(', ') + '), the page ' + jr.nodes + ' FW nodes', { plan, jr });
   await tab(p, 'plan'); await sleep(800);
   const pb = await p.evaluate(() => ({ spots: [...document.querySelectorAll('#view-plan .fwm')].filter(e => e.querySelector('svg')).map(e => e.id || e.className.split(' ')[0]), go: document.querySelectorAll('#view-plan .fwm-go').length, world: document.querySelectorAll('#jWorld *').length, parked: window.__q103.FWP.size }));
   ok(J(pb.spots) === J(plan.spots) && pb.go === 0 && pb.world === 0 && pb.parked === 1, 'back on Plan: its drawings as they were and still (seen in this app open), the World parked', pb);
+  // (review round 5) decision 8's other half, else moving when first seen: the crew, parked before they were ever seen (below the fold after
+  // the Crunch: parked seen false), scrolled to back on Plan move as they do with Stripes (read before any app open, which resets every
+  // parked record's seen and would hide a park that forgot it)
+  await crew(); const fgo = await until(crewGo, 2500, 30);
+  ok(due0.length >= 1 && due0.every(x => x === 'due') && jr.crewSeen.length === due0.length && jr.crewSeen.every(x => x === false) && !!fgo, 'back on Plan: the crew, parked before they were ever seen, move when first scrolled to (decision 8: else moving when first seen)', { due0, crewSeen: jr.crewSeen, fgo });
+  await sleep(9500); /* (settled again before the app-open part) */
   // (review round 3) a new app open: the parked drawings move once more when their view shows (decision 8, rule a): the World, parked on
   // Plan, then the Journal; Plan's, parked on the Journal, then Plan
   await appOpen(p); await tab(p, 'journal'); const wgo = await until(() => p.evaluate(() => document.getElementById('jWorld').classList.contains('fwm-go')), 3000, 30);
-  const crew = () => p.evaluate(() => { const e = document.querySelector('#view-plan .crew-a'); e.scrollIntoView({ block: 'center' }); return true; }), crewRec = () => p.evaluate(() => [...document.querySelectorAll('#view-plan .crew-a')].map(e => { const r = window.__q103.FWM.get(e); return r ? (r.m ? 'moving' : r.due ? 'due' : 'seen') : 'none'; }));
   await tab(p, 'plan'); await crew(); await sleep(9500); const seen = await crewRec(); /* (the crew seen and settled in this app open: after a Crunch the sky box is not shown, the crew below the fold) */
   await tab(p, 'journal'); await sleep(600); await appOpen(p); await tab(p, 'plan'); await crew();
-  const pgo = await until(() => p.evaluate(() => document.querySelectorAll('#view-plan .crew-a.fwm-go').length + document.getAnimations().filter(a => String(a.animationName || '').startsWith('fw-') && a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest('#view-plan .crew-a')).length), 2500, 30);
+  const pgo = await until(crewGo, 2500, 30);
   ok(!!wgo && seen.length >= 1 && seen.every(x => x === 'seen') && !!pgo, 'a new app open: the parked drawings move once more when their view shows (the World parked on Plan; the crew, seen and settled, parked on the Journal)', { wgo, seen, pgo });
   // (review round 3) a parked spot given a new look (decision 8: a fwMount call for a parked spot notes what it will show): on the Journal
   // (Plan parked), Settings, Your rider, a coral jersey: the Closet strip's parked record holds the new look, and Plan shows it
@@ -684,6 +698,29 @@ section('park', async () => {
   const st = await p.evaluate(() => ({ parked: window.__q103.FWP.size, plan: [...document.querySelectorAll('#view-plan .fwm')].filter(e => e.querySelector('svg')).length }));
   ok(st.parked === 0 && st.plan === plan.spots.length, 'the World not chosen: nothing parked, the Plan’s drawings back in the page', st);
   await o.close();
+  // (review round 5) decision 8 with the weather box's fred (a forecast: the kit's weatherRoute), on a ride (#rWeather) and on the run's side
+  // (#runWx, which runCrunchResult builds anew): Crunch, the Journal, Plan: every Plan drawing back (the box's fred too), each as it was (seen:
+  // still; never seen: not seen yet), only the World parked; the run's Crunch tapped and the Journal at once (its results land while Plan is
+  // parked): the box's fred parked on the Journal (no drawing), then drawn back on Plan
+  const wbox = p => p.evaluate(() => [...document.querySelectorAll('#view-plan .fwm, #view-plan .rwx-fred')].map(e => { const r = window.__q103.FWM.get(e), b = e.closest('#rWeather,#runWx,#planSky');
+    return { s: (e.id || e.className.split(' ')[0]) + (b && e.classList.contains('rwx-fred') ? '@' + b.id : ''), svg: !!e.querySelector('svg'), st: r ? (e.classList.contains('fwm-go') || r.m ? 'moving' : r.due ? 'due' : 'seen') : 'none', parked: window.__q103.FWP.has(e) }; }));
+  for (const run of [false, true]) {
+    const x = await openW({ motion: true, now: '2026-10-29T07:00:00-07:00', query: '?sky=sun', route: weatherRoute, settings: run ? { sport: 'run' } : {} }); const p = x.p, box = run ? 'runWx' : 'rWeather', side = run ? 'a run' : 'a ride'; await sleep(1500);
+    await p.click('#calcBtn'); await until(() => p.evaluate(b => !!document.querySelector('#' + b + ' .rwx-fred svg'), box), 30000); await sleep(9500);
+    const b0 = (await wbox(p)).filter(e => e.svg); await tab(p, 'journal'); await until(async () => (await W(p)).drawn);
+    const bj = await p.evaluate(() => ({ shown: [...document.querySelectorAll('#view-plan .fwm, #view-plan .rwx-fred')].filter(e => e.querySelector('svg')).length, parked: window.__q103.FWP.size }));
+    await tab(p, 'plan'); await sleep(800); const b1 = await wbox(p), by = Object.fromEntries(b1.map(e => [e.s, e]));
+    const okb = b0.some(e => e.s === 'rwx-fred@' + box) && bj.shown === 0 && bj.parked === b0.length && b0.every(e => { const n = by[e.s]; return n && n.svg && !n.parked && (e.st === 'seen' ? n.st === 'seen' : n.st !== 'none' && n.st !== 'seen'); })
+      && (await p.evaluate(() => window.__q103.FWP.size)) === 1;
+    ok(okb, side + ' with a forecast (the weather box’s fred in #' + box + '): Crunch, the Journal, Plan: every Plan drawing back as it was (' + b0.map(e => e.s + ':' + e.st).join(', ') + '), only the World parked', { b0, bj, b1 });
+    if (run) { /* (the run's results built while Plan is parked: the box made anew, its fred carried in) */
+      await p.evaluate(() => { window.__q103rw = document.getElementById('runWx'); }); await p.click('#calcBtn'); await sleep(60); await tab(p, 'journal'); await sleep(2500);
+      const rj = await p.evaluate(() => { const e = document.querySelector('#runWx .rwx-fred'); return { anew: document.getElementById('runWx') !== window.__q103rw, fred: !!e, parked: !!e && window.__q103.FWP.has(e), svg: !!(e && e.querySelector('svg')), shown: [...document.querySelectorAll('#view-plan .fwm, #view-plan .rwx-fred')].filter(e => e.querySelector('svg')).length }; });
+      await tab(p, 'plan'); await sleep(800); const rp = await p.evaluate(() => { const e = document.querySelector('#runWx .rwx-fred'); return { fred: !!e, svg: !!(e && e.querySelector('svg')), parked: window.__q103.FWP.size, spots: [...document.querySelectorAll('#view-plan .fwm, #view-plan .rwx-fred')].filter(e => e.querySelector('svg')).length }; });
+      ok(rj.anew && rj.fred && rj.parked && !rj.svg && rj.shown === 0 && rp.fred && rp.svg && rp.parked === 1 && rp.spots === b0.length, 'a run crunched and the Journal tapped at once (its results built while Plan is parked): the weather box’s fred parked on the Journal, drawn back on Plan with every Plan drawing', { rj, rp });
+    }
+    await x.close();
+  }
 });
 section('budgets', async () => {
   // the busiest look (winter: fred's lights), the crew on, after a Crunch, phone and computer layout
@@ -712,6 +749,24 @@ section('budgets', async () => {
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
     ok(R.every(r => r.m.length >= 1 && r.m.every(x => x.band === false)), 'the screen turned (the band 200 to 120 px and back, shown and met back from Plan): each new cut built in a task of its own, never with the band’s layout', R);
     ok(R.every(r => r.m.every(x => x.ins <= 50)), 'the screen turned, at 6x: each re-cut’s insert (jwRender’s work before the call, the build, the call, a forced layout) at most 50 ms: ' + R.map(r => r.m.map(x => x.ins).join('/')).join(', '), R); await o.close(); }
+  // (review round 5) a list opened from the Journal home (item 90's slide, jhPush) and Back (jhPull) with the World, a phone, motion on: the
+  // picture of the home (jlGhost: the World's copy, about 790 nodes) styled and laid out once: the list read and every start class on before it
+  // goes in, then one forced layout and the slide (put in first, the rows' read laid it out and html.jl-clip restyled it: 85-95 ms at 6x
+  // against 52-60); and at 6x the tap's cost over Stripes' (the picture's share) at most 50 ms, the median of five
+  { const T = {}, ORD = [];
+    for (const look of ['world', 'stripes']) { const o = await openW({ motion: true, world: look === 'world' }); const p = o.p; await tab(p, 'journal'); if (look === 'world') await ready(p, 'sun'); await sleep(9500);
+      const tap = (sel, rec) => p.evaluate(([sel, rec]) => { const L = [], S = ['jl-moving', 'jl-in', 'jl-out', 'jl-arm', 'jl-clip', 'jl-rise', 'jl-r', 'jl-go'], P = DOMTokenList.prototype, E = Element.prototype, H = HTMLElement.prototype, a0 = P.add, ap = E.append, gb = E.getBoundingClientRect, ow = Object.getOwnPropertyDescriptor(H, 'offsetWidth');
+        if (rec) { P.add = function (...t) { t.forEach(x => S.includes(x) && L[L.length - 1] !== x && L.push(x)); return a0.apply(this, t); }; E.append = function (...n) { if (n.some(x => x && x.classList && x.classList.contains('jh-ghost'))) L.push('copy'); return ap.apply(this, n); };
+          E.getBoundingClientRect = function () { L.push('read'); return gb.call(this); }; Object.defineProperty(H, 'offsetWidth', { configurable: true, get() { L.push('read'); return ow.get.call(this); } }); }
+        const t = performance.now(); try { document.querySelector(sel).click(); } finally { P.add = a0; E.append = ap; E.getBoundingClientRect = gb; Object.defineProperty(H, 'offsetWidth', ow); } return { ms: performance.now() - t, L, list: !document.getElementById('jList').hidden }; }, [sel, rec]);
+      const cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 }); T[look] = [];
+      for (let i = 0; i < 5; i++) { const r = await tap('#jGroups [data-jh-open=all]', look === 'world' && !i); if (r.list) T[look].push(+r.ms.toFixed(1)); if (r.L.length) ORD.push(['push', r.L]); await sleep(2500);
+        const b = await tap('#jBack', look === 'world' && !i); if (b.L.length) ORD.push(['back', b.L]); await sleep(2000); }
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); T[look].sort((a, b) => a - b); await o.close(); }
+    const one = L => { const c = L.indexOf('copy'), g = L.indexOf('jl-go'), m = c < 0 ? [] : L.slice(c + 1, g); return c >= 0 && g > c && m.filter(x => x === 'read').length === 1 && m[m.length - 1] === 'read'; };
+    ok(ORD.length === 2 && ORD.every(([, L]) => one(L)), 'a list opened from the Journal home and Back, the World: the picture of the home goes in with the list read and the slide’s start classes on, then one forced layout and the slide (no second style and layout pass of the copy)', ORD.map(([k, L]) => k + ': ' + L.join(' ')));
+    const md = a => a[2], share = +(md(T.world) - md(T.stripes)).toFixed(1);
+    ok(T.world.length === 5 && T.stripes.length === 5 && share <= 50, 'a list opened from the Journal home at 6x: the World’s tap ' + md(T.world) + ' ms against Stripes’ ' + md(T.stripes) + ' (the medians): the picture’s share ' + share + ' ms, at most 50', T); }
   // signed in with a built rider (the header's avatar is art too)
   { const be = new Backend(); const { sync } = buildPages(PAGE); const A = await openSync(sync, be, { label: 'A', browser, motion: true, settings: Object.assign({ rider: { skin: 'deep', hairStyle: 'curly' } }, WORLD), storage: cacheOf('sun') }); ERRS.push(A.errors); const p = A.p; await sleep(1500);
     await p.click('#calcBtn'); await until(() => p.evaluate(() => getComputedStyle(document.getElementById('results')).display !== 'none'), 30000); await sleep(800);

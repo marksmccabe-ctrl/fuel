@@ -115,6 +115,11 @@ const M = [
   // review round 4
   ['parfit', 'ghost', s => rep(s, s.slice(s.indexOf('  fwViews(on); const v0=on && S.firstElementChild,'), s.indexOf('\n', s.indexOf('  fwViews(on); const v0=on && S.firstElementChild,'))), '  fwViews(on);')], /* the World put back from parking without its fit: a list left open across another tab, Back's picture sliced (320 px: the crew 12% larger, Ryan cut) */
   ['turnband', 'ghost', s => rep(s, 'jlHome(k); return; } jwPre(); /* q103 */', 'jlHome(k); return; }')], /* the screen turned while a list is open: Back's picture the old band, then a 70-80 px jump */
+  // review round 5
+  ['ghostorder', 'budgets', s => rep(rep(s, "u=moTok('base')/240; jlBh(); const ls=", "u=moTok('base')/240; V.append(g); jlBh(); const ls="), "L.classList.add('jl-rise'); V.append(g); moFlush(V);", "L.classList.add('jl-rise'); moFlush(V);")], /* the picture in before the rows' read and the start classes: the World's copy styled and laid out twice, 85-95 ms at 6x */
+  ['rununpark', 'park', s => rep(s, 'if(all || fwmView(el)) fwMount(el, p.d, p.k, p.o); });', "if(all || (fwmView(el) && !el.closest('#runWx'))) fwMount(el, p.d, p.k, p.o); });")], /* the run's weather box left empty after a Journal visit */
+  ['rwxunpark', 'park', s => rep(s, 'if(all || fwmView(el)) fwMount(el, p.d, p.k, p.o); });', "if(all || (fwmView(el) && !el.closest('#rWeather'))) fwMount(el, p.d, p.k, p.o); });")], /* the ride's weather box left empty after a Journal visit */
+  ['parkseen', 'park', s => rep(s, "o:{cls:r.c.join(' '), still:r.s}, seen:!r.due});", "o:{cls:r.c.join(' '), still:r.s}, seen:true});")], /* every parked spot noted as seen: a drawing never seen comes back still and never moves in that app open */
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut103.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 for (const [name, only, f] of M) {
