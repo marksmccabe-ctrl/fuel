@@ -18850,7 +18850,7 @@ function rdHTML(r){
    site still. Drawn after the detail's first paint, in a task of its own, a key per figure (what it shows); while a site shows, the art of
    the views not showing is parked (rwPark: item 103's fwViews), so the screen holds the site and the avatars, fred once. The drawing's
    parts are FW calls (rwFig), each an svg item 105 can hand FW.plain for a canvas. ---------- */
-const RW_KEY='bluebird.raceSite.v1', RW={id:null, go:false, k:'', t:0, ro:null, mo:null}, RW_MEMO={k:'', v:null}, rwOwn=(o, k)=>Object.prototype.hasOwnProperty.call(o, k);
+const RW_KEY='bluebird.raceSite.v1', RW={id:null, go:false, k:'', t:0, ro:null, mo:null, ra:null}, RW_MEMO={k:'', v:null}, rwOwn=(o, k)=>Object.prototype.hasOwnProperty.call(o, k);
 function rwSave(o){ try{ localStorage.setItem(RW_KEY, JSON.stringify(o)); }catch(e){} }
 /* had: the race ids this device held before a sync brought more (syncApply) */
 function rwState(had){ let o=null, n=0; try{ o=JSON.parse(localStorage.getItem(RW_KEY)||'null'); }catch(e){}
@@ -18888,21 +18888,23 @@ function rwFig(c, rider){ const F=window.FW; return c.t==='f' ? F.bird({champ:tr
 function rwHTML(r){ const W=rwWin(r); if(!W) return ''; const K=RaceKit;
   return `<div class="rw" id="rdWin" data-race="${esc(r.id)}"><div class="rw-arch" aria-hidden="true"><i class="rw-p"></i><i class="rw-p rw-pr"></i><i class="rw-b"></i></div>
     <p class="rw-ban"><span class="rw-l">${esc(rwLabels(W).join(' · '))}</span> <span class="rw-t">${esc(K.fmtTime(K.totalSec(r)))}</span></p><div class="rw-art" aria-hidden="true"></div></div>`; }
-function rwOpen(r){ clearTimeout(RW.t); Object.assign(RW, {t:0, id:r.id, k:'', go:false}); if(RW.ro) RW.ro.disconnect(); if(RW.mo) RW.mo.disconnect(); if(!$('rdWin')) return rwPark(false);
+function rwOpen(r){ clearTimeout(RW.t); Object.assign(RW, {t:0, id:r.id, k:'', go:false, ra:null}); if(RW.ro) RW.ro.disconnect(); if(RW.mo) RW.mo.disconnect(); if(!$('rdWin')) return rwPark(false);
   if(window.FW && rwFresh(r)){ if(fwOn() && 'MutationObserver' in window) RW.go=true; else rwMark([r.id]); } /* its one time on this device: spent when its figures start to move (rwGo: a site under the fold, never seen, keeps it), or now if it lands still (Reduce Motion, Animate the world off: the moment passes, as the graffiti's does) */
   requestAnimationFrame(()=>{ if(RW.id===r.id) RW.t=setTimeout(rwDraw, 0); }); } /* after the detail's first paint, in a task of its own */
 function rwDraw(){ RW.t=0; const box=$('rdWin'), F=window.FW, r=getRace(RW.id); if(!box || !RD.root || RD.root.hidden || !r || !F || !F.bird || !F.riderOutfit || !F.box) return;
-  const art=box.querySelector('.rw-art'), w=Math.round(art.clientWidth); if(!w) return; /* (not laid out: print, forced colours) */
+  const art=box.querySelector('.rw-art'), w=Math.round(art.clientWidth);
+  if(!RW.ro && 'ResizeObserver' in window) RW.ro=new ResizeObserver(()=>{ if(RW.id && !RW.t) RW.t=setTimeout(rwDraw, 0); }); /* a new width: four crew or two */
+  if(RW.ro && RW.ra!==art){ RW.ro.disconnect(); RW.ro.observe(art); RW.ra=art; } /* watched before a width is known, once per art (observe() reports at once: never again per run, or it loops): one not laid out at first (opened in forced colours) draws when it is */
+  if(!w) return; /* (not laid out: print, forced colours) */
   const rider=riderNow(), C=rwComp(w, settings.crewShow!==false && !!F.friend, r.date), k=C.map(c=>c.t+(c.i!=null ? c.i : '')).join(',')+'|'+JSON.stringify(rider);
   if(k===RW.k) return; const still=!RW.go; RW.k=k; /* (moving once on this device: drawn again for a new width or rider once it moved, it comes in still) */
   art.querySelectorAll('.rw-s').forEach(s=>fwMount(s, '')); art.textContent='';
   C.forEach((c,j)=>{ const s=document.createElement('div'), svg=rwFig(c, rider), b=F.box(svg); s.className='rw-s rw-'+c.t; if(c.t==='c') s.dataset.i=c.i; /* (which friend: FW.FRIENDS' index) */
     s.style.cssText=`height:${c.h}%;aspect-ratio:${(b.w/b.h).toFixed(4)};z-index:${c.z};--fw-d:-${(j*.7).toFixed(1)}s;`+(c.a ? (c.a==='l' ? 'left:' : 'right:')+c.x+'%' : `left:${c.x}%;transform:translateX(-50%)`);
     art.append(s); fwMount(s, svg, 'rw:'+c.t+(c.i!=null ? c.i : '')+(c.t==='r' ? ':'+JSON.stringify(rider) : ''), {cls:c.cls, still}); });
-  rwPark(true); if(RW.go){ if(!RW.mo) RW.mo=new MutationObserver(rwGo); RW.mo.disconnect(); RW.mo.observe(art, {attributes:true, attributeFilter:['class'], subtree:true}); }
-  if(!RW.ro && 'ResizeObserver' in window) RW.ro=new ResizeObserver(()=>{ if(RW.id && !RW.t) RW.t=setTimeout(rwDraw, 0); }); if(RW.ro){ RW.ro.disconnect(); RW.ro.observe(art); } } /* a new width: four crew or two */
+  rwPark(true); if(RW.go){ if(!RW.mo) RW.mo=new MutationObserver(rwGo); RW.mo.disconnect(); RW.mo.observe(art, {attributes:true, attributeFilter:['class'], subtree:true}); } }
 function rwGo(){ if(!RW.go || !RW.id || !document.querySelector('#rdWin .rw-s.fwm-go')) return; RW.go=false; if(RW.mo) RW.mo.disconnect(); rwMark([RW.id]); } /* its figures started to move (fwMount's seen): the race's one time on this device spent */
-function rwClose(){ clearTimeout(RW.t); RW.t=0; RW.id=null; RW.k=''; RW.go=false; if(RW.ro) RW.ro.disconnect(); if(RW.mo) RW.mo.disconnect(); const a=document.querySelector('#rdWin .rw-art');
+function rwClose(){ clearTimeout(RW.t); RW.t=0; RW.id=null; RW.k=''; RW.go=false; RW.ra=null; if(RW.ro) RW.ro.disconnect(); if(RW.mo) RW.mo.disconnect(); const a=document.querySelector('#rdWin .rw-art');
   if(a){ a.querySelectorAll('.rw-s').forEach(s=>fwMount(s, '')); a.textContent=''; } rwPark(false); } /* the detail hidden: its art out of the page's count, the views' art back */
 function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; fwViews(); }
 onAppOpen(()=>{ if(RW.go) return; document.querySelectorAll('#rdWin .rw-s').forEach(s=>{ const x=FWM.get(s); if(x) fwmUnarm(s, x); }); }); /* (after fwMount's own: a new app open never moves a race site again; one not yet seen keeps its move) */
@@ -19890,7 +19892,7 @@ function syncReplace(user, cloud){
   const put=(k,v)=>{ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
   const live=rows=>rows.filter(d=>!d.deleted), tomb=rows=>{ const t={}; rows.filter(d=>d.deleted).forEach(d=>{ t[d.id]=syncMs(d.updatedAt); }); return t; };
   put(KEYS.journal, live(cloud.journal).map(d=>syncFromCloud('journal', d)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')));
-  put(KEYS.races, live(cloud.race).map(d=>syncFromCloud('race', d)));
+  { const had=new Set(races.map(r=>r.id)), rl=live(cloud.race).map(d=>syncFromCloud('race', d)); put(KEYS.races, rl); races=rl; rwState(had); } /* q104: the first-arrival rule as syncApply's: a finished race new here made at or before this device's mark is 'old' (the page reloads next) */
   put(KEYS.chapters, live(cloud.chapter||[]).map(d=>syncFromCloud('chapter', d)));
   put(KEYS.notes, live(cloud.note||[]).map(d=>syncFromCloud('note', d)));
   put(KEYS.weights, live(cloud.weight||[]).map(d=>syncFromCloud('weight', d))); put(DFC_KEEP, null); /* item 92: this account's weigh-ins; the deficits are its settings' (this device's own copy goes) */
