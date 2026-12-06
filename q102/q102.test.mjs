@@ -52,7 +52,8 @@
 //            season) Kitty's tier: no Valentine's look anywhere, the card the weather look
 //   switch   102.5: Holiday looks off: no Kitty anywhere (the box as item 100's), on Jan 3 and Feb 2, and tapped off then on with the page
 //            open; Cultural and religious holidays off: Kitty still (Lunar New Year: the takeover, fred bare-headed, no day line); no new
-//            setting (every Settings row as item 101's page) and no new field (the saved settings' keys and the localStorage keys); the
+//            setting (every Settings row as item 101's page) and no new field (the saved settings' keys and the localStorage keys; a
+//            later item's own key left out on a page that has it: item 104's bluebird.raceSite.v1); the
 //            Holiday looks row's search words item 101's and "kom kitty cat season", a Settings search for kitty / kom finds the switch
 //   motion   round rule a: the season's characters move when first seen (Kitty and fred), are still by 9.5 s, do not move again on a
 //            re-render or the app back in front the same day (drawings kept), move again when what they show changes (midnight into
@@ -103,6 +104,9 @@ const BASE = process.env.Q102_BASE || 'cbdae43', TIP = process.env.Q102_HEAD || 
 const PREV = process.env.Q102_PREV === undefined ? path.resolve(HERE, '../../fred101/null.html') : process.env.Q102_PREV;
 const C = checker('q102 '), ok = C.ok, ERRS = [];
 const SRC = fs.readFileSync(PAGE, 'utf8');
+/* a later item's own decided localStorage key, left out of 102.5's "no new field" only on a page that has that item (as q97's LATER):
+   item 104's per-device once-mark, written at boot (item 104 review round 3: q102 had not run on its branch before) */
+const LATER_LS = [{ item: 104, has: /\nfunction rwDraw\(/, keys: ['bluebird.raceSite.v1'] }].filter(l => l.has.test(SRC)).flatMap(l => l.keys);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function until(fn, ms = 15000, step = 100) { const t = Date.now(); let v; while (Date.now() - t < ms) { try { v = await fn(); } catch (e) { v = null; } if (v) return v; await sleep(step); } return v; }
 const J = v => JSON.stringify(v);
@@ -616,7 +620,7 @@ section('switch', async () => {
   const rowsAndKeys = async (pg, d, hook) => { const x = hook ? await openH(at(d)) : await open(pg, { athlete: 'A', browser, now: at(d), route: WX, query: '?sky=sun', repo: REPO, settle: 800 }), p = x.p;
     if (hook) await boxReady(p, phase(d)); else await sleep(1500);
     await p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('resize')); }); await sleep(600); await toSettings(p); await tab(p, 'plan'); await sleep(1500);
-    const k = await p.evaluate(() => { const S = JSON.parse(localStorage.getItem('bluebird.settings.v2') || '{}'); return { ls: Object.keys(localStorage).filter(k => /^bluebird\./.test(k)).sort(), set: Object.keys(S).sort() }; });
+    const k = await p.evaluate(() => { const S = JSON.parse(localStorage.getItem('bluebird.settings.v2') || '{}'); return { ls: Object.keys(localStorage).filter(k => /^bluebird\./.test(k)).sort(), set: Object.keys(S).sort() }; }); k.ls = k.ls.filter(v => !LATER_LS.includes(v));
     await toSettings(p); const rows = await p.evaluate(() => [...document.querySelectorAll('#view-profile [data-prow]')].map(e => e.dataset.prow + (e.querySelector('[id^="prowBtn-"]') ? ':' + e.querySelector('[id^="prowBtn-"]').id : '')));
     await x.close(); return Object.assign(k, { rows }); };
   { const prev = PREV && fs.existsSync(PREV), A = prev ? await rowsAndKeys(PREV, '2027-02-02', false) : await rowsAndKeys(PAGE, '2026-10-29', true), B = await rowsAndKeys(PAGE, '2027-02-02', true);
