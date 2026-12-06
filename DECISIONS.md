@@ -5090,6 +5090,9 @@ except where this part says otherwise.
     q102 347 (no Q102_HEAD: "(cbdae43..b55b7a5) set no timer of their own", "85 lines added in cbdae43..b55b7a5"; one kpaint note line,
     2 of 74 takeover cases read 3 times), q103 256 (874 s). No net note in any log. Run 1 is after the last change (kit 7d08cd0; the app
     unchanged), so it is the step's final run; this part and the HANDOFF and RESUME notes change no test.
+  - mut103 whole (Dec 5, after run 1; the first whole run since review round 3's 88): all 101 mutants once on the final page (83185d7,
+    sha1 2ce44d48), as rv7/runs.sh's mut103 step (kit103/mut/runmut.sh, MUTS unset): every patch applied (DRY=1), all 101 FAIL, none
+    on a timeout or crash, 8358 s; no mutant or check changed. Log kit103/mut/mut103.log, each mutant's q103 log in kit103/mut/results/.
   - Step times against KIT_TIMEOUT's 1500 s: motion 1180 s and layout-390 1013 s (layout 943-945 s at the other widths): each later
     item's screens add to them; the next item past about 1400 s wants its own limit (as budgets got in item 102's kit step) or the step
     split.
