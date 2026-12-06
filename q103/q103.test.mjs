@@ -83,8 +83,8 @@
 //            drawing put back from parking came back sliced); the screen turned while a list is open (390 x 844 to 844 x 390 and back,
 //            both engines): the picture carries the header's height, band and fade the home lands on
 //   sync     two devices (q91's Firebase stand-in): the World reaches the other device (its own sky), the header key alone; the older
-//            build (main's page, v126) receiving 'world': keeps it as it came, shows the stripes, writes nothing back (pulls, the sheet
-//            opened and closed); a look its rider then picks there is the newest edit and wins on both (logged); the World with a photo
+//            build (main's page, v126; once main has item 103, the page before the merge: Q103_PREV) receiving 'world': keeps it as
+//            it came, shows the stripes, writes nothing back (pulls, the sheet opened and closed); a look its rider then picks there is the newest edit and wins on both (logged); the World with a photo
 //            on the older build: the stripes, the photo kept; the older build's rider removed the photo offline, then the newer device
 //            chose a new photo and the World: back online, the older build's copy (the stripes, the World's own stamp) never undoes the
 //            World (jhpMerge), and both devices settle; the sheet open with the World focused, Show the crew off on the other device: the
@@ -93,7 +93,16 @@
 //   backup   Back up / Restore carry the World (with and without a photo); a World naming a photo it does not carry: the World, the
 //            device's own photo kept; (review round 3) one whose photo can't be restored (not a JPEG, a stub): the same, and the toast
 //   copy     the troubleshooting copy leaves the header out (item 91's journalHeader in DBG_DROP_SET)
-//   main     (with [main null.html]) main's page: three looks, no World
+//   main     (with [main null.html]) main before item 103, and the page before the merge (Q103_PREV, default
+//            ../../fred/null-b55b7a5-v126.html: main b55b7a5's, v126): three looks, no World (a saved World shows the stripes);
+//            (the merge, Dec 5 2026: main 2fb6e2e, v127) main with item 103 (any one of its parts in the page: the World's spot
+//            #jWorld, 'world' in JHP_STYLES, jwRender, the sheet's World) has all of it, not a part: the build v127 or later (APP_BUILD
+//            = sw.js CACHE beside it); with a saved World and a morning ride's sun saved, at 390 x 844 / 100%: view-journal.jh-world
+//            and #jWorld holding the scene (the crew's six heads, fred once), placed as the aa section's rules (the band 200 px at
+//            the header's foot over the lap, the words and buttons above it, 280 px); the sky from the saved forecast (data-jw-sky
+//            sun, item 87's sun layer in #jHero); the title readable (its black 58% panel, 4.5:1 or more measured on the sun sky;
+//            the buttons' fills and 3:1 glyphs and edges); the Header sheet's four looks in order (Photo · Photo + stripes · Stripes
+//            · World), the World chosen; no page errors
 // Q103_ONLY=section,section runs some sections.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -106,6 +115,10 @@ import { buildPages, openSync, header, idbPhoto, choose } from '../q91/lib.mjs';
 const PAGE = path.resolve(process.argv[2] || '../../fred103/null.html'), MAIN = process.argv[3] ? path.resolve(process.argv[3]) : null;
 const ONLY = (process.env.Q103_ONLY || '').split(',').filter(Boolean);
 const HERE = path.dirname(new URL(import.meta.url).pathname);
+const PREV = process.env.Q103_PREV === undefined ? path.resolve(HERE, '../../fred/null-b55b7a5-v126.html') : process.env.Q103_PREV; /* main's page before the merge (b55b7a5, v126): the main section, and sync's older build once main has item 103 */
+/* item 103 in a page: any one of its parts (the World's spot, 'world' in JHP_STYLES, jwRender, the sheet's World), so a main with a part of
+   it is held to all of it */
+const has103 = s => s.includes('id="jWorld"') || /const JHP_STYLES=\[[^\]]*'world'/.test(s) || /\nfunction jwRender\(/.test(s) || s.includes('data-jhp-st="world"');
 const REPO = process.env.Q103_REPO || path.resolve(HERE, '../../wt-q103');
 const C = checker('q103 '), ok = C.ok, ERRS = [];
 const SRC = fs.readFileSync(PAGE, 'utf8');
@@ -862,9 +875,12 @@ section('sync', async () => {
     await A.p.keyboard.press('Escape'); await sleep(400); const shut = await A.p.$eval('#jHdr', m => !m.classList.contains('open'));
     ok(f0 === 'world' && !!off && f1.in && f1.v === 'stripes' && f1.chk === 'stripes' && shut, 'the sheet open with the World focused, Show the crew turned off on the other device: the focus moves to Stripes (the look drawn) in the sheet, and Escape closes it', { f0, off, f1, shut });
     await A.close(); await B.close(); }
-  // the older build: main's page (v126, three looks) as device B
+  // the older build: main's page (v126, three looks) as device B; once main has item 103 (merged Dec 5 2026: main 2fb6e2e, v127), the page
+  // before the merge (PREV, main b55b7a5's, v126), so the older build is still a build before item 103
   if (!MAIN) { console.log('  note: sync older build: no main page given'); return; }
-  const OLDD = path.join(path.dirname(PAGE), 'q103-old'); fs.mkdirSync(OLDD, { recursive: true }); { const m = fs.readFileSync(MAIN, 'utf8'), k = m.indexOf("\n'use strict';\n"); fs.writeFileSync(path.join(OLDD, 'null.html'), k < 0 ? m : m.slice(0, k + 14) + "\nObject.defineProperty(window,'__q103o',{configurable:true,get(){ return {backupData, restoreAll}; }});\n" + m.slice(k + 14)); }
+  const OLDP = has103(fs.readFileSync(MAIN, 'utf8')) ? (PREV && fs.existsSync(PREV) ? PREV : null) : MAIN;
+  if (!OLDP) { ok(false, 'sync older build: main has item 103, and the page before it (Q103_PREV, ' + PREV + ') is not there', { MAIN, PREV }); return; }
+  const OLDD = path.join(path.dirname(PAGE), 'q103-old'); fs.mkdirSync(OLDD, { recursive: true }); { const m = fs.readFileSync(OLDP, 'utf8'), k = m.indexOf("\n'use strict';\n"); fs.writeFileSync(path.join(OLDD, 'null.html'), k < 0 ? m : m.slice(0, k + 14) + "\nObject.defineProperty(window,'__q103o',{configurable:true,get(){ return {backupData, restoreAll}; }});\n" + m.slice(k + 14)); }
   const { sync: OLD } = buildPages(path.join(OLDD, 'null.html')); /* (main's page beside its own sync copy; its Back up and Restore handed out) */
   { const be = new Backend(); const A = await openSync(NEW, be, { label: 'A', browser }), B = await openSync(OLD, be, { label: 'B', browser, athlete: null }); ERRS.push(A.errors, B.errors); await netWatch([A.p, B.p]); await sleep(1500);
     const cloud = () => { const d = be.fs.get('users/u1'); return d && d.settings ? d.settings.journalHeader : null; }, bCommits = () => be.log.filter(x => x.page === 'B' && /mock\/commit/.test(x.url)).length;
@@ -1003,10 +1019,36 @@ section('styles', async () => {
 
 /* ---------------------------------------------------------------- main's page */
 section('main', async () => {
-  if (!MAIN) { console.log('  note: main: no main page given'); return; }
-  const o = await open(MAIN, { athlete: 'A', browser, motion: false, now: NOW, settings: WORLD, storage: cacheOf('sun'), route: () => null }); const p = o.p; await tab(p, 'journal'); await p.click('#jhCam'); await sleep(400);
-  const r = await p.evaluate(() => ({ looks: [...document.querySelectorAll('#jHdr .jhp-th')].map(l => l.dataset.jhpSt), world: !!document.getElementById('jWorld'), cls: document.getElementById('view-journal').className }));
-  ok(J(r.looks) === J(['photo', 'photo-stripes', 'stripes']) && !r.world && !/jh-world/.test(r.cls), 'main’s page: three looks, no World (a saved World shows the stripes)', r); await o.close();
+  for (const [what, pg] of [['main', MAIN], ['main before item 103 (b55b7a5, PREV)', PREV && fs.existsSync(PREV) ? PREV : null]]) {
+    if (!pg) { console.log('  note: no ' + what + ' page given: its check is skipped'); continue; }
+    const MS = fs.readFileSync(pg, 'utf8');
+    if (what === 'main' && has103(MS)) {
+      /* item 103 on main (merged as 2fb6e2e, v127, Dec 5 2026): main has all of it, not a part: the build; the World drawn on the Journal
+         with a saved World and placed as the aa section's rules; the sky from the saved forecast; the title readable on its panel (and
+         the buttons); the sheet's four looks with the World chosen (main b55b7a5's page, PREV, still has none of it) */
+      const build = +((/const APP_BUILD='fred-shell-v(\d+)'/.exec(MS) || [])[1] || 0), swf = path.join(path.dirname(pg), 'sw.js'), cache = fs.existsSync(swf) ? (fs.readFileSync(swf, 'utf8').match(/const CACHE = '([^']+)'/) || [])[1] || null : null;
+      ok(build >= 127 && cache === 'fred-shell-v' + build, 'main: item 103 merged: the build v127 or later, sw.js CACHE = APP_BUILD (v' + build + ')', { build, cache });
+      const o = await open(pg, { athlete: 'A', browser, motion: false, now: NOW, width: 390, height: 844, settings: WORLD, storage: cacheOf('sun'), route: () => null }); const p = o.p; ERRS.push(o.errors);
+      await o.ctx.addInitScript(INK); await p.evaluate(INK); await tab(p, 'journal');
+      const st = () => p.evaluate(() => { const V = document.getElementById('view-journal'), H = document.getElementById('jHero'), S = document.getElementById('jWorld'), sv = S && S.querySelector(':scope>svg'), t = H && H.querySelector('.jh-t');
+        const L = H ? [...H.querySelectorAll(':scope>.rwx-scene>.rwx-layer')] : [], sp = H && H.querySelector('.jh-stripes');
+        return { on: !!V && V.classList.contains('jh-world'), photo: !!V && V.classList.contains('jh-photo'), sky: V && V.dataset.jwSky || null, layers: L.map(l => l.dataset.k + (l.classList.contains('rwx-out') ? ':out' : '')),
+          spot: !!S, drawn: !!sv, nodes: S ? S.querySelectorAll('*').length : 0, heads: S ? S.querySelectorAll('.fw-ch-head').length : 0, fred: S ? S.querySelectorAll('g.fw-hover svg.fw-bird-svg').length : 0,
+          stripes: sp ? getComputedStyle(sp).display : null, panel: t ? getComputedStyle(t).backgroundColor : null }; });
+      const s = await until(async () => { const v = await st(); return v.on && v.drawn && v.sky === 'sun' && v.layers.length && !v.layers.some(x => x.endsWith(':out')) ? v : null; }, 20000) || await st();
+      await p.evaluate(() => window.scrollTo(0, 0)); await settle(p, 300);
+      const pl = s.drawn ? await place(p) : null;
+      ok(s.on && !s.photo && s.drawn && s.heads === 6 && s.fred === 1 && s.nodes >= 500 && !!pl && placeOK(pl) && pl.hh === 280 && pl.band === 200, 'main: the World drawn on the Journal with a saved World: view-journal.jh-world, #jWorld holding the scene (the crew’s six heads, fred once, ' + s.nodes + ' nodes), the band 200 px at the header’s foot over the lap, the words and buttons above it, 280 px at 100% text', { s, pl });
+      ok(s.sky === 'sun' && J(s.layers) === J(['sun']), 'main: the sky from the saved forecast (a morning ride’s sun: data-jw-sky sun, item 87’s sun layer in #jHero; none saved would be the day sky)', { sky: s.sky, layers: s.layers });
+      const t = s.drawn ? await textAA(p, '#jHero .jh-t') : null, cam = await btnAA(p, '#jhCam'), add = await btnAA(p, '#jNoteAdd'), f = await fills(p);
+      ok(s.panel === 'rgba(0, 0, 0, 0.58)' && t >= 4.5 && J(f) === J(FILLS) && cam.glyph >= 3 && cam.edge >= 3 && add.glyph >= 3 && add.edge >= 3, 'main: the title readable on its black 58% panel (' + t + ':1 measured on the sun sky, 4.5 or more), the camera’s and the +’s fills, glyphs and edges (3:1)', { panel: s.panel, t, f, cam, add });
+      await p.click('#jhCam'); await until(() => p.$eval('#jHdr', m => m.classList.contains('open'))); await sleep(400);
+      const r = await p.evaluate(() => { const L = [...document.querySelectorAll('#jHdr .jhp-th')], c = L.find(l => l.querySelector('input').checked), w = L.find(l => l.dataset.jhpSt === 'world'); return { looks: L.map(l => l.dataset.jhpSt), checked: c ? c.dataset.jhpSt : null, worldOff: w ? w.querySelector('input').disabled : null }; });
+      ok(J(r.looks) === J(['photo', 'photo-stripes', 'stripes', 'world']) && r.checked === 'world' && r.worldOff === false, 'main: the Header sheet’s four looks in order (Photo · Photo + stripes · Stripes · World), the World chosen', r);
+      await o.close(); continue; }
+    const o = await open(pg, { athlete: 'A', browser, motion: false, now: NOW, settings: WORLD, storage: cacheOf('sun'), route: () => null }); const p = o.p; await tab(p, 'journal'); await p.click('#jhCam'); await sleep(400);
+    const r = await p.evaluate(() => ({ looks: [...document.querySelectorAll('#jHdr .jhp-th')].map(l => l.dataset.jhpSt), world: !!document.getElementById('jWorld'), cls: document.getElementById('view-journal').className }));
+    ok(J(r.looks) === J(['photo', 'photo-stripes', 'stripes']) && !r.world && !/jh-world/.test(r.cls), (what === 'main' ? 'main’s page' : what) + ': three looks, no World (a saved World shows the stripes)', r); await o.close(); }
 });
 
 for (const [name, fn] of sections) {
