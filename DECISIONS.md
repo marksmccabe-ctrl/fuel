@@ -5041,3 +5041,63 @@ except where this part says otherwise.
 - The header heights at large text (the waiting list's): titles that only just fitted beside the camera and + now drop under them (375 px
   at iOS's largest standard size, 23 px: 351 px, was 289; Plus and Pro Max at AX1: 363, was 301), and every dropped title sits 6-12 px
   lower, its panel 3 px below the buttons' halos. 320 x 568 / 200% on Dec 24: the band 100 px and 40 px of the first row shown (was 46).
+
+### Kit step
+
+- Kit step (Mac Studio, Dec 5; app 83185d7 unchanged, cache v127, bundle v9; fred103/null.html rebuilt with mknull.sh, sha1 2ce44d48,
+  round 7's page byte for byte; main's page fred/null.html b55b7a5, sha1 1f7e5aa7; kit 7d08cd0; probes and logs in kit103/: shoot.mjs
+  (opens each item 103 screen, shoots it and reads its header, band, cut, day's line and sheet), montage.mjs, shots/, budgets-winter.log,
+  runkit-1.txt, wait.sh). The kit and the worktree were clean when the step began (no earlier attempt to build on). No app change, no
+  exemption.
+  - Screens: the 15 shot again on the final page (kit103/shots/), each shows what its name says: the eight skies at 390 x 844 (sun, the
+    heat's red-rimmed sun, low clouds, fog over the art, rain and snow over the crew, the night blue with the night ground, the day blue
+    with no forecast saved), each 280 px with the band 200 px on the list's lap ([140,510,780,390], 754 nodes); the run's side (the rain,
+    as on the ride: the Journal has no graphite); 320 x 568 / 200% (the title dropped under the camera and +, the band shortened to 130
+    px at the right end with its left fade, [70,510,850,381]: round 7's lower title took it from round 2's 140); winter (Dec 24: the
+    scene's holiday dress, "Happy holidays" on its own scrim under the title, 321 px, 797 nodes); Animate the world off (the still pose,
+    0 moving); the Header sheet with the World chosen (four looks, the World checked with its check centred, Photo and Photo + stripes off
+    with no photo); the compact bar at 250 (item 90's stripes bar whole, .jw-cov on, the World's foot under it); the computer layout (the
+    sky across the 760 px column, the crew in 440 px at its right end, both fades). Every one needs '#jWorld' (run() skips by needs since
+    item 91); on main's page all 16 print `skipped (needs #jWorld)` (contrast on main's page, the World screens only).
+  - The rounds' states and the screens that walk them: the list's lap (round 2) on every World screen at rest; the title dropped under
+    the buttons (rounds 1 and 7) and the band shortened at large text on a short screen (round 2) on journal-world-320-200; the fold
+    under the compact bar on journal-world-compact-bar at 250 (round 6's (4)); the end of the scroll, the header folded wholly above the
+    bar, gets no screen: nothing of the World runs there, so budgets' frame rule has no motion to measure (FAIL "not measured with the
+    screen's motion running", round 6), and q103 fold checks that pose; the Header sheet with the World chosen on journal-world-sheet.
+  - One screen added, journal-world-winter-320-200 (Dec 24, 320 x 568, 200% text): the band at its 100 px floor (220 x 124 at the right
+    end, the left fade on), the title and "Happy holidays" under the buttons, the list's top at 447 of 568: build check round 2's (3) and
+    round 7's limit (40 px of the first row). No audit walked it: journal-world-winter is 390 x 844 (contrast, motion and budgets see it
+    only there; layout gives it each width but keeps 844 tall, where the band stays 200) and journal-world-320-200 is a plain day (no
+    day's line, the band 130). Alone first on the final page: contrast `OK ... (30 checks)` (both winter screens), motion `OK ... (27
+    checks)`, layout 320 and 430 px `OK` (100/150/200% text each: the screen at its own 200% only), budgets `OK ... (62 checks)` (797
+    nodes, 30 running, 1.92 ms a frame at 6x, the slowest insert 40.2 ms at 6x; host reference 1.19-1.35). world103 now takes the day's
+    line to wait for (both winter screens wait for "Happy holidays", as journal-world-winter's own go() did).
+  - q102's diffs (the known kit issue, an audit fix): its timer and wording checks diff index.html from Q102_BASE (cbdae43) to Q102_HEAD,
+    which defaulted to HEAD; on q103-world HEAD holds item 103's own timers (jwFirst, jwSoon), so under runkit, which passes no Q102_HEAD,
+    the timer check failed 1 (rounds 3-7 passed Q102_HEAD=b55b7a5 by hand). Now Q102_HEAD defaults to b55b7a5 (main with item 102
+    merged) whenever that commit is an ancestor of the checkout's HEAD (git merge-base --is-ancestor), else HEAD: wt-q103 (83185d7),
+    main (b55b7a5) and origin/main (0070c03) read cbdae43..b55b7a5, exactly item 102's lines and never fewer; item 102's own branch
+    (wt-q102, 1ae41b1, which the merge is not an ancestor of) reads to HEAD as before. Both checks' labels name the range. Nothing
+    loosened: the same diffs, the same rules. q97-q101 have no diff to HEAD (no git call at all; q96 reads a fixed commit, 7016e8a,
+    and q97-q99's main checks read main's page file): nothing to change there.
+  - Run 1 (kit 7d08cd0, KIT_ITEMS unset, KIT_MAIN default; runkit-1.txt, logs kit2/logs/runkit-20261205-163959-83840): `kit: OK: 22
+    steps passed, 0 item tests skipped (13970 s)`: answer 1811 pass, 0 fail; smoke 14 checks; contrast 210 screens (446 checks, 4 known
+    on main); layout 194 screens (556 opened) at 320/375/430 and 210 (604) at 390, no new failures; inventory nothing removed (7 checks);
+    motion 218 screens (56 checks); budgets OK on the first run, the Mac quiet (210 screens, all with fred world art, host reference
+    1.09-1.59 ms, 797 FW nodes and 30 running at most (journal-world-winter), the costliest frame 2.96 ms at 6x (journal-world-rain: its
+    drops over the crew), the slowest fwMount insert 41.1 ms at 6x of 3803 calls (journal-world-clouds; the World screens 37.1-41.1, the
+    new one 40.6), 1551 s); q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321 (856 s whole), q99 8650, q100 388, q101 428,
+    q102 347 (no Q102_HEAD: "(cbdae43..b55b7a5) set no timer of their own", "85 lines added in cbdae43..b55b7a5"; one kpaint note line,
+    2 of 74 takeover cases read 3 times), q103 256 (874 s). No net note in any log. Run 1 is after the last change (kit 7d08cd0; the app
+    unchanged), so it is the step's final run; this part and the HANDOFF and RESUME notes change no test.
+  - Step times against KIT_TIMEOUT's 1500 s: motion 1180 s and layout-390 1013 s (layout 943-945 s at the other widths): each later
+    item's screens add to them; the next item past about 1400 s wants its own limit (as budgets got in item 102's kit step) or the step
+    split.
+  - Waiting on Mark, unchanged (none an exemption): the header heights (280 px at 100% text, taller with larger text, the title under the
+    camera and + where it does not fit 3 px clear of their halos), the lap's corners showing the sky's foot, the snow, rain and wind over
+    the crew, the small band at large text on short phones (journal-world-winter-320-200 shows its floor), the sky rule (dawn / evening,
+    no sunset), an older device restoring a World backup (the stripes everywhere, logged), the World's home scrolling further than
+    Stripes', the picture of the home holding a second copy of the World during a list slide (per screen at rest: refuted as a breach in
+    round 7), a list's open costing 31-47 ms more than Stripes' at 6x, Back's picture after a turn showing the old cut for the slide, and
+    the contact sheet. For the design chat later: the fixed six crew, Coach Ashley cut at 920 with fred's wing tip at the edge, fred's
+    champagne every day, opt.sky, inC by rough boxes.

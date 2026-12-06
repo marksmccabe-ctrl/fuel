@@ -284,6 +284,22 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   Dec 4 (main b55b7a5, v126): fred/null.html is now main with item 102 (sha1 1f7e5aa7, the same index.html as fred102's 2e8a018; the
   pages before it kept as fred/null-f3d8c1e-v125.html and fred/null-a2d78ab-v124.html), so the 15 run on main from here on, and q102's
   main section needs all of item 102 when main has it (DECISIONS.md Item 102, Merge).
+- Item 103 brings 16 screens (needs '#jWorld', the World's spot; settings.journalHeader {style:'world'}, the sky from one forecast seeded
+  in the device's cache by wx103, the screen's ?sky= picking it): journal-world-sun, -heat, -clouds, -fog, -rain, -snow, -night (a clear
+  night ride at 16:00), -day (none saved), -run, -320-200 (the title under the camera and +, the band 130 px with its left fade), -winter
+  (Dec 24, the day's line), -motion-off, -sheet (the four looks, the World chosen), -compact-bar (scrolled to 250: the bar whole, the
+  World's foot under it and moving; the end of the scroll runs nothing of the World, so it has no screen) and desktop-journal-world (the
+  build and its rounds), and from the kit step journal-world-winter-320-200 (Dec 24 at 320 x 568 / 200%: the band at its 100 px floor,
+  the title and "Happy holidays" under the buttons). New test q103/q103.test.mjs (about 14.5 min; q103/mut103.mjs, 101 mutants). Kit
+  step fix (case b, the audit): q102's diffs end at b55b7a5 (main with item 102 merged) whenever it is an ancestor of the checkout's
+  HEAD, else HEAD, so on q103-world and main from now on they read item 102's own lines without Q102_HEAD (HEAD's item 103 timers failed
+  its timer check 1). Proof on q103-world (83185d7, v127, fred103 sha1 2ce44d48), KIT_ITEMS unset, KIT_MAIN default (fred/null.html =
+  main b55b7a5, v126), kit 7d08cd0, Mac Studio: `kit: OK: 22 steps passed, 0 item tests skipped (13970 s)` on the first run; answer
+  1811 pass, contrast 210 screens, layout 194 (556 opened) at 320/375/430 and 210 (604) at 390, inventory nothing removed, motion 218
+  (56 checks), budgets 210 (the Mac quiet: costliest frame 2.96 ms, slowest insert 41.1 ms at 6x, 1551 s), q91 324, q92 285, q93 209,
+  q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 347, q103 256. No app change and no exemption in the kit step.
+  On main's page the 16 print `skipped (needs #jWorld)`. Step times: motion 1180 s and layout-390 1013 s of KIT_TIMEOUT's 1500 (DECISIONS.md
+  Item 103, Kit step).
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with
