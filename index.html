@@ -22330,7 +22330,7 @@ $('sbAcct').addEventListener('click', ()=>openSettings());
 // keyboard: 1–5 switch tabs, / goes to search (Settings), Esc closes the open panel (each panel already listens for Esc)
 document.addEventListener('keydown', e=>{ if(!dkOn() || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
   const t=e.target, typing=t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
-  if(typing || document.querySelector('.modal.open, .rf-modal.open, .rt-modal.open, .rt-modal:not([hidden]), .che-modal:not([hidden])')) return;
+  if(typing || document.querySelector('.modal.open, .rf-modal.open, .rt-modal.open, .rt-modal:not([hidden]), .che-modal:not([hidden]), .rf-modal:not([hidden]), .cag-modal:not([hidden])')) return; /* (q104: the [hidden] overlays too, the race detail first: a tab switched behind it put that view's art back under a race site, fred twice) */
   if(/^[1-5]$/.test(e.key)){ const v=DK_TABS[+e.key-1], b=document.querySelector(`nav.tabs button[data-view="${v}"]`); if(b && !b.hidden){ e.preventDefault(); goTo(v); b.focus({preventScroll:true}); } }
   else if(e.key==='/'){ e.preventDefault(); dkAct('search'); } });
 // links to other sites open in a new tab
