@@ -5663,3 +5663,258 @@ Source: the owner in chat.
 - **Answer sheet:** 1,801 pass, 0 fail (new `tests/engine/kitty.test.mjs`, 6 tests; holidays.test.mjs taught the season, 3
   expectations). Full kit: every step OK on the final page with the final kit (budgets alone: its full run had one host busy line).
   Cache v126.
+
+## 103 · Journal header: the World (fred, Nov 5)
+- **Bundle:** built Dec 4-5 on q103-world (worktree wt-q103) from main b55b7a5 (items through 102 merged, v126, live); main has
+  changed only data/ since (the daily news), so its app files are b55b7a5's. App commits 595cdd3 to 83185d7 (review round 7), on
+  origin. fred world v9 as item 100 inlined it, unchanged (both blocks byte for byte main's: q103 cache). Checked for 103 before the
+  build (probe103/bundle, on main's page): the whole FW.scene is 1,680 nodes, 82 loops and 49-54 ms at 6x; its twelve friends are
+  fixed by index (back row 0, 1, 2, 5 | 6, 7, 9, 4, front 11, 3 | 8, 10), Coach Ashley at x 1010 between the two groups, 8 fans, with
+  no option to choose them; opt.crop draws whole any part whose rough box touches the crop (Ashley's, 920-1100, reaches fred's,
+  655-945); the hills (top edge y 416-470) and the ground (from 530) are opaque, so a crew cut (top 510-520) shows none of the scene's
+  sky; the drawing is "xMidYMid slice", so the cut must take the box's shape; the season argument dresses only winter and Halloween;
+  ids carry no duplicates given a non-empty p; every loop ends at its rest pose, and through fwMount all settle at 8.00-8.09 s. On
+  main's Journal the other views' art already counts 469-609 FW nodes (75 more per avatar), so no clean crew cut fitted the 1,200-node
+  budget beside them (Room on the screen, below). For the design chat (FW.scene, v10 or later, in world.js, then rebuilt; none
+  blocking; nothing written to handoff but the contact sheet): opt.friends (so item 100's five of the day can stand there),
+  opt.ashley:false and opt.fans:false (so a cut keeping fred whole need not carry Ashley out of sight); inC by each part's ink box,
+  not its rough box; opt.sky:false, and the hills lower or see-through in a crew cut, so a sky can show over the crew without a taller
+  header; opt.fred (wear, champ), so item 101's other looks can dress him and he need not hold champagne every day (the style guide
+  keeps it for race wins).
+- **The choice:** (103.1) 'world' is the fourth of JHP_STYLES (stripes, photo, photo-stripes, world), exempt from the no-photo reset
+  (jhpNorm keeps a World with no photo; every other photo look without one is the stripes, an unknown look too), with no file picker.
+  The photo stays (103.1's "yours to decide"; mine, logged for Mark): jhpNorm keeps photoAt and the framing for a World, so Storage
+  and this device keep the photo and Photo or Photo + stripes come back with no new upload; it goes only by item 91's Remove photo,
+  which on the World removes the photo and keeps the World (its question leaves out "The header goes back to the stripes"); nothing
+  extra is stored. Choose photo on the World shows the new photo (Photo), as on the stripes; Photo or Photo + stripes tapped on the
+  World with no photo opens the file picker and keeps the World (build check round 2). The sheet: World a fourth look after Stripes,
+  its own little picture (sky, hills, the beam: the app's shapes, not fred world's art), a title only (the sheet's note empty on the
+  World); four in a row at 100% text, two to a row from 150% at 390-430 px (from 125% at 320 px), one at iOS's largest sizes on a 320
+  px phone, and the computer layout's 640 px sheet four in a row at 150% and 200%; its check centred in its circle (review round 6:
+  the World picture's rule had set it 4 px up and left). Move and zoom on the World frames the photo for the Photo header as it is at
+  that width and text size (jwPhotoH: 230 px, 256 at 320 and 360 px with 200% text, 293 at 390 px with 250%; review round 3: the
+  build's literal 230 lost up to 21% of the photo's width on Photo).
+- **The scene:** (103.2) FW.scene('jw', season, {crop}) in #jWorld, a fwMount spot (o.cls 'fw-scene', the bundle's box rules undone),
+  cut by opt.crop, so what lies outside the cut is left out of the SVG, not hidden. jwCrop, from the band's measured size (cut again
+  at 10 px steps of width): the band's shape (the slice trims nothing); its top at 510 (the far fans and their 4 loops out); its right
+  edge at 920, so Coach Ashley is out of the SVG (no hidden figure; fred's wing tip meets the header's edge instead); at least 700
+  units wide (Ryan whole at 320 px); never past the scene's left edge, nor its foot (y 900: at most 390 tall, and a cut held there
+  drawn the band's width and shorter, "xMidYMax meet", its ground on the band's foot: review round 3, where 22 px of sky showed under
+  the ground at 320 px); on the computer layout from 70, at most 850 wide (build check round 1: the first stalk's stem stood as a seam
+  in the fade). The cuts: [220,510,700,390] at 320 px, [140,510,780,390] at 390, [60,510,860,390] at 430, [70,510,850,386] on the
+  computer layout. It shows the scene's fixed six, Ryan, Dustin, Chelsea and Heather (back), Katie and Bobby (front), all with
+  recorded consent (docs/LEGAL.md "Crew likenesses"), and fred at the finish with his champagne (the scene's own fred); item 100's
+  five of the day can't be drawn by FW.scene (the ask above). Coach Ashley, a real person (the style guide keeps her for onboarding
+  and race wins) not in "Crew likenesses", is in no drawing. fred world's own sky is see-through (--fw-sky-top/bot transparent) and
+  its fog rect hidden (the app's fog is the one shown); the cut reaches no sparkles, sun or bunting. 754 FW nodes and 27 running loops
+  at 390 px (winter 797 and 30).
+- **The sky:** today's forecast in this device's cache (fetchWeather's entries; jwSky): of today's, the one whose ride window is
+  nearest now (inside it: 0; a tie, the newest saved), its sky as the weather card picks it (wxSkyOf, ?sky= too); a clear night only
+  from 2 h (JW_DARK) before its ride (build check round 1: an evening ride looked up in the morning had shown a night at noon), and
+  one ending before noon only until 2 h after it ends, an evening's until midnight (build check round 2; mine, not the checker's
+  symmetric 2 h, which would turn 21:00 after a dark 17:00-19:00 ride to the day); rain, snow, fog, clouds, heat, freeze and wind
+  carry all day from the nearest ride; none saved today: the header's own day blue (#7FCBE8 to #CDEBF6). The app knows no sunset, so
+  with only a morning sun saved the header stays sunny after dark (item 87's sun sky: the pale yellow wash, the sun and its rays), a
+  day look, as the no-forecast day blue is at any hour (for Mark). Item 87's layers through wxSkySet in #jHero, unmasked and filling
+  the header, washing to a lighter tint of themselves; a clear night the night blue (#1B2A55 to #3D5288) and fred world's night ground
+  (data-v night-dark). The fog drifts over the art; the snow's flakes, the rain's drops and the wind's streaks and leaves cross over
+  the crew, under the title and buttons; under Reduce Motion the flakes and drops stand still where they fall, in seven rows over the
+  whole header (build check round 2, mine: the 56 px of open sky showed little of them, and under Reduce Motion they waited above the
+  box), the wind's streaks and leaves at item 87's fixed tops (31-145 px and 46/96 px). Chosen again when a forecast is saved
+  (wxCachePut; another window: storage), on the minute's tick and at midnight (holTick), back in front and at an app open; a sky that
+  changes while the Journal shows cross-fades in place (480 ms) and draws the art again. The cache is local, so two devices may show
+  different skies. q103 sky reads every kind the card picks, the ride nearest now, the night's reach both ways, the app open across
+  14:00 and across midnight into Oct 31, and each sky's own marks in the open sky under Reduce Motion.
+- **The scrim:** (103.3) "My Journal" on a black 58% panel reaching 6 px above and below its letters and 10 px to each side (radius
+  14, a soft 30% glow): white against the brightest pixel within 4 px of a letter, 4.5:1 or more on every sky, measured (q103 aa: ten
+  skies x 320, 390 and 430 px x 100, 150 and 200% text, 90 cases, the run's side and the computer layout; build check round 1
+  tightened the text measure's letter mask, nothing loosened). The camera's circle black 55%, the + ink-blue (#0B7399, its white glyph
+  5.35:1), each with a 2 px white edge in a 3 px black 70% halo, so each button's edge reads 3:1 against any sky (the halo on the hot
+  sun, the frost and the snow, the white edge on the night; build check round 1: 1.5 px in a 55% halo read 2.86-2.94:1 on the freezing
+  and hot skies, now 4.18-5.77:1); 44 px targets kept. The day's line on a panel of its own, its words' width (build check round 2: it
+  spanned the header, 748 px on the computer layout). The title's panel is 3 px or more clear of both buttons' halos, beside them or
+  dropped under them (review round 7; q103 adds iOS's text sizes 17-33 px on 320-430 px phones, Chromium and WebKit, 60 cases).
+- **Layout:** phone: the sky over a 200 px art band standing on the list's 24 px lap (item 90's .jh-sheet; build check round 2: the
+  front row's feet had been under it at every width from 375 px), the band the whole width, the header 280 px at 100% text (Photo 230,
+  Stripes 200); the band's top fades into the sky over 16 px from the drawing's top (--jw-dt: on phones the drawing is a little
+  shorter than the band, 192-197 of 200 px at 360-430 (195 at 390 and 430), 178 at 320); the lap's rounded corners show the sky's foot
+  (a ground-coloured strip there read to the contrast audit as a new solid colour block, so it went, not the audit: c1c0338). "My
+  Journal" and the day's line stand in the sky above the band, never over the crew (build check round 1: the build put the title at
+  the header's foot over Katie and Bobby): the header is a flex row wrapping upward, a 92 px room for the camera and + beside the
+  title; where the title does not fit there 3 px clear of their halos it drops under them and the header grows above the band (review
+  round 7: 375 x 667 at 23 px text 351 px, 428-430 at 28 px 363). Large text on a short screen: jwBand keeps the band 200 px unless
+  the header would leave less than 64 px of the list over the tab bar, then shortens it in 10 px steps to 100 px, narrower (at most
+  2.2 times its height) at the header's right end, its left edge fading (build check round 2); read on the page's own height, so a
+  phone's toolbar changes nothing; never measured with the header hidden, and measured first on Back to a screen turned while a list
+  was open (review rounds 3 and 4); a band of a new height laid out a frame before its new cut is built (review round 3: the two in
+  one task read 65-67 ms at 6x). At 320 x 568 with 200% text a plain day's band is 130 px (build check round 2's 140 until review
+  round 7's lower title) and Dec 24's its 100 px floor, 40 px of the first row shown (q103: 40 or more). The computer layout (103.4;
+  the 760 px timeline column): the sky spans the column and the crew stands in 440 px at its right end, the art's left edge fading
+  into the sky over 64 px (both fades read in pixels since review round 6). The compact bar keeps item 90's stripes. The fold:
+  jwBand's --jw-x adds what the header is over the stripes' 200 px to item 90's scroll room, so at the end of the scroll the header
+  folds whole under the compact bar as Stripes does (review round 6: at 414-440 px with iOS's larger text 29-40 px of the crew's shoes
+  stayed under the bar); the World's home scrolls 80 px further than Stripes' at 100% text, about 170 at 200%.
+- **Motion:** the first drawing waits for the browser's first paint entry (PerformanceObserver 'paint'; two frames without paint
+  timing; a 3 s guard), then a task: never in the first render, and a page opening on the Journal draws it after its first paint.
+  fwMount's round rules: it moves when first seen in an app open (q103: 5.5 s or more, still by 9.5 s), then rests; a re-render, back
+  in front, Plan and back: still; a new sky or look moves it again (the key 'world:' + sky + ':' + season + ':' + the cut); a new app
+  open, once more; a cut changed by a resize after it was seen comes in still (fwMount's new o.seen); still under Reduce Motion and
+  with Animate the world off. Nothing of it runs while the Journal is not shown (parked) or the page is hidden, and the sky's loops
+  (item 87's rwx-) wait while the compact bar covers the header (.jw-cov, build check round 1), the art's own move keeping fwMount's
+  clock. At most 30 running FW animations (winter, the busiest). motion's ON_LOAD_OK takes #jHero's sky loops as the weather box's;
+  the motion audit: nothing moves before a tap, only transform / opacity animate.
+- **Room on the screen:** (the bundle check's first problem; the kit's count never loosened) while the World is chosen, fwViews parks
+  the drawings of every view not showing: FWP keeps each spot's drawing, key, wrapper classes and whether it was seen in this app
+  open, and the spot is emptied; a view showing again puts them back as they were, the same drawing with no build, still if seen in
+  this app open, else moving when first seen; a fwMount call for a parked spot only notes what it will show; a spot a view not showing
+  gets meanwhile is parked once the mounting code is done (fwmSweep). The World itself is parked while the Journal is not shown. The
+  World not chosen: nothing is parked (items 98-102 as before); the header's avatars, in no view, never. So the Journal holds the
+  World (754, winter 797) and the avatars only (918 at most, signed in with a built rider after a Crunch), and fred once (the Plan's
+  freds parked). Fixed in the rounds: one insert back on the Journal when the World's key changed meanwhile (the parked drawing let
+  go, not put back and drawn over: build check round 1); the fit put back with the drawing (review round 4). Checks added: a parked
+  spot's new look (the Closet strip's jersey), a new app open moving parked drawings once more (review round 3), a drawing parked
+  before it was seen moving when first scrolled to, the ride's and the run's weather boxes, and a run's results built while Plan is
+  parked (review round 5). Budgets in the kit's run 1: at most 797 FW nodes and 30 running (journal-world-winter), the costliest frame
+  2.96 ms at 6x (journal-world-rain), the slowest insert 41.1 ms at 6x (journal-world-clouds; the World screens 37.1-41.1). Opening a
+  list from the World home costs more than from Stripes (item 90's picture of the home is a copy of the World): the tap 52-60 ms at 6x
+  since review round 5 (Stripes 16-20), the World's share 31-47 ms.
+- **Holiday looks and Show the crew off:** the scene's season is item 101's look when holCur() is 'winter' or 'halloween', the only
+  ones it can wear (santa hats and sweaters, fred's lights; witch and pumpkin hats, fred the ghost), else '' (Holiday looks off: '');
+  the look's line ("Happy holidays", "Happy Halloween") is real text in a row of its own under the title (item 101: the day named
+  beside the art); every other look leaves the scene's fred with his champagne (the bundle can't dress him: the ask), and KOM Kitty
+  stays the sky box's. Holiday looks tapped off and on in Settings: the plain dress, then the winter dress and its line again (review
+  round 3's check). Show the crew off: the stripes are drawn (no crew anywhere, as item 100's switch says), the World off in the sheet
+  with Stripes, the look drawn, checked and a tap on it changing nothing (build check round 1), Stripes only changing nothing too
+  (build check round 2), and the saved style stays 'world', so the World comes back with the crew; the sheet keeps its focus when
+  another device turns the crew off (build check round 2: the same fix keeps it when a photo is removed elsewhere, main's own case).
+  The crew on the run's graphite stays left out (item 100); the Journal has no graphite, so the World is the same on the run's side.
+- **Print and forced colours:** (103.4) the stripes header as Stripes draws it (200 px, the stripes, the title's blue halo); the sky
+  layers, the art and the scrims out. The World's screen rules are scoped to screen and forced-colors:none (build check round 1,
+  problem 4), so in forced colours the header is exactly the stripes header, as on main (no scrim box, no halo fill, 200 px), the
+  title and buttons as Stripes draws them (q103 media: their computed styles equal at 390 and 1280 px); print keeps item 90's scroll
+  room at 0.
+- **Sync and backups:** journalHeader {style:'world'} syncs as item 91's header (the settings key alone goes up: item 96); the other
+  device draws its own sky. Back up carries it, with and without the kept photo; a World backup naming a photo it does not carry
+  restores the World with this device's own photo and framing (build check round 2), and one whose photo can't be restored (not a
+  JPEG, a stub) the World at once, with the photo's toast (review round 3). The older build (QA, logged; main's page, v126, as the
+  older device on q91's stand-in): it keeps the setting exactly as it came, shows the stripes (with a photo: the stripes, the photo
+  fetched and kept), its sheet three looks with Stripes chosen, and writes nothing back over pulls and the sheet opened and closed; a
+  look its rider picks there is the newest edit and wins everywhere (item 91's rule; not guarded: the newer build can't tell that pick
+  from a stale one). Build check round 1 found a way without a newer edit (its rider removed the photo offline before the newer device
+  chose a new photo and the World: back online it wrote the stripes with the World's own stamp): jhpMerge now reads the stripes
+  carrying the World's own stamp as an older build's copy and keeps the World, and the two settle. Logged in build check round 2: the
+  older build restoring a backup that holds the World saves the stripes with a fresh stamp and every device takes it; choosing the
+  World again brings it back.
+- **Troubleshooting and privacy:** journalHeader is in DBG_DROP_SET (item 91), so the style never reaches the report (q103 backup's
+  copy check); the privacy note already names settings and the header photo, and the World sends nothing new (the forecast cache stays
+  on the device): unchanged.
+- **Review:** two build check rounds, then review rounds 3-7: 57 findings (19, 15, 12, 4, 3, 3, 1), each reproduced first, every one
+  real (round 3's twelve were eleven defects, findings 1 and 5 one seen by two lenses; round 4's four were two), all fixed but one
+  logged. Round 1 (004e81f): the title and the day's line in the sky above the band, never over the crew, the header growing with the
+  text; the sky from the ride nearest now, a clear night only from 2 h before its ride; forced colours exactly the stripes header; the
+  computer layout's cut from 70; an older build's copy of the World kept; one insert back on the Journal; the crew-off sheet checking
+  Stripes; the buttons' darker halo (found by problem 16's new cases); the sky's loops paused under the compact bar; the setting's doc
+  comments; eight test gaps (the resize re-cut, the 6-8 s move, the night, Move and zoom, Halloween, AA on freeze and wind, the
+  sheet's note, the compact bar and the fades). Round 2 (b4c66c0, c1c0338): the band on the list's lap, the snow, rain and wind over
+  the crew, the shorter band at large text on short screens (at 320 x 568 / 200% on Dec 24 the crew had stood under the tab bar, no
+  row shown), the day's line scrim its words' width, a dawn ride's night, a World backup naming a photo it does not carry, the sheet's
+  focus on a pull, Stripes only with the crew off; logged, the older build's restore; six test gaps (the clock, the sky left over the
+  stripes, the buttons over the crew, Photo on the World with no photo, the night ground, the phone's fade). Round 3 (54d60d4): item
+  90's picture of the home drew the World broken on every list open and Back, both engines (its SVG's ids removed: the crew on pale
+  boxes, no finish line; now renamed, the World's rules by class); the cut past the scene's foot; Move and zoom framed for a literal
+  230 px; a World backup whose photo can't be restored lost the World; the band measured with the header hidden (Back jumped 60-80
+  px); a re-cut on a turned screen 65-67 ms at 6x in one task; five test gaps (a parked spot's new look, Holiday looks off, a new app
+  open with parked drawings, the day sky's colours, the +'s fill). Round 4 (302ef23): the World put back from parking lost its fit
+  (the crew about 12% larger and Ryan cut at 320 px for the whole Back slide); Back on a screen turned while a list was open showed
+  the old band, then jumped 70-80 px (jwPre). Round 5 (bd2c88f): a list's open styled and laid out the World's copy twice (the tap
+  82-90 ms at 6x, now 52-60); two test gaps (decision 8 on the run's side and the weather boxes, "moving when first seen" after
+  parking). Round 6 (c2ad8c1): the header never folded under the compact bar at large text or with the day's line; the sheet's check
+  on the World 4 px off centre; one test gap (the fades read only as declared masks). Round 7 (83185d7): the title's panel ran into
+  the camera's halo, up to 1.8 px under its circle beside it, and a dropped title 4 px under the circles, at iOS's larger text sizes.
+  Each app fix has a q103 check that fails on the page before it and a mut103 mutant putting the old behaviour back; each test gap a
+  check with the reviewer's mutant. Round 7 was the review's last (not dry): its fix carries its own checks, the kit step and the
+  whole mut103, no review round after it. Refuted (by two or three skeptics each): round 3's perf "one malformed saved forecast leaves
+  the Journal empty and breaks every tab switch" (the throw is real, but only for a cache entry the app never writes: one writer, the
+  same shape in every build since b2eb0b0, the cache never synced, backed up or restored, and main's weather card trusts the same
+  shape; probe103/rv3-verify/corrupt.mjs and wxcache-writers.sh); round 5's perf "the Journal tab puts the World back inside the tap,
+  50-64 ms at 6x" (the put-back insert reads 24-40 ms; over 50 is jwRender's kept call, charged the put-back again with jwBand's
+  layout, and only on a busy host: 39.5-47.2 ms quiet, probe103/rv4-perf/insert-1.log, rv5-verify/cpath-tabret; one skeptic of three
+  held it real); round 7's tests "a list's slide puts a second copy of the World on the page" (counted right, 1,508 FW nodes, 1,594 on
+  Dec 24, for about a second, but the hidden header is display:none and the copy runs no fred world animation (only the sky's rwx-
+  loops): never more than one World rendered, 0.47-0.60 ms a frame at 6x; the budget is per screen and holds at rest, and the copy was
+  logged for Mark in round 5; rv7-verify/slidecost.mjs; one skeptic of three held it real).
+- **Kit step:** the whole kit on 83185d7 (fred103/null.html sha1 2ce44d48, review round 7's page byte for byte; main's page b55b7a5,
+  sha1 1f7e5aa7), kit 7d08cd0, KIT_ITEMS unset: `kit: OK: 22 steps passed, 0 item tests skipped (13970 s)` on the first run: answer
+  1811 pass, 0 fail; contrast 210 screens (446 checks, 4 known on main); layout 194 screens (556 opened) at 320/375/430 and 210 (604)
+  at 390, no new failures; inventory nothing removed; motion 218 screens (56 checks); budgets OK, the Mac quiet (210 screens, all with
+  fred world art, host reference 1.09-1.59 ms; at most 797 FW nodes and 30 running; the slowest fwMount insert 41.1 ms at 6x of 3803
+  calls); q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 347, q103 256 (874 s); no
+  net note in any log. The build's 15 screens were each shot again on the final page (kit103/shots/) and show what their names say;
+  one added, journal-world-winter-320-200 (Dec 24 at 320 x 568, 200% text: the band at its 100 px floor, 220 x 124 at the right end
+  with its left fade, the title and "Happy holidays" under the buttons, the list's top at 447 of 568), as no audit had walked it
+  (journal-world-winter is 390 x 844, and layout keeps it 844 tall, where the band stays 200); alone first, contrast, motion, layout
+  at 320 and 430 px and budgets OK (797 nodes, 30 running, 1.92 ms a frame and the slowest insert 40.2 ms at 6x). The end of the
+  scroll, the header folded wholly above the bar, has no screen on purpose: nothing of the World runs there, so budgets' frame rule
+  has nothing to measure (q103 fold holds it). The known kit issue, fixed in the audit: q102's timer and wording checks diffed
+  index.html from cbdae43 to HEAD, which on q103-world holds item 103's own timers (jwFirst, jwSoon), so under runkit the timer check
+  failed 1 (review rounds 3-7 passed Q102_HEAD=b55b7a5 by hand); Q102_HEAD now defaults to b55b7a5 whenever that commit is an ancestor
+  of the checkout's HEAD, else HEAD: wt-q103, main and origin/main read cbdae43..b55b7a5, item 102's own branch to HEAD as before;
+  both labels name the range; nothing loosened (q97-q101 make no diff to HEAD). mut103 whole on the final page (the first whole run
+  since review round 3's 88): every patch applied, all 101 FAIL (1 to 48 FAIL lines each), none on a timeout or crash, 8358 s; no
+  mutant or check changed. The clean run: none needed: run 1 is on the final app, page and kit (since then only DECISIONS, HANDOFF and
+  RESUME text, and q91's own scratch backups). No app change, no exemption.
+- **Sign-off:** Mark's standing sign-off (Dec 3, 2026: "you always have my sign off") covers the World's look as the contact sheet
+  shows it and every choice logged for him (below), which ship as built; no one else's sign-off is asked for item 103. The contact
+  sheet is in Dropbox `00_T/handoff/item103-world/` (index.html and 54 PNGs, 16 MB): the World as the app draws it (Reduce Motion on:
+  the still pose) under each of the ten skies (sun, heat, freezing, wind, low clouds, fog, rain, snow, a clear night, and the day sky
+  with no forecast saved) on the ride and the run's side at 375 and 430 px; Dec 24 and Oct 31; one frame in motion (1.5 s after it is
+  first seen); 375 px at 150% and 320 px at 200% text; Dec 24 at 375 px / 200%; the whole first screen at 320 x 568 (100% and 200%
+  text, and 200% on Dec 24) and 390 x 844; the Header sheet; the computer layout at 1280 x 800 (and at 200% text) and 1440 x 900 on a
+  clear night. Last rebuilt in review round 7 (the title 3 px lower at 100% text, the title's panel under the buttons with sky between
+  at 320 px / 200%); at the log its caption for the first screen at 320 x 568 / 200% was put right (the band 130 px, not 140).
+- **Choices for Mark:** logged for him in DECISIONS.md "Item 103" (the build's decisions, each round's For Mark, the kit step's list):
+  - The photo stays when the World is chosen (Storage and the device keep it); Remove photo on the World keeps the World.
+  - The header heights: the World 280 px at 100% text (Photo 230, Stripes 200), 56 px of sky over the 200 px band and the lap.
+  - Larger text grows the header above the band; a title not 3 px clear of the halos drops under the buttons (375 / 23 px: 351 px).
+  - The cut: the scene's fixed six and fred with his champagne every day; Coach Ashley cut at 920, fred's wing tip at the edge.
+  - The sky rule: the ride nearest now; a clear night from 2 h before its ride, a dawn one until 2 h after, an evening's to midnight.
+  - No sunset: after dark with only a morning sun saved the header keeps its sun sky, a day look like the no-forecast day blue.
+  - The snow, rain and wind cross over the crew and stand still there under Reduce Motion (the fog already drifted over it).
+  - At large text on a short phone the band shrinks, to 100 px at the right end (Dec 24, 320 x 568 / 200%): the crew small there.
+  - The crew stands on the list's top, on phones the drawing a little shorter than the band; the lap's corners show the sky's foot.
+  - The computer layout: the sky across the timeline column, the crew in 440 px at its right end, its left edge fading over 64 px.
+  - The scrim: a black 58% panel; the camera black 55% and the + ink-blue (#0B7399), each a 2 px white edge in a 70% black halo.
+  - Holiday looks: only winter and Halloween dress the scene, their line under the title; every other day fred keeps his champagne.
+  - Show the crew off: the stripes, the World off in the sheet and Stripes checked, the World kept for when the crew is back.
+  - Room on the screen: while the World is chosen the art of the views not showing is set aside and put back as it was.
+  - An older device shows the stripes and its own pick wins; its restore of a World backup gives the stripes everywhere (logged).
+  - The World's home scrolls further than Stripes' (80 px at 100% text, about 170 at 200%), so it folds whole under the bar.
+  - A screen turned: the old cut in the new band for a frame (Back after a turn with a list open: for the slide, about 0.45 s).
+  - A list's open costs 31-47 ms more than Stripes' at 6x, its picture of the home a second copy of the World during the slide.
+- **Left:** the design chat's four asks (Bundle), nothing written to handoff yet. Step times against KIT_TIMEOUT's 1500 s: motion 1180
+  s and layout-390 1013 s (layout 943-945 s at the other widths); the next item past about 1400 s wants its own limit (as budgets got
+  in item 102's kit step) or the step split. The insert margin: the World's inserts read 37.1-41.1 ms at 6x in the kit's run (50
+  allowed), and a list's open with the World 52-60 ms (the next cut, if wanted, the copy itself: review round 5). jwSky trusts the
+  forecast cache's shape as main's weather card does (review round 3's refuted finding; a guard would be hardening only). Item 102's,
+  101's and main's open items: HANDOFF.md.
+- **Not checked on a device:** Safari on an iPhone or a Mac (Playwright's WebKit: the World at 390 and 320 px and on the computer
+  layout, probe103/design/webkit.mjs, and q103's ghost, fold, the sheet's check, the fades and iOS's text sizes 17-33 px); VoiceOver
+  (the title and the day's line are real text, the art aria-hidden); a phone turned with a list open (Playwright's resize); an older
+  build on a second real device (q91's Firebase stand-in, main's page as the older device); a day of real forecasts (wx103 seeds one
+  in the cache and ?sky= picks it).
+- **Kit:** new `kit2/q103/q103.test.mjs` (256 checks, about 14.5 min; 122 at the build; sections cache, styles, cut, sky, aa, once,
+  media, desk, ghost, motion, park, budgets, sync, backup (the troubleshooting copy too), fold and main, its main section: main's page
+  three looks, no World) and `q103/mut103.mjs` (101 mutated pages, each fails: 37 at the build, 23 from build check round 1, 15 from
+  round 2, 13 from review round 3, 2 from round 4, 4 each from rounds 5 and 6, 3 from round 7); 16 screens in `lib/screens.mjs`
+  (`needs: '#jWorld'`, settings.journalHeader {style:'world'}, the sky from one forecast seeded in the device's cache by wx103 and
+  picked by ?sky=, Reduce Motion on, so each the still pose; skipped on main's page): journal-world-sun, -heat, -clouds, -fog, -rain,
+  -snow, -night (a clear night ride at 16:00), -day (none saved), -run, -320-200, -winter (Dec 24), -motion-off, -sheet, -compact-bar
+  (scrolled to 250) and desktop-journal-world, and the kit step's journal-world-winter-320-200 (world103 waits for the day's line);
+  q91 taught item 103 (four looks, four in a row and two to a row up to 200%, the look-vs-Remove listing with the World); q97's LATER
+  knows item 103 (#jWorld; jwCan, jwRender, fwUnpark); motion's ON_LOAD_OK takes #jHero's sky loops; q102's diffs end at b55b7a5 when
+  it is an ancestor of HEAD (Kit step). In the app, new `tests/engine/world.test.mjs` (10 tests in npm test: the looks, normalising,
+  the cut and Coach Ashley out, today's sky and the sky now, the dawn and the evening nights, a backup's World naming a photo, an
+  older build's copy). `tools/runkit.sh` runs q103 after q102, with items 91–93 and 95–103's tests (Mac Studio): 22 steps, every one
+  OK on the first run.
+- **Answer sheet:** 1,811 pass, 0 fail (new `tests/engine/world.test.mjs`, 10 tests). Full kit: every step OK on the final page with
+  the final kit, on its first run. Cache v127.
