@@ -57,12 +57,14 @@
 //            while the site shows, the views not showing are parked (Plan's art emptied, in FWP) and come back as they were once it closes
 //            (the World chosen: the site drawn all the same, fred once; they stay parked, the World's own rule); no confetti: every
 //            drawing under the arch is one of its figures; with motion on, Plan's art that moved comes back still once a site closes (a
-//            played race's, a new one's, and with the World chosen: parked, still seen)
+//            played race's, a new one's, and with the World chosen: parked, still seen); on the computer layout 1-5 and / switch no tab
+//            behind an open detail (still and moving, the World chosen and not: Races and the detail kept, fred once, the budgets)
 //   budgets  signed in with a built rider after a Crunch (the avatars and Plan's art), phone and computer layout: at most 1,200 FW nodes on
 //            the page; the site's build at 6x (rwDraw: the strings, the inserts and a forced layout) at most 50 ms (median of 5, each
 //            drawn anew), and the close (rwClose: the views' art put back) at most 50 ms
 //   parts    each figure an FW call (rwFig) returning an svg with xmlns that FW.plain makes free of var(), and one an <img> can draw
-//            to a canvas that stays readable (item 105's share card)
+//            to a canvas that stays readable (item 105's share card); the rider's medal (gold disc and coral ribbon) on that canvas for every
+//            hair style (Covered held while the bundle is v9: its head covering is drawn over the medal, design-chat Ask 3)
 //   copy     the troubleshooting copy and a backup carry no once-mark (bluebird.raceSite.v1 is device-local): both the same before and
 //            after a site plays and after one lands still, the times they were made aside
 //   devices  two devices on q91's Firebase stand-in: a PR saved on A plays once on A, reaches B and plays once on B for itself, then
@@ -559,6 +561,16 @@ section('motion', async () => {
     ok(sw.drawn === 4 && sw.n === 4 && sw.kinds === 'ccrf' && wf === 1 && wk.on && wk.rw, 'motion (round 2): with the World header chosen the site is drawn all the same (two friends, the rider, fred: fred once on screen), the views parked', { drawn: sw.drawn, kinds: sw.kinds, freds: wf, wk });
     await back(p); await sleep(200); const on = await p.evaluate(() => ({ on: window.__q104.FWPON, rw: window.__q104.RWPK, planNodes: document.querySelectorAll('#view-plan .fwm *').length }));
     ok(on.on && !on.rw && on.planNodes === 0, 'motion: with the World chosen the views stay parked once the site closes (item 103’s rule)', on); await x.close(); }
+  /* review round 4: the computer layout's shortcuts (1-5, /) while a site shows, still and moving, the World chosen and not: no tab switched
+     behind the detail (that view's art was put back under the site: Plan's fred beside the dialog, fred twice; the World 1,234 nodes, 51 running) */
+  for (const [mo, world] of [[false, false], [false, true], [true, false], [true, true]]) {
+    const x = await openR({ width: 1280, height: 800, motion: mo, settings: world ? { journalHeader: { style: 'world', updatedAt: 1 } } : {} }), p = x.p; await settle(p, 800);
+    await race(p, 'kitr7', 6); const mv = mo ? await moves(p) : true, seen = [];
+    for (const k of ['1', '2', '3', '4', '5', '/']) { await p.keyboard.press(k); const t = Date.now(); let m = { nodes: 0, run: 0, freds: 0 };
+      while (Date.now() - t < 500) { const s = await S(p), f = await freds(p); m = { nodes: Math.max(m.nodes, s.page), run: Math.max(m.run, s.run), freds: Math.max(m.freds, f) }; await sleep(100); }
+      const v = await p.evaluate(() => (document.querySelector('.view.active') || {}).id), s = await S(p); seen.push(Object.assign({ k, v, open: s.open, id: s.id, drawn: s.drawn }, m)); }
+    ok(!!mv && seen.every(r => r.v === 'view-races' && r.open && r.id === 'kitr7' && r.drawn === 6 && r.freds === 1 && r.nodes <= 1200 && r.run <= 30), `motion (review round 4): 1280 px ${mo ? 'while the site moves' : 'with the site still'}${world ? ', the World chosen' : ''}: 1-5 and / switch no tab behind the detail (Races and the detail as they were, fred once, at most 1,200 FW nodes and 30 running)`, seen);
+    await x.close(); }
 });
 
 /* ---------------------------------------------------------------- budgets */
@@ -591,6 +603,19 @@ section('parts', async () => {
     return out; });
   ok(r.length === 6 && r.every(f => f.xmlns && f.vars === 0), 'parts: each figure’s drawing (rwFig) an svg with xmlns, free of var() through FW.plain', r);
   ok(r.filter(f => f.t !== 'c').every(f => f.loaded && f.canvas), 'parts: the rider’s and fred’s drawings load in an <img> and draw to a readable canvas (item 105’s share card)', r);
+  /* review round 4: the medal shows on every hair style the rider can pick: the site's rider (rwFig) drawn through FW.plain to a canvas
+     (item 105's path), the gold disc and the coral ribbon in the medal's box against the same rider with no medal (the bundle's default
+     kit: a coral kit hides the ribbon, a known look). Covered: v9 draws the head covering over the medal (cast.js person(), design-chat
+     Ask 3; the bundle is not edited here): held while FW.version is 9 (the app still asks for the medal), a hard check from the next bundle */
+  const md = await p.evaluate(async () => { const Q = window.__q104, F = window.FW, out = {};
+    const px = async svg => { const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(F.plain(svg)); await img.decode(); const c = document.createElement('canvas'); c.width = 400; c.height = 600; const g = c.getContext('2d'); g.drawImage(img, 0, 0, 400, 600);
+      const d = g.getImageData(160, 300, 80, 120).data; let gold = 0, coral = 0; for (let i = 0; i < d.length; i += 4) { const R = d[i], G = d[i + 1], B = d[i + 2]; if (Math.abs(R - 0xF2) < 14 && Math.abs(G - 0xC1) < 14 && Math.abs(B - 0x4E) < 14) gold++; if (Math.abs(R - 0xF2) < 10 && Math.abs(G - 0x6B) < 10 && Math.abs(B - 0x5B) < 10) coral++; } return { gold, coral }; };
+    for (const h of Object.keys(F.RIDER_OPTIONS.hairStyle)) { const rd = Object.assign({}, F.RIDER_DEFAULT, { hairStyle: h }), s = Q.rwFig({ t: 'r' }, rd), a = await px(s), b = await px(F.riderOutfit(rd, [], { armL: 'up', armR: 'up' }));
+      out[h] = { gold: a.gold - b.gold, coral: a.coral - b.coral, asks: s.includes('M84 152L100 190L116 152') && s.includes('fill="#F2C14E"') }; }
+    return { v: F.version, out }; });
+  const mdOk = m => m.gold >= 600 && m.coral >= 1000, mdBad = Object.keys(md.out).filter(h => h !== 'covered' && !mdOk(md.out[h])), cov = md.out.covered;
+  ok(Object.keys(md.out).length >= 7 && mdBad.length === 0, `parts (review round 4): the site rider’s medal shows on every hair style but Covered (${Object.keys(md.out).filter(h => h !== 'covered').join(', ')}): the gold disc and the coral ribbon on its canvas, against no medal`, md);
+  ok(!!cov && cov.asks && (mdOk(cov) || md.v === '9'), `parts (review round 4): Covered: ${cov && mdOk(cov) ? 'the medal shows over the head covering' : 'the medal asked for but the v9 head covering drawn over it (gold ' + (cov && cov.gold) + ', ribbon ' + (cov && cov.coral) + '): held for the design chat (Ask 3) while the bundle is v9, a hard check from the next'}`, md);
   await x.close();
 });
 

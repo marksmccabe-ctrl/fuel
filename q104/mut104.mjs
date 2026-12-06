@@ -94,6 +94,7 @@ const M = [
   ['selfanim', 'motion', s => rep(s, '.rw-s{position:absolute;bottom:0}', '.rw-s{position:absolute;bottom:0} html.fw-anim .rw-s.fwm-go{animation:fw-ch-bob 2s ease-in-out infinite}')], /* a self-animating wrapper */
   ['loops', 'motion', s => rep(s, "cls:j===0 ? 'fw-vm5' : j===1 ? 'fw-vm4' : ''}));", "cls:'fw-vm5'}));")], /* every friend pumping both arms: 37 loops on the computer layout */
   ['reseen', 'motion', s => rep(s, "function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; fwViews(); }", "function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; if(!on) FWP.forEach(p=>{ p.seen=false; }); fwViews(); }")], /* review round 3: the views' art put back as never seen: Plan's moves again after a site */
+  ['keys', 'motion', s => rep(s, ", .rf-modal:not([hidden]), .cag-modal:not([hidden])')) return;", "')) return;")], /* review round 4: the shortcuts' guard misses the race detail: 1-5 switch the view behind it, its art put back under the site */
   ['nopark', 'motion,budgets,fred', s => rep(s, "function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; fwViews(); }", "function rwPark(on){}")], /* the views' art left in: Plan's freds and crew stay in the page */
   ['unpark', 'motion', s => rep(s, "function fwViews(on){ if(on!==undefined) FWPW=!!on; FWPON=FWPW || RWPK; fwUnpark(!FWPON); if(FWPON) fwPark(); }", "function fwViews(on){ if(on!==undefined) FWPW=!!on; FWPON=FWPW || RWPK; if(FWPON) fwPark(); }")], /* parked, never put back */
   ['worldskip', 'motion', s => rep(s, DRAW0, DRAW0.replace("!F.box) return;", "!F.box || FWPW) return;"))], /* round 2 (the checker's): no figures while the World header is chosen */
@@ -101,6 +102,7 @@ const M = [
   // budgets
   ['heavy', 'budgets', s => rep(s, "art.append(s); fwMount(s, svg,", "art.append(s); for(let z=0; z<12; z++){ s.innerHTML=svg+svg; art.getBoundingClientRect(); } s.textContent=''; fwMount(s, svg,")], /* the build twelve times over, each laid out: a heavy insert */
   // the parts
+  ['covered', 'parts', s => rep(s, FIG, FIG.replace("F.riderOutfit(rider, [],", "F.riderOutfit(Object.assign({}, rider, {hairStyle:'covered'}), [],"))], /* review round 4: the bug copied to every rider: a head covering drawn over the medal */
   ['noxmlns', 'parts', s => rep(s, FIG, "function rwFig(c, rider){ const F=window.FW; return (c.t==='f' ? F.bird({champ:true}) : c.t==='r' ? F.riderOutfit(rider, [], {medal:true, armL:'up', armR:'up'}) : F.friend(c.i, c.p || rwCheer(c.i, 0))).replace(' xmlns=\"http://www.w3.org/2000/svg\"', ''); }")],
   // the copy
   ['backup', 'copy', s => rep(s, "function backupData(){ const d={app:'bluebird-fuel', version:1, kind:'all', exported:new Date().toISOString(), settings,", "function backupData(){ const d={app:'bluebird-fuel', version:1, kind:'all', exported:new Date().toISOString(), raceSite:localStorage.getItem(RW_KEY), settings,")],
