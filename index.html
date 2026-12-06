@@ -18867,7 +18867,7 @@ function rwComp(w, crew, date){ const n=!crew ? 0 : w>=560 ? 4 : 2, m=/^(\d{4})-
 /* one figure's drawing (an FW call: an svg string with xmlns; item 105 hands the rider's and fred's to FW.plain for its canvas) */
 function rwFig(c, rider){ const F=window.FW; return c.t==='f' ? F.bird({champ:true}) : c.t==='r' ? F.riderOutfit(rider, [], {medal:true, armL:'up', armR:'up'}) : F.friend(c.i, c.up ? {medal:false, armL:'up', armR:'up'} : {medal:false}); }
 function rwHTML(r){ const W=rwWin(r); if(!W) return ''; const K=RaceKit;
-  return `<div class="rw" id="rdWin"><div class="rw-arch" aria-hidden="true"><i class="rw-p"></i><i class="rw-p rw-pr"></i><i class="rw-b"></i></div>
+  return `<div class="rw" id="rdWin" data-race="${esc(r.id)}"><div class="rw-arch" aria-hidden="true"><i class="rw-p"></i><i class="rw-p rw-pr"></i><i class="rw-b"></i></div>
     <p class="rw-ban"><span class="rw-l">${esc(rwLabels(W).join(' · '))}</span> <span class="rw-t">${esc(K.fmtTime(K.totalSec(r)))}</span></p><div class="rw-art" aria-hidden="true"></div></div>`; }
 function rwOpen(r){ clearTimeout(RW.t); Object.assign(RW, {t:0, id:r.id, k:'', go:false}); if(RW.ro) RW.ro.disconnect(); if(!$('rdWin')) return rwPark(false); RW.go=!!window.FW && rwFresh(r); if(RW.go) rwMark([r.id]); /* spent now: this showing is its one time on this device */
   requestAnimationFrame(()=>{ if(RW.id===r.id) RW.t=setTimeout(rwDraw, 0); }); } /* after the detail's first paint, in a task of its own */
