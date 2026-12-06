@@ -5216,17 +5216,19 @@ except where this part says otherwise.
    first race at a distance is none (nothing to beat; the graffiti says "Finished. Race #N" for it too), and an older PR beaten later keeps
    its site (still). A place 1-3 is any of the three places the app stores (overall.agPlace, genderPlace, place: AG, gender, overall), 1, 2
    or 3. The race must be finished with a finish time (the arch's clock is the time); a podium with no time shows none. The banner reads
-   what it won in item 1's placings order, then the time: "PR 5:03:30", "AG PR …", "3rd AG 1:11:10", "PR · 1st AG · 2nd gender · 3rd
-   overall 5:01:40" (the app says PR everywhere, so the banner does too). A PR with no podium shows no place (its placings are in the chips
-   and the Placings card below).
+   what it won in item 1's placings order, then the time: "PR 5:03:30", "AG PR …", "#3 of 30 AG 1:11:10", "PR · #1 AG · #2 gender · #3
+   overall 5:01:40" (the app says PR everywhere, so the banner does too; round 1: places in the app's place words, not "3rd AG", which read
+   as the percentile chips above it). A PR with no podium shows no place (its places are in the Placings card below; the chips are
+   percentiles).
 2. **The composition** (the bundle check: no arch in v9, FW.scene a poor fit). The arch is the app's own shapes (item 103's Header-sheet
    picture is the precedent): two fred-blue posts with ink edges and a chequered beam, CSS only (no motion), its banner a navy (#1C2440)
    panel over the beam's middle with the words in white (15.3:1). Under it the app's band of separate fwMount spots: the rider (riderNow():
    the one built, else the bundle's default; riderOutfit(rider, [], {medal:true, armL:'up', armR:'up'}), both arms pumping: fw-vm5) left of
    the middle, fred (bird({champ:true}), fw-bird) right of it and in front, and the crew at the sides: item 100's five of the race's date
    (crewOf(crewDay(date)): every one with recorded consent; the two Robs never together), the first two on a site under 560 px wide (every
-   phone), four from 560 (the computer layout's 760 px dialog), each friend's own pose with its own medal off (the medal is the rider's), the
-   first with both arms up (fw-vm5), the second pumping its right arm (fw-vm4), the others bobbing; --fw-d offsets so none move in step. At
+   phone), four from 560 (the computer layout's 760 px dialog), each friend cheering with its own medal off (the medal is the rider's;
+   round 1: rwCheer's cheering poses, a glum friend left out, below), the first with both arms up (fw-vm5), the second pumping its right
+   arm (fw-vm4), the others bobbing; --fw-d offsets so none move in step. At
    most 27 loops (20-24 measured). The art is 150-210 px tall (46vw clamped), the figures standing on the hero's bottom edge, the site to the
    hero's edges. fred is drawn once. No FW.scene (no Ashley, no fixed crew, nothing to cut). Why not a scene cut: no user rider, fixed
    friends, fred four times a person's width, 222-877 nodes.
@@ -5234,15 +5236,15 @@ except where this part says otherwise.
    up or in the troubleshooting copy. Its mark begins at boot (rwState: so a race saved here or synced from another device later plays once
    here), and the finished races already on the device then are 'old' (never play, edited later or not); an upcoming race there plays once
    it has results. A race plays when its detail shows it, it is a win, it was saved (updatedAt) after since, it is not 'done' and not
-   imported; the mark is spent at that showing (rwOpen), so every later showing (Back and See race, the Races tab, a reload, another app
+   imported; the mark is spent when its figures start to move (round 1: rwGo; it was at the showing, rwOpen), so every later showing (Back and See race, the Races tab, a reload, another app
    open) mounts it with fwMount's o.still; a new app open while the played site still shows unarms it (onAppOpen after fwMount's own), so it
    never moves again. Another device plays it once for itself (its own mark; the race reaches it by sync). Reduce Motion and Animate the
    world off: it lands still (fw-rm), and the mark is spent (the moment passes, as the graffiti's does under Reduce Motion), so turning
    motion on later does not replay it. A race deleted: its mark goes at the next write. Edited: a played race stays still; a race saved
    again into a new win (results added to an upcoming race, an AG place 2 added) plays at its next showing.
-4. **Imported** = source 'csv' (the spreadsheet importer, which the AI's race file and its ironman.com results go through: on every device,
-   the mark travels with the race) and the races a races file or backup brings in on this device (raceJsonApply: rwMark beside the graffiti's
-   gfMarkSeen). An imported win shows its site still. Limit (for Mark): a races file restored on device A reaches device B by sync as any
+4. **Imported** = source 'csv' (the spreadsheet importer, which the AI's race file and its ironman.com results go through, its added rows
+   and, round 1, the rows it replaces: on every device, the mark travels with the race) and the races a races file or a full backup stores
+   on this device (raceJsonApply and, round 1, restoreAll: rwMark beside the graffiti's gfMarkSeen, on the ids the merge stored). An imported win shows its site still. Limit (for Mark): a races file restored on device A reaches device B by sync as any
    race does; it plays there only if its saved updatedAt is newer than B's mark (a restore keeps the file's stamps, so a restore of older
    races does not); the data shape is unchanged (no new race field).
 5. **The two once-marks**: the graffiti's (bluebird.graffitiSeen.v1, item 1: the Last race card on the Races tab, unchanged) and the
@@ -5267,8 +5269,8 @@ except where this part says otherwise.
    device-local, so the privacy note is unchanged.
 13. **Item 105**: each figure is rwFig(c, rider), one FW call returning an svg with xmlns that FW.plain makes var-free; the rider's and
    fred's load in an <img> sized to the canvas and draw to a readable canvas (q104 parts). Nothing of 105 built.
-14. **The kit**: 10 screens (needs css:.rw-ban): race-win-pr, -place, -still, -run, -320-200, -reduce-motion (emulated in go), -motion-off,
-   -crew-off, -rider (signed in, RIDER99, after a Crunch: the avatars and Plan's art parked), desktop-race-win. The existing race-detail
+14. **The kit**: 10 screens (needs css:.rw-ban; 9 after round 1, which dropped -reduce-motion: it was race-win-pr under another name, never
+   emulated in go): race-win-pr, -place, -still, -run, -320-200, -reduce-motion, -motion-off, -crew-off, -rider (signed in, RIDER99, after a Crunch: the avatars and Plan's art parked), desktop-race-win. The existing race-detail
    screen (kitr7, a PR) now shows the still site too. q97 learns item 104 (LATER: #rdWin; rwOpen, rwDraw, rwFig, rwClose).
 
 #### For the design chat (the exact ask; nothing written to the handoff folder but the contact sheet)
@@ -5331,3 +5333,103 @@ except where this part says otherwise.
 - The arch is the app's CSS, not fred world art (ask 1 above); the rider's medal ribbon is lost on a coral kit (ask 2).
 - Coach Ashley is not drawn (not in "Crew likenesses"); 'milestone' and the holiday looks are not used on the race site.
 - A races file restored on one device reaches another by sync as any race does (decision 4's limit).
+
+### Build check round 1 (Dec 6)
+The acceptance checkers' 16 problems (look, data, tests). Each was reproduced first: the new q104 checks fail on the build's page
+(probe104/fix1/old/null.html = ee948fe, kept for this: `FAIL 14`, every one a problem below) and each test gap by its mutant. 15 are
+real and fixed; one (the medal ribbon on a coral kit) is real and stays open for the design chat. App commit 54a5caa on q104-race (cache
+still v128, bundle v9 untouched); page fred104/null.html rebuilt from it.
+
+#### What changed in the app (logged for Mark)
+1. **The crew cheer** (look, medium). The build drew each friend in their own pose, so Marc (FW.FRIENDS[10]: a flat tyre, a hand on his
+   head, a frown, knitted brows) stood at a race win on 39 of 365 race dates (phone) and 77 (computer layout), and others stood with arms
+   at their sides, a straight face or running arms. Now rwComp skips a glum friend (rwGlum: o.flat or mouth 'frown'; only Marc) and takes
+   the next of the date's five (all five have recorded consent), and rwCheer gives every spot a cheering pose that keeps the likeness
+   (skin, hair, kit, glasses): an arm keeps the friend's own pose if it cheers (up, thumb, horn, wave), else the spot's: spot 1 both arms up
+   (they pump, fw-vm5), spot 2 its right arm up (it pumps, fw-vm4) and its left 'thumb', spots 3 and 4 'thumb' / 'thumb' and 'wave' / 'up';
+   a straight face or frown grins; no knitted brows; medal off as before. Loops unchanged (same classes). docs/LEGAL.md's race-site line
+   says so. Contact sheet: desktop-1280-place shows kitr6, whose date's five hold Marc.
+2. **The banner's places** (look, medium). "3rd AG" sat 16 px under the hero's percentile chip "90th AG". The banner now words a place as
+   the app does elsewhere (RaceKit.rankText, the Wins line's form): "#3 of 30 AG 1:11:10", "#2 of 600 gender", "#1 of 900 overall",
+   "#1 AG" when the field size is missing; "PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall 5:01:40" at the longest (it wraps
+   inside the site at 320 px / 200%). rwWin's places carry finishers. Decision 1's "3rd AG" examples read so now; its line "a PR's
+   placings are in the chips" was wrong: the chips are percentiles (the Placings card has the places).
+3. **The once-mark is spent when the figures start to move** (look, low; and the tests' "markany"). rwOpen no longer spends it: a fresh
+   race with motion on arms the site (RW.go) and rwGo (a MutationObserver on the art, the first .fwm-go: fwMount's own "seen") spends it
+   and sets RW.go false, so a redraw after that (a new width, a new rider) comes in still. A site under the fold (320 px with 200% text:
+   the art at 626 px in a 568 px screen) that is never scrolled to keeps its move for the next showing. Under Reduce Motion and with Animate
+   the world off it is still spent at the showing (decision 3 unchanged). A new app open unarms a site only once it moved (one not yet
+   seen keeps its move). A showing with no site (a race to come, a race with no win) never touches the mark.
+4. **Imported, for real** (data, medium x2, low). (a) restoreAll (Settings › Restore a backup, and the Journal backup through jRestore)
+   merged races and marked none, so a restored win played (and the graffiti too), and a played race deleted then restored played again:
+   it now marks the races it stored, the site's and the graffiti's (gfMarkSeen, rwMark), as a races file does. The graffiti's part is a
+   change to item 1's card for restores, by item 1's own rule (never for imported races); logged for Mark. (b) mergeRaces returns the ids
+   it stored (res.ids: added or replaced; a row with no id gets normalizeRace's new one), and raceJsonApply and restoreAll mark those, not
+   the file's ids (a bare array with no ids played on the importing device). (c) The spreadsheet importer's Replace kept the race's own
+   source ('manual') and stamped it now, so the race played on every other device it synced to: a replaced row is now source 'csv' (its
+   results are the file's), so it never plays on any device (rwFresh and gfFresh read source; nothing else does but normalizeRace and the
+   race form, which keeps it). Decision 4 now reads: imported = source csv (the spreadsheet importer's added and replaced rows, the AI's
+   file: on every device) and the races a races file or a full backup stores on this device (marked by the ids stored). Its limit (a file
+   imported on device A reaching B by sync with a stamp newer than B's mark) stands for races files and backups; the data shape is unchanged.
+5. **The kit screen race-win-reduce-motion** was race-win-pr under another name (the same go, the PNGs byte-identical): dropped. Every audit
+   but motion's moving pass and budgets opens each race-win screen under the kit's Reduce Motion already, and q104 checks the landing.
+   Decision 14 said "-reduce-motion (emulated in go)": wrong; 9 screens now (race-win-pr, -place, -still, -run, -320-200, -motion-off,
+   -crew-off, -rider, desktop-race-win).
+
+#### Not changed (open for the design chat)
+- The rider's medal ribbon on a coral kit (look, low): real (the ribbon path strokes #F26B5B over a #F26B5B chest, 1.00:1; the contact
+  sheet's rider-375.png). It is the bundle's drawing, so it is Ask 2 above, unchanged, and open for item 104's sign-off; no check (the
+  build cannot pass or fail it).
+
+#### q104 (111 checks, from 88) and mut104 (56 mutants, from 42)
+- New or sharpened checks: trigger (the banner's places in the app's words, never the chips' ordinals; the expected banners); once (a
+  full backup restored through #backupFile: still, marked, the graffiti too; a bare-array races file with no ids: marked by its new id,
+  still; a site under the fold at 320 px / 200%: the mark kept until it is scrolled to and moves; after it played, a new width (800 px,
+  four crew) draws it again still); edit (a race to come saved now and a new race with no win: their detail shows no site and leaves the
+  mark; the race given its results plays then); html (at each of the five widths the arch laid out: two posts at the art's sides down to
+  its foot, the beam across them behind the banner; no red but coral in the site's own colours; at 320 px / 200% the longest banner wraps
+  inside the site); fred (Dec 24's winter look and kitr7's own date's race-day look on Plan: the site's fred exactly FW.bird({champ:true}),
+  the rider exactly their kit and the medal); crew (wins on Oct 5, Oct 20 and, at 1280, Oct 12, whose fives hold Marc first, second and
+  fourth: he is not there, every friend drawn as rwCheer draws them; Show the crew off with motion on: it moves, settles, the mark
+  spent); devices (the spreadsheet importer's Replace on A: source csv, still on A and, synced, on B, the graffiti neither). The fred
+  section's crew drawings compare against rwCheer.
+- Engine (tests/engine/racewin.test.mjs, 7 tests): the banner's place words; the places' finishers; a new test, the crew at a win over
+  730 dates (none glum, every arm cheering, no frown or straight face).
+- New mutants: ordinal, foldspend, resizemove, restoremark, rawids, markany, noarch, redpost, nowrap, holiday, glum, ownpose,
+  crewoffstill, csvreplace (and the anchors of replay, noappopen, rmkeep, jsonmark, gfmark, gfshared, ashley, twofred, medal, noxmlns,
+  loops, crewday, synced moved to the new code).
+
+#### Runs (probe104/fix1/runs.sh; logs in probe104/fix1/runs/)
+- Final page fred104/null.html = q104-race 54a5caa, v128 (sha1 per probe104/fix1/runs/mut104.log's header). q97, q104, budgets and the
+  mutants ran on it; npm, q99, q100, q101, q103, smoke, motion, contrast, layout 320 / 390 and inventory ran on the page one comment
+  reflow before it (the diff is that comment only: probe104/fix1/tested-null.html).
+- npm test (wt-q104): 1818 pass, 0 fail (1817 + the crew-at-a-win test).
+- q104: `OK: item 104: Races, the race-site win (111 checks)` (203 s); on the build's page (ee948fe) the same q104 `FAIL 14` (trigger 3,
+  once 4, edit 1, html 3, fred and crew threw: no rwCheer, devices 1).
+- q97: first `FAIL 1` (still: rwGlum and rwCheer read FW.FRIENDS outside the allowed functions); q97 now allows them for item 104 (their
+  reason in its LATER entry), then `OK: item 97: fred world, the bundle, motion plumbing and switch (128 checks)`.
+- q99 `OK (8650 checks)`, q100 `OK (388 checks)`, q101 `OK (428 checks)`, q103 `OK (262 checks)`, smoke `OK (14 checks)`.
+- motion on the 10 screens (race-win-*, desktop-race-win, race-detail) `OK: motion audit: Reduce Motion still on 10 screens ... (27
+  checks)`; contrast `OK: contrast AA on 10 screens, no new solid colour blocks (0 known on main) (46 checks)`; layout 320 and 390 `OK`;
+  inventory `OK: inventory nothing removed (7 checks)`.
+- budgets alone: two runs read host busy (Spotify's renderer at 124-172% CPU; the second judged every screen OK but its self-tests could
+  not be), the third `OK: fred world budgets: 10 screens (10 with fred world art) ... (62 checks)`: most nodes 595 (race-win-rider), most
+  running 24 (desktop-race-win), costliest frame 1.35 ms at 6x, slowest fwMount call 27.7 ms at 6x. q104's own: build 19.3 / 23.4 ms,
+  close 11.2 / 9 ms at 6x; 595 / 756 FW nodes signed in after a Crunch.
+- mut104 on the final page (56 mutants, 1413 s): 55 FAIL at once; markany survived because its patch sat after rwOpen's early return for a
+  detail with no site (the mutant's fault): moved before it, `FAIL 2`. All 56 FAIL. q104's race() helper returned its wait's promise
+  instead of falling back to the site as it stands (`until(...) || S(p)`), so a mutant that drew a different number of figures threw
+  instead of failing a check (ontab, crewon): fixed (`(await until(...)) || S(p)`), both rerun to a check's FAIL; q104 rerun OK (111).
+- Contact sheet refreshed: 20 PNGs and index.html in handoff/item104-race/ (probe104/looks/make.mjs; new: desktop-1280-place, kitr6 on
+  the computer layout, whose date's five hold Marc).
+
+#### Not real
+- None: all 16 reproduced (the look and data ones on the build's page, the test gaps by their mutants surviving the build's q104).
+
+#### Open (for Mark)
+- Not reviewed again, not merged; no full runkit pass (the steps one at a time).
+- The medal ribbon on a coral kit (Ask 2) and the arch as CSS (Ask 1) wait for the design chat.
+- The graffiti now also never plays for races a full backup restores (item 1's rule for imported races, newly applied to restores).
+- Replaced rows of the spreadsheet importer become source csv: a race whose results came from a file never plays again, even if later
+  edited into a new win by hand (as an added csv row already was).
+- mut103's nopark patch still targets fwViews' old text (unchanged since the build step).

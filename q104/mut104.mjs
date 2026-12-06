@@ -9,8 +9,9 @@ const KIT = path.dirname(new URL(import.meta.url).pathname), MAIN = process.env.
 const src = fs.readFileSync(SRC, 'utf8'), sw = fs.readFileSync(path.join(path.dirname(SRC), 'sw.js'), 'utf8');
 const rep = (s, a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error('mutant: ' + JSON.stringify(a.slice(0, 80)) + ' found ' + n + ' times'); return s.replace(a, () => b); };
 const FRESH = "function rwFresh(r){ if(!r || r.source==='csv') return false; const o=rwState(); return !rwOwn(o.done, r.id) && String(r.updatedAt||r.createdAt||'')>o.since; }";
-const OPEN = "RW.go=!!window.FW && rwFresh(r); if(RW.go) rwMark([r.id]);";
-const FIG = "function rwFig(c, rider){ const F=window.FW; return c.t==='f' ? F.bird({champ:true}) : c.t==='r' ? F.riderOutfit(rider, [], {medal:true, armL:'up', armR:'up'}) : F.friend(c.i, c.up ? {medal:false, armL:'up', armR:'up'} : {medal:false}); }";
+const OPEN = "if(window.FW && rwFresh(r)){ if(fwOn() && 'MutationObserver' in window) RW.go=true; else rwMark([r.id]); }";
+const GO = "function rwGo(){ if(!RW.go || !RW.id || !document.querySelector('#rdWin .rw-s.fwm-go')) return; RW.go=false; if(RW.mo) RW.mo.disconnect(); rwMark([RW.id]); }";
+const FIG = "function rwFig(c, rider){ const F=window.FW; return c.t==='f' ? F.bird({champ:true}) : c.t==='r' ? F.riderOutfit(rider, [], {medal:true, armL:'up', armR:'up'}) : F.friend(c.i, c.p || rwCheer(c.i, 0)); }";
 const CSSP = '@media print{ .rw-arch,.rw-art{display:none!important} .rd-hero>.rw{margin:12px 0 0;padding:0} .rw-ban{margin:0;border:1px solid;background:none;color:inherit} }';
 const CSSF = '@media (forced-colors:active){ .rw-arch,.rw-art{display:none!important} .rd-hero>.rw{margin:12px 0 0;padding:0} .rw-ban{margin:0;border:1px solid CanvasText} }';
 const M = [
@@ -21,36 +22,49 @@ const M = [
   ['top5', 'trigger', s => rep(s, "x.place!=null && x.place<=3)", "x.place!=null && x.place<=5)")], /* a 4th or 5th counts */
   ['notime', 'trigger', s => rep(s, "if(!r || r.status!=='done' || K.totalSec(r)==null) return null;", "if(!r || r.status!=='done') return null;")], /* a podium with no finish time */
   ['selected', 'trigger', s => rep(s, "function rwWins(r){ const g=r.wins && Array.isArray(r.wins.generated) ? r.wins.generated : []; if(g.length) return g;", "function rwWins(r){ const g=r.wins && Array.isArray(r.wins.generated) ? r.wins.generated : []; if(g.length) return g.filter(x=>(r.wins.selected||[]).includes(x.id));")], /* only the lines ticked for the card */
+  ['ordinal', 'trigger', s => rep(s, "W.places.map(x=>RaceKit.rankText(x.place, x.finishers, ({ag:'AG', gender:'gender', overall:'overall'})[x.k]))", "W.places.map(x=>RaceKit.ordinal(x.place)+' '+({ag:'AG', gender:'gender', overall:'overall'})[x.k])")], /* round 1: a place worded as the hero's percentile chips are ("3rd AG" under "90th AG") */
   ['ontab', 'trigger', s => rep(s, "<div class=\"lr-btns\">${lines.length?", "${rwHTML(r)}<div class=\"lr-btns\">${lines.length?")], /* the site on the Races tab's card too */
   ['order', 'trigger', s => rep(s, "<p class=\"gf-note${info.pr?' pr':''}\">${esc(info.note)}${info.pr?GF_STAR:''}</p>\n    ${lines.length ?", "${lines.length ?")], /* the Last race card loses its note (item 1's card changed) */
   ['explain', 'trigger', s => rep(s, "<div class=\"rw-art\" aria-hidden=\"true\"></div></div>`; }", "<div class=\"rw-art\" aria-hidden=\"true\"></div><p class=\"rw-x\">Your race site plays once.</p></div>`; }")], /* an explanation line */
   // once per race per device
-  ['replay', 'once', s => rep(s, OPEN, "RW.go=!!window.FW && rwFresh(r);")], /* the mark never spent: plays at every showing */
-  ['noappopen', 'once', s => rep(s, "onAppOpen(()=>{ document.querySelectorAll('#rdWin .rw-s').forEach(s=>{ const x=FWM.get(s); if(x) fwmUnarm(s, x); }); });", '')], /* a new app open moves it again */
-  ['rmkeep', 'once', s => rep(s, OPEN, "RW.go=!!window.FW && rwFresh(r) && fwOn(); if(RW.go) rwMark([r.id]);")], /* Reduce Motion or the switch off keeps the mark: plays later */
+  ['replay', 'once', s => rep(s, GO, GO.replace(" rwMark([RW.id]); }", " }"))], /* the mark never spent: plays at every showing */
+  ['noappopen', 'once', s => rep(s, "onAppOpen(()=>{ if(RW.go) return; document.querySelectorAll('#rdWin .rw-s').forEach(s=>{ const x=FWM.get(s); if(x) fwmUnarm(s, x); }); });", '')], /* a new app open moves it again */
+  ['rmkeep', 'once', s => rep(s, OPEN, OPEN.replace(" else rwMark([r.id]);", ''))], /* Reduce Motion or the switch off keeps the mark: plays later */
+  ['foldspend', 'once', s => rep(s, OPEN, OPEN.replace("RW.go=true; else rwMark([r.id]);", "RW.go=true; rwMark([r.id]);"))], /* round 1: spent at the showing (the old rule): a site under the fold never scrolled to loses its move */
+  ['resizemove', 'once', s => rep(s, GO, GO.replace("RW.go=false; if(RW.mo)", "if(RW.mo)"))], /* round 1: after it played, a redraw (a new width) mounts it moving: it plays twice */
+  ['restoremark', 'once', s => rep(s, "saveRaces(); gfMarkSeen(rr.ids); rwMark(rr.ids); }", "saveRaces(); }")], /* round 1: a full backup's races not marked: they play */
+  ['rawids', 'once', s => rep(s, "saveRaces(); gfMarkSeen(res.ids); rwMark(res.ids); renderRaces();", "saveRaces(); gfMarkSeen(list.map(r=>r && r.id)); rwMark(list.map(r=>r && r.id)); renderRaces();")], /* round 1: the file's own ids marked: a row with none (stored under a new id) plays */
   ['csv', 'once', s => rep(s, FRESH, FRESH.replace("if(!r || r.source==='csv') return false; ", "if(!r) return false; "))], /* csv imports play */
-  ['jsonmark', 'once', s => rep(s, "gfMarkSeen(list.map(r=>r && r.id)); rwMark(list.map(r=>r && r.id));", "gfMarkSeen(list.map(r=>r && r.id));")], /* a races file's races not marked */
+  ['jsonmark', 'once', s => rep(s, "gfMarkSeen(res.ids); rwMark(res.ids);", "gfMarkSeen(res.ids);")], /* a races file's races not marked */
   ['noold', 'once', s => rep(s, "races.forEach(r=>{ if(r && r.status==='done') o.done[r.id]='old'; }); rwSave(o);", "rwSave(o);")], /* finished races already here when the mark begins: edited, they play */
   ['since', 'devices', s => rep(s, FRESH, FRESH.replace(" && String(r.updatedAt||r.createdAt||'')>o.since", ''))], /* every race not marked plays: a race on another device before this one's mark began, synced down, plays here */
   ['stillgo', 'once', s => rep(s, "const still=!RW.go; RW.k=k;", "const still=false; RW.k=k;")], /* a played race mounted to move: moves again at each showing */
   // edited, deleted
+  ['markany', 'edit', s => rep(s, "if(RW.mo) RW.mo.disconnect(); if(!$('rdWin')) return rwPark(false);", "if(RW.mo) RW.mo.disconnect(); if(window.FW && rwFresh(r) && !$('rdWin')) rwMark([r.id]); if(!$('rdWin')) return rwPark(false);")], /* round 1 (the checker's): a showing with no site (a race to come, a race with no win) spends the mark: its results later never play */
   ['created', 'edit', s => rep(s, FRESH, FRESH.replace("String(r.updatedAt||r.createdAt||'')>o.since", "String(r.createdAt||'')>o.since"))], /* saved again into a win: never plays (created before the mark) */
   ['noclose', 'edit,motion', s => rep(s, "  if(a){ a.querySelectorAll('.rw-s').forEach(s=>fwMount(s, '')); a.textContent=''; } rwPark(false); }", "  rwPark(false); }")], /* closed: its figures left in the hidden detail */
   // the graffiti
-  ['gfmark', 'graffiti', s => rep(s, OPEN, "RW.go=!!window.FW && rwFresh(r); if(RW.go){ rwMark([r.id]); gfMarkSeen([r.id]); }")], /* the site spends the graffiti's mark */
-  ['gfshared', 'graffiti', s => rep(s, OPEN, "RW.go=!!window.FW && rwFresh(r) && gfFresh(r); if(RW.go) rwMark([r.id]);")], /* the site plays only while the graffiti is unseen */
+  ['gfmark', 'graffiti', s => rep(s, GO, GO.replace(" rwMark([RW.id]); }", " rwMark([RW.id]); gfMarkSeen([RW.id]); }"))], /* the site spends the graffiti's mark */
+  ['gfshared', 'graffiti', s => rep(s, OPEN, OPEN.replace("if(window.FW && rwFresh(r)){", "if(window.FW && rwFresh(r) && gfFresh(r)){"))], /* the site plays only while the graffiti is unseen */
   // visible HTML, AA
   ['ariahidden', 'html', s => rep(s, '<p class="rw-ban">', '<p class="rw-ban" aria-hidden="true">')],
   ['banclear', 'html', s => rep(s, 'padding:4px 12px;border-radius:8px;background:#1C2440;color:#fff;', 'padding:4px 12px;border-radius:8px;background:rgba(28,36,64,.15);color:#fff;')], /* white on the art and the hero's tint */
+  ['noarch', 'html', s => rep(s, '<div class="rw-arch" aria-hidden="true"><i class="rw-p"></i><i class="rw-p rw-pr"></i><i class="rw-b"></i></div>', '<div class="rw-arch" aria-hidden="true"></div>')], /* round 1 (the checker's): no posts, no beam: the banner floats */
+  ['redpost', 'html', s => rep(s, 'border-radius:4px 4px 0 0;background:#179BCC}', 'border-radius:4px 4px 0 0;background:#E2463F}')], /* round 1 (the checker's): red posts */
+  ['nowrap', 'html', s => rep(s, 'letter-spacing:.02em;text-align:center;overflow-wrap:anywhere}', 'letter-spacing:.02em;text-align:center;overflow-wrap:anywhere;white-space:nowrap}')], /* round 1 (the checker's): a banner that cannot wrap: the longest is cut at 320 px / 200% */
   ['notime2', 'html', s => rep(s, '<span class="rw-t">${esc(K.fmtTime(K.totalSec(r)))}</span>', '')], /* the time only in the art */
   // fred, Ashley, the figures
-  ['ashley', 'fred', s => rep(s, FIG, FIG.replace("F.friend(c.i, c.up ?", "c.i===18 || c.i===8 ? F.ashley({}) : F.friend(c.i, c.up ?"))], /* Coach Ashley in for a friend */
-  ['twofred', 'fred', s => rep(s, FIG, FIG.replace("F.friend(c.i, c.up ?", "!c.up ? F.bird({}) : F.friend(c.i, c.up ?"))], /* a second fred */
-  ['medal', 'fred', s => rep(s, FIG, FIG.replace(" : {medal:false}); }", " : {}); }"))], /* the crew's own medals left on */
+  ['ashley', 'fred', s => rep(s, FIG, FIG.replace("F.friend(c.i, c.p ||", "c.i===18 || c.i===8 ? F.ashley({}) : F.friend(c.i, c.p ||"))], /* Coach Ashley in for a friend */
+  ['twofred', 'fred', s => rep(s, FIG, FIG.replace("F.friend(c.i, c.p ||", "c.cls!=='fw-vm5' ? F.bird({}) : F.friend(c.i, c.p ||"))], /* a second fred */
+  ['medal', 'fred', s => rep(s, FIG, FIG.replace("F.friend(c.i, c.p || rwCheer(c.i, 0));", "(({medal, ...q})=>F.friend(c.i, q))(c.p || rwCheer(c.i, 0));"))], /* the crew's own medals left on */
+  ['holiday', 'fred', s => rep(s, FIG, FIG.replace("c.t==='f' ? F.bird({champ:true}) :", "c.t==='f' ? (HL=>F.bird(Object.assign({champ:true}, HL ? {wear:HL.wear.slice()} : {}, HL && HL.col)))(holCur()) :"))], /* round 1 (the checker's): fred in the day's holiday look */
   ['norider', 'fred', s => rep(s, FIG, FIG.replace("F.riderOutfit(rider, [], {medal:true, armL:'up', armR:'up'})", "F.riderOutfit(FW.RIDER_DEFAULT, [], {medal:true, armL:'up', armR:'up'})"))], /* the default rider, not the user's */
   // the crew
   ['crewon', 'crew', s => rep(s, "rwComp(w, settings.crewShow!==false && !!F.friend, r.date)", "rwComp(w, !!F.friend, r.date)")], /* Show the crew off ignored */
-  ['crewday', 'crew', s => rep(s, "crewOf(crewDay(d)).slice(0, n)", "crewOf(crewDay()).slice(0, n)")], /* today's crew, not the race date's */
+  ['crewday', 'crew', s => rep(s, "crewOf(crewDay(d)).filter(i=>!rwGlum(i)).slice(0, n)", "crewOf(crewDay()).filter(i=>!rwGlum(i)).slice(0, n)")], /* today's crew, not the race date's */
+  ['glum', 'crew', s => rep(s, "crewOf(crewDay(d)).filter(i=>!rwGlum(i)).slice(0, n)", "crewOf(crewDay(d)).slice(0, n)")], /* round 1: Marc at a win, frowning with his flat tyre */
+  ['ownpose', 'crew,fred', s => rep(s, "p:rwCheer(i, j), x:X[j][0]", "p:j===0 ? {medal:false, armL:'up', armR:'up'} : {medal:false}, x:X[j][0]")], /* round 1: each friend's own pose (the build's): arms at the sides, a straight face, running arms */
+  ['crewoffstill', 'crew', s => rep(s, "const still=!RW.go; RW.k=k;", "const still=!RW.go || settings.crewShow===false; RW.k=k;")], /* round 1 (the checker's): Show the crew off lands it still */
   ['runcrew', 'crew', s => rep(s, CSSP, CSSP + '\nhtml.sport-run .rw-c{display:none}')], /* the crew left out on the run's side */
   // print, forced colours
   ['print', 'media', s => rep(s, CSSP, '')],
@@ -58,17 +72,18 @@ const M = [
   // motion
   ['firstrender', 'motion', s => rep(s, "  requestAnimationFrame(()=>{ if(RW.id===r.id) RW.t=setTimeout(rwDraw, 0); }); }", "  rwDraw(); }")], /* drawn in the detail's first render */
   ['selfanim', 'motion', s => rep(s, '.rw-s{position:absolute;bottom:0}', '.rw-s{position:absolute;bottom:0} html.fw-anim .rw-s.fwm-go{animation:fw-ch-bob 2s ease-in-out infinite}')], /* a self-animating wrapper */
-  ['loops', 'motion', s => rep(s, "up:j===0, cls:j===0 ? 'fw-vm5' : j===1 ? 'fw-vm4' : ''", "up:true, cls:'fw-vm5'")], /* every friend pumping both arms: 37 loops on the computer layout */
+  ['loops', 'motion', s => rep(s, "cls:j===0 ? 'fw-vm5' : j===1 ? 'fw-vm4' : ''}));", "cls:'fw-vm5'}));")], /* every friend pumping both arms: 37 loops on the computer layout */
   ['nopark', 'motion,budgets,fred', s => rep(s, "function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; fwViews(); }", "function rwPark(on){}")], /* the views' art left in: Plan's freds and crew stay in the page */
   ['unpark', 'motion', s => rep(s, "function fwViews(on){ if(on!==undefined) FWPW=!!on; FWPON=FWPW || RWPK; fwUnpark(!FWPON); if(FWPON) fwPark(); }", "function fwViews(on){ if(on!==undefined) FWPW=!!on; FWPON=FWPW || RWPK; if(FWPON) fwPark(); }")], /* parked, never put back */
   // budgets
   ['heavy', 'budgets', s => rep(s, "art.append(s); fwMount(s, svg,", "art.append(s); for(let z=0; z<12; z++){ s.innerHTML=svg+svg; art.getBoundingClientRect(); } s.textContent=''; fwMount(s, svg,")], /* the build twelve times over, each laid out: a heavy insert */
   // the parts
-  ['noxmlns', 'parts', s => rep(s, FIG, "function rwFig(c, rider){ const F=window.FW; return (c.t==='f' ? F.bird({champ:true}) : c.t==='r' ? F.riderOutfit(rider, [], {medal:true, armL:'up', armR:'up'}) : F.friend(c.i, c.up ? {medal:false, armL:'up', armR:'up'} : {medal:false})).replace(' xmlns=\"http://www.w3.org/2000/svg\"', ''); }")],
+  ['noxmlns', 'parts', s => rep(s, FIG, "function rwFig(c, rider){ const F=window.FW; return (c.t==='f' ? F.bird({champ:true}) : c.t==='r' ? F.riderOutfit(rider, [], {medal:true, armL:'up', armR:'up'}) : F.friend(c.i, c.p || rwCheer(c.i, 0))).replace(' xmlns=\"http://www.w3.org/2000/svg\"', ''); }")],
   // the copy
   ['backup', 'copy', s => rep(s, "function backupData(){ const d={app:'bluebird-fuel', version:1, kind:'all', exported:new Date().toISOString(), settings,", "function backupData(){ const d={app:'bluebird-fuel', version:1, kind:'all', exported:new Date().toISOString(), raceSite:localStorage.getItem(RW_KEY), settings,")],
   // two devices
-  ['synced', 'devices', s => rep(rep(s, OPEN, "RW.go=!!window.FW && rwFresh(r); if(RW.go){ rwMark([r.id]); upsertRace(Object.assign({}, r, {rwPlayed:1})); }"), FRESH, FRESH.replace("return !rwOwn(o.done, r.id)", "return !r.rwPlayed && !rwOwn(o.done, r.id)"))], /* the once-mark kept in the race (synced): the other device never plays */
+  ['csvreplace', 'devices', s => rep(s, "const src=riPrune(JSON.parse(JSON.stringify(p.rec))); //", "const src=riPrune(JSON.parse(JSON.stringify(p.rec))); delete src.source; //")], /* round 1: a replaced row keeps the race's own source: plays on the devices it syncs to */
+  ['synced', 'devices', s => rep(rep(s, GO, GO.replace(" rwMark([RW.id]); }", " rwMark([RW.id]); upsertRace(Object.assign({}, getRace(RW.id), {rwPlayed:1})); }")), FRESH, FRESH.replace("return !rwOwn(o.done, r.id)", "return !r.rwPlayed && !rwOwn(o.done, r.id)"))], /* the once-mark kept in the race (synced): the other device never plays */
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut104.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 for (const [name, only, f] of M) {
