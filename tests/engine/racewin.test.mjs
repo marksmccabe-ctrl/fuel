@@ -13,7 +13,7 @@ import { chromium } from 'playwright';
 
 const SRC = fileURLToPath(new URL('../../index.html', import.meta.url));
 const URL0 = 'file://' + SRC;
-const HOOK = `Object.defineProperty(window,'__rw',{configurable:true,get(){ return {RW_KEY, rwWin, rwLabels, rwState, rwMark, rwFresh, rwComp, rwFig, crewOf, crewDay, normalizeRace, setRaces(v){ races=v.map(normalizeRace); }, get races(){ return races; }}; }});\n`;
+const HOOK = `Object.defineProperty(window,'__rw',{configurable:true,get(){ return {RW_KEY, rwWin, rwLabels, rwState, rwMark, rwFresh, rwComp, rwFig, rwCheer, rwGlum, crewOf, crewDay, normalizeRace, setRaces(v){ races=v.map(normalizeRace); }, get races(){ return races; }}; }});\n`;
 function pageSource() {
   let s = readFileSync(SRC, 'utf8');
   const cfg = /const FIREBASE_CONFIG = \{[\s\S]*?\n\};/;
@@ -56,8 +56,8 @@ test('a win: a PR by the graffiti’s rule (all-time or in the age group), or a 
       noTime: w('m', { swim: {}, bike: {}, run: {}, t1: {}, t2: {}, overall: { agPlace: 1, agFinishers: 30 } }) }; }, RACE);
   assert.deepEqual(r.prAll, { pr: 'all', places: [] }); assert.deepEqual(r.prSub, { pr: 'all', places: [] }); assert.deepEqual(r.prAg, { pr: 'ag', places: [] });
   assert.equal(r.second, null, 'a #2 all-time is no PR'); assert.deepEqual(r.unticked, { pr: 'all', places: [] }, 'the PR line counts whether it is ticked for the card or not');
-  assert.deepEqual(r.ag3, { pr: '', places: [{ k: 'ag', place: 3 }] }); assert.deepEqual(r.g2, { pr: '', places: [{ k: 'gender', place: 2 }] }); assert.deepEqual(r.ov1, { pr: '', places: [{ k: 'overall', place: 1 }] });
-  assert.deepEqual(r.all3, { pr: 'all', places: [{ k: 'ag', place: 1 }, { k: 'gender', place: 2 }, { k: 'overall', place: 3 }] }, 'AG, gender, overall: the placings order');
+  assert.deepEqual(r.ag3, { pr: '', places: [{ k: 'ag', place: 3, finishers: 30 }] }); assert.deepEqual(r.g2, { pr: '', places: [{ k: 'gender', place: 2, finishers: 400 }] }); assert.deepEqual(r.ov1, { pr: '', places: [{ k: 'overall', place: 1, finishers: 900 }] });
+  assert.deepEqual(r.all3, { pr: 'all', places: [{ k: 'ag', place: 1, finishers: null }, { k: 'gender', place: 2, finishers: null }, { k: 'overall', place: 3, finishers: 900 }] }, 'AG, gender, overall: the placings order');
   assert.equal(r.ag4, null); assert.equal(r.neither, null); assert.equal(r.upcoming, null); assert.equal(r.noTime, null, 'no finish time: no race site (the arch’s clock is the time)');
 });
 
@@ -69,9 +69,10 @@ test('a race saved before wins were: its PR worked out from the races before it 
   assert.equal(r.r5, null, 'slower than the PR'); assert.equal(r.s1, null, 'the first sprint');
 });
 
-test('the banner: what it won (PR or AG PR, then each place 1-3 in the order AG, gender, overall), real words', async () => {
-  const r = await page.evaluate(() => { const L = window.__rw.rwLabels; return [L({ pr: 'all', places: [] }), L({ pr: 'ag', places: [{ k: 'ag', place: 1 }] }), L({ pr: '', places: [{ k: 'ag', place: 3 }, { k: 'gender', place: 2 }, { k: 'overall', place: 1 }] })]; });
-  assert.deepEqual(r, [['PR'], ['AG PR', '1st AG'], ['3rd AG', '2nd gender', '1st overall']]);
+test('the banner: what it won (PR or AG PR, then each place 1-3 in the order AG, gender, overall) in the app’s place words (#3 of 30 AG), never the chips’ percentile words (90th AG)', async () => {
+  const r = await page.evaluate(() => { const L = window.__rw.rwLabels; return [L({ pr: 'all', places: [] }), L({ pr: 'ag', places: [{ k: 'ag', place: 1, finishers: 170 }] }), L({ pr: '', places: [{ k: 'ag', place: 3, finishers: 30 }, { k: 'gender', place: 2, finishers: null }, { k: 'overall', place: 1, finishers: 900 }] })]; });
+  assert.deepEqual(r, [['PR'], ['AG PR', '#1 of 170 AG'], ['#3 of 30 AG', '#2 gender', '#1 of 900 overall']]);
+  assert.ok(!r.flat().some(t => /\d(st|nd|rd|th)\b/.test(t)), 'no ordinal: the chips’ percentile form');
 });
 
 test('the once-mark: bluebird.raceSite.v1 on this device; the finished races here when it begins never play; a race saved after it plays until marked; imported (csv) never; a deleted race’s mark goes', async () => {
@@ -107,6 +108,23 @@ test('the composition: the race date’s five of item 100, the first two (four f
   assert.deepEqual(r.d.map(x => x.cls), ['fw-vm5', 'fw-vm4', '', '', 'fw-vm5', 'fw-bird']);
   assert.ok(r.d.every(x => x.h > 0 && x.h <= 100 && x.x >= 0 && x.x <= 100));
   const rid = r.p.find(x => x.t === 'r'), fr = r.p.find(x => x.t === 'f'); assert.ok(rid.x < fr.x && rid.z < fr.z, 'the rider, then fred on its right');
+});
+
+test('the crew at a win: none glum (no flat tyre, no frown: the next of the date’s five stands there), every arm cheering, no straight face or frown, no knitted brows, all year round', async () => {
+  const r = await page.evaluate(() => { const W = window.__rw, F = FW.FRIENDS, CH = ['up', 'thumb', 'horn', 'wave'], bad = [], glum = F.map((f, i) => i).filter(i => W.rwGlum(i)); let marcDays = 0;
+    for (let k = 0; k < 730; k++) { const d = new Date(Date.UTC(2026, 0, 1 + k)).toISOString().slice(0, 10), five = W.crewOf(W.crewDay(new Date(d + 'T12:00')));
+      if (five.some(i => glum.includes(i))) marcDays++;
+      for (const w of [326, 680]) { const C = W.rwComp(w, true, d).filter(c => c.t === 'c'), want = five.filter(i => !glum.includes(i)).slice(0, w >= 560 ? 4 : 2);
+        if (C.map(c => c.i).join() !== want.join()) bad.push([d, w, 'crew', C.map(c => c.i), want]);
+        C.forEach(c => { const o = Object.assign({}, F[c.i].o, c.p), s = W.rwFig(c, FW.RIDER_DEFAULT);
+          if (o.flat || o.brows || o.mouth === 'frown' || o.mouth === 'flat' || !CH.includes(o.armL) || !CH.includes(o.armR) || o.medal || s.includes('M86 142Q100 128 114 142') || s.includes('M88 138H112')) bad.push([d, w, c.i, o.armL, o.armR, o.mouth]); }); } }
+    return { glum, bad: bad.slice(0, 5), n: bad.length, marcDays, p0: W.rwCheer(0, 0), p1: W.rwCheer(3, 1), p2: W.rwCheer(4, 2) }; });
+  assert.deepEqual(r.glum, [10], 'Marc (flat tyre, frown) is the one glum friend');
+  assert.ok(r.marcDays > 100, 'dates whose five hold Marc: ' + r.marcDays);
+  assert.equal(r.n, 0, JSON.stringify(r.bad));
+  assert.equal(r.p0.armL + r.p0.armR, 'upup', 'the first spot: both arms up (they pump)');
+  assert.equal(r.p1.armR, 'up'); assert.equal(r.p1.armL, 'horn', 'the second spot: its right arm up (it pumps), a cheering left arm kept (Bobby’s horns)');
+  assert.equal(r.p2.mouth, 'grin', 'a straight face grins (Anne)');
 });
 
 test('each figure’s drawing: an svg with xmlns, the rider’s medal on, the crew’s off, fred’s champagne; FW.plain leaves no var()', async () => {

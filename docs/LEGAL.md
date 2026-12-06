@@ -87,5 +87,6 @@ Anyone in the crew can withdraw at any time by emailing Mark. Their drawing and 
   `crewOf` in index.html (`tests/engine/crew.test.mjs`).
 - The first names: `CREW_NAMES` in index.html, shown only with Settings › fred world › Show their names on (`settings.crewNames`).
 - The race site (item 104): on a race's detail, two (four on a wide screen) of the race date's five (`rwComp` in index.html), drawings
-  only, no names (`tests/engine/racewin.test.mjs`).
+  only, no names, each in their own look in a cheering pose (`rwCheer`; a friend whose own drawing is a mishap, Marc's flat tyre, is
+  left out there) (`tests/engine/racewin.test.mjs`).
 - All of it: off with Settings › fred world › Show the crew (`settings.crewShow`).
