@@ -6536,18 +6536,19 @@ header .hacct .hav>.av-r>svg{width:32px;height:32px} /* the circle's own size (t
    standing on its bottom edge: a finish arch (two posts, a chequered beam: the app's own shapes) with a navy banner over its beam holding
    what the race won and its time (white on #1C2440: AA whatever is under it), the art under it (150-210 px, the drawings fwMount's). The
    same on the computer layout's 760 px dialog (four crew there) and on the run's side (the detail has no graphite). Print and forced
-   colours: no arch or art, the banner as plain text with an edge */
+   colours: no arch or art, the banner as plain text with an edge. The banner is never wider than the beam less 30 px a side (a long one wraps
+   inside that), so the chequer shows past both posts whatever the words or the text size */
 .rd-hero{--rw-p:16px} @media (min-width:700px){.rd-hero{--rw-p:24px}}
 .rd-hero>.rw{position:relative;z-index:1;margin:16px calc(-1 * var(--rw-p)) calc(-1 * var(--rw-p));padding:0 6px}
-.rw-ban{position:relative;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 8px;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 auto;padding:4px 12px;border-radius:8px;background:#1C2440;color:#fff;font:600 .8125rem/1.35 var(--font);letter-spacing:.02em;text-align:center;overflow-wrap:anywhere}
+.rw-ban{position:relative;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 8px;width:fit-content;max-width:calc(92% - 40px);box-sizing:border-box;margin:0 auto;padding:4px 12px;border-radius:8px;background:#1C2440;color:#fff;font:600 .8125rem/1.35 var(--font);letter-spacing:.02em;text-align:center;overflow-wrap:anywhere}
 .rw-t{font:700 1.0625rem/1.3 var(--font);letter-spacing:0;font-variant-numeric:tabular-nums}
 .rw-arch{position:absolute;inset:8px 4% 0}
 .rw-p{position:absolute;left:0;top:0;bottom:0;width:9px;box-sizing:border-box;border:1.5px solid #1C2440;border-bottom:0;border-radius:4px 4px 0 0;background:#179BCC} .rw-pr{left:auto;right:0}
 .rw-b{position:absolute;left:-4px;right:-4px;top:0;height:13px;box-sizing:border-box;border:1.5px solid #1C2440;border-radius:4px;background:repeating-conic-gradient(#1C2440 0 25%,#fff 0 50%) 0 0/10px 10px}
 .rw-art{position:relative;height:clamp(150px,46vw,210px);margin-top:4px;overflow:hidden}
 .rw-s{position:absolute;bottom:0} .rw-s>svg{display:block;width:100%;height:100%}
-@media print{ .rw-arch,.rw-art{display:none!important} .rd-hero>.rw{margin:12px 0 0;padding:0} .rw-ban{margin:0;border:1px solid;background:none;color:inherit} }
-@media (forced-colors:active){ .rw-arch,.rw-art{display:none!important} .rd-hero>.rw{margin:12px 0 0;padding:0} .rw-ban{margin:0;border:1px solid CanvasText} }
+@media print{ .rw-arch,.rw-art{display:none!important} .rd-hero>.rw{margin:12px 0 0;padding:0} .rw-ban{margin:0;max-width:none;border:1px solid;background:none;color:inherit} }
+@media (forced-colors:active){ .rw-arch,.rw-art{display:none!important} .rd-hero>.rw{margin:12px 0 0;padding:0} .rw-ban{margin:0;max-width:none;border:1px solid CanvasText} }
 /* r1014 (item 85): a fresh Crunch's hour bars grow up from the bottom (520 ms), the first 240 ms after the box appears, then 70 ms apart */
 #rWhy.wy-from .wy-stk{transform:scaleY(0)!important}
 #rWhy.wy-run .wy-stk{transition:transform calc(var(--t-slow) + var(--t-fast)) var(--ease-out)!important;transition-delay:calc(var(--t-base) + var(--b,0) * var(--t-fast) / 2)!important}
@@ -18750,7 +18751,7 @@ function openRaceDetail(id){
   RD.root.querySelector('.rd-body').innerHTML=rdHTML(r);
   const slot=RD.root.querySelector('.rd-wins-slot'); if(slot) rfRenderWins(r, slot);
   RD.root.hidden=false; document.documentElement.classList.add('rf-lock'); rfInertPage(RD.root);
-  const sh=RD.root.querySelector('.rd-shell'); sh.scrollTop=0; RD.root.querySelector('.rd-back').focus({preventScroll:true}); rwOpen(r); /* q104: the race site */
+  const sh=RD.root.querySelector('.rd-shell'); sh.scrollTop=0; RD.root.querySelector('.rd-back').focus({preventScroll:true}); rwOpen(getRace(id)||r); /* q104: the race site (judged on the race as this showing saved it) */
 }
 // "vs your PR" and "vs last time on this course" for one leg; flagged legs get no PR line but keep the course comparison
 function rdDeltas(r, leg){
@@ -18828,7 +18829,8 @@ function rdHTML(r){
   return h;
 }
 /* ---------- q104 (item 104): the race-site win. A finished race with a finish time that is a PR (the graffiti's own rule, GF_PR: its
-   "Overall PR" line, all-time or in its age group, among the wins saved with it, or worked out now for a race saved before wins were) or
+   "Overall PR" line, all-time or in its age group, among the wins saved with it while its time is still the race's, else worked out now from
+   the races before it: a race saved before wins were, or one whose time a spreadsheet's Replace changed) or
    a place 1-3 (AG, gender or overall: the places the app stores) shows the race site at its detail's hero's foot: a finish arch (the
    app's own shapes: fred world has none) whose banner holds what it won and the time as real text, and under it the rider (item 99's, a
    medal on, arms up), fred with his champagne and the crew cheering: the race date's five of item 100 (every one with recorded consent;
@@ -18840,7 +18842,9 @@ function rdHTML(r){
    the merge stored), its figures move 6-8 s (fwMount's move and settle) when first seen and rest; every later showing is still (o.still),
    and a new app open never moves it again. Per device, in bluebird.raceSite.v1 = {since, done:{raceId:ISO|'old'}} (never synced, backed up
    or in the troubleshooting copy): since = when this device's mark began (at boot; the finished races here then are 'old': they never
-   play); a race is done once its figures started to move (rwGo: a showing that never scrolled to a site under the fold keeps it), or once
+   play, nor a finished race that reaches this device later saved at or before since, or, the first time it arrives by sync, made then:
+   rwState marks them 'old' at every read and as sync brings them in, so a later save of theirs, the Wins card's own first one included,
+   never makes them new here); a race is done once its figures started to move (rwGo: a showing that never scrolled to a site under the fold keeps it), or once
    its site showed still under Reduce Motion and with Animate the world off (the moment passes, as the graffiti's does). The graffiti's own
    mark (bluebird.graffitiSeen.v1, the Races tab's card) is apart: each plays once for itself. An imported race that is a win shows the
    site still. Drawn after the detail's first paint, in a task of its own, a key per figure (what it shows); while a site shows, the art of
@@ -18848,16 +18852,20 @@ function rdHTML(r){
    parts are FW calls (rwFig), each an svg item 105 can hand FW.plain for a canvas. ---------- */
 const RW_KEY='bluebird.raceSite.v1', RW={id:null, go:false, k:'', t:0, ro:null, mo:null}, RW_MEMO={k:'', v:null}, rwOwn=(o, k)=>Object.prototype.hasOwnProperty.call(o, k);
 function rwSave(o){ try{ localStorage.setItem(RW_KEY, JSON.stringify(o)); }catch(e){} }
-function rwState(){ let o=null; try{ o=JSON.parse(localStorage.getItem(RW_KEY)||'null'); }catch(e){}
-  if(!o || typeof o!=='object' || Array.isArray(o) || typeof o.since!=='string'){ o={since:nowISO(), done:{}}; races.forEach(r=>{ if(r && r.status==='done') o.done[r.id]='old'; }); rwSave(o); }
-  if(!o.done || typeof o.done!=='object' || Array.isArray(o.done)) o.done={}; return o; }
+/* had: the race ids this device held before a sync brought more (syncApply) */
+function rwState(had){ let o=null, n=0; try{ o=JSON.parse(localStorage.getItem(RW_KEY)||'null'); }catch(e){}
+  if(!o || typeof o!=='object' || Array.isArray(o) || typeof o.since!=='string'){ o={since:nowISO(), done:{}}; races.forEach(r=>{ if(r && r.status==='done') o.done[r.id]='old'; }); n=1; }
+  if(!o.done || typeof o.done!=='object' || Array.isArray(o.done)) o.done={};
+  const at=v=>typeof v==='number' ? new Date(v).toISOString() : String(v||''); /* (a synced stamp may come as ms) */
+  races.forEach(r=>{ if(r && r.status==='done' && r.id && !rwOwn(o.done, r.id) && (at(r.updatedAt||r.createdAt)<=o.since || had && !had.has(r.id) && at(r.createdAt)<=o.since)){ o.done[r.id]='old'; n++; } }); /* finished before this device's mark: never new here */
+  if(n) rwSave(o); return o; }
 function rwMark(ids){ const o=rwState(), now=nowISO(), live=new Set(races.map(r=>r.id)); (ids||[]).forEach(id=>{ if(id) o.done[id]=now; }); Object.keys(o.done).forEach(id=>{ if(!live.has(id)) delete o.done[id]; }); rwSave(o); }
 function rwFresh(r){ if(!r || r.source==='csv') return false; const o=rwState(); return !rwOwn(o.done, r.id) && String(r.updatedAt||r.createdAt||'')>o.since; }
 // the race as a win: {pr: 'all' | 'ag' | '', places: [{k, place, finishers}] in the order AG, gender, overall}, or null (not finished, no finish time, neither)
-function rwWins(r){ const g=r.wins && Array.isArray(r.wins.generated) ? r.wins.generated : []; if(g.length) return g;
-  const k=r.id+'|'+races.length+'|'+races.map(x=>x.updatedAt||'').join(); if(RW_MEMO.k!==k){ let v=[]; try{ v=generateWins(r, races)||[]; }catch(e){ v=[]; } RW_MEMO.k=k; RW_MEMO.v=v; } return RW_MEMO.v; }
-function rwWin(r){ const K=RaceKit; if(!r || r.status!=='done' || K.totalSec(r)==null) return null;
-  const o=rwWins(r).find(g=>g && g.id==='w-overall'), m=o ? GF_PR.exec(lrPlain(o.text)) : null, places=K.placings(r).filter(x=>x.place!=null && x.place<=3).map(x=>({k:x.k, place:x.place, finishers:x.finishers}));
+function rwGen(r){ const k=r.id+'|'+races.length+'|'+races.map(x=>x.updatedAt||'').join(); if(RW_MEMO.k!==k){ let v=[]; try{ v=generateWins(r, races)||[]; }catch(e){ v=[]; } RW_MEMO.k=k; RW_MEMO.v=v; } return RW_MEMO.v; }
+function rwWin(r){ const K=RaceKit; if(!r || r.status!=='done' || K.totalSec(r)==null) return null; const t=K.fmtTime(K.totalSec(r)), g=r.wins && Array.isArray(r.wins.generated) ? r.wins.generated : [];
+  const pr=L=>{ const o=L.find(x=>x && x.id==='w-overall'), m=o ? GF_PR.exec(lrPlain(o.text)) : null; return m && m[3]===t ? m : null; }; /* a saved line counts while its time is the race's (a Replace may have changed it) */
+  const m=g.length && pr(g) || pr(rwGen(r)), places=K.placings(r).filter(x=>x.place!=null && x.place<=3).map(x=>({k:x.k, place:x.place, finishers:x.finishers}));
   return m || places.length ? {pr:m ? (m[1] ? 'ag' : 'all') : '', places} : null; }
 function rwLabels(W){ return (W.pr==='all' ? ['PR'] : W.pr==='ag' ? ['AG PR'] : []).concat(W.places.map(x=>RaceKit.rankText(x.place, x.finishers, ({ag:'AG', gender:'gender', overall:'overall'})[x.k]))); } /* a place as the app words places (the Wins line's "#3 of 30 AG"), never as the hero's chips word percentiles ("90th AG") */
 // the crew at a win (pure): each friend as item 100 draws them (skin, hair, kit, glasses: their likeness), cheering: an arm keeps its own
@@ -19646,9 +19654,10 @@ function syncApply(plan){
       p.up.forEach(u=>{ if(u.stamp && u.rec && !u.rec.updatedAt){ u.rec.updatedAt=u.stamp; if(!u.rec.createdAt) u.rec.createdAt=u.stamp; ch[kind]=true; } });
       Object.keys(p.tomb).forEach(id=>{ SY.tombs[kind][id]=Math.max(SY.tombs[kind][id]||0, p.tomb[id]); });
       return out; };
+    const had=new Set(races.map(r=>r.id)); /* q104: what this device held: a finished race new here made before its mark is 'old' (rwState) */
     journal=patch('journal', journal); races=patch('race', races); if(plan.chapter) chapters=patch('chapter', chapters); if(plan.note) notes=patch('note', notes); if(plan.weight) wghList=patch('weight', wghList);
     if(ch.journal){ journal.sort((a,b)=>(b.date||'').localeCompare(a.date||'')); save(KEYS.journal, journal); }
-    if(ch.race) saveRaces();
+    if(ch.race){ saveRaces(); rwState(had); }
     if(ch.chapter) saveChapters();
     if(ch.note) saveNotes();
     if(ch.weight) wghSave();

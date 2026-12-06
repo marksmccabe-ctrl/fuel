@@ -1,8 +1,9 @@
 // Item 104 (fred, Nov 5): the race-site win on a race's detail. What is pure, run in the real page (index.html, Firebase off, no network, as
 // world.test.mjs opens it) through a read-only hook: which races are a win (rwWin: a PR by the graffiti's own rule, GF_PR, among the wins
-// saved with the race or worked out for one saved before wins were; a place 1-3 in its age group, gender or overall; a finished race with a
-// finish time) and what its banner says (rwLabels); the once-mark (bluebird.raceSite.v1: rwState, rwMark, rwFresh: per race and device,
-// only races saved after this device's mark began, never imported ones); the composition (rwComp: the race date's crew of item 100, two or
+// saved with the race while its time is the race's, else worked out from the races before it; a place 1-3 in its age group, gender or
+// overall; a finished race with a finish time) and what its banner says (rwLabels); the once-mark (bluebird.raceSite.v1: rwState, rwMark,
+// rwFresh: per race and device, only races saved after this device's mark began, never imported ones; a finished race from before the mark
+// that reaches this device later is 'old'); the composition (rwComp: the race date's crew of item 100, two or
 // four, none with Show the crew off; the rider and fred; the loops it costs) and each figure's drawing (rwFig: an svg with xmlns that
 // FW.plain makes free of var(), item 105's canvas). The kit's q104 test checks the screens; this checks the rules.
 import { test, before, after } from 'node:test';
@@ -47,7 +48,7 @@ test('a win: a PR by the graffiti’s rule (all-time or in the age group), or a 
   const r = await page.evaluate(RACE => { const R = eval(RACE), W = window.__rw, w = (id, o) => W.rwWin(W.normalizeRace(R(id, o)));
     const pr = t => ({ wins: { generated: [{ id: 'w-overall', text: t, category: 'overall', rank: 1 }], selected: [] } });
     return {
-      prAll: w('a', pr('🏁 Overall PR: −3:50 (5:03:30)')), prSub: w('b', pr('🏁 Overall PR: −10:48 (4:54:12, first sub-5)')), prAg: w('c', pr('🏁 Overall PR (40–44): −2:10 (5:03:30) · #2 of 6 all-time')),
+      prAll: w('a', pr('🏁 Overall PR: −3:50 (5:03:30)')), prSub: w('b', Object.assign(pr('🏁 Overall PR: −10:48 (4:54:12, first sub-5)'), { overall: { sec: 17652 } })), prAg: w('c', pr('🏁 Overall PR (40–44): −2:10 (5:03:30) · #2 of 6 all-time')),
       second: w('d', pr('🏁 #2 of 6 all-time 70.3s: 5:03:30')), unticked: w('e', { wins: { generated: [{ id: 'w-overall', text: '🏁 Overall PR: −3:50 (5:03:30)', category: 'overall', rank: 1 }, { id: 'w-swim', text: '🏊 Swim PR: −0:20 (34:50)', category: 'leg', rank: 1 }], selected: ['w-swim'] } }),
       ag3: w('f', { overall: { sec: 18210, agPlace: 3, agFinishers: 30 } }), g2: w('g', { overall: { sec: 18210, genderPlace: 2, genderFinishers: 400 } }), ov1: w('h', { overall: { sec: 18210, place: 1, finishers: 900 } }),
       all3: w('i', Object.assign(pr('🏁 Overall PR: −1:00 (5:03:30)'), { overall: { sec: 18210, place: 3, finishers: 900, genderPlace: 2, agPlace: 1 } })),
@@ -67,6 +68,16 @@ test('a race saved before wins were: its PR worked out from the races before it 
     const out = Object.fromEntries(W.races.map(x => [x.id, W.rwWin(x)])); W.setRaces([]); return out; }, RACE);
   assert.equal(r.r1, null, 'the first 70.3: nothing to beat'); assert.deepEqual(r.r2, { pr: 'all', places: [] }); assert.deepEqual(r.r3, { pr: 'all', places: [] }); assert.deepEqual(r.r4, { pr: 'all', places: [] });
   assert.equal(r.r5, null, 'slower than the PR'); assert.equal(r.s1, null, 'the first sprint');
+});
+
+test('a saved PR line counts while its time is the race’s: a new time (a spreadsheet Replace) is worked out again from the races before it', async () => {
+  const r = await page.evaluate(RACE => { const R = eval(RACE), W = window.__rw, line = t => ({ wins: { generated: [{ id: 'w-overall', text: '🏁 Overall PR: −3:50 (' + t + ')', category: 'overall', rank: 1 }], selected: [] } });
+    const none = { wins: { generated: [{ id: 'w-swim', text: '🏊 Swim PR: −0:20 (34:50)', category: 'leg', rank: 1 }], selected: [] } };
+    W.setRaces([R('r3', { date: '2025-06-08', overall: { sec: 18440 } }), R('slow', Object.assign({ date: '2026-06-07', overall: { sec: 18900 } }, line('5:03:30'))), R('same', Object.assign({ date: '2026-07-07', overall: { sec: 18210 } }, line('5:03:30'))), R('fast', Object.assign({ date: '2026-08-01', overall: { sec: 17940 } }, none))]);
+    const out = Object.fromEntries(W.races.map(x => [x.id, W.rwWin(x)])); W.setRaces([]); return out; }, RACE);
+  assert.equal(r.slow, null, 'its saved line says 5:03:30 but its time is now 5:15:00, slower than the 5:07:20 before it: no PR');
+  assert.deepEqual(r.same, { pr: 'all', places: [] }, 'the saved line at the race’s own time: its PR as raced');
+  assert.deepEqual(r.fast, { pr: 'all', places: [] }, 'saved wins with no PR line, its time now faster than every race before it: a PR');
 });
 
 test('the banner: what it won (PR or AG PR, then each place 1-3 in the order AG, gender, overall) in the app’s place words (#3 of 30 AG), never the chips’ percentile words (90th AG)', async () => {
@@ -91,6 +102,20 @@ test('the once-mark: bluebird.raceSite.v1 on this device; the finished races her
   assert.deepEqual(r.before, { old1: false, new1: true, csv1: false, edited: true, up1done: true, oldEditedLater: false });
   assert.deepEqual(r.after, { new1: false, edited: true }); assert.equal(typeof r.marked.done.new1, 'string');
   assert.equal('old1' in r.pruned.done, false, 'a deleted race’s mark goes'); assert.equal('new1' in r.pruned.done, true);
+});
+
+test('the once-mark’s old races: a finished race saved before the mark began that reaches this device later is old at the next read; one first brought in by sync made before the mark is old; a race to come is not; one made after the mark stays new', async () => {
+  const r = await page.evaluate(RACE => { const R = eval(RACE), W = window.__rw, K = W.RW_KEY, get = () => JSON.parse(localStorage.getItem(K)).done;
+    localStorage.setItem(K, JSON.stringify({ since: '2026-07-01T00:00:00.000Z', done: {} }));
+    W.setRaces([R('a'), R('up', { status: 'upcoming', date: '2027-06-06', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z', overall: {}, swim: {}, bike: {}, run: {}, t1: {}, t2: {} })]);
+    W.rwState(); const read = get(), had = new Set(W.races.map(x => x.id));
+    W.setRaces(W.races.concat([R('b', { createdAt: '2026-06-01T00:00:00.000Z', updatedAt: '2026-10-29T00:00:00.000Z' }), R('c', { createdAt: '2026-09-01T00:00:00.000Z', updatedAt: '2026-10-29T00:00:00.000Z' })]));
+    const plain = (W.rwState(), get()); W.rwState(had); const synced = get(), f = id => W.rwFresh(W.races.find(x => x.id === id));
+    const fresh = { a: f('a'), b: f('b'), c: f('c') }; localStorage.removeItem(K); W.setRaces([]); return { read, plain, synced, fresh }; }, RACE);
+  assert.deepEqual(r.read, { a: 'old' }, 'saved Jun 7, the mark from Jul 1: old at the next read (a later save never makes it new); the race to come is not');
+  assert.deepEqual(r.plain, { a: 'old' }, 'a read alone leaves a race saved after the mark as it is');
+  assert.deepEqual(r.synced, { a: 'old', b: 'old' }, 'brought in by sync for the first time, made Jun 1 (before the mark) though saved since: old; made Sep 1: not');
+  assert.deepEqual(r.fresh, { a: false, b: false, c: true });
 });
 
 test('the composition: the race date’s five of item 100, the first two (four from 560 px), none with Show the crew off; the rider and fred; at most 27 loops', async () => {
