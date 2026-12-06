@@ -299,7 +299,11 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   (56 checks), budgets 210 (the Mac quiet: costliest frame 2.96 ms, slowest insert 41.1 ms at 6x, 1551 s), q91 324, q92 285, q93 209,
   q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 347, q103 256. No app change and no exemption in the kit step.
   On main's page the 16 print `skipped (needs #jWorld)`. Step times: motion 1180 s and layout-390 1013 s of KIT_TIMEOUT's 1500 (DECISIONS.md
-  Item 103, Kit step).
+  Item 103, Kit step). Merged Dec 5 (main 2fb6e2e, v127): fred/null.html is now main with item 103 (sha1 2ce44d48, byte for byte
+  fred103's 83185d7 page; the pages before it kept as fred/null-b55b7a5-v126.html, fred/null-f3d8c1e-v125.html and
+  fred/null-a2d78ab-v124.html), so the 16 run on main from here on, and q103's main section needs all of item 103 when main has it (the
+  page before the merge, Q103_PREV, default fred/null-b55b7a5-v126.html, still none). q103's sync section takes its older build from
+  Q103_PREV once main has item 103 (DECISIONS.md Item 103, Merge).
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with

@@ -4276,7 +4276,8 @@
    101: the day named beside the art); every other look leaves the scene's fred with his champagne. KOM Kitty stays the sky box's.
 7. **The scrim** (103.3): "My Journal" on a black 58% panel reaching 6 px round its letters (radius 14, a soft 30% glow), white on the
    lightest pixel under its letters 4.5:1 or more on every sky (measured, not assumed); the camera's circle black 55% and the + an
-   ink-blue circle (#0B7399, white glyph 5.1:1), each with a 1.5 px white edge in a 3 px black 55% halo [round 1: 2 px in 70%: (8) below], so the button's edge reads 3:1
+   ink-blue circle (#0B7399, white glyph 5.35:1 [corrected, Merge: was 5.1:1; probe103/fix1/btn.log reads 5.35]), each with a 1.5 px
+   white edge in a 3 px black 55% halo [round 1: 2 px in 70%: (8) below], so the button's edge reads 3:1
    against any sky (the halo on the hot sun and the snow, the white edge on the night); 44 px targets kept. The compact bar keeps item
    90's blue bar with its stripes (no second drawing).
 8. **Room on the screen** (the bundle check's first problem; never loosening the kit's count): while the World is chosen, fwMount parks
@@ -4401,10 +4402,11 @@ The decisions above stand except where this part says otherwise.
    forecasts, the one whose ride window is nearest now (inside it: 0; a tie: the newest saved); a clear night only from 2 hours
    (JW_DARK, 120 min) before its ride starts, so an evening ride looked up in the morning leaves the day sky, and at 15:00 a 20:00 night
    gives way to the morning's sun. The app knows no sunset (as HOL_EVE says), so the reverse is not fixed: with only a morning sun saved,
-   the header stays sunny after dark (at 21:30: sun). That is the same day-blue picture the World shows with no forecast at any hour, so it
-   claims nothing new; a night shown at noon did. Weather (rain, snow, fog, clouds, heat, freeze, wind) carries all day from the nearest
-   ride. [Round 2: a dawn ride's clear night still showed all afternoon; a clear night ending before noon is now the sky only until 2 h
-   after it ends: "Build check round 2" (5).]
+   the header stays sunny after dark (at 21:30: sun). That is item 87's sun sky (the pale yellow wash, the sun and its rays), a day look
+   as the World's no-forecast day blue is at any hour, though not the same picture [corrected, Merge: was "the same day-blue picture the
+   World shows with no forecast"], so it claims nothing new; a night shown at noon did. Weather (rain, snow, fog, clouds, heat, freeze,
+   wind) carries all day from the nearest ride. [Round 2: a dawn ride's clear night still showed all afternoon; a clear night ending
+   before noon is now the sky only until 2 h after it ends: "Build check round 2" (5).]
 3. **Forced colours** (problem 4; decision 11): the World's screen rules are scoped to `@media screen and (forced-colors:none)`, so in
    forced colours the header is exactly the stripes header (no scrim box, no halo fill, 200 px), as on main.
 4. **The computer layout's cut starts at 70** (problem 5; decision 3): jwCrop(w, h, f), f when the band's left edge fades (the band
@@ -4674,10 +4676,11 @@ each a check added with the reviewer's mutant in mut103. The decisions above sta
    than the band's shape (held at the foot, or the band a few px narrower than its 10 px step) is drawn the band's width and shorter
    (preserveAspectRatio "xMidYMax meet", set by jwRender after fwMount: the drawing kept in FWM / FWP is the bundle's own string), its
    ground on the band's foot; else the band's shape as before ("xMidYMax slice": any rounding off its top, not its foot). The top fade
-   starts at the drawing's top (--jw-dt on #jWorld: 22 px at 320, 11 at 340, 5 at 360-430, 0 on the computer layout), so the hills' cut
-   edge never shows. The cuts: [220,510,700,390] at 320 (the drawing 178 px), [140,510,780,390] at 390 (195 px), [60,510,860,390] at 430,
-   the computer layout's [70,510,850,386] unchanged; the same nodes and loops (nothing of the scene is below 900): 754 and 27, winter 797
-   and 30. The far fans stay out (the top stays at 510: decision 3).
+   starts at the drawing's top (--jw-dt on #jWorld: 22 px at 320, 11 at 340, 5 at 360, 8 at 375, 5 at 390, 4 at 393, 3 at 414, 6 at 428,
+   5 at 430, the drawing 192-197 of 200 px at 360-430 [corrected, Merge: was "5 at 360-430"]; 0 on the computer layout), so the hills'
+   cut edge never shows. The cuts: [220,510,700,390] at 320 (the drawing 178 px), [140,510,780,390] at 390 (195 px), [60,510,860,390] at
+   430, the computer layout's [70,510,850,386] unchanged; the same nodes and loops (nothing of the scene is below 900): 754 and 27, winter
+   797 and 30. The far fans stay out (the top stays at 510: decision 3).
 3. **Move and zoom on the World frames for the Photo header as it is** (finding 3; decision 1's "230 px"). The World framed at a literal
    230, but the Photo header grows with the title (min-height 230): 256 at 320 and 360 px with 200% text, 293 at 390 px with 250% (iOS
    accessibility sizes), so a crop framed on the World lost up to 21% of its width on Photo. Now jwPhotoH: the photo header's padding (64 +
@@ -4851,7 +4854,8 @@ otherwise.
 1. **A list opened from the Journal home styles and lays out the picture of the home once** (finding 1, the perf lens; item 90's
    jhPush, which item 103's round 3 made a full copy of the World, about 790 nodes). jhPush put the picture in first, then read the list
    (jlBh, the rows' boxes: a layout with the copy in it), then added the slide's start classes (html.jl-clip changes the root's
-   overflow) and flushed: the copy styled and laid out again. Reproduced at 6x: the tap 82-90 ms with the World, 17-24 with Stripes.
+   overflow) and flushed: the copy styled and laid out again. Reproduced at 6x: the tap 82-90 ms with the World [Merge: not settled:
+   bd2c88f's message and HANDOFF say 85-96, this note and QUEUE_LOG 82-90; the builder's raw output was not saved], 17-24 with Stripes.
    Now the list is read and every start class is on before the picture goes in, then one flush (the order jhPull already used) and
    jl-go: 52-60 ms (Stripes 16-20). The slide is frame for frame the same (picture x 0 to -91.1, list 390 to 64.5, both pages). The
    skeptics split on whether the 50 ms insert rule covers a tap's task; the reorder costs nothing either way, so it is taken. What is
@@ -5116,3 +5120,43 @@ except where this part says otherwise.
   reads changed, so run 1 stands: logs kit2/logs/runkit-20261205-163959-83840, output kit103/runkit-1.txt, final line `kit: OK: 22
   steps passed, 0 item tests skipped (13970 s)`, every line OK (answer 1811 pass, 0 fail; budgets OK on the first run, host reference
   1.09-1.59 ms; q103 256 checks). Open: Mark's look and the merge (the list in Kit step), and the step times against KIT_TIMEOUT.
+- Merge (Dec 5): Mark's standing sign-off (Dec 3, 2026: "you always have my sign off") covers the World's look as the contact sheet
+  shows it and every choice logged for him (the 18 under "Choices for Mark"), all in QUEUE_LOG; no one else's sign-off was asked for
+  item 103. The log written on q103-world (5e594bc: QUEUE.md and QUEUE_LOG.md only), then merged (main 2fb6e2e, v127, onto main
+  35c2b13: b55b7a5 and the daily news commits, data/ only): the merge differs from 5e594bc only by main's data/ (news and ironman), and
+  index.html, sw.js and tests/ are 83185d7's (the kit step's page: `git diff --stat 83185d7 2fb6e2e -- index.html sw.js` is empty);
+  npm test 1811 pass, 0 fail on main. The live sw.js read v126 right after the push; read once more with a cache-busting query at 23:57
+  EST (04:57Z Dec 6) it read `const CACHE = 'fred-shell-v127'`, so the deploy was out by then (the answer-sheet.yml run itself not
+  read here: no gh on the Mac).
+  - fred/null.html is now main with item 103 (2fb6e2e, v127, sha1 2ce44d48, sw.js 4a291c56: fred103/null.html byte for byte, the kit
+    step's page; the pages before it kept as fred/null-b55b7a5-v126.html (sha1 1f7e5aa7), fred/null-f3d8c1e-v125.html and
+    fred/null-a2d78ab-v124.html), so item 103's 16 screens run on main from here on. Smoke and the 16 screens' audits not run again:
+    the same index.html as the page the kit step ran them on.
+  - q103's main section taught: main before item 103 and the page before the merge (Q103_PREV, default fred/null-b55b7a5-v126.html)
+    have none of it (three looks, no World); main with any one part of item 103 (#jWorld, 'world' in JHP_STYLES, jwRender, the sheet's
+    World) has all of it, not a part: the build v127 or later (sw.js CACHE = APP_BUILD); with a saved World and a morning sun saved, at
+    390 x 844, view-journal.jh-world and #jWorld holding the scene (six heads, fred once) placed by the aa section's rules (the band
+    200 px over the lap, 280 px); data-jw-sky sun and item 87's sun layer in #jHero; the title on its black 58% panel, 4.5:1 or more
+    measured (5.97 on main), the buttons' fills, glyphs and edges; the sheet's four looks in order, the World chosen. A kit fix with
+    it: q103's sync took MAIN as its older build, so with main now item 103 it would test item 103 against itself (the old section on
+    the new main `FAIL 2`: the older build receiving the World, and its restore); its older build is now Q103_PREV once main has item
+    103 (a missing Q103_PREV fails, it is not skipped). Nothing loosened; no app change.
+  - Runs (Mac Studio, from kit2/qNN, FRED_REPO and QNN_REPO wt-q103: the same tests/, index.html and sw.js as 2fb6e2e; NEW is
+    ../../fred/null.html; logs and runs.txt in probe103/merge/): `Q103_ONLY=main node q103.test.mjs NEW NEW` `OK: item 103: Journal
+    header, the World (7 checks)`; with ../../fred/null-b55b7a5-v126.html as main `OK: item 103: Journal header, the World (3 checks)`;
+    `Q103_ONLY=cache,sync,main node q103.test.mjs NEW NEW` `OK: item 103: Journal header, the World (18 checks)`. Mutant main pages
+    (probe103/merge/mkmut.mjs; q103 main with each as main): nolook (the World out of the sheet's looks) `FAIL 1`, nodraw (jwRender's
+    fwMount call gone: the spot never drawn, so the title is not measured either) `FAIL 2`, nosky (jwSkyNow always the day sky)
+    `FAIL 1`, noscrim (the title's panel gone: 1.18:1) `FAIL 1`, build126 (APP_BUILD and CACHE v126) `FAIL 1`, lookonly (b55b7a5's
+    page with only the sheet's World added) `FAIL 5`. On NEW as page and main: `Q97_ONLY=main node q97.test.mjs NEW NEW` `OK: item 97:
+    fred world, the bundle, motion plumbing and switch (1 checks)`, q98 main `OK: item 98: Weather card, fred in the living sky (1
+    checks)`, q99 main `OK: item 99: Your rider, and the rider on the Closet card (1 checks)` (the three skip: main has their items),
+    q100 main `OK: item 100: Front page, the sky card and the crew (2 checks)`, q101 main `OK: item 101: Holidays and the birthday look
+    (3 checks)`, q102 main `OK: item 102: KOM Kitty season (5 checks)`; the other sections that read main: q97 still,restyle `OK: item
+    97: fred world, the bundle, motion plumbing and switch (10 checks)`, q98 media `OK: item 98: Weather card, fred in the living sky (7
+    checks)`, q100 land `OK: item 100: Front page, the sky card and the crew (6 checks)`; `node q91.test.mjs NEW` `OK: q91 Journal: your
+    own header photo (324 checks)` (440 s; q91 has no main section and takes no main page).
+  - Slips put right in place (the log's fact-check; QUEUE_LOG had the first three right): decision 7's + glyph 5.35:1, not 5.1:1 (the
+    app's CSS comment still says 5.1:1, left as it is: the page is not touched after its kit step); review round 3's --jw-dt width by width;
+    build check round 1's (2): after dark with a morning sun saved, item 87's sun sky, not the no-forecast day blue's picture; review
+    round 5's "before" tap, 82-90 ms here and in QUEUE_LOG, 85-96 in bd2c88f and HANDOFF, noted, not settled (the raw output not saved).
