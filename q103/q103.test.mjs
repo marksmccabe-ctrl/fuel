@@ -84,12 +84,13 @@
 //            both engines): the picture carries the header's height, band and fade the home lands on
 //   sync     two devices (q91's Firebase stand-in): the World reaches the other device (its own sky), the header key alone; the older
 //            build (main's page, v126; once main has item 103, the page before the merge: Q103_PREV) receiving 'world': keeps it as
-//            it came, shows the stripes, writes nothing back (pulls, the sheet opened and closed); a look its rider then picks there is the newest edit and wins on both (logged); the World with a photo
-//            on the older build: the stripes, the photo kept; the older build's rider removed the photo offline, then the newer device
-//            chose a new photo and the World: back online, the older build's copy (the stripes, the World's own stamp) never undoes the
-//            World (jhpMerge), and both devices settle; the sheet open with the World focused, Show the crew off on the other device: the
-//            focus stays in the sheet (Stripes), Escape closes it; logged: the older build restoring a backup holding the World writes the
-//            stripes with a fresh stamp, every device takes it
+//            it came, shows the stripes, writes nothing back (pulls, the sheet opened and closed); a look its rider then picks there is
+//            the newest edit and wins on both (logged); the World with a photo on the older build: the stripes, the photo kept; the
+//            older build's rider removed the photo offline, then the newer device chose a new photo and the World: back online, the
+//            older build's copy (the stripes, the World's own stamp) never undoes the World (jhpMerge), and both devices settle; the
+//            sheet open with the World focused, Show the crew off on the other device: the focus stays in the sheet (Stripes), Escape
+//            closes it; logged: the older build restoring a backup holding the World writes the stripes with a fresh stamp, every
+//            device takes it
 //   backup   Back up / Restore carry the World (with and without a photo); a World naming a photo it does not carry: the World, the
 //            device's own photo kept; (review round 3) one whose photo can't be restored (not a JPEG, a stub): the same, and the toast
 //   copy     the troubleshooting copy leaves the header out (item 91's journalHeader in DBG_DROP_SET)
@@ -101,8 +102,10 @@
 //            and #jWorld holding the scene (the crew's six heads, fred once), placed as the aa section's rules (the band 200 px at
 //            the header's foot over the lap, the words and buttons above it, 280 px); the sky from the saved forecast (data-jw-sky
 //            sun, item 87's sun layer in #jHero); the title readable (its black 58% panel, 4.5:1 or more measured on the sun sky;
-//            the buttons' fills and 3:1 glyphs and edges); the Header sheet's four looks in order (Photo · Photo + stripes · Stripes
-//            · World), the World chosen; no page errors
+//            the buttons' fills, each with decision 7's white edge in its dark halo, and 3:1 glyphs and edges); the Header sheet's four
+//            looks in order (Photo · Photo + stripes · Stripes · World), the World chosen; (the merge, a skeptic) with a 16:00 ride's
+//            night saved, the buttons' edges and glyphs 3:1 measured on the night sky (on the sun sky their fills alone read 3:1, so
+//            the edges were never measured where they count); no page errors
 // Q103_ONLY=section,section runs some sections.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -456,6 +459,9 @@ const placeOK = pl => pl.clr >= 2.5 && pl.heads === 6 && pl.under === 0 && pl.lo
 /* the buttons' own fills on the World (decision 7): the + ink-blue, the camera black 55%, each glyph white */
 const FILLS = ['rgb(11, 115, 153)', 'rgb(255, 255, 255)', 'rgba(0, 0, 0, 0.55)', 'rgb(255, 255, 255)'];
 const fills = p => p.evaluate(() => { const a = getComputedStyle(document.querySelector('#jNoteAdd>span')), c = getComputedStyle(document.querySelector('#jhCam>span')), g = getComputedStyle(document.querySelector('#jhCam svg')); return [a.backgroundColor, a.color, c.backgroundColor, g.color]; });
+/* and their edges (decision 7, round 1): each circle's 2 px white edge in a black 70% halo out to 5 px, the + then the camera (main's section) */
+const EDGES = ['rgb(255, 255, 255) 0px 0px 0px 2px, rgba(0, 0, 0, 0.7) 0px 0px 0px 5px', 'rgb(255, 255, 255) 0px 0px 0px 2px, rgba(0, 0, 0, 0.7) 0px 0px 0px 5px'];
+const edges = p => p.evaluate(() => ['#jNoteAdd>span', '#jhCam>span'].map(q => getComputedStyle(document.querySelector(q)).boxShadow));
 const holShown = p => p.evaluate(() => { const e = document.querySelector('#jHero .jw-hol'); return !!e && !e.hidden && e.getClientRects().length > 0; });
 const toSettings = async p => { await p.click('#syncHdrIn:visible, #syncHdr:visible, #sbAcct:visible'); await until(() => p.evaluate(() => document.getElementById('view-profile').classList.contains('active'))); await settle(p, 150); };
 section('aa', async () => {
@@ -1030,7 +1036,7 @@ section('main', async () => {
       ok(build >= 127 && cache === 'fred-shell-v' + build, 'main: item 103 merged: the build v127 or later, sw.js CACHE = APP_BUILD (v' + build + ')', { build, cache });
       const o = await open(pg, { athlete: 'A', browser, motion: false, now: NOW, width: 390, height: 844, settings: WORLD, storage: cacheOf('sun'), route: () => null }); const p = o.p; ERRS.push(o.errors);
       await o.ctx.addInitScript(INK); await p.evaluate(INK); await tab(p, 'journal');
-      const st = () => p.evaluate(() => { const V = document.getElementById('view-journal'), H = document.getElementById('jHero'), S = document.getElementById('jWorld'), sv = S && S.querySelector(':scope>svg'), t = H && H.querySelector('.jh-t');
+      const st = (q = p) => q.evaluate(() => { const V = document.getElementById('view-journal'), H = document.getElementById('jHero'), S = document.getElementById('jWorld'), sv = S && S.querySelector(':scope>svg'), t = H && H.querySelector('.jh-t');
         const L = H ? [...H.querySelectorAll(':scope>.rwx-scene>.rwx-layer')] : [], sp = H && H.querySelector('.jh-stripes');
         return { on: !!V && V.classList.contains('jh-world'), photo: !!V && V.classList.contains('jh-photo'), sky: V && V.dataset.jwSky || null, layers: L.map(l => l.dataset.k + (l.classList.contains('rwx-out') ? ':out' : '')),
           spot: !!S, drawn: !!sv, nodes: S ? S.querySelectorAll('*').length : 0, heads: S ? S.querySelectorAll('.fw-ch-head').length : 0, fred: S ? S.querySelectorAll('g.fw-hover svg.fw-bird-svg').length : 0,
@@ -1040,12 +1046,21 @@ section('main', async () => {
       const pl = s.drawn ? await place(p) : null;
       ok(s.on && !s.photo && s.drawn && s.heads === 6 && s.fred === 1 && s.nodes >= 500 && !!pl && placeOK(pl) && pl.hh === 280 && pl.band === 200, 'main: the World drawn on the Journal with a saved World: view-journal.jh-world, #jWorld holding the scene (the crew’s six heads, fred once, ' + s.nodes + ' nodes), the band 200 px at the header’s foot over the lap, the words and buttons above it, 280 px at 100% text', { s, pl });
       ok(s.sky === 'sun' && J(s.layers) === J(['sun']), 'main: the sky from the saved forecast (a morning ride’s sun: data-jw-sky sun, item 87’s sun layer in #jHero; none saved would be the day sky)', { sky: s.sky, layers: s.layers });
-      const t = s.drawn ? await textAA(p, '#jHero .jh-t') : null, cam = await btnAA(p, '#jhCam'), add = await btnAA(p, '#jNoteAdd'), f = await fills(p);
-      ok(s.panel === 'rgba(0, 0, 0, 0.58)' && t >= 4.5 && J(f) === J(FILLS) && cam.glyph >= 3 && cam.edge >= 3 && add.glyph >= 3 && add.edge >= 3, 'main: the title readable on its black 58% panel (' + t + ':1 measured on the sun sky, 4.5 or more), the camera’s and the +’s fills, glyphs and edges (3:1)', { panel: s.panel, t, f, cam, add });
+      const t = s.drawn ? await textAA(p, '#jHero .jh-t') : null, cam = await btnAA(p, '#jhCam'), add = await btnAA(p, '#jNoteAdd'), f = await fills(p), e = await edges(p);
+      ok(s.panel === 'rgba(0, 0, 0, 0.58)' && t >= 4.5 && J(f) === J(FILLS) && J(e) === J(EDGES) && cam.glyph >= 3 && cam.edge >= 3 && add.glyph >= 3 && add.edge >= 3, 'main: the title readable on its black 58% panel (' + t + ':1 measured on the sun sky, 4.5 or more), the camera’s and the +’s fills, each with its white edge in a dark halo (decision 7), glyphs and edges (3:1)', { panel: s.panel, t, f, e, cam, add });
       await p.click('#jhCam'); await until(() => p.$eval('#jHdr', m => m.classList.contains('open'))); await sleep(400);
       const r = await p.evaluate(() => { const L = [...document.querySelectorAll('#jHdr .jhp-th')], c = L.find(l => l.querySelector('input').checked), w = L.find(l => l.dataset.jhpSt === 'world'); return { looks: L.map(l => l.dataset.jhpSt), checked: c ? c.dataset.jhpSt : null, worldOff: w ? w.querySelector('input').disabled : null }; });
       ok(J(r.looks) === J(['photo', 'photo-stripes', 'stripes', 'world']) && r.checked === 'world' && r.worldOff === false, 'main: the Header sheet’s four looks in order (Photo · Photo + stripes · Stripes · World), the World chosen', r);
-      await o.close(); continue; }
+      await o.close();
+      /* (the merge, a skeptic) the buttons' edges measured on the night sky as well: on the sun sky the fills alone read 3:1 (main's page
+         with both box-shadows none read 4.15 and 3.31 there), on the night the white edge is what reads */
+      const o2 = await open(pg, { athlete: 'A', browser, motion: false, now: NOW, width: 390, height: 844, settings: WORLD, storage: cacheOf('night'), route: () => null }); const q = o2.p; ERRS.push(o2.errors);
+      await o2.ctx.addInitScript(INK); await q.evaluate(INK); await tab(q, 'journal');
+      const sn = await until(async () => { const v = await st(q); return v.on && v.drawn && v.sky === 'night' && !v.layers.some(x => x.endsWith(':out')) ? v : null; }, 20000) || await st(q);
+      await q.evaluate(() => window.scrollTo(0, 0)); await settle(q, 300);
+      const ncam = sn.drawn ? await btnAA(q, '#jhCam') : null, nadd = sn.drawn ? await btnAA(q, '#jNoteAdd') : null;
+      ok(sn.on && sn.drawn && sn.sky === 'night' && !!ncam && !!nadd && ncam.edge >= 3 && nadd.edge >= 3 && ncam.glyph >= 3 && nadd.glyph >= 3, 'main: on the night sky (a 16:00 ride’s night saved) the camera’s and the +’s edges read 3:1 (' + (ncam && ncam.edge) + ' and ' + (nadd && nadd.edge) + ', their white edges), their glyphs 3:1', { sky: sn.sky, layers: sn.layers, ncam, nadd });
+      await o2.close(); continue; }
     const o = await open(pg, { athlete: 'A', browser, motion: false, now: NOW, settings: WORLD, storage: cacheOf('sun'), route: () => null }); const p = o.p; await tab(p, 'journal'); await p.click('#jhCam'); await sleep(400);
     const r = await p.evaluate(() => ({ looks: [...document.querySelectorAll('#jHdr .jhp-th')].map(l => l.dataset.jhpSt), world: !!document.getElementById('jWorld'), cls: document.getElementById('view-journal').className }));
     ok(J(r.looks) === J(['photo', 'photo-stripes', 'stripes']) && !r.world && !/jh-world/.test(r.cls), (what === 'main' ? 'main’s page' : what) + ': three looks, no World (a saved World shows the stripes)', r); await o.close(); }

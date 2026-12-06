@@ -5137,8 +5137,9 @@ except where this part says otherwise.
     World) has all of it, not a part: the build v127 or later (sw.js CACHE = APP_BUILD); with a saved World and a morning sun saved, at
     390 x 844, view-journal.jh-world and #jWorld holding the scene (six heads, fred once) placed by the aa section's rules (the band
     200 px over the lap, 280 px); data-jw-sky sun and item 87's sun layer in #jHero; the title on its black 58% panel, 4.5:1 or more
-    measured (5.97 on main), the buttons' fills, glyphs and edges; the sheet's four looks in order, the World chosen. A kit fix with
-    it: q103's sync took MAIN as its older build, so with main now item 103 it would test item 103 against itself (the old section on
+    measured (5.97 on main), the buttons' fills, glyphs and edges; the sheet's four looks in order, the World chosen [added, a skeptic:
+    each button's white edge in its dark halo, and the buttons' edges measured on the night sky too: Fix (a skeptic) below]. A kit
+    fix with it: q103's sync took MAIN as its older build, so with main now item 103 it would test item 103 against itself (the old section on
     the new main `FAIL 2`: the older build receiving the World, and its restore); its older build is now Q103_PREV once main has item
     103 (a missing Q103_PREV fails, it is not skipped). Nothing loosened; no app change.
   - Runs (Mac Studio, from kit2/qNN, FRED_REPO and QNN_REPO wt-q103: the same tests/, index.html and sw.js as 2fb6e2e; NEW is
@@ -5154,9 +5155,34 @@ except where this part says otherwise.
     q100 main `OK: item 100: Front page, the sky card and the crew (2 checks)`, q101 main `OK: item 101: Holidays and the birthday look
     (3 checks)`, q102 main `OK: item 102: KOM Kitty season (5 checks)`; the other sections that read main: q97 still,restyle `OK: item
     97: fred world, the bundle, motion plumbing and switch (10 checks)`, q98 media `OK: item 98: Weather card, fred in the living sky (7
-    checks)`, q100 land `OK: item 100: Front page, the sky card and the crew (6 checks)`; `node q91.test.mjs NEW` `OK: q91 Journal: your
-    own header photo (324 checks)` (440 s; q91 has no main section and takes no main page).
+    checks)`, q100 land `OK: item 100: Front page, the sky card and the crew (6 checks)` [added, a skeptic: the list left out three;
+    run after it, on the same NEW and main, Q93_REPO, Q95_REPO and Q96_REPO wt-q103: `node q93.test.mjs NEW NEW` `OK: q93 Ride ticket:
+    tap the number, spin the wheel (209 checks)` (its plan section opens main every run and compares the plan numbers), `node
+    q95.test.mjs NEW NEW` `OK: q95 Two small bugs: sign-in with sync off, the 1 L bottle label id (43 checks)` (signin compares main's
+    Account screen; ids and move skip, as main has item 95), `Q96_ONLY=fields,late node q96.test.mjs NEW NEW` `OK: q96 Sync: one device
+    can't undo another's settings, and late uploads aren't missed (30 checks)` (main read only to see it has item 96, so both take
+    the pinned older build 7016e8a)]; `node q91.test.mjs NEW` `OK: q91 Journal: your own header photo (324 checks)` (440 s; q91 has no
+    main section and takes no main page).
   - Slips put right in place (the log's fact-check; QUEUE_LOG had the first three right): decision 7's + glyph 5.35:1, not 5.1:1 (the
-    app's CSS comment still says 5.1:1, left as it is: the page is not touched after its kit step); review round 3's --jw-dt width by width;
-    build check round 1's (2): after dark with a morning sun saved, item 87's sun sky, not the no-forecast day blue's picture; review
+    app's CSS comment still says 5.1:1, left as it is: the page is not touched after its kit step); review round 3's --jw-dt width by
+    width; build check round 1's (2): after dark with a morning sun saved, item 87's sun sky, not the no-forecast day blue's picture; review
     round 5's "before" tap, 82-90 ms here and in QUEUE_LOG, 85-96 in bd2c88f and HANDOFF, noted, not settled (the raw output not saved).
+  - Fix (a skeptic, Dec 6): three findings, all real, none rejected.
+    (1) q103's main section did not hold main to decision 7's button edges. It measured the edges on the sun sky only, where the fills
+    alone read 3:1, so main's page with both buttons' `box-shadow:0 0 0 2px #fff,0 0 0 5px rgba(0,0,0,.7)` set to none (the
+    skeptic's edgeless) passed `OK (7 checks)`: its edges 4.15 (the camera) and 3.31 (the +) there. Now main with item 103 must have
+    both circles' white edge in its dark halo (each span's computed box-shadow, EDGES, compared beside FILLS), and a second open with
+    a 16:00 ride's night saved measures both buttons' edges and glyphs 3:1 on the night sky, where the white edge is what reads (main
+    10.16 and 10.78; edgeless 1.33 and 2.02).
+    (2) The list of the other sections that read main left out q93's plan, q95's signin and q96's fields and late: added above with
+    their runs (the skeptic named q93 only).
+    (3) One sync line in q103's header comment was 202 characters (the old text joined onto the new): rewrapped to the file's width.
+    Comment only.
+    Runs (as above, logs and runs2.txt in probe103/merge/r2/, run2.sh there): `Q103_ONLY=main node q103.test.mjs NEW NEW` `OK: item
+    103: Journal header, the World (8 checks)`; with ../../fred/null-b55b7a5-v126.html as main `OK: item 103: Journal header, the World
+    (3 checks)`; `Q103_ONLY=cache,sync,main node q103.test.mjs NEW NEW` `OK: item 103: Journal header, the World (19 checks)`. Mutant
+    main pages (probe103/merge/mkmut.mjs, edgeless added; q103 main with each as main): edgeless `FAIL 2` (the computed edges, and the
+    night sky's), nolook `FAIL 1`, nodraw `FAIL 3`, nosky `FAIL 2`, noscrim `FAIL 1`, build126 `FAIL 1`, lookonly `FAIL 6` (nodraw,
+    nosky and lookonly fail the night open too); the skeptic's stylesonly127 (b55b7a5's page with 'world' in JHP_STYLES and the build
+    at v127), band160 (the band capped at 160 px) and artnone (the art drawn but display:none) `FAIL 5`, `FAIL 1` and `FAIL 3`.
+    Nothing loosened; no app change; main's page not rebuilt (the fix is in the kit only).
