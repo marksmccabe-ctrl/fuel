@@ -16,6 +16,7 @@ const DRAW0 = "if(!box || !RD.root || RD.root.hidden || !r || !F || !F.bird || !
 const FIG = "function rwFig(c, rider){ const F=window.FW; return c.t==='f' ? F.bird({champ:true}) : c.t==='r' ? F.riderOutfit(rider, [], {medal:true, armL:'up', armR:'up'}) : F.friend(c.i, c.p || rwCheer(c.i, 0)); }";
 const CSSP = '@media print{ .rw-arch,.rw-art{display:none!important} .rd-hero>.rw{margin:12px 0 0;padding:0} .rw-ban{margin:0;max-width:none;border:1px solid;background:none;color:inherit} }';
 const CSSF = '@media (forced-colors:active){ .rw-arch,.rw-art{display:none!important} .rd-hero>.rw{margin:12px 0 0;padding:0} .rw-ban{margin:0;max-width:none;border:1px solid CanvasText} }';
+const RO = "  if(RW.ro && RW.ra!==art){ RW.ro.disconnect(); RW.ro.observe(art); RW.ra=art; }";
 const M = [
   ['cache', 'cache', s => rep(s, "const APP_BUILD='fred-shell-v128';", "const APP_BUILD='fred-shell-v127';")],
   // 104.1: which races
@@ -45,8 +46,10 @@ const M = [
   ['since', 'once,devices', s => rep(s, SWEEP, SWEEP.replace("(at(r.updatedAt||r.createdAt)<=o.since || had && ", "(had && "))], /* round 2: a finished race saved before the mark that came later (synced) is never marked: the Wins card's first save, a tick, makes it new */
   ['oldsweep', 'once,devices', s => rep(s, SWEEP, '')], /* round 2 (the checker's): round 1's mark: only the races here at its start are 'old' */
   ['arrive', 'devices', s => rep(s, "if(ch.race){ saveRaces(); rwState(had); }", "if(ch.race) saveRaces();")], /* round 2: nothing marked as sync brings races in: an old race synced down and saved again on another device plays here */
+  ['replaceold', 'devices', s => rep(s, " races=rl; rwState(had); }", " races=rl; }")], /* review round 3: the account's data taken at sign-in (Replace) skips the first-arrival rule: an old race saved again elsewhere plays there */
   ['nocreated', 'devices', s => rep(s, SWEEP, SWEEP.replace(" || had && !had.has(r.id) && at(r.createdAt)<=o.since", ''))], /* round 2: an old race first reaching this device with a newer save's stamp plays here */
   ['appopenarmed', 'once', s => rep(s, "onAppOpen(()=>{ if(RW.go) return; document", "onAppOpen(()=>{ document")], /* round 2 (the checker's): a new app open unarms a site not yet seen: it loses its move */
+  ['noraces', 'once', s => rep(s, "\nrwState(); /* this device's mark begins", "\nif(races.length) rwState(); /* this device's mark begins")], /* review round 3: no mark begun on a device with no races: a new rider's first win is old at its first showing */
   ['stillgo', 'once', s => rep(s, "const still=!RW.go; RW.k=k;", "const still=false; RW.k=k;")], /* a played race mounted to move: moves again at each showing */
   // edited, deleted
   ['markany', 'edit', s => rep(s, "if(RW.mo) RW.mo.disconnect(); if(!$('rdWin')) return rwPark(false);", "if(RW.mo) RW.mo.disconnect(); if(window.FW && rwFresh(r) && !$('rdWin')) rwMark([r.id]); if(!$('rdWin')) return rwPark(false);")], /* round 1 (the checker's): a showing with no site (a race to come, a race with no win) spends the mark: its results later never play */
@@ -64,6 +67,8 @@ const M = [
   ['redpost', 'html', s => rep(s, 'border-radius:4px 4px 0 0;background:#179BCC}', 'border-radius:4px 4px 0 0;background:#E2463F}')], /* round 1 (the checker's): red posts */
   ['nowrap', 'html', s => rep(s, 'letter-spacing:.02em;text-align:center;overflow-wrap:anywhere}', 'letter-spacing:.02em;text-align:center;overflow-wrap:anywhere;white-space:nowrap}')], /* round 1 (the checker's): a banner that cannot wrap: the longest is cut at 320 px / 200% */
   ['beam', 'html', s => rep(s, 'width:fit-content;max-width:calc(92% - 40px);', 'width:fit-content;max-width:100%;')], /* round 2 (the checker's): a long or large banner as wide as the site: no chequer shows */
+  ['artfoot', 'html', s => rep(s, '.rw-s{position:absolute;bottom:0}', '.rw-s{position:absolute;bottom:18%}')], /* review round 3: the figures float over the hero's foot, heads cut */
+  ['artsmall', 'html', s => rep(s, '.rw-art{position:relative;height:clamp(150px,46vw,210px)', '.rw-art{position:relative;height:clamp(96px,28vw,120px)')], /* review round 3: the art 96-120 px, not 150-210 */
   ['dkplace', 'html', s => rep(s, '.rd-hero>.rw{position:relative;z-index:1;margin:16px calc(-1 * var(--rw-p)) calc(-1 * var(--rw-p));padding:0 6px}', '.rd-hero>.rw{position:relative;z-index:1;margin:16px calc(-1 * var(--rw-p)) calc(-1 * var(--rw-p));padding:0 6px} @media (min-width:1100px){.rd-hero>.rw{margin:16px 0 0}}')], /* round 2 (the checker's): on the computer layout the site off the hero's foot and edges */
   ['notime2', 'html', s => rep(s, '<span class="rw-t">${esc(K.fmtTime(K.totalSec(r)))}</span>', '')], /* the time only in the art */
   // fred, Ashley, the figures
@@ -81,11 +86,14 @@ const M = [
   ['runcrew', 'crew', s => rep(s, CSSP, CSSP + '\nhtml.sport-run .rw-c{display:none}')], /* the crew left out on the run's side */
   // print, forced colours
   ['print', 'media', s => rep(s, CSSP, '')],
+  ['fcempty', 'media', s => rep(rep(s, RO, ''), "  if(!w) return; /* (not laid out: print, forced colours) */", "  if(!w) return; /* (not laid out: print, forced colours) */\n" + RO)], /* review round 3: the art watched only once it has a width: opened in forced colours, it stays empty when they go off */
+  ['fcloop', 'media', s => rep(s, RO, RO.replace("if(RW.ro && RW.ra!==art){", "if(RW.ro){"))], /* review round 3 (the checkers'): watched anew at every run: observe() reports at once, so rwDraw runs every frame while the art has no width */
   ['forced', 'media', s => rep(s, CSSF, '@media (forced-colors:active){ .rw-arch{display:none!important} }')], /* the art's box kept, no edge */
   // motion
   ['firstrender', 'motion', s => rep(s, "  requestAnimationFrame(()=>{ if(RW.id===r.id) RW.t=setTimeout(rwDraw, 0); }); }", "  rwDraw(); }")], /* drawn in the detail's first render */
   ['selfanim', 'motion', s => rep(s, '.rw-s{position:absolute;bottom:0}', '.rw-s{position:absolute;bottom:0} html.fw-anim .rw-s.fwm-go{animation:fw-ch-bob 2s ease-in-out infinite}')], /* a self-animating wrapper */
   ['loops', 'motion', s => rep(s, "cls:j===0 ? 'fw-vm5' : j===1 ? 'fw-vm4' : ''}));", "cls:'fw-vm5'}));")], /* every friend pumping both arms: 37 loops on the computer layout */
+  ['reseen', 'motion', s => rep(s, "function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; fwViews(); }", "function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; if(!on) FWP.forEach(p=>{ p.seen=false; }); fwViews(); }")], /* review round 3: the views' art put back as never seen: Plan's moves again after a site */
   ['nopark', 'motion,budgets,fred', s => rep(s, "function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; fwViews(); }", "function rwPark(on){}")], /* the views' art left in: Plan's freds and crew stay in the page */
   ['unpark', 'motion', s => rep(s, "function fwViews(on){ if(on!==undefined) FWPW=!!on; FWPON=FWPW || RWPK; fwUnpark(!FWPON); if(FWPON) fwPark(); }", "function fwViews(on){ if(on!==undefined) FWPW=!!on; FWPON=FWPW || RWPK; if(FWPON) fwPark(); }")], /* parked, never put back */
   ['worldskip', 'motion', s => rep(s, DRAW0, DRAW0.replace("!F.box) return;", "!F.box || FWPW) return;"))], /* round 2 (the checker's): no figures while the World header is chosen */
