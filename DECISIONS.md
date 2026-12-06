@@ -5211,8 +5211,10 @@ except where this part says otherwise.
 
 #### My decisions (logged for Mark)
 1. **What counts** (104.1). A PR is the graffiti's own rule (GF_PR: the race's "Overall PR" line, all-time or in its age group), read from
-   the wins saved with the race (wins.generated, ticked for the card or not: un-ticking the line for the card does not take the site away),
-   or worked out now (generateWins against the races before it) for a race saved before wins were. So it is "a PR when it was raced": the
+   the wins saved with the race (wins.generated, ticked for the card or not: un-ticking the line for the card does not take the site away)
+   while the line's time is the race's, or worked out now (generateWins against the races before it) for a race saved before wins were
+   (round 2: and for a race whose time changed since its wins were saved, a spreadsheet Replace: its saved line is not taken for the new
+   time). So it is "a PR when it was raced": the
    first race at a distance is none (nothing to beat; the graffiti says "Finished. Race #N" for it too), and an older PR beaten later keeps
    its site (still). A place 1-3 is any of the three places the app stores (overall.agPlace, genderPlace, place: AG, gender, overall), 1, 2
    or 3. The race must be finished with a finish time (the arch's clock is the time); a podium with no time shows none. The banner reads
@@ -5235,7 +5237,9 @@ except where this part says otherwise.
 3. **Played once, then still**. Per device in localStorage bluebird.raceSite.v1 = {since, done:{raceId: ISO | 'old'}}: never synced, backed
    up or in the troubleshooting copy. Its mark begins at boot (rwState: so a race saved here or synced from another device later plays once
    here), and the finished races already on the device then are 'old' (never play, edited later or not); an upcoming race there plays once
-   it has results. A race plays when its detail shows it, it is a win, it was saved (updatedAt) after since, it is not 'done' and not
+   it has results. Round 2: so are the finished races that reach the device later but were saved at or before since, and, the first time a
+   race arrives by sync, one made (createdAt) at or before since: rwState marks them 'old' as sync brings them in (syncApply) and at every
+   read, so no later save (the Wins card's first one, a tick, a note) makes them new here. A race plays when its detail shows it, it is a win, it was saved (updatedAt) after since, it is not 'done' and not
    imported; the mark is spent when its figures start to move (round 1: rwGo; it was at the showing, rwOpen), so every later showing (Back and See race, the Races tab, a reload, another app
    open) mounts it with fwMount's o.still; a new app open while the played site still shows unarms it (onAppOpen after fwMount's own), so it
    never moves again. Another device plays it once for itself (its own mark; the race reaches it by sync). Reduce Motion and Animate the
@@ -5245,15 +5249,17 @@ except where this part says otherwise.
 4. **Imported** = source 'csv' (the spreadsheet importer, which the AI's race file and its ironman.com results go through, its added rows
    and, round 1, the rows it replaces: on every device, the mark travels with the race) and the races a races file or a full backup stores
    on this device (raceJsonApply and, round 1, restoreAll: rwMark beside the graffiti's gfMarkSeen, on the ids the merge stored). An imported win shows its site still. Limit (for Mark): a races file restored on device A reaches device B by sync as any
-   race does; it plays there only if its saved updatedAt is newer than B's mark (a restore keeps the file's stamps, so a restore of older
-   races does not); the data shape is unchanged (no new race field).
+   race does; it plays there only if it was made (createdAt) after B's mark began and saved after it (round 2: a race made before B's mark
+   is 'old' on B whatever later saves stamp it; before round 2 any save on A after B's mark, even opening its detail, made it play on B);
+   the data shape is unchanged (no new race field).
 5. **The two once-marks**: the graffiti's (bluebird.graffitiSeen.v1, item 1: the Last race card on the Races tab, unchanged) and the
    site's are apart; each plays once for itself (Save, Ready, Freddy's graffiti, Done, the card static, See race: the site plays). Neither
    spends the other's.
 6. **Where** (104.2): inside the detail's hero (.rd-hero), its last part, under the chips, to the hero's edges (negative margins of its 16 /
    24 px padding), the figures on its bottom edge; the same on the computer layout's 760 px dialog (four crew). The detail has no graphite
    (html.run-theme is Plan's only), so the run's side shows the same site with the crew (item 100's rule leaves the crew out only on the
-   graphite). 320 px and 150/200% text: the banner wraps, the art keeps its height under it.
+   graphite). 320 px and 150/200% text: the banner wraps, the art keeps its height under it (round 2: the banner is never wider than the
+   beam less 30 px a side, so the chequer shows past it whatever the words or the text size).
 7. **Holiday looks**: none on the race site (the day it shows is the race's, not today); fred holds his champagne, the rider wears their own
    kit and the medal. Item 101 decided 'race-day' as fred's look on Plan (the weather card and the sky box) on the day of a race in Races
    (races[].date = today), after care holidays and the birthday; unchanged. Item 101 left 'milestone' (fred's champagne and medal) to item
@@ -5433,3 +5439,99 @@ still v128, bundle v9 untouched); page fred104/null.html rebuilt from it.
 - Replaced rows of the spreadsheet importer become source csv: a race whose results came from a file never plays again, even if later
   edited into a new win by hand (as an added csv row already was).
 - mut103's nopark patch still targets fwViews' old text (unchanged since the build step).
+
+### Build check round 2 (Dec 6)
+The acceptance checkers' 10 problems (look 1, data 2, tests 7). Each was reproduced first: the round-1 page (54a5caa, kept as
+probe104/fix2/old/null.html, sha1 63c691fc) fails the new q104 `FAIL 15` (every one a look or data problem below) and the new engine
+tests 2 of 9; each test gap by its mutant, which the round-1 q104 passed (the checkers' logs in probe104/check2-tests/runs/) and the new
+q104 fails. All 10 are real; all are fixed. App commit 461635d on q104-race (cache still v128, bundle v9 untouched); page
+fred104/null.html rebuilt from it (sha1 1767ebf9).
+
+#### What changed in the app (logged for Mark)
+1. **The beam shows past the banner** (look, low). The banner (max-width 100%) grew as wide as the site for a long label or large text
+   and covered the whole chequered beam (0 px left at 320/200% for "#3 of 30 AG 1:11:10" and at every phone width for the longest
+   banner): only two posts under a navy board. .rw-ban is now max-width:calc(92% - 40px), the beam's width less about 30 px a side (the
+   beam spans 92% of the site plus 8 px), so a long banner wraps inside that and 29-31 px of chequer show each side at 320, 375 and 430 px
+   with 200% text and for the longest banner everywhere (97 px at 1280). Print and forced colours: max-width:none (no arch there).
+   Decision 6 says so.
+2. **An old race never becomes new on a device** (data, medium). rwFresh is "not done here and saved after since", and only the races
+   finished here at the mark's first read were 'old'; a race that reached the device later (sync, a second device signing in) with a stamp
+   at or before since was recorded nowhere, so any later save made it new: the Wins card's own first save when its detail first showed
+   (renderWinsPicker persists generated wins through upsertRace), a ticked line, a note, on this device or synced from another. rwState now
+   marks 'old', at every read and as sync brings races in (syncApply passes the ids it held before), every finished race with no entry
+   that was saved at or before since, and, the first time a race arrives by sync, one made (createdAt) at or before since (an old race
+   whose first copy here already carries a newer save's stamp). A race to come is never marked (it plays once it has results saved after
+   the mark, whenever it was entered). openRaceDetail hands rwOpen the race as the showing saved it (getRace after the Wins card): with
+   the marks above it judges the same either way; it reads truer. Decision 3 and decision 4's limit say so.
+   Side effect, by the rule: a race finished before the mark and edited later into a win (kitr2, an AG place 2 added) stays still; in
+   round 1's q104 that case played only because its seed mark had no 'old' entries, a state a device could not reach.
+3. **A Replace's new time is the race's** (data, low). rwWin took the saved "Overall PR" line whatever the race's time had become, so a
+   spreadsheet Replace with a slower time read "PR 5:15:00" (and a faster real PR showed no site). The saved line counts only while its
+   time (GF_PR's third group) is RaceKit.fmtTime(totalSec(r)); otherwise the PR is worked out again from the races before it
+   (generateWins, memoised: rwGen), as for a race saved before wins were. Decision 1 says so. The Last race card's graffiti on the Races
+   tab shows the same stale "PR by 3:50!" around a replaced time: that is main's (item 1's) and unchanged; logged below.
+
+#### The tests (q104 170 checks, from 111; mut104 70 mutants, from 56; engine 9 tests, from 7)
+- Every "still" check needs the site's figures drawn (staysStill(p, ms, n): an empty site is never still, and with n exactly n drawn):
+  the played race edited, the beaten PR, the csv, races-file, backup and id-less imports, the devices' still checks.
+- trigger: every word in #rdWin is the banner's (.rw-l, .rw-t); the hero's text with the site aside equals main's for kitr7; a
+  spreadsheet Replace through the real importer (kitr7's wins saved first): slower 5:15:00 gives no PR and no site, a race with saved
+  wins and no PR given 4:59:00 gives "PR 4:59:00" and its four figures.
+- once: kitr7 saved Jun 7 under a mark from Oct 1 with nothing in it: its first showing (wins saved), its second and after a ticked line
+  all still, 'old'; the fold test opens the app while the site waits unseen, then it moves when scrolled to and only then is the mark
+  spent.
+- edit: kitr2 (2023) edited into a win: still, 'old'; slow1 (saved after the mark, no win) edited into AG 2 plays; a race to come entered
+  Dec 2025, given results now, plays (what counts is when it was saved as a win).
+- html: eight widths and text sizes (320/200, 375/200, 390/100, 390/150, 430/100, 430/200, 1280/100, 1280/200); at each the beam shows
+  20 px or more each side of the banner, the site sits at the hero's foot and edges (within 1 px; html.dk at 1280/100, the phone layout
+  at 1280/200 as on main), and the longest banner wraps inside the site with the chequer showing and its white 4.5:1 or more.
+- motion: no confetti: nothing .fw-fall, .fw-deco or fw-hol-* in #rdWin, no such animation, every child of .rw-art a .rw-s figure, as
+  many .fwm as figures; with the World header chosen the site is drawn (two friends, the rider, fred; fred once on screen) and the views
+  parked, then they stay parked once it closes.
+- copy: the troubleshooting copy and backupData() before and after a site plays and after one lands still under Reduce Motion are equal
+  once the times they were made are masked (ISO stamps, ms stamps, the dump's Date header); the old name check kept.
+- devices: a third device C holds A's races (synced down) and shows none; B shows kitr7 twice (its first showing saves its wins): still
+  both, 'old'; B's save reaches C: still, 'old'; a fourth device D whose mark began Jul 1 first gets kitr7 (made Jun 7) with B's stamp:
+  still, 'old'.
+- Engine (tests/engine/racewin.test.mjs): a saved PR line counts while its time is the race's (slower: none; faster with no line: a PR);
+  the mark's old races (a read marks a finished race saved before the mark; a first sync arrival made before it; a race to come and one
+  made after it untouched). The prSub fixture now carries its own time (4:54:12).
+- New mutants (14): beam, stalepr, nofallback, explaindiv, oldsweep (round 1's mark), arrive, nocreated, appopenarmed, editgone,
+  beatgone, dkplace, dbgmark, worldskip, confetti (the checkers' worldskip, editgone, beatgone, dbgmark, dkplace, explaindiv, confetti and
+  appopenarmed patches as they wrote them). Re-aimed: since (round 1's rwFresh stamp clause is now covered by the marks, an equivalent
+  mutant: it now drops the sweep's stamp clause). Moved to the new code: nopr, selected (now: the PR only from a ticked line, which the
+  worked-out fallback cannot rescue), noold (the mark's first fill and the sweep), print and forced (the banner's max-width:none).
+
+#### Runs (probe104/fix2/runs.sh; logs in probe104/fix2/runs/)
+- Every run on the final page fred104/null.html = q104-race 461635d, v128, sha1 1767ebf9 (built from the working copy that commit holds),
+  one at a time.
+- q104: `OK: item 104: Races, the race-site win (170 checks)` (243 s). On the round-1 page (probe104/fix2/old/null.html, 54a5caa) the same
+  q104 `FAIL 15` (q104-old54a5caa.log: html 9, the beam; once 1; edit 1, kitr2; devices 3, B, C, D; trigger 1, the faster Replace) and,
+  once kitr7's wins are saved before the Replace (the stale line the checkers saw), trigger `FAIL 2` (q104-trigger-old54a5caa.log).
+- npm test (wt-q104): 1820 pass, 0 fail (1818 + the two engine tests); the engine tests on round 1's index.html: 7 pass, 2 fail (the two
+  new ones).
+- q97 `OK (128 checks)`, q99 `OK (8650 checks)`, q100 `OK (388 checks)`, q101 `OK (428 checks)`, q103 `OK (262 checks)`, smoke `OK (14
+  checks)`; motion on the 10 screens `OK: motion audit: Reduce Motion still on 10 screens ... (27 checks)`; contrast `OK: contrast AA on
+  10 screens, no new solid colour blocks (0 known on main) (46 checks)`; layout 320 and 390 `OK (1 checks)` each; inventory `OK:
+  inventory nothing removed (7 checks)`.
+- budgets alone, first run: `OK: fred world budgets: 10 screens (10 with fred world art) ... (62 checks)` (host reference 1.15-1.43 ms):
+  most nodes 595 (race-win-rider), most running 24 (desktop-race-win), costliest frame 1.41 ms at 6x, slowest fwMount call 27.6 ms at 6x.
+  q104's own: build 16.8 / 21.3 ms, close 9.9 / 8.7 ms at 6x (phone / computer layout); 595 / 756 FW nodes signed in after a Crunch.
+- mut104, 70 mutants (2445 s; probe104/w/mut104.log under the header "sha1 1767ebf9", which names round 1's commit because the page was
+  built before 461635d was made from it): all 70 FAIL, every round-2 mutant on a round-2 check (beam 9, dkplace 2, explaindiv 1,
+  stalepr 1, nofallback 1, since 1, oldsweep 4, arrive 3, nocreated 1, appopenarmed 1, editgone 2, beatgone 1, dbgmark 1, worldskip 1,
+  confetti 2).
+- Contact sheet refreshed: 22 PNGs and index.html in handoff/item104-race/ (probe104/looks/make.mjs; new: long-320-200 and long-430, the
+  longest banner with the chequer showing; large-320-200's caption says so).
+
+#### Not real
+- None: all 10 reproduced (the look and data ones on the round-1 page, the test gaps by their mutants).
+
+#### Open (for Mark)
+- Not reviewed again, not merged; no full runkit pass (the steps one at a time).
+- The medal ribbon on a coral kit (Ask 2) and the arch as CSS (Ask 1) still wait for the design chat.
+- The Last race card's graffiti (item 1, main) has the same two holes, pre-existing and unchanged: gfFresh is the same rule, so an old
+  race that reached a device later replays the card's graffiti after its detail is first opened (probe104/check2-data/gfmain.log on main),
+  and a spreadsheet Replace leaves its saved "PR by 3:50!" around a slower time. Fixing them changes item 1's card: a decision for Mark.
+- Left by the rule: an old race that first reaches a device made after that device's mark began (createdAt newer, say a race entered
+  on A after B first opened v128 but raced long ago) and saved since plays once on B, as a race entered then should.
