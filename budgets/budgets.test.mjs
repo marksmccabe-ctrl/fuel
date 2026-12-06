@@ -367,7 +367,14 @@ function FWK_INIT() {
     // the page hidden: what still runs (then shown again)
     async hidden() { setHidden(true); await new Promise(r => setTimeout(r, 150)); const run = fwA().filter(a => a.playState === 'running'), out = { running: run.length, by: group(run) }; setHidden(null); return out; },
     // a new app open (the app's rule, item 88.4: back after 30 minutes or more in the background): hidden, 31 minutes on, shown
-    async appOpen() { setHidden(true); await new Promise(r => setTimeout(r, 50)); const D = Date.now; Date.now = () => D.call(Date) + 31 * 60e3; try { setHidden(null); } finally { Date.now = D; } },
+    async appOpen() { setHidden(true); await new Promise(r => setTimeout(r, 50)); const D = Date.now; Date.now = () => D.call(Date) + 31 * 60e3; try { setHidden(null); } finally { Date.now = D; }
+      /* item 104: a race site moves only the first time its race's detail shows on a device (a new app open never moves it again), so its
+         replay is that first showing: its race's once-mark (bluebird.raceSite.v1; the site names its race, data-race) cleared and the
+         detail opened again from the race's row (the app's own path), so its figures move from the start of their move */
+      const W = document.getElementById('rdWin'), back = document.querySelector('.rd-modal:not([hidden]) .rd-back'); let o = null; try { o = JSON.parse(localStorage.getItem('bluebird.raceSite.v1') || 'null'); } catch (e) {}
+      if (W && back && W.querySelector('.rw-s') && o && o.done) { const id = W.dataset.race, row = id && document.querySelector('[data-race-open="' + CSS.escape(id) + '"]');
+        if (row) { const sh = document.querySelector('.rd-modal .rd-shell'), y = sh ? sh.scrollTop : 0; delete o.done[id]; o.since = '1970-01-01T00:00:00.000Z'; localStorage.setItem('bluebird.raceSite.v1', JSON.stringify(o));
+          back.click(); await new Promise(r => setTimeout(r, 50)); row.click(); if (sh) sh.scrollTop = y; } } }, /* (the detail where it was: it opens at its top, and a site under the fold moves only when seen) */
     // frames counted by requestAnimationFrame (a new start ends the old count)
     fStart() { const g = window.__fwkG = (window.__fwkG || 0) + 1; window.__fwkN = 0; const t = () => { if (window.__fwkG !== g) return; window.__fwkN++; requestAnimationFrame(t); }; requestAnimationFrame(t); },
     fRead() { return window.__fwkN || 0; },
