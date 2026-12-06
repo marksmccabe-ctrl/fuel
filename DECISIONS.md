@@ -5286,6 +5286,11 @@ except where this part says otherwise.
    opt.ashley:false, opt.fans:false, opt.sky:false, opt.fred) still stands for a scene version.
 2. The rider's medal (person/riderOutfit medal:true): an ink edge (or a contrasting ribbon) on the coral ribbon: on the Coral kit and the
    default coral chest band it reads 1.00:1 and only the gold disc shows (fred's milestone medal has an ink edge).
+3. (Review round 4) The medal under a head covering: in cast.js person() the medal sits in .fw-ch-body and the 'covered' hair (item 99's
+   BUNDLE FIX) is drawn later in .fw-ch-head, its drape down to y 194, so it paints over the whole ribbon and two thirds of the disc (the
+   site's Covered rider: gold 250 of 814 px, ribbon 0 of 1388). Ask: for medal:true draw the ribbon and disc after the covering (in the
+   head group, before the beard; not in silhouette), as a medal hangs over a hijab, then build-bundle.py (v10). q104's parts check turns
+   hard on the next bundle.
 
 #### Kit (kit2, this step)
 - lib/screens.mjs: the 10 race-site screens above (W104, race104: the detail opened from the Races list, every figure drawn, the site
@@ -5609,4 +5614,61 @@ e706736 on q104-race (cache still v128, bundle v9 untouched); page fred104/null.
 #### Open (for Mark)
 - Not reviewed again, not merged; the steps one at a time, no full runkit pass.
 - Everything open after round 2 stands (the arch as CSS, the medal ribbon on coral, item 1's graffiti holes, an old race entered after a
+  device's mark began).
+
+### Review round 4 (Dec 6: the review's 2 confirmed findings, one app problem fixed, one in the bundle held for the design chat)
+Each was reproduced first on the round-3 page (fred104/null.html, e706736, sha1 4c8c22ac) with the reviewers' probes copied to
+probe104/rv4fix/ (keys/kv.mjs, medalpx.mjs). Both are real. App commit aa0602c on q104-race (cache still v128, bundle v9 untouched); page
+fred104/null.html rebuilt from it (sha1 a8ec0f31).
+
+#### What changed in the app (logged for Mark)
+1. **The computer layout's 1-5 and / switch no tab behind an open race detail** (tests, medium; finding 2). The dk keydown guard listed
+   '.rf-modal.open', but the race detail ('rf-modal rd-modal') is shown by [hidden] and never gets .open, so a digit ran goTo behind the
+   760 px dialog: that view's art was put back while RWPK held (rwPark parks only the views not showing). Reproduced: key 1 put Plan's
+   sky-box fred beside the dialog (fred twice, 480 -> 926 FW nodes); with the World chosen key 2 gave 1,234 nodes, and with motion 51 running
+   (the site's 24 and the World's 27). The guard now also takes '.rf-modal:not([hidden]), .cag-modal:not([hidden])' (every rf-modal is made
+   hidden; .cag-modal is the same kind of overlay): the race detail, the race flow, the barcode scanner and Compare age groups. Now: the
+   view stays Races, fred once, 480 nodes, Esc closes the detail. For Mark: this also ends main's quirk (item 22's computer layout) of 1-5
+   switching the view behind those panels, and the '/' then Esc case where the detail stayed open.
+
+#### Not fixed here: the medal under a head covering (look, medium; finding 1)
+The site rider is F.riderOutfit(rider, [], {medal:true, ...}); in v9's person() the medal is drawn in .fw-ch-body and the 'covered' hair
+(item 99's BUNDLE FIX, offered in Your rider) later in .fw-ch-head, its drape down to y 194, so it paints over the whole ribbon and two
+thirds of the disc. Reproduced (medalpx.mjs, through FW.plain at 400x600 against medal:false): short, curly, long, pony, braids, shaved
+gold 814 / coral 1388 px each; covered gold 250 / coral 0. It is the bundle's drawing and v9 is not edited (RULES FOR ALL TEN), and an app
+patch of rwFig's svg string would leave the medal out of .fw-ch-body's motion and break one FW call per figure (item 105): so it is
+design-chat Ask 3 above (the medal drawn after the covering, v10), open for Mark, and q104 holds it.
+
+#### The tests (q104 200 checks, from 194; mut104 79 mutants, from 77)
+- motion: on the computer layout, with the site still and while it moves, the World chosen and not: each of 1-5 and / pressed with
+  kitr7's detail open: the view still Races, the detail open on kitr7 with its 6 figures, fred once, at most 1,200 FW nodes and 30 running.
+- parts: the site rider (rwFig) drawn through FW.plain to a canvas for every RIDER_OPTIONS.hairStyle (the bundle's default kit, not coral):
+  the gold disc (600 px or more) and the coral ribbon (1,000 or more) against no medal, every style but Covered; Covered: the medal asked
+  for (its ribbon and disc in the svg) and held while FW.version is 9 (the check line says gold 250, ribbon 0), a hard check from the next
+  bundle.
+- New mutants (2): keys (the guard as before: FAIL 4), covered (the head covering drawn over every rider's medal: FAIL 1).
+
+#### Runs (probe104/rv4/runs.sh; logs in probe104/rv4/runs/)
+- Every run on fred104/null.html = q104-race aa0602c, v128, sha1 a8ec0f31 (q104 ran on the same page just before the commit), one at a
+  time.
+- q104: `OK: item 104: Races, the race-site win (200 checks)` (328 s). Its budgets: build 16.8 / 20.1 ms, close 10.4 / 7.9 ms at 6x
+  (phone / computer layout).
+- q103 `OK (262 checks)`, q102 `OK (347 checks)`, q101 `OK (428 checks)`, q100 `OK (388 checks)`, q99 `OK (8650 checks)`, q98a `OK (253
+  checks)`, q98b `OK (49 checks)`, q98c `OK (21 checks)`, q97 `OK (128 checks)`, q91 `OK: q91 Journal: your own header photo (324 checks)`.
+- motion `OK: motion audit: Reduce Motion still on 10 screens ... (27 checks)`; budgets (the race screens) first run `OK: fred world
+  budgets: 10 screens (10 with fred world art) ... (host reference 1.16-1.52 ms, quiet at most 1.8) ... (62 checks)`; smoke `OK (14
+  checks)`; contrast `OK: contrast AA on 10 screens, no new solid colour blocks (0 known on main) (46 checks)`; layout 320 and 390 `OK (1
+  checks)` each; inventory `OK: inventory nothing removed (7 checks)`; npm test (wt-q104): 1867 tests, 1820 pass, 0 fail. budgetsall not
+  run: the fix touched no fwMount, parking or anything drawn outside the race detail (only which keys act while an overlay is open).
+- mut104 (probe104/w/mut104.log): keys FAIL 4, covered FAIL 1. No other mutant patches the guard's text; all 79 build (DRY=1).
+- Contact sheet not rebuilt: the site looks as it did. The Covered rider's look: probe104/rv4-look/out/m-medal.png (the reviewers').
+
+#### Not real
+- None: both reproduced.
+
+#### Open (for Mark)
+- Not reviewed again, not merged; the steps one at a time, no full runkit pass.
+- New: the Covered rider's medal hidden by v9's head covering (design-chat Ask 3); the 1-5 / '/' shortcuts no longer act behind the race
+  detail, race flow, scanner or Compare age groups (a change to item 22's computer layout).
+- Everything open after round 3 stands (the arch as CSS, the medal ribbon on coral, item 1's graffiti holes, an old race entered after a
   device's mark began).
