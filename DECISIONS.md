@@ -5104,3 +5104,15 @@ except where this part says otherwise.
     round 7), a list's open costing 31-47 ms more than Stripes' at 6x, Back's picture after a turn showing the old cut for the slide, and
     the contact sheet. For the design chat later: the fixed six crew, Coach Ashley cut at 920 with fred's wing tip at the edge, fred's
     champagne every day, opt.sky, inC by rough boxes.
+
+### Kit step: clean run
+
+- No new run (Dec 5, after mut103 whole): the kit step's run 1 is already the clean end-to-end run on the final page and the final kit.
+  Compared against now: the app head 83185d7 then and now (origin/q103-world 83185d7, main b55b7a5 still its ancestor, so q102 reads
+  cbdae43..b55b7a5 as in run 1); fred103/null.html rebuilt with mknull.sh, sha1 2ce44d48 as run 1's page (sw.js 4a291c56); main's page
+  fred/null.html sha1 1f7e5aa7 unchanged (Dec 4); run 1 ran with kit 7d08cd0 (committed 16:39:56, the run began 16:39:59, the tree
+  clean), and 7d08cd0..HEAD (14e35f5, 3b72707) changes only DECISIONS.md, HANDOFF.md and RESUME.md. No other kit file changed since
+  the run began but q91's own scratch backups (q91/photos/q91-backup*.json, ignored, rewritten by q91 during run 1). Nothing any step
+  reads changed, so run 1 stands: logs kit2/logs/runkit-20261205-163959-83840, output kit103/runkit-1.txt, final line `kit: OK: 22
+  steps passed, 0 item tests skipped (13970 s)`, every line OK (answer 1811 pass, 0 fail; budgets OK on the first run, host reference
+  1.09-1.59 ms; q103 256 checks). Open: Mark's look and the merge (the list in Kit step), and the step times against KIT_TIMEOUT.
