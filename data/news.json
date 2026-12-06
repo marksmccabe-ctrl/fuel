@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-06T03:43:07Z",
+  "updated_at": "2026-12-06T19:04:16Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-06T03:43:07Z",
+    "checked": "2026-12-06T19:04:16Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-06T03:43:07Z",
+    "checked": "2026-12-06T19:04:16Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-06T03:43:07Z",
+    "checked": "2026-12-06T19:04:16Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-06T03:43:07Z",
+    "checked": "2026-12-06T19:04:16Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-06T03:43:07Z",
+    "checked": "2026-12-06T19:04:16Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-06T03:43:07Z",
+    "checked": "2026-12-06T19:04:16Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-06T03:43:07Z",
+    "checked": "2026-12-06T19:04:16Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-06T03:43:07Z",
+    "checked": "2026-12-06T19:04:16Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 309,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-06T03:43:07Z",
+    "checked": "2026-12-06T19:04:16Z",
     "feed": "https://feed.podbean.com/HowTheyTrain/feed.xml",
     "items": 361,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-06T03:43:07Z",
+    "checked": "2026-12-06T19:04:16Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 246,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-06T03:43:07Z",
+    "checked": "2026-12-06T19:04:16Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 130,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-06T03:43:07Z",
+   "daily": "2026-12-06T19:04:16Z",
    "results": "2026-11-30T11:00:03Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1359,6 +1359,297 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-8a2d3f428c",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "‘I have a great understanding with Pedersen’ - Jonathan Milan dismisses internal competition fears at Lidl-Trek",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/i-have-a-great-understanding-with-pedersen-jonathan-milan-dismisses-internal-competition-fears-at-lidl-trek/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T18:22:55Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "runnersworld-1ff1d63062",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Here Are the Results From the 2026 California International Marathon",
+   "url": "https://www.runnersworld.com/news/a74623078/2026-results-california-international-marathon-cim/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T17:26:41Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "cyclingnews-52f9cd2962",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "‘I didn't have any money’ - Afonso Eulálio went from considering quitting cycling to Giro d’Italia breakthrough",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/i-didnt-have-any-money-afonso-eulalio-went-from-considering-quitting-cycling-to-giro-ditalia-breakthrough/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T17:22:48Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-6cb4cba7cd",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Telenet Superprestige - Ruddervoorde: Michael Vanthourenhout takes back-back Sinterklaascross victories",
+   "url": "https://www.cyclingnews.com/races/superprestige-ruddervoorde-2026/elite-men/results/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T15:47:32Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-52defe558c",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Jensen Plowright hands over a wheel so Olympic silver medallist Harry Leask doesn't miss chance to test his mettle on Mount Buffalo at Tour of Bright",
+   "url": "https://www.cyclingnews.com/pro-cycling/racing/jensen-plowright-hands-over-a-wheel-so-olympic-silver-medallist-harry-leask-doesnt-miss-chance-to-test-his-mettle-on-mount-buffalo-at-tour-of-bright/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T13:52:37Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-cd6ad96f05",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Telenet Superprestige - Ruddervoorde: Inge van der Heijden takes first win of the season after final lap duel with Manon Bakker",
+   "url": "https://www.cyclingnews.com/races/superprestige-ruddervoorde-2026/elite-women/results/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T13:44:25Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-8dccdfe615",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Here Are the Results from the 2026 Valencia Marathon",
+   "url": "https://www.runnersworld.com/news/a74621270/2026-valencia-marathon-results/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T12:34:15Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "slowtwitch-086d58ad18",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Lactate Gels: is the Hype Already Over or is it Just Beginning?",
+   "url": "https://www.slowtwitch.com/training/lactate-gels-is-the-hype-already-over-or-is-it-just-beginning/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T12:34:00Z",
+   "kind": "news",
+   "pro_ids": [
+    "kristian-blummenfelt"
+   ],
+   "minutes": 10
+  },
+  {
+   "id": "cyclingnews-4160d8593c",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I told myself that I would go all-in' - After a week in intensive care, Mikkel Honoré went against medical advice to continue 2026 season",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/i-told-myself-that-i-would-go-all-in-after-a-week-in-intensive-care-mikkel-honore-went-against-medical-advice-to-continue-2026-season/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T12:31:39Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "runnersworld-3341ed2b6d",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The 5 Mobility Moves Every Runner Needs to Stay Strong Through Long Runs",
+   "url": "https://www.runnersworld.com/training/a74601805/mobility-moves-running-form/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T12:00:00Z",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "cyclingnews-a53b86dc1b",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I hope I can have a little more freedom' - Maëva Squiban wants to aim for general classification results in 2027",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/i-hope-i-can-have-a-little-more-freedom-maeva-squiban-wants-to-aim-for-general-classification-results-in-2027/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T11:49:28Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "cyclingnews-2ac103e355",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "‘We will never give up the fight against doping’ - UCI President David Lappartient affirms role of night-time testing as seen at Tour de France",
+   "url": "https://www.cyclingnews.com/pro-cycling/doping/we-will-never-give-up-the-fight-against-doping-uci-president-david-lappartient-affirms-role-of-night-time-testing-as-seen-at-tour-de-france/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T11:04:24Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "220-35f0e239f8",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Protect your immune system during winter with these 7 nutrition tips",
+   "url": "https://www.220triathlon.com/training/nutrition-training/how-to-boost-your-immune-system-during-winter",
+   "date": "2026-12-06",
+   "published": "2026-12-06T10:08:06Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "cyclingnews-8f275130cc",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'It was bloody hard to catch him' – Luke Plapp conquers the gravel of The Horn after chasing down Harry Shannon on Mount Buffalo to take final stage and overall at Tour of Bright",
+   "url": "https://www.cyclingnews.com/pro-cycling/racing/it-was-bloody-hard-to-catch-him-luke-plapp-conquers-the-gravel-of-the-horn-after-chasing-down-harry-shannon-on-mount-buffalo-to-take-final-stage-and-overall-at-tour-of-bright/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T08:01:40Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "220-9f58d2d543",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Belly fat after 40: How to stay lean and race strong as an ageing triathlete",
+   "url": "https://www.220triathlon.com/gear/nutrition/how-to-lose-belly-fat-after-40",
+   "date": "2026-12-06",
+   "published": "2026-12-06T08:00:00Z",
+   "category": "industry",
+   "sub": "Pricing",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-c597503fae",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Tully Schweitzer clinches Tour of Bright GC and final stage with triumphant sprint atop Mount Buffalo",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/tully-schweitzer-clinches-tour-of-bright-gc-and-final-stage-with-triumphant-sprint-atop-mount-buffalo/",
+   "date": "2026-12-06",
+   "published": "2026-12-06T07:23:18Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
   {
    "id": "slowtwitch-34772f078f",
    "section": "commentary",
@@ -4778,6 +5069,25 @@
    ],
    "tested": false,
    "minutes": 2
+  },
+  {
+   "id": "220-e5d48fad8e",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "What are the best swim headphones? Lock in to your favourite tunes with my top 6 pairs",
+   "url": "https://www.220triathlon.com/gear/swim/waterproof-headphones-for-swimming",
+   "date": "2026-11-27",
+   "published": "2026-11-27T13:21:32Z",
+   "kind": "news",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "series": [
+    "IRONMAN"
+   ],
+   "minutes": 13
   },
   {
    "id": "runnersworld-b16fe676cc",
@@ -11609,7 +11919,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-05T19:07:20Z"
+   "links_checked": "2026-12-06T19:04:16Z"
   },
   "T100": {
    "F": {
@@ -11628,7 +11938,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-05T19:07:20Z"
+   "links_checked": "2026-12-06T19:04:16Z"
   },
   "Pro Series": {
    "F": {
