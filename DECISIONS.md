@@ -5535,3 +5535,78 @@ fred104/null.html rebuilt from it (sha1 1767ebf9).
   and a spreadsheet Replace leaves its saved "PR by 3:50!" around a slower time. Fixing them changes item 1's card: a decision for Mark.
 - Left by the rule: an old race that first reaches a device made after that device's mark began (createdAt newer, say a race entered
   on A after B first opened v128 but raced long ago) and saved since plays once on B, as a race entered then should.
+
+### Review round 3 (Dec 6: the review's 6 confirmed findings, two app problems, one of them found twice, and three test gaps)
+Each was reproduced first on the round-2 page (fred104/null.html, 461635d, sha1 1767ebf9): the two app problems with the reviewers'
+probes copied to probe104/rv3fix/ (fcart/p1.mjs, replace/p.mjs), the test gaps by their mutants. All are real; all are fixed. App commit
+e706736 on q104-race (cache still v128, bundle v9 untouched); page fred104/null.html rebuilt from it (sha1 4c8c22ac).
+
+#### What changed in the app (logged for Mark)
+1. **A win opened in forced colours draws when they go off** (look, low; findings 1 and 3, the same bug). rwDraw returned on a width of 0
+   (the art is display:none in forced colours) before it set up the ResizeObserver, and rwOpen had disconnected it, so nothing watched
+   the art: with a contrast theme turned off while the detail stayed open, the arch and banner came back over an empty art area until
+   Back and reopen (probe: figs 0 with the art 329x173 on the phone and 698x210 on the computer layout, still 0 after a resize). rwDraw
+   now sets up the observer and watches the art before the width check, once per art (RW.ra; rwOpen and rwClose forget it): the
+   checkers showed observe() reports at once even for a display:none element, so the finding's own fix (moving the disconnect and
+   observe above the return) would run rwDraw every frame while forced colours are on. Now: 2 rwDraw runs while the art has no width,
+   then the figures drawn when forced colours go off (4 / 6); with motion on they play then and the mark is spent only then; under
+   Reduce Motion still (its mark spent at the showing, decision 3). Print never reaches it (the detail is drawn on screen before printing).
+2. **Taking the account's data at sign-in keeps round 2's first-arrival rule** (data, medium). syncReplace ("Use only this account's data
+   here", from "This device has data too" and from another account's data) wrote the races and reloaded without rwState(had), so after
+   the reload only the updatedAt sweep ran: kitr7 (made Jun 7, saved again on another device Oct 20) arrived on a device whose mark began
+   Oct 1 and played there (go 2, the mark spent). syncReplace now notes the ids the device held, puts the account's list in races and
+   calls rwState(had) before the reload, as syncApply does: kitr7 'old', still (go 0, still 4) for both sheets; a race made after the mark
+   still plays. The mark itself is kept (restarting it would hide races saved after it on other devices); the ids that went are dropped at
+   the next rwMark, as for a delete.
+
+#### The tests (q104 194 checks, from 170; mut104 77 mutants, from 70)
+- media: a win opened in forced colours, then forced colours off with the detail open: 390 px with motion (4 figures drawn there, they
+  play, the mark spent only then) and 1280 px under Reduce Motion (6 figures, still); at most 3 rwDraw runs in the 1.5 s the art has no
+  width (2 on the fixed page).
+- devices: a device with its own journal entry and a mark from Oct 1 signs in through #gSignIn and #syncAskReplace, once from "This
+  device has data too" and once holding another account's data (owner u0): the account's kitr7 (made Jun 7, saved Oct 20) is 'old' and
+  still with its 4 figures; rpl1 (made and saved Oct 26) plays once.
+- once (finding 4, a test gap): a device with no races and no mark: bluebird.raceSite.v1 exists right after boot (done {}, since no later
+  than the page's clock), a podium saved there ('#2 of 40 AG 4:56:40', the first race at its distance, so no PR) plays with an ISO mark,
+  and a second one saved then reloaded before its first showing plays too.
+- motion (finding 5, a test gap): with motion on, Plan's art moves and settles; then Races, kitr7's site (played: still; fresh: it
+  plays), Back: Plan's armed spots and drawn count as before, and Plan shown again: no .fwm-go for 3 s; with the World chosen the parked
+  Plan entries keep seen:true through the close and Plan shown again stays still.
+- html (finding 6, a test gap): at all eight widths and text sizes, and under the longest banner, the art is clamp(150, 0.46 x
+  innerWidth, 210) within 1 px (150 / 172.5 / 179.4 / 197.8 / 210), its foot at the hero's inner foot, every figure's foot on it and none
+  above its top (all within 1 px).
+- New mutants (7): fcempty (the art watched only once it has a width: the bug), fcloop (watched anew at every run: the checkers' warned
+  loop), replaceold (syncReplace without rwState(had)), noraces (the reviewer's `if(races.length) rwState();`), reseen (the reviewer's:
+  every parked spot put back as unseen), artfoot (`.rw-s` bottom 18%) and artsmall (the art clamp(96px,28vw,120px)): the checkers showed
+  the reviewer's rv-mut-tiny (both at once) was already caught by an incidental fold check, so each half is a mutant of its own.
+- q102 (a gap in another item's kit, found by this round's runs): q102 had not run on q104-race before; its 102.5 "no new field" (the
+  app's localStorage keys as item 101's page) failed on bluebird.raceSite.v1, item 104's decided per-device key written at boot since the
+  build (461635d too). It now leaves out a later item's own key on a page that has that item (LATER_LS, as q97's LATER: item 104's
+  bluebird.raceSite.v1 when rwDraw is there); item 102's own pages still get no new key.
+
+#### Runs (probe104/rv3/runs.sh; logs in probe104/rv3/runs/)
+- Every run on fred104/null.html = q104-race e706736, v128, sha1 4c8c22ac, one at a time (q104 to npm in one sequence, then mut104,
+  then q102 again with its fix).
+- q104: `OK: item 104: Races, the race-site win (194 checks)` (308 s; and 194 OK before the commit). Its budgets: build 22 / 26.3 ms,
+  close 10.2 / 8.8 ms at 6x (phone / computer layout); 595 / 756 FW nodes signed in after a Crunch.
+- q103 `OK (262 checks)`, q101 `OK (428 checks)`, q100 `OK (388 checks)`, q99 `OK (8650 checks)`, q98a `OK (253 checks)`, q98b `OK (49
+  checks)`, q98c `OK (21 checks)`, q97 `OK (128 checks)`, q91 `OK: q91 Journal: your own header photo (324 checks)`.
+- q102: first `FAIL 1` (102.5 "no new field": `"ls":[[],["bluebird.raceSite.v1"]]`; runs/q102-before-later-key.log), then with the fix
+  above `OK: item 102: KOM Kitty season (347 checks)`.
+- motion `OK: motion audit: Reduce Motion still on 10 screens ... (27 checks)`; budgets (the race screens) first run `OK: fred world
+  budgets: 10 screens (10 with fred world art) ... (host reference 1.08-1.55 ms, quiet at most 1.8) ... (62 checks)`; smoke `OK (14
+  checks)`; contrast `OK: contrast AA on 10 screens, no new solid colour blocks (0 known on main) (46 checks)`; layout 320 and 390 `OK (1
+  checks)` each; inventory `OK: inventory nothing removed (7 checks)`; npm test (wt-q104): 1820 pass, 0 fail. budgetsall not run: no fix
+  touched fwMount, the parking or anything shown outside the race detail.
+- mut104 (probe104/w/mut104.log under "e706736 sha1 4c8c22ac"): the 7 new mutants and the 3 whose neighbouring source changed (markany,
+  noclose, firstrender: rwOpen's and rwClose's lines) all FAIL: replaceold 2, noraces 1, artfoot 16, artsmall 16, fcempty 2, fcloop 2,
+  reseen 3, markany 3, noclose 2, firstrender 2. No mutant's patched text changed (all 77 build: DRY=1).
+- Contact sheet not rebuilt: the site looks as it did (only a forced-colours toggle with the detail open changed).
+
+#### Not real
+- None: all six reproduced (findings 1 and 3 are one bug).
+
+#### Open (for Mark)
+- Not reviewed again, not merged; the steps one at a time, no full runkit pass.
+- Everything open after round 2 stands (the arch as CSS, the medal ribbon on coral, item 1's graffiti holes, an old race entered after a
+  device's mark began).
