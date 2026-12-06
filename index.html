@@ -18864,7 +18864,7 @@ function rwLabels(W){ return (W.pr==='all' ? ['PR'] : W.pr==='ag' ? ['AG PR'] : 
 function rwComp(w, crew, date){ const n=!crew ? 0 : w>=560 ? 4 : 2, m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date||''), d=m ? new Date(+m[1], m[2]-1, +m[3]) : new Date();
   const X=n===4 ? [[1,'l'],[14,'l'],[14,'r'],[1,'r']] : [[1,'l'],[1,'r']], out=(n ? crewOf(crewDay(d)).slice(0, n) : []).map((i,j)=>({t:'c', i, x:X[j][0], a:X[j][1], h:80, z:1, up:j===0, cls:j===0 ? 'fw-vm5' : j===1 ? 'fw-vm4' : ''}));
   return out.concat([{t:'r', x:n===4 ? 43 : n ? 41 : 38, h:92, z:2, cls:'fw-vm5'}, {t:'f', x:n===4 ? 59 : 61, h:66, z:3, cls:'fw-bird'}]); }
-// one figure's drawing (an FW call: an svg string with xmlns; item 105 hands the rider's and fred's to FW.plain for its canvas)
+/* one figure's drawing (an FW call: an svg string with xmlns; item 105 hands the rider's and fred's to FW.plain for its canvas) */
 function rwFig(c, rider){ const F=window.FW; return c.t==='f' ? F.bird({champ:true}) : c.t==='r' ? F.riderOutfit(rider, [], {medal:true, armL:'up', armR:'up'}) : F.friend(c.i, c.up ? {medal:false, armL:'up', armR:'up'} : {medal:false}); }
 function rwHTML(r){ const W=rwWin(r); if(!W) return ''; const K=RaceKit;
   return `<div class="rw" id="rdWin"><div class="rw-arch" aria-hidden="true"><i class="rw-p"></i><i class="rw-p rw-pr"></i><i class="rw-b"></i></div>
