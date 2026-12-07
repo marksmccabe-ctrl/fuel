@@ -129,7 +129,7 @@
   ]
  },
  "calendar": {
-  "fetched": "2026-12-06T03:43:07Z",
+  "fetched": "2026-12-07T04:03:16Z",
   "url": "https://www.ironman.com/races",
   "races": [
    {
@@ -152,18 +152,6 @@
    },
    {
     "series": "70.3",
-    "name": "IRONMAN 70.3 Western Australia",
-    "date": "2026-12-06",
-    "url": "https://www.ironman.com/races/im703-western-australia"
-   },
-   {
-    "series": "IRONMAN",
-    "name": "IRONMAN Western Australia",
-    "date": "2026-12-06",
-    "url": "https://www.ironman.com/races/im-western-australia"
-   },
-   {
-    "series": "70.3",
     "name": "IRONMAN 70.3 Bahrain",
     "date": "2026-12-11",
     "url": "https://www.ironman.com/races/im703-bahrain"
@@ -173,12 +161,18 @@
     "name": "IRONMAN 70.3 Florida",
     "date": "2026-12-13",
     "url": "https://www.ironman.com/races/im703-florida"
+   },
+   {
+    "series": "70.3",
+    "name": "IRONMAN 70.3 Pucon",
+    "date": "2027-01-10",
+    "url": "https://www.ironman.com/races/im703-pucon"
    }
   ]
  },
  "attempts": {
   "calendar": {
-   "at": "2026-12-06T03:43:07Z",
+   "at": "2026-12-07T04:03:16Z",
    "ok": true,
    "status": 200
   },
