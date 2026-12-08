@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-08T00:14:35Z",
+  "updated_at": "2026-12-08T00:21:27Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-07T04:03:16Z",
+    "checked": "2026-12-08T00:21:27Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-07T04:03:16Z",
+    "checked": "2026-12-08T00:21:27Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-07T04:03:16Z",
+    "checked": "2026-12-08T00:21:27Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-07T04:03:16Z",
+    "checked": "2026-12-08T00:21:27Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-07T04:03:16Z",
+    "checked": "2026-12-08T00:21:27Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-07T04:03:16Z",
+    "checked": "2026-12-08T00:21:27Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-07T04:03:16Z",
+    "checked": "2026-12-08T00:21:27Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-07T04:03:16Z",
+    "checked": "2026-12-08T00:21:27Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 310,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-07T04:03:16Z",
-    "feed": "https://feed.podbean.com/HowTheyTrain/feed.xml",
+    "checked": "2026-12-08T00:21:27Z",
+    "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 361,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-07T04:03:16Z",
+    "checked": "2026-12-08T00:21:27Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 246,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-07T04:03:16Z",
+    "checked": "2026-12-08T00:21:27Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 130,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-07T04:03:16Z",
+   "daily": "2026-12-08T00:21:27Z",
    "results": "2026-12-08T00:14:35Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -224,6 +224,33 @@
    "confirmed": true,
    "src": "ironman.com",
    "official_url": "https://www.ironman.com/races/im703-pucon"
+  },
+  {
+   "id": "70-3-nelson-mandela-bay-2027",
+   "series": "70.3",
+   "name": "IRONMAN 70.3 Nelson Mandela Bay",
+   "date": "2027-01-31",
+   "confirmed": true,
+   "src": "ironman.com",
+   "official_url": "https://www.ironman.com/races/im703-nelson-mandela-bay"
+  },
+  {
+   "id": "70-3-muscat-2027",
+   "series": "70.3",
+   "name": "IRONMAN 70.3 Muscat",
+   "date": "2027-02-06",
+   "confirmed": true,
+   "src": "ironman.com",
+   "official_url": "https://www.ironman.com/races/im703-oman"
+  },
+  {
+   "id": "70-3-san-salvador-2027",
+   "series": "70.3",
+   "name": "IRONMAN 70.3 San Salvador",
+   "date": "2027-02-07",
+   "confirmed": true,
+   "src": "ironman.com",
+   "official_url": "https://www.ironman.com/races/im703-san-salvador"
   }
  ],
  "results": [
@@ -1337,6 +1364,287 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "slowtwitch-c61a4b0867",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Bill Christy Says Clash Is Growing. The Results Mostly Agree.",
+   "url": "https://www.slowtwitch.com/gravel/bill-christy-says-clash-is-growing-the-results-mostly-agree/",
+   "date": "2026-12-07",
+   "published": "2026-12-07T20:33:08Z",
+   "kind": "recap",
+   "pro_ids": [
+    "gustav-iden",
+    "sam-long"
+   ],
+   "series": [
+    "IRONMAN"
+   ],
+   "minutes": 6
+  },
+  {
+   "id": "runnersworld-2e5265db57",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "How to Run Strong Through Cold and Flu Season",
+   "url": "https://www.runnersworld.com/health-injuries/a74620864/winter-running-illness-prevention/",
+   "date": "2026-12-07",
+   "published": "2026-12-07T20:21:34Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "runnersworld-23ae808958",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Houston, We Have a Marathoner: NASA Astronaut Runs 26.2 Miles in Space in Under 4 Hours",
+   "url": "https://www.runnersworld.com/news/a74632115/houston-we-have-a-marathoner-nasa-astronaut-runs-262-miles-in-space-in-under-4-hours/",
+   "date": "2026-12-07",
+   "published": "2026-12-07T20:16:11Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "cyclingnews-d529778637",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Benoît Cosnefroy the latest pro to get knocked off his bike by a driver",
+   "url": "https://www.cyclingnews.com/pro-cycling/safety/benoit-cosnefroy-the-latest-pro-to-get-knocked-off-his-bike-by-a-driver/",
+   "date": "2026-12-07",
+   "published": "2026-12-07T19:44:00Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-fbcba79c81",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Anna Shackley returns to Canyon-SRAM in sports director role that provides 'purpose that's allowed me to stay in the sport'",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/anna-shackley-returns-to-canyon-sram-in-sports-director-role-that-provides-purpose-thats-allowed-me-to-stay-in-the-sport/",
+   "date": "2026-12-07",
+   "published": "2026-12-07T19:31:44Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "slowtwitch-63f1cb026f",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "7 Quick Updates From an International Weekend of IRONMAN (and Other) Racing",
+   "url": "https://www.slowtwitch.com/triathlon/7-quick-updates-from-an-international-weekend-of-ironman-and-other-racing/",
+   "date": "2026-12-07",
+   "published": "2026-12-07T16:47:03Z",
+   "kind": "recap",
+   "race_ids": [
+    "ironman-oman-2026",
+    "70-3-la-quinta-2026",
+    "ironman-western-australia-2026"
+   ],
+   "pro_ids": [
+    "alberto-gonzalez-garcia",
+    "braxton-legg",
+    "lotte-wilms",
+    "sam-long"
+   ],
+   "series": [
+    "70.3",
+    "IRONMAN"
+   ],
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-88acdfd551",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Shopping for a kids’ bike this Christmas? Pair it with the MET Crackerjack helmet – it's up to 30% off at Balfe's Bikes",
+   "url": "https://www.cyclingnews.com/cycling-kit-accessories/helmets/shopping-for-a-kids-bike-this-christmas-pair-it-with-the-met-crackerjack-helmet-its-up-to-30-percent-off-at-balfes-bikes/",
+   "date": "2026-12-07",
+   "published": "2026-12-07T14:33:41Z",
+   "category": "cycling",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "runnersworld-02718ba6e0",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "15 Fun Half Marathons to Run in 2026",
+   "url": "https://www.runnersworld.com/races-places/a74629773/fun-half-marathons-to-run/",
+   "date": "2026-12-07",
+   "published": "2026-12-07T14:24:02Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "triathlete-1f98451369",
+   "section": "other",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "How to Set Up an Indoor Cycling Pain Cave in an Apartment or Condo",
+   "url": "https://www.triathlete.com/training/gear-for-indoor-cycling-in-small-apartments/",
+   "date": "2026-12-07",
+   "published": "2026-12-07T13:17:09Z",
+   "category": "industry",
+   "sub": "Brands",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-843079c8ef",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Paul Seixas reveals early-season Italian race schedule and major World Championships focus, but no decision yet on Grand Tour plans",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/paul-seixas-reveals-early-season-italian-race-schedule-and-major-world-championships-focus-but-no-decision-yet-on-grand-tour-plans/",
+   "date": "2026-12-07",
+   "published": "2026-12-07T12:46:43Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "220-923e1afe50",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Build strength and maintain triathlon fitness this off-season with our free 8-week training plan",
+   "url": "https://www.220triathlon.com/training/training-plans/8-week-off-season-strength-training-plan",
+   "date": "2026-12-07",
+   "published": "2026-12-07T11:58:13Z",
+   "category": "training",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "cyclingnews-6e5d03cca7",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Transfer saga brewing as Soudal-QuickStep dispute contract termination of rising star Henrique Bravo",
+   "url": "https://www.cyclingnews.com/pro-cycling/transfers/transfer-saga-brewing-as-soudal-quickstep-dispute-contract-termination-of-rising-star-henrique-bravo/",
+   "date": "2026-12-07",
+   "published": "2026-12-07T11:45:57Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-6a987b4dee",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Decathlon CMA CGM launch women's team for 2027 with 13 riders on board",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/decathlon-cma-cgm-launch-womens-team-for-2027-with-13-riders-on-board/",
+   "date": "2026-12-07",
+   "published": "2026-12-07T11:25:15Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "220-d8be49331a",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "How safe is your bike helmet? Safety standards, MIPS and ratings explained",
+   "url": "https://www.220triathlon.com/gear/bike/helmets/what-do-all-the-different-bike-helmet-safety-certifications-mean",
+   "date": "2026-12-07",
+   "published": "2026-12-07T11:00:43Z",
+   "category": "gear",
+   "sub": "Bikes",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "220-925f89cdb3",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Treat the triathlete in your life: 40 of the best gifts for swimmers, cyclists and runners",
+   "url": "https://www.220triathlon.com/gear/best-gifts-for-triathletes",
+   "date": "2026-12-07",
+   "published": "2026-12-07T09:06:51Z",
+   "kind": "news",
+   "pro_ids": [
+    "georgia-taylor-brown",
+    "kat-matthews",
+    "matthew-marquardt",
+    "sam-long"
+   ],
+   "minutes": 21
+  },
   {
    "id": "runnersworld-c1dcb71b7c",
    "section": "other",
@@ -10073,7 +10381,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-06T19:04:16Z"
+   "links_checked": "2026-12-08T00:21:27Z"
   },
   "T100": {
    "F": {
@@ -10092,7 +10400,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-06T19:04:16Z"
+   "links_checked": "2026-12-08T00:21:27Z"
   },
   "Pro Series": {
    "F": {

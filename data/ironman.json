@@ -129,27 +129,9 @@
   ]
  },
  "calendar": {
-  "fetched": "2026-12-07T04:03:16Z",
+  "fetched": "2026-12-08T00:21:27Z",
   "url": "https://www.ironman.com/races",
   "races": [
-   {
-    "series": "IRONMAN",
-    "name": "IRONMAN Oman",
-    "date": "2026-12-05",
-    "url": "https://www.ironman.com/races/im-oman"
-   },
-   {
-    "series": "70.3",
-    "name": "IRONMAN 70.3 La Quinta",
-    "date": "2026-12-06",
-    "url": "https://www.ironman.com/races/im703-la-quinta"
-   },
-   {
-    "series": "70.3",
-    "name": "IRONMAN 70.3 Veracruz",
-    "date": "2026-12-06",
-    "url": "https://www.ironman.com/races/im703-veracruz"
-   },
    {
     "series": "70.3",
     "name": "IRONMAN 70.3 Bahrain",
@@ -167,12 +149,30 @@
     "name": "IRONMAN 70.3 Pucon",
     "date": "2027-01-10",
     "url": "https://www.ironman.com/races/im703-pucon"
+   },
+   {
+    "series": "70.3",
+    "name": "IRONMAN 70.3 Nelson Mandela Bay",
+    "date": "2027-01-31",
+    "url": "https://www.ironman.com/races/im703-nelson-mandela-bay"
+   },
+   {
+    "series": "70.3",
+    "name": "IRONMAN 70.3 Muscat",
+    "date": "2027-02-06",
+    "url": "https://www.ironman.com/races/im703-oman"
+   },
+   {
+    "series": "70.3",
+    "name": "IRONMAN 70.3 San Salvador",
+    "date": "2027-02-07",
+    "url": "https://www.ironman.com/races/im703-san-salvador"
    }
   ]
  },
  "attempts": {
   "calendar": {
-   "at": "2026-12-07T04:03:16Z",
+   "at": "2026-12-08T00:21:27Z",
    "ok": true,
    "status": 200
   },
