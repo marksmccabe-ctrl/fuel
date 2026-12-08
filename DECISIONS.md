@@ -5247,8 +5247,9 @@ except where this part says otherwise.
    motion on later does not replay it. A race deleted: its mark goes at the next write. Edited: a played race stays still; a race saved
    again into a new win (results added to an upcoming race, an AG place 2 added) plays at its next showing.
 4. **Imported** = source 'csv' (the spreadsheet importer, which the AI's race file and its ironman.com results go through, its added rows
-   and, round 1, the rows it replaces: on every device, the mark travels with the race) and the races a races file or a full backup stores
-   on this device (raceJsonApply and, round 1, restoreAll: rwMark beside the graffiti's gfMarkSeen, on the ids the merge stored). An imported win shows its site still. Limit (for Mark): a races file restored on device A reaches device B by sync as any
+   and, round 1, the rows it replaces: on every device, the mark travels with the race) and the finished races a races file or a full backup
+   stores on this device (raceJsonApply and, round 1, restoreAll: rwMark beside the graffiti's gfMarkSeen, on the ids the merge stored; review
+   round 5: a race to come in the file or backup is not marked, it plays once its results are typed in here). An imported win shows its site still. Limit (for Mark): a races file restored on device A reaches device B by sync as any
    race does; it plays there only if it was made (createdAt) after B's mark began and saved after it (round 2: a race made before B's mark
    is 'old' on B whatever later saves stamp it; before round 2 any save on A after B's mark, even opening its detail, made it play on B);
    the data shape is unchanged (no new race field).
@@ -5672,3 +5673,66 @@ design-chat Ask 3 above (the medal drawn after the covering, v10), open for Mark
   detail, race flow, scanner or Compare age groups (a change to item 22's computer layout).
 - Everything open after round 3 stands (the arch as CSS, the medal ribbon on coral, item 1's graffiti holes, an old race entered after a
   device's mark began).
+
+### Review round 5 (Dec 8: the review's 4 confirmed findings, one app problem and three test gaps)
+Each was reproduced first on the round-4 page (aa0602c, sha1 a8ec0f31, kept as probe104/rv5fix/old/null.html): the app problem with the
+reviewer's probe copied to probe104/rv5fix/restore/ (before.log, after.log, after-wk.log), the test gaps by their mutants, which the round-4
+q104 passed (the reviewers' logs in probe104/rv5-tests/ and rv5-verify/). All four are real; all are fixed. App commit 7a94e4c on q104-race
+(cache still v128, bundle v9 untouched); page fred104/null.html rebuilt from it (sha1 f7f4613b).
+
+#### What changed in the app (logged for Mark)
+1. **A race to come in a restored backup or a races file is not marked as played** (state, medium; finding 1). restoreAll and raceJsonApply
+   marked every race the merge stored, upcoming ones too, so on a new phone a race restored before it was raced never played once its
+   results were typed in there: the site "PR · #2 of 40 AG 4:58:20" still (moved 0 of 4) and, after a restore, the PR!! graffiti on Ready,
+   Freddy static, which main plays (a regression of build check round 1's restore fix). Only the finished races are marked now (raceFin:
+   of the ids a merge stored, those whose race is done): after a restore both marks, for a races file the site's; a race to come plays
+   once its results are typed in here (the graffiti plays, 4 figures move, the mark spent then; Chromium and WebKit). Finished races in the
+   same backup or file stay imported, still. Decision 4 and the code's notes say so. The races file's graffiti is left as on main (item 1
+   marks every id in the file, a race to come too: open for Mark below). riApply (the spreadsheet importer) unchanged: its races are
+   source csv and never play.
+
+#### The tests (q104 215 checks, from 200; mut104 86 mutants, from 79)
+- once (finding 1): an empty device, a backup through #backupFile and a races file through #raceJsonFile, each with the kit's finished races
+  and a race to come: that race unmarked (the graffiti's mark too after the restore); its results typed in through Add your results, Save,
+  Done (4:58:20, AG 2 of 40): the site plays once, then still; after the restore the graffiti on Ready, Freddy plays; kitr7 marked, still.
+  On the round-4 page `FAIL 2` (probe104/rv5fix/q104-once-old.log).
+- once, motion, crew (finding 2, a test gap: one moving figure was enough): a sampler in the page (figWatch: the figures start 50-300 ms
+  apart) needs every figure in .fwm-go at once and none still, all bobbing, both arms pumping on the first friend and the rider, the right
+  one on the second friend, none on the others, fred flapping: at 390 px (4), 1280 px (6) and with Show the crew off (2).
+- html, crew (finding 3, a test gap: only the figures' feet and heads were read): where each stands across the arch, against fixed numbers
+  (PLACE, never rwComp's own) within 2 px at all eight widths and text sizes, under the longest banner and with the crew off: friends' outer
+  edges 1% (and 14%) from each side, the middles of the rider at 41 / 43 / 38% and fred at 61 / 59 / 61% (two crew / four / none).
+- devices (finding 4, a test gap: both real imports only replaced races): the CSV imported on A also adds a race not in the list (Old Harbor
+  70.3, 2019, 5:40:00, AG 2): source csv on A and, synced, on B, still with its 4 figures on both, the graffiti neither, though made and
+  saved after B's mark began and not marked there.
+- New mutants (7): restoreall and fileall (the bug, each import), fredonly, nocls, stack and addsrc (the reviewer's), nocentre (the rider and
+  fred placed by their left edge). Re-aimed to the new text: restoremark, rawids, jsonmark.
+
+#### Runs (probe104/rv5/runs.sh; logs in probe104/rv5/runs/)
+- Every run on fred104/null.html = q104-race 7a94e4c, v128, sha1 f7f4613b, one at a time.
+- q104: `OK: item 104: Races, the race-site win (215 checks)` (348 s; and 215 OK before the commit). Its budgets: build 24.6 / 26.1 ms,
+  close 12.4 / 10.7 ms at 6x (phone / computer layout); 595 / 756 FW nodes signed in after a Crunch.
+- q103 `OK (262 checks)`, q102 `OK (347 checks)`, q101 `OK (428 checks)`, q100 `OK (388 checks)`, q99 `OK (8650 checks)`, q98a `OK (253
+  checks)`, q98b `OK (49 checks)`, q98c `OK (21 checks)`, q97 `OK (128 checks)`, q91 `OK: q91 Journal: your own header photo (324 checks)`.
+- motion `OK: motion audit: Reduce Motion still on 10 screens ... (27 checks)`; smoke `OK (14 checks)`; contrast `OK: contrast AA on 10
+  screens, no new solid colour blocks (0 known on main) (46 checks)`; layout 320 and 390 `OK (1 checks)` each; inventory `OK: inventory
+  nothing removed (7 checks)`; npm test (wt-q104): 1867 tests, 1820 pass, 0 fail.
+- budgets (the race screens): first `FAIL 13`, every line "host busy" (Spotify's renderer at 110-185% CPU, the host reference 2.2-4.2 ms;
+  budgets-1busy.log); alone, `FAIL 3`, all three the kit's own self-tests, no race screen: two "host busy" (1.9-2.4 ms) and the two-scenes
+  one, whose reference read 1.97-2.11 next to it and 2.21 then 1.29 alone as the Mac went quiet mid-read, so it was put down to the screen
+  (budgets-2.log); then alone again, the Mac quiet, `OK: fred world budgets: 10 screens (10 with fred world
+  art) ... (host reference 1.17-1.37 ms, quiet at most 1.8) ... (62 checks)`: most nodes 595, most running 24, costliest frame 1.34 ms and
+  slowest fwMount call 26.3 ms at 6x. budgetsall not run: the fix touched no fwMount, parking or anything drawn.
+- mut104 (probe104/w/mut104.log under "7a94e4c sha1 f7f4613b", 1027 s): the 7 new mutants and the 3 re-aimed all FAIL: restoreall 1, fileall
+  1, stack 16, nocentre 17, fredonly 4, nocls 4, addsrc 1, restoremark 2, rawids 1, jsonmark 3. All 86 build (DRY=1).
+- Contact sheet not rebuilt: the site looks as it did.
+
+#### Not real
+- None: all four reproduced.
+
+#### Open (for Mark)
+- Not reviewed again, not merged; the steps one at a time, no full runkit pass.
+- New: a race to come brought in by a races file still has its graffiti marked seen at the import, as on main (item 1), so typed-in results
+  play its race site but not its graffiti; after a full restore both play. Changing it is a change to item 1's card.
+- Everything open after round 4 stands (the arch as CSS, the medal ribbon on coral, the medal under a head covering, item 1's graffiti
+  holes, an old race entered after a device's mark began).
