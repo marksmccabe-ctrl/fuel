@@ -38,10 +38,12 @@ const M = [
   ['rmkeep', 'once', s => rep(s, OPEN, OPEN.replace(" else rwMark([r.id]);", ''))], /* Reduce Motion or the switch off keeps the mark: plays later */
   ['foldspend', 'once', s => rep(s, OPEN, OPEN.replace("RW.go=true; else rwMark([r.id]);", "RW.go=true; rwMark([r.id]);"))], /* round 1: spent at the showing (the old rule): a site under the fold never scrolled to loses its move */
   ['resizemove', 'once', s => rep(s, GO, GO.replace("RW.go=false; if(RW.mo)", "if(RW.mo)"))], /* round 1: after it played, a redraw (a new width) mounts it moving: it plays twice */
-  ['restoremark', 'once', s => rep(s, "saveRaces(); gfMarkSeen(rr.ids); rwMark(rr.ids); }", "saveRaces(); }")], /* round 1: a full backup's races not marked: they play */
-  ['rawids', 'once', s => rep(s, "saveRaces(); gfMarkSeen(res.ids); rwMark(res.ids); renderRaces();", "saveRaces(); gfMarkSeen(list.map(r=>r && r.id)); rwMark(list.map(r=>r && r.id)); renderRaces();")], /* round 1: the file's own ids marked: a row with none (stored under a new id) plays */
+  ['restoremark', 'once', s => rep(s, "saveRaces(); const fin=raceFin(rr.ids); gfMarkSeen(fin); rwMark(fin); }", "saveRaces(); }")], /* round 1: a full backup's races not marked: they play */
+  ['restoreall', 'once', s => rep(s, "const fin=raceFin(rr.ids);", "const fin=rr.ids;")], /* review round 5: a race to come in a restored backup marked too: its results typed in later never play, the site nor the graffiti */
+  ['fileall', 'once', s => rep(s, "rwMark(raceFin(res.ids));", "rwMark(res.ids);")], /* review round 5: the same for a races file's race to come: its site never plays */
+  ['rawids', 'once', s => rep(s, "saveRaces(); gfMarkSeen(res.ids); rwMark(raceFin(res.ids)); renderRaces();", "saveRaces(); gfMarkSeen(list.map(r=>r && r.id)); rwMark(raceFin(list.map(r=>r && r.id))); renderRaces();")], /* round 1: the file's own ids marked: a row with none (stored under a new id) plays */
   ['csv', 'once', s => rep(s, FRESH, FRESH.replace("if(!r || r.source==='csv') return false; ", "if(!r) return false; "))], /* csv imports play */
-  ['jsonmark', 'once', s => rep(s, "gfMarkSeen(res.ids); rwMark(res.ids);", "gfMarkSeen(res.ids);")], /* a races file's races not marked */
+  ['jsonmark', 'once', s => rep(s, "gfMarkSeen(res.ids); rwMark(raceFin(res.ids));", "gfMarkSeen(res.ids);")], /* a races file's races not marked */
   ['noold', 'once', s => rep(rep(s, "races.forEach(r=>{ if(r && r.status==='done') o.done[r.id]='old'; }); n=1; }", "n=1; }"), SWEEP, '')], /* finished races already here when the mark begins: edited, they play */
   ['since', 'once,devices', s => rep(s, SWEEP, SWEEP.replace("(at(r.updatedAt||r.createdAt)<=o.since || had && ", "(had && "))], /* round 2: a finished race saved before the mark that came later (synced) is never marked: the Wins card's first save, a tick, makes it new */
   ['oldsweep', 'once,devices', s => rep(s, SWEEP, '')], /* round 2 (the checker's): round 1's mark: only the races here at its start are 'old' */
@@ -69,6 +71,8 @@ const M = [
   ['beam', 'html', s => rep(s, 'width:fit-content;max-width:calc(92% - 40px);', 'width:fit-content;max-width:100%;')], /* round 2 (the checker's): a long or large banner as wide as the site: no chequer shows */
   ['artfoot', 'html', s => rep(s, '.rw-s{position:absolute;bottom:0}', '.rw-s{position:absolute;bottom:18%}')], /* review round 3: the figures float over the hero's foot, heads cut */
   ['artsmall', 'html', s => rep(s, '.rw-art{position:relative;height:clamp(150px,46vw,210px)', '.rw-art{position:relative;height:clamp(96px,28vw,120px)')], /* review round 3: the art 96-120 px, not 150-210 */
+  ['stack', 'html', s => rep(s, "(c.a==='l' ? 'left:' : 'right:')+c.x+'%'", "'left:'+c.x+'%'")], /* review round 5 (the reviewer's): the right-hand crew drawn over the left-hand crew, the arch's right side empty */
+  ['nocentre', 'html,crew', s => rep(s, "`left:${c.x}%;transform:translateX(-50%)`", "`left:${c.x}%`")], /* review round 5: the rider and fred by their left edge, not their middle: both half a figure to the right */
   ['dkplace', 'html', s => rep(s, '.rd-hero>.rw{position:relative;z-index:1;margin:16px calc(-1 * var(--rw-p)) calc(-1 * var(--rw-p));padding:0 6px}', '.rd-hero>.rw{position:relative;z-index:1;margin:16px calc(-1 * var(--rw-p)) calc(-1 * var(--rw-p));padding:0 6px} @media (min-width:1100px){.rd-hero>.rw{margin:16px 0 0}}')], /* round 2 (the checker's): on the computer layout the site off the hero's foot and edges */
   ['notime2', 'html', s => rep(s, '<span class="rw-t">${esc(K.fmtTime(K.totalSec(r)))}</span>', '')], /* the time only in the art */
   // fred, Ashley, the figures
@@ -92,6 +96,8 @@ const M = [
   // motion
   ['firstrender', 'motion', s => rep(s, "  requestAnimationFrame(()=>{ if(RW.id===r.id) RW.t=setTimeout(rwDraw, 0); }); }", "  rwDraw(); }")], /* drawn in the detail's first render */
   ['selfanim', 'motion', s => rep(s, '.rw-s{position:absolute;bottom:0}', '.rw-s{position:absolute;bottom:0} html.fw-anim .rw-s.fwm-go{animation:fw-ch-bob 2s ease-in-out infinite}')], /* a self-animating wrapper */
+  ['fredonly', 'once,crew,motion', s => rep(s, "{cls:c.cls, still}", "{cls:c.cls, still:still || c.t!=='f'}")], /* review round 5 (the reviewer's): only fred moves, the rider and the crew frozen through the one play */
+  ['nocls', 'once,crew,motion', s => rep(s, "{cls:c.cls, still}", "{still}")], /* review round 5 (the reviewer's): no figure's own move: no arm pumps, fred never flaps */
   ['loops', 'motion', s => rep(s, "cls:j===0 ? 'fw-vm5' : j===1 ? 'fw-vm4' : ''}));", "cls:'fw-vm5'}));")], /* every friend pumping both arms: 37 loops on the computer layout */
   ['reseen', 'motion', s => rep(s, "function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; fwViews(); }", "function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; if(!on) FWP.forEach(p=>{ p.seen=false; }); fwViews(); }")], /* review round 3: the views' art put back as never seen: Plan's moves again after a site */
   ['keys', 'motion', s => rep(s, ", .rf-modal:not([hidden]), .cag-modal:not([hidden])')) return;", "')) return;")], /* review round 4: the shortcuts' guard misses the race detail: 1-5 switch the view behind it, its art put back under the site */
@@ -109,6 +115,7 @@ const M = [
   ['dbgmark', 'copy', s => rep(s, "hoursTable:r && r.rows, errors:DBG_ERRS.slice()};", "hoursTable:r && r.rows, errors:DBG_ERRS.slice(), playedSites:(()=>{ try{ const d=JSON.parse(localStorage.getItem(RW_KEY)||'{}').done||{}; return Object.keys(d).filter(k=>d[k]!=='old'); }catch(e){ return null; } })()};")], /* round 2 (the checker's): the races this device played in the troubleshooting copy */
   // two devices
   ['csvreplace', 'devices', s => rep(s, "const src=riPrune(JSON.parse(JSON.stringify(p.rec))); //", "const src=riPrune(JSON.parse(JSON.stringify(p.rec))); delete src.source; //")], /* round 1: a replaced row keeps the race's own source: plays on the devices it syncs to */
+  ['addsrc', 'devices', s => rep(s, "const rec=JSON.parse(JSON.stringify(p.rec)); if(!String(rec.course", "const rec=JSON.parse(JSON.stringify(p.rec)); delete rec.source; if(!String(rec.course")], /* review round 5 (the reviewer's): the importer's added rows lose source csv: an old race plays on the devices it syncs to */
   ['synced', 'devices', s => rep(rep(s, GO, GO.replace(" rwMark([RW.id]); }", " rwMark([RW.id]); upsertRace(Object.assign({}, getRace(RW.id), {rwPlayed:1})); }")), FRESH, FRESH.replace("return !rwOwn(o.done, r.id)", "return !r.rwPlayed && !rwOwn(o.done, r.id)"))], /* the once-mark kept in the race (synced): the other device never plays */
 ];
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut104.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
