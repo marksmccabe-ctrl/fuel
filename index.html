@@ -16451,7 +16451,7 @@ function restoreAll(d){
   migrateWaterRoles(settings); (settings.bikes||[]).forEach(b=>{ b.roles=bikeRoles(b); }); if(!Array.isArray(settings.setupPresets)) settings.setupPresets=[]; if(!Array.isArray(settings.ridePresets)) settings.ridePresets=[]; // same as a normal load: older backups predate roles and presets
   settings.volume=volNorm(dfcGuard({volume:d.settings && d.settings.volume ? d.settings.volume : pv}, {volume:pv}).volume); /* an older backup without Volume choices keeps this device's (item 92: one without deficits keeps this device's deficits and reminder days) */
   { const jh=jhpFromBackup(d, ph); if(jh) settings.journalHeader=jh; else delete settings.journalHeader; } // r1017 (item 91): the header (its photo below, re-encoded); a backup without one keeps this device's
-  let rr=null; if(Array.isArray(d.races) && d.races.length){ rr=mergeRaces(d.races, (r,old)=>confirm(`You already have “${old.name||'a race'}” on ${old.date||'that date'}. Replace it with the one in the backup?`)); saveRaces(); gfMarkSeen(rr.ids); rwMark(rr.ids); } /* q104: restored races are imported: they never play the graffiti or the race site (as a races file's) */
+  let rr=null; if(Array.isArray(d.races) && d.races.length){ rr=mergeRaces(d.races, (r,old)=>confirm(`You already have “${old.name||'a race'}” on ${old.date||'that date'}. Replace it with the one in the backup?`)); saveRaces(); const fin=raceFin(rr.ids); gfMarkSeen(fin); rwMark(fin); } /* q104: restored finished races are imported: they never play the graffiti or the race site; a race to come in the backup plays both once its results are typed in here */
   if(Array.isArray(d.chapters)){ d.chapters.forEach(x=>{ if(!x || !x.id) return; const c=normalizeChapter(x), i=chapters.findIndex(y=>y.id===c.id); if(i<0) chapters.push(c); else if(ms(c.updatedAt)>ms(chapters[i].updatedAt)) chapters[i]=c; }); saveChapters(); }
   if(Array.isArray(d.notes)){ d.notes.forEach(x=>{ if(!x || !x.id) return; const c=noteNorm(x), i=notes.findIndex(y=>y.id===c.id); if(i<0) notes.push(c); else if((+c.updatedAt||0)>(+notes[i].updatedAt||0)) notes[i]=c; }); saveNotes(); } // q40: Journal notes, merged by id (newest wins)
   const wt=wghTop(), bw=Array.isArray(d.weights) ? d.weights.filter(x=>x && x.id).map(wghNorm).filter(x=>x.lb!=null).map(x=>[wghAt(x), x]).sort((a, b)=>a[0]<b[0] ? -1 : a[0]>b[0] ? 1 : 0).map(x=>x[1]).pop() : null; if(Array.isArray(d.weights)){ d.weights.forEach(x=>{ if(!x || !x.id) return; const c=wghNorm(x), i=wghList.findIndex(y=>y.id===c.id); if(c.lb==null) return; if(i<0) wghList.push(c); else if((+c.updatedAt||0)>(+wghList[i].updatedAt||0)) wghList[i]=c; }); } const typed=wghTyped(); if(Array.isArray(d.weights)) wghSave(); /* item 92: weigh-ins, merged by id (newest wins); typed: a Profile weight typed after the newest, asked before the save (signed in, the save stamps each merged weigh-in with now) */
@@ -18838,11 +18838,11 @@ function rdHTML(r){
    the crew off. The banner words a place as the app does (#3 of 30 AG), never as the hero's percentile chips. No
    holiday dress (the day is the race's, not today) and no Coach Ashley. Played once: the first time the detail shows a race this device
    has not played, saved (updatedAt) after this device's mark began and not imported (source csv: the spreadsheet importer, which the AI's
-   file goes through, its added rows and the rows it replaces; a races file or backup brought in on this device: rwMark there, on the ids
-   the merge stored), its figures move 6-8 s (fwMount's move and settle) when first seen and rest; every later showing is still (o.still),
-   and a new app open never moves it again. Per device, in bluebird.raceSite.v1 = {since, done:{raceId:ISO|'old'}} (never synced, backed up
-   or in the troubleshooting copy): since = when this device's mark began (at boot; the finished races here then are 'old': they never
-   play, nor a finished race that reaches this device later saved at or before since, or, the first time it arrives by sync, made then:
+   file goes through, its added rows and the rows it replaces; the finished races a races file or backup brought in on this device stored:
+   rwMark there, by the ids the merge gave them; a race to come in it plays once its results are typed in here), its figures move 6-8 s
+   (fwMount's move and settle) when first seen and rest; every later showing is still (o.still), and a new app open never moves it again. Per device,
+   in bluebird.raceSite.v1 = {since, done:{raceId:ISO|'old'}} (never synced, backed up or in the troubleshooting copy): since =
+   when this device's mark began (at boot; the finished races here then are 'old': they never play, nor a finished race that reaches this device later saved at or before since, or, the first time it arrives by sync, made then:
    rwState marks them 'old' at every read and as sync brings them in, so a later save of theirs, the Wins card's own first one included,
    never makes them new here); a race is done once its figures started to move (rwGo: a showing that never scrolled to a site under the fold keeps it), or once
    its site showed still under Reduce Motion and with Animate the world off (the moment passes, as the graffiti's does). The graffiti's own
@@ -19331,6 +19331,7 @@ function mergeRaces(incoming, ask){
   });
   return res;
 }
+function raceFin(ids){ return ids.filter(id=>(getRace(id)||{}).status==='done'); } /* q104: of the races a merge stored, those whose results came with it */
 $('raceExportBtn').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify({app:'bluebird-fuel', kind:'races', version:1, exported:nowISO(), races},null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='fred-races-'+todayISO()+'.json'; document.body.appendChild(a); a.click(); a.remove();
@@ -19348,7 +19349,7 @@ $('raceJsonFile').addEventListener('change',ev=>{
 });
 function raceJsonApply(list, back){
     const res=mergeRaces(list, (r,old)=>confirm(`You already have “${old.name||'a race'}” on ${old.date||'that date'}. Replace it with the imported one?`));
-    saveRaces(); gfMarkSeen(res.ids); rwMark(res.ids); renderRaces(); // imported races never play the graffiti or the race site (q104: the ids stored, a row with none given its new one)
+    saveRaces(); gfMarkSeen(res.ids); rwMark(raceFin(res.ids)); renderRaces(); // imported races never play the graffiti or the race site (q104: the ids stored, a row with none given its new one; the site: the finished ones, a race to come plays once its results are typed in here)
     const bits=[]; if(res.added) bits.push(res.added+' added'); if(res.updated) bits.push(res.updated+' updated'); if(res.kept) bits.push(res.kept+' already up to date'); if(res.skipped) bits.push(res.skipped+' skipped');
     toast(bits.length ? 'Races: '+bits.join(', ') : 'No races imported');
     if(back) goTo('races');
