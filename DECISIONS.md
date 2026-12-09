@@ -5926,3 +5926,20 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     Replace with a slower time keeps an old PR label); the contact sheet sign-off. For the design chat, later: the medal ribbon on a
     coral kit, the medal's ink edge, the Covered rider's medal under v9's head covering (Ask 3; q104 holds that check until the next
     bundle), a finish arch in the bundle.
+
+### Kit step: clean run
+
+- A new run was needed (Dec 9): the kit step's run 1 (kit2/logs/runkit-20261209-014453-77951) ended `kit: FAIL 1 of 23 steps`
+  (budgets FAIL 112, all host busy), so it was not every line OK, though budgets alone was OK afterwards. Compared before the new
+  run: the app head 7a94e4c then and now; fred104/null.html rebuilt with mknull.sh, sha1 f7f4613b as run 1's page; the kit at b6e6cb4
+  (cd6d929..b6e6cb4 changes only DECISIONS.md, HANDOFF.md and RESUME.md; cd6d929's screens.mjs was already in place when run 1 began).
+- Clean run (Dec 9, 09:38 to about 13:47, KIT_ITEMS unset, kit b6e6cb4, the tree clean, the Mac quiet but a short Time Machine backup
+  as budgets began): logs kit2/logs/runkit-20261209-093814-71094, output kit104/runs/clean-run-1.out. Every line OK, budgets on the
+  first run: `kit: OK: 23 steps passed, 0 item tests skipped (14933 s)`. answer 1820 pass, 0 fail; smoke 14 checks; contrast 220
+  screens (466 checks, 4 known on main); layout 320/375/390/430 OK (994, 993, 1067, 994 s); inventory 7 checks; motion 228 screens (56
+  checks, 1236 s); budgets `OK: fred world budgets: 220 screens ... (host reference 1.06-1.72 ms, quiet at most 1.8) ... (62 checks)`
+  (1789 s; most nodes 797 and most running 30 on journal-world-winter, costliest frame 2.59 ms on journal-world-snow, slowest insert
+  39.4 ms at 6x on journal-world-winter-320-200 of 4027 calls, 2 screens read again after a busy reading; race-win-long 295 nodes, 21
+  running, 0.7 ms, 10.1 ms); q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 347,
+  q103 262, q104 242 (442 s). The app, the page and the kit unchanged after the run (7a94e4c, f7f4613b, b6e6cb4). No app change, no
+  exemption. Open: Mark's look and the merge (the list in Kit step).
