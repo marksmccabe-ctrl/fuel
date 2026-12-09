@@ -5231,9 +5231,10 @@ except where this part says otherwise.
    phone), four from 560 (the computer layout's 760 px dialog), each friend cheering with its own medal off (the medal is the rider's;
    round 1: rwCheer's cheering poses, a glum friend left out, below), the first with both arms up (fw-vm5), the second pumping its right
    arm (fw-vm4), the others bobbing; --fw-d offsets so none move in step. At
-   most 27 loops (20-24 measured). The art is 150-210 px tall (46vw clamped), the figures standing on the hero's bottom edge, the site to the
-   hero's edges. fred is drawn once. No FW.scene (no Ashley, no fixed crew, nothing to cut). Why not a scene cut: no user rider, fixed
-   friends, fred four times a person's width, 222-877 nodes.
+   most 27 loops (20-24 measured). The art is 150-210 px tall (46vw clamped), the figures standing on the hero's bottom edge (a friend 80%,
+   the rider 92% and fred 66% of the art's height; as built, written down in review round 6), the site to the hero's edges. fred
+   is drawn once. No FW.scene (no Ashley, no fixed crew, nothing to cut). Why not a scene cut: no user rider, fixed friends, fred four times
+   a person's width, 222-877 nodes.
 3. **Played once, then still**. Per device in localStorage bluebird.raceSite.v1 = {since, done:{raceId: ISO | 'old'}}: never synced, backed
    up or in the troubleshooting copy. Its mark begins at boot (rwState: so a race saved here or synced from another device later plays once
    here), and the finished races already on the device then are 'old' (never play, edited later or not); an upcoming race there plays once
@@ -5736,3 +5737,55 @@ q104 passed (the reviewers' logs in probe104/rv5-tests/ and rv5-verify/). All fo
   play its race site but not its graffiti; after a full restore both play. Changing it is a change to item 1's card.
 - Everything open after round 4 stands (the arch as CSS, the medal ribbon on coral, the medal under a head covering, item 1's graffiti
   holes, an old race entered after a device's mark began).
+
+### Review round 6 (Dec 8: the review's 4 confirmed findings, all test gaps; the app is right and unchanged)
+Each was reproduced first: round 5's q104 (in probe104/rv6fix/oldkit/) run on the new mutants of fred104/null.html ended OK on all nine
+(probe104/rv6fix/old/w/mut104.log; overart was named covered0 there). All four are real gaps in q104; no app problem was behind any of them. No app commit: the branch stays
+at 7a94e4c (cache v128, bundle v9 untouched), the page fred104/null.html as round 5 built it (sha1 f7f4613b).
+
+#### The tests (q104 221 checks, from 215; mut104 95 mutants, from 86)
+1. **What is painted** (finding 1, medium: figures that could not be seen, or at 65% of their size, passed every check).
+   - Every "still" check now needs its figures to be seen, not only their svg in the page (S().seen: laid out, visible, and the svg and
+     every box over it opaque, with no filter, clip or mask).
+   - motion, with motion on at 390 px (4 figures) and 1280 px (6): seen while they move, once they settled and at the next showing; and in
+     a screenshot each figure taken out changes 25% or more of its box (35-44% on the real page), after the play and at the next showing.
+   - html and crew: each figure's height from fixed numbers (a friend 80%, the rider 92%, fred 66% of the art's, within 2 px) at all eight
+     widths and text sizes, under the longest banner and with the crew off. Decision 2 now says these numbers (as built).
+2. **The views' art back after a site** (finding 2, medium: only a count of Plan's drawings before a Crunch was read).
+   - motion: after a Crunch with a built rider and every tab shown: all 7 drawings are parked while the site shows and back with the same
+     drawing, key and stillness when it closes, the rider on Plan's Closet card (#rRider) among them, and so once Plan is shown again.
+   - motion: the World chosen: the Journal's World header moves and settles; after the Races tab alone, a new race's site and a played
+     one's it is the same cut and still for 3 s.
+3. **The shortcuts work again** (finding 3, medium: round 4's check pressed them only with the detail open). motion, 1280 px: 1-5 before any
+   panel was opened, then the same after the detail closed by Esc and by Back, Compare age groups by Esc and the race flow by its Close, and
+   / last (Settings' search). New too: 1, 2 and 5 switch no tab behind Compare age groups or the race flow (round 4 guarded both, only
+   the detail was checked).
+4. **Nothing of the site on Ready, Freddy** (finding 4, medium: the check looked on the Races tab, where that screen never is). trigger: a
+   race to come given 4:58:20 and AG 2 of 40 through the form on main's page and on this one: the screen after Save byte for byte main's.
+   once (round 5's two imports, with motion): no part of the site there either. The selector that could never match is gone.
+- New mutants (9): ghost2, small, stripgone, worldmoves, deadkeys and oncele (the reviewer's); overart (a panel painted over figures that
+  are all opaque: only the screenshots see it), cagkeys and flowkeys (the guard without Compare age groups, without the race flow).
+
+#### Runs (probe104/rv6/runs.sh; logs in probe104/rv6/runs/)
+- Every run on fred104/null.html = q104-race 7a94e4c, v128, sha1 f7f4613b, one at a time; each step OK the first time.
+- q104: `OK: item 104: Races, the race-site win (221 checks)` (402 s; and 221 OK before the commit). Its budgets: build 21.4 / 20.9 ms,
+  close 11.6 / 8.6 ms at 6x (phone / computer layout); 595 / 756 FW nodes signed in after a Crunch.
+- q103 `OK (262 checks)`, q102 `OK (347 checks)`, q101 `OK (428 checks)`, q100 `OK (388 checks)`, q99 `OK (8650 checks)`, q98a `OK (253
+  checks)`, q98b `OK (49 checks)`, q98c `OK (21 checks)`, q97 `OK (128 checks)`, q91 `OK: q91 Journal: your own header photo (324 checks)`.
+- motion `OK: motion audit: Reduce Motion still on 10 screens ... (27 checks)`; budgets (the race screens) `OK: fred world budgets: 10
+  screens (10 with fred world art) ... (host reference 1.14-1.35 ms, quiet at most 1.8) ... (62 checks)`; smoke `OK (14 checks)`; contrast
+  `OK: contrast AA on 10 screens, no new solid colour blocks (0 known on main) (46 checks)`; layout 320 and 390 `OK (1 checks)` each;
+  inventory `OK: inventory nothing removed (7 checks)`; npm test (wt-q104): 1867 tests, 1820 pass, 0 fail. budgetsall not run: the app
+  did not change.
+- mut104 (probe104/w/mut104.log under "7a94e4c sha1 f7f4613b", Dec 8 21:36, 1791 s): the 9 new mutants all FAIL: oncele 3, small 17, ghost2
+  19, overart 2, stripgone 1, worldmoves 1, deadkeys 1, cagkeys 1, flowkeys 1; and the 6 whose checks this round rewrote or added to: ontab
+  3, restoreall 1, fileall 1, artsmall 16, reseen 4, keys 5. All 95 build (DRY=1).
+- Contact sheet not rebuilt: the site looks as it did.
+
+#### Not real
+- None: all four reproduced.
+
+#### Open (for Mark)
+- Nothing new. Not reviewed again, not merged; the steps one at a time, no full runkit pass.
+- Everything open after round 5 stands (the arch as CSS, the medal ribbon on coral, the medal under a head covering, item 1's graffiti holes,
+  a races file's race to come whose graffiti is marked seen, an old race entered after a device's mark began).
