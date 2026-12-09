@@ -5358,8 +5358,9 @@ still v128, bundle v9 untouched); page fred104/null.html rebuilt from it.
    head, a frown, knitted brows) stood at a race win on 39 of 365 race dates (phone) and 77 (computer layout), and others stood with arms
    at their sides, a straight face or running arms. Now rwComp skips a glum friend (rwGlum: o.flat or mouth 'frown'; only Marc) and takes
    the next of the date's five (all five have recorded consent), and rwCheer gives every spot a cheering pose that keeps the likeness
-   (skin, hair, kit, glasses): an arm keeps the friend's own pose if it cheers (up, thumb, horn, wave), else the spot's: spot 1 both arms up
-   (they pump, fw-vm5), spot 2 its right arm up (it pumps, fw-vm4) and its left 'thumb', spots 3 and 4 'thumb' / 'thumb' and 'wave' / 'up';
+   (skin, hair, kit, glasses): the arms that pump are up whatever the friend's own pose (spot 1 both, fw-vm5; spot 2 its right, fw-vm4),
+   and every other arm keeps the friend's own pose if it cheers (up, thumb, horn, wave), else the spot's: spot 2's left 'thumb',
+   spots 3 and 4 'thumb' / 'thumb' and 'wave' / 'up';
    a straight face or frown grins; no knitted brows; medal off as before. Loops unchanged (same classes). docs/LEGAL.md's race-site line
    says so. Contact sheet: desktop-1280-place shows kitr6, whose date's five hold Marc.
 2. **The banner's places** (look, medium). "3rd AG" sat 16 px under the hero's percentile chip "90th AG". The banner now words a place as
@@ -5896,7 +5897,7 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     wants its patches re-aimed first; DRY=1 names any that no longer finds its text).
   - Run 1 (KIT_ITEMS unset, KIT_MAIN default; kit104/runkit-1.txt, logs kit2/logs/runkit-20261209-014453-77951): `kit: FAIL 1 of 23
     steps (0 item tests skipped, 15146 s)`, every step OK but budgets, `FAIL 112`, every line "host busy" (Spotify's renderer at
-    100-150% CPU through the run, the host reference 1.8-2.3 ms; no nodes, running, off screen, background, frame or insert failure; the
+    100-150% CPU through the run, the host reference 1.76-2.53 ms; no nodes, running, off screen, background, frame or insert failure; the
     slowest insert 45.3 ms at 6x of 4027 calls): answer 1820 pass, 0 fail; smoke 14 checks; contrast 220 screens (466 checks, 4 known
     on main); layout 203 screens (581 opened) at 320/375/430 and 220 (632) at 390, no new failures; inventory nothing removed (7
     checks); motion 228 screens (56 checks); q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321 (850 s whole), q99 8650,
@@ -5907,16 +5908,18 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     falling from 100-150% to under 40%, then ran; kit104/runs/budgets-alone-1.log): `OK: fred world budgets: 220 screens (220 with
     fred world art) ... (host reference 1.06-1.73 ms, quiet at most 1.8) ... (62 checks)` (1748 s): most nodes 797 and most running 30
     (journal-world-winter), 108 screens' frames judged, costliest 3.28 ms (journal-world-winter), slowest insert 45.6 ms at 6x of 4027
-    calls (journal-world-320-200; item 103's World screens 40.3-45.6 here, 37.1-41.1 in its own kit step), 3 screens read again after
+    calls (journal-world-320-200; item 103's World screens 35.6-45.6 here, 37.1-41.1 in its own kit step), 3 screens read again after
     a busy reading (plan-crew-names-320-200, journal-world-run, desktop-race-win); the race-site screens 135-595 FW nodes (crew-off,
     rider), 12-24 running after a new app open (0 with Animate the world off), at most 1.63 ms a frame (desktop-race-win) and 26 ms an
     insert (race-win-rider) at 6x; race-win-long 295 nodes, 21 running, 1.38 ms, 14.5 ms.
   - Step times against KIT_TIMEOUT's 1500 s: motion 1214 s and layout-390 1055 s (layout 976-992 s at the other widths), under about
     1400: no new limit. budgets 2108 s of its own 2700 in run 1 (host busy re-reads), 1748 s alone.
-  - mut104 whole (Dec 9, after run 1; the first whole run since build check round 1's 70 on 54a5caa): all 101 mutants once on the final
+  - mut104 whole (Dec 9, after run 1; the first whole run since build check round 2's 70, logged under 54a5caa): all 101 mutants once
+    on the final
     page (7a94e4c, sha1 f7f4613b, rebuilt with mknull.sh), as rv7/runs.sh's mut104 step (kit104/mut/runmut.sh, MUTS unset): every
     patch applied (DRY=1, kit104/mut/dry.txt), all 101 FAIL (1 to 40 checks each), none on a timeout, 7489 s; no mutant or check
-    changed. notime2 still fails html by its throw (the time's span gone), as in every round. Log kit104/mut/mut104.log (header also in
+    changed. notime2 still fails html by its throw (the time's span gone), as in every whole run since the build. Log
+    kit104/mut/mut104.log (header also in
     probe104/w/mut104.log), each mutant's q104 log in kit104/mut/results/.
   - Waiting on Mark, unchanged (none an exemption, none revisited): the finish arch drawn by the app's CSS (FW.scene has none); Coach
     Ashley not drawn; a race already on a device when the feature first ran there never plays ('old'), and an old race entered after a
