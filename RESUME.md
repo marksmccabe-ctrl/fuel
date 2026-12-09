@@ -320,7 +320,12 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   220 screens, layout 203 (581 opened) at 320/375/430 and 220 (632) at 390, inventory nothing removed, motion 228 (56 checks), q91 324,
   q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 347, q103 262, q104 242. No app change and no
   exemption in the kit step. On main's page the 10 print `skipped (needs css:.rw-ban)`. Step times: motion 1214 s and layout-390 1055 s
-  of KIT_TIMEOUT's 1500 (DECISIONS.md Item 104, Kit step).
+  of KIT_TIMEOUT's 1500 (DECISIONS.md Item 104, Kit step). Merged Dec 9 (main 26db949, v128): fred/null.html is now main with item 104
+  (sha1 f7f4613b, byte for byte fred104's 7a94e4c page; the pages before it kept as fred/null-2fb6e2e-v127.html,
+  fred/null-b55b7a5-v126.html, fred/null-f3d8c1e-v125.html and fred/null-a2d78ab-v124.html), so the 10 run on main from here on, and
+  q104's main section needs all of item 104 when main has it (the page before the merge, Q104_PREV, default
+  fred/null-2fb6e2e-v127.html, still none). q104's cache and trigger sections match Q104_PREV, not main, once main has item 104
+  (DECISIONS.md Item 104, Merge).
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with

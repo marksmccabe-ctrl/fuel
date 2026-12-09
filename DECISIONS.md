@@ -5946,3 +5946,68 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
   running, 0.7 ms, 10.1 ms); q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 347,
   q103 262, q104 242 (442 s). The app, the page and the kit unchanged after the run (7a94e4c, f7f4613b, b6e6cb4). No app change, no
   exemption. Open: Mark's look and the merge (the list in Kit step).
+- Merge (Dec 9): Mark's standing sign-off (Dec 3, 2026: "you always have my sign off") covers the race site's look as the contact
+  sheet shows it and every choice logged for him (the 22 under "Choices for Mark"), all in QUEUE_LOG; no one else's sign-off was asked
+  for item 104. The log written on q104-race (1baae6f: QUEUE.md and QUEUE_LOG.md only), then merged (main 26db949, v128, onto main
+  66ada88: 2fb6e2e and the daily news commits, data/ only): the merge differs from 1baae6f only by main's data/ (news and ironman), and
+  index.html, sw.js and tests/ are 7a94e4c's (the kit step's page: `git diff --stat 7a94e4c 26db949 -- index.html sw.js tests/` is
+  empty); npm test 1820 pass, 0 fail on main; pushed to origin/main Dec 9. The live sw.js read fred-shell-v127 right after the push;
+  read once more with a cache-busting query at 15:11 EST (20:11Z) it read `const CACHE = 'fred-shell-v128'` (4385 bytes, main's sw.js
+  byte for byte), so the deploy was out by then (the answer-sheet.yml run itself not read here: no gh on the Mac).
+  - fred/null.html is now main with item 104 (26db949, v128, sha1 f7f4613b, sw.js 2e50ca52: fred104/null.html and its sw.js byte for
+    byte, the kit step's page; built with mknull.sh from main's own index.html and sw.js, taken with `git show 26db949:` into a scratch
+    folder; the pages before it kept as fred/null-2fb6e2e-v127.html (sha1 2ce44d48, a copy), fred/null-b55b7a5-v126.html,
+    fred/null-f3d8c1e-v125.html and fred/null-a2d78ab-v124.html), so item 104's 10 screens (race-win-pr, -place, -still, -run,
+    -320-200, -motion-off, -crew-off, -rider, -long and desktop-race-win, each needing css:.rw-ban) run on main from here on. Smoke and
+    the 10 screens' audits not run again: the same index.html as the page the kit step ran them on (its clean run, every line OK).
+  - q104's main section taught: main before item 104 and the page before the merge (Q104_PREV, default fred/null-2fb6e2e-v127.html)
+    have no race site (the race detail with no #rdWin and no fred world spot); main with any one part of item 104 (#rdWin, the .rw-ban
+    rule, rwOpen or rwDraw, bluebird.raceSite.v1) has all of it, not a part, read from main's own page (no hook): the build v128 or
+    later (sw.js CACHE = APP_BUILD); with the mark begun Jan 1 and motion on, at 390 x 844, kitr7's detail (a PR) opened from the Races
+    list: the site the hero's last part, at its foot and edges under the chips; the finish arch (aria-hidden: two fred-blue posts
+    reaching the art's foot at its sides, the chequered beam across them behind the banner, 20 px or more of it each side); the
+    banner's real text (`PR 5:03:30`, white on navy, not aria-hidden); the art aria-hidden, 150-210 px; the crew's two, the rider with
+    the medal and fred with his champagne drawn, seen and standing on the art's foot; every figure moving once (the friends and the
+    rider pumping, fred flapping, all bobbing), the race's mark spent then; settled, no figure left in the page after Back; still the
+    next time and after a reload, the mark as it was spent; kitr1 (no win) and kitr8 (to come): no site; a race the spreadsheet
+    importer brought in here (a PR, `PR 4:50:00`, source csv): still; one it brought in on another device, reaching this one (source
+    csv, saved after this device's mark began, no mark for it here): still; another device whose mark began with the races on it:
+    kitr7 still there, marked old. A kit fix with it: q104's cache and trigger matched main's page (the bundle's two blocks, the Races
+    page's order and the Last race card, the hero's words, Ready, Freddy after a win's Save), so with main now item 104 they would match
+    item 104 against itself and pass with nothing checked; they now match Q104_PREV once main has item 104 (the page they matched in the
+    kit step, 2fb6e2e's, sha1 2ce44d48; each says so in a note line; a missing Q104_PREV fails, it is not skipped). Nothing loosened; no
+    app change.
+  - Runs (Mac Studio, from kit2/qNN, FRED_REPO and every QNN_REPO wt-q104: 1baae6f, the same tests/, index.html and sw.js as 26db949;
+    NEW is ../../fred/null.html; logs and runs.txt in probe104/merge/, run.sh there, the first pass in r1/): `Q104_ONLY=main node
+    q104.test.mjs NEW NEW` `OK: item 104: Races, the race-site win (14 checks)`; with ../../fred/null-2fb6e2e-v127.html as main `OK:
+    item 104: Races, the race-site win (3 checks)`; `Q104_ONLY=cache,trigger,main node q104.test.mjs NEW NEW` `OK: item 104: Races, the
+    race-site win (29 checks)` (cache and trigger on 2fb6e2e's page). Mutant main pages (probe104/merge/mkmut.mjs; q104 main with each
+    as main): nosite (rwHTML gives nothing: no site in a winning race's detail) `FAIL 9`, nodraw (rwDraw returns at once: the arch and
+    banner, no figures) `FAIL 6`, noban (the banner's text gone) `FAIL 4`, nomark (rwGo without rwMark: the mark never written, so the
+    site plays again) `FAIL 2`, noarch (the posts and beam gone) `FAIL 1`, nofred `FAIL 6`, nocrew `FAIL 6`, nonwin (every finished race
+    a win: kitr1 gets a site) `FAIL 1`, csvplays (rwFresh without its source csv rule) `FAIL 1`, noold (the races already on a device
+    when its mark begins not marked old, at boot and in the sweep) `FAIL 1`, noclose (Back leaves the figures in the page) `FAIL 1`,
+    build127 (APP_BUILD and CACHE v127) `FAIL 1`, cssonly (2fb6e2e's page with only the race site's CSS added) `FAIL 10`. The first
+    pass had the importer's race on this device only, and csvplays passed it (`OK (13 checks)`): the importer marks its own races on
+    the device that runs it (rwMark in riCommit), so the source csv rule shows only on another device; the other device's csv race
+    was added for it, and every run above is after it. On NEW as page and main: `Q97_ONLY=main node q97.test.mjs NEW NEW` `OK: item
+    97: fred world, the bundle, motion plumbing and switch (1 checks)`, q98 main `OK: item 98: Weather card, fred in the living sky (1
+    checks)`, q99 main `OK: item 99: Your rider, and the rider on the Closet card (1 checks)` (the three skip: main has their items),
+    q100 main `OK: item 100: Front page, the sky card and the crew (2 checks)`, q101 main `OK: item 101: Holidays and the birthday look
+    (3 checks)`, q102 main `OK: item 102: KOM Kitty season (5 checks)`, `Q103_ONLY=cache,sync,main node q103.test.mjs NEW NEW` `OK: item
+    103: Journal header, the World (19 checks)`; the other sections that read main: q97 still,restyle `OK: item 97: fred world, the
+    bundle, motion plumbing and switch (10 checks)`, q98 media `OK: item 98: Weather card, fred in the living sky (7 checks)`, q100
+    land `OK: item 100: Front page, the sky card and the crew (6 checks)`, `node q93.test.mjs NEW NEW` `OK: q93 Ride ticket: tap the
+    number, spin the wheel (209 checks)` (plan opens main every run), `node q95.test.mjs NEW NEW` `OK: q95 Two small bugs: sign-in with
+    sync off, the 1 L bottle label id (43 checks)` (signin, ids and move skip their main checks: main has item 95), `Q96_ONLY=fields,late
+    node q96.test.mjs NEW NEW` `OK: q96 Sync: one device can't undo another's settings, and late uploads aren't missed (30 checks)`
+    (main has item 96, so both take the pinned older build 7016e8a). The list is every kit file that takes or reads main's page (a
+    grep for fred/null, KIT_MAIN, _PREV and a [main null.html] second argument): q93, q95-q104 and runkit.sh; q91 and q92 take a
+    section list as their second argument, and the mut100-mut104 sets, which hand fred/null.html on as main, run on their own item's
+    page only (none run here).
+  - The log's fact-check: five slips put right in place above (848ce8d, in Build check round 1 and Kit step: the crew's pumping arms
+    up whatever the friend's own pose, run 1's host reference 1.76-2.53 ms, the World screens' inserts 35.6-45.6 ms, the last whole
+    mut104 before the kit step build check round 2's, notime2's throw since the build). One slip left in the app on purpose:
+    index.html's comment above rwCheer (line 18871) says an arm keeps its own pose if it cheers, else takes the spot's, but the code
+    puts the pumping arms (the first spot's two, the second's right) up whatever the friend's own pose, as Build check round 1 now
+    says. The page is not touched after its kit step; item 105's build, which reuses rwFig, corrects the comment.
