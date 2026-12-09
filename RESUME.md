@@ -304,6 +304,23 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   fred/null-a2d78ab-v124.html), so the 16 run on main from here on, and q103's main section needs all of item 103 when main has it (the
   page before the merge, Q103_PREV, default fred/null-b55b7a5-v126.html, still none). q103's sync section takes its older build from
   Q103_PREV once main has item 103 (DECISIONS.md Item 103, Merge).
+- Item 104 brings 10 screens (needs 'css:.rw-ban', the race-site banner's rule; over the races seed, the race's site mark fresh from Jan
+  1 unless noted, each in its still pose under the kit's Reduce Motion): race-win-pr (kitr7, "PR 5:03:30"), -place (kitr6, "#3 of 30
+  AG 1:11:10"), -still (kitr7 played already), -run (the run's side: the detail has no graphite, the same site), -320-200, -motion-off,
+  -crew-off (the rider and fred), -rider (signed in, RIDER99, after a Crunch) and desktop-race-win (the 760 px dialog, four crew) (the
+  build and its rounds; race-win-reduce-motion dropped in build check round 1), and from the kit step race-win-long (kitr9 added to the
+  seed: "PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall 5:01:40", three lines at 390 px, five at 320 px / 200%). A race opened
+  from a race to come's detail (Open that race) lands on race-win-pr's detail, so it has no screen; q104 once checks that path. main's
+  race-detail screen shows the still site too. New test q104/q104.test.mjs (about 7.5 min; q104/mut104.mjs, 101 mutants). mut103 runs
+  only on item 103's page (its nopark patch reads fwViews as item 103 left it; nothing runs it on a later page). Proof on q104-race
+  (7a94e4c, v128, fred104 sha1 f7f4613b), KIT_ITEMS unset, KIT_MAIN default (fred/null.html = main 2fb6e2e, v127), kit cd6d929, Mac
+  Studio: run 1 `kit: FAIL 1 of 23 steps (0 item tests skipped, 15146 s)`, every step OK but budgets (`FAIL 112`, all host busy:
+  Spotify's renderer at 100-150% CPU), then budgets alone once the Mac was quiet `OK ... (62 checks)` (220 screens, host reference
+  1.06-1.73 ms, costliest frame 3.28 ms, slowest insert 45.6 ms at 6x on item 103's journal-world-320-200); answer 1820 pass, contrast
+  220 screens, layout 203 (581 opened) at 320/375/430 and 220 (632) at 390, inventory nothing removed, motion 228 (56 checks), q91 324,
+  q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 347, q103 262, q104 242. No app change and no
+  exemption in the kit step. On main's page the 10 print `skipped (needs css:.rw-ban)`. Step times: motion 1214 s and layout-390 1055 s
+  of KIT_TIMEOUT's 1500 (DECISIONS.md Item 104, Kit step).
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with

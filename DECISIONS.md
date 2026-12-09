@@ -5854,3 +5854,70 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
 #### Open (for Mark)
 - Nothing new. Not reviewed again, not merged; the steps were run one at a time, with no full runkit pass.
 - Everything still open after round 6 stands.
+
+### Kit step
+
+- Kit step (Mac Studio, Dec 9; app 7a94e4c unchanged, cache v128, bundle v9; fred104/null.html rebuilt with mknull.sh, sha1 f7f4613b,
+  round 5's page byte for byte; main's page fred/null.html 2fb6e2e, sha1 2ce44d48; kit 527c604 plus the screen below, committed as
+  cd6d929 with the text run 1 read; probes and logs in kit104/: shoot.mjs (opens each race-site screen, shoots it and reads its banner,
+  site, figures and mark), openthat.mjs (a race opened from a race to come's detail, shot at 390, 320 / 200% and 1280), shots/, runs.sh
+  and runs/ (the targeted runs), runkit-1.txt, budgets-loop.sh (budgets alone once the Mac is quiet), runs/budgets-loop.txt). The kit and
+  the worktree were clean when the step began (no earlier attempt to build on; wt-q104 holds only its untracked node_modules link). No
+  app change, no exemption.
+  - Screens: the 9 shot again on the final page (kit104/shots/), each shows what its name says, in its still pose (the kit's Reduce
+    Motion): race-win-pr ("PR 5:03:30", two crew, the rider with the medal, fred with champagne; the mark spent at the showing),
+    -place ("#3 of 30 AG 1:11:10", kitr6), -still (kitr7 played Jun 8: the mark kept), -run (html.sport-run, the same site: the
+    detail has no graphite), -320-200 (kitr6's banner on two lines, 212 x 87, the site 286 x 241 scrolled to under the fold),
+    -motion-off, -crew-off (the rider and fred only, 133 nodes), -rider (signed in, RIDER99 after a Crunch: the two avatars, 589
+    nodes) and desktop-race-win (the 760 px dialog, six figures). race-win-pr, -still, -run, -motion-off and main's race-detail are one
+    picture at rest (byte for byte); they differ in what moves (fresh, played, the run's side, Animate the world off), which motion's
+    moving pass and budgets see. Every race-site screen needs 'css:.rw-ban' (run() skips by needs since item 91, printing "<name>:
+    skipped (needs <selector>)"); on main's page all 10 print `skipped (needs css:.rw-ban)` (contrast there on the race-site screens:
+    kit104/runs/contrast-main-skip.log).
+  - The rounds' states and the screens that walk them: Show the crew off on race-win-crew-off; the 320 px / 200% hero on
+    race-win-320-200; the longest banner on race-win-long (added, below). A race opened from a race to come's detail (Last time here,
+    Open that race: review round 7) gets no screen: it lands on the same detail (openthat.mjs: kitr8's detail, then the button; at 390 x
+    844 the site at y 304, 356 x 213, as race-win-pr's; at 1280 x 800 at y 321, 710 x 244 with six figures, as desktop-race-win's; the
+    shots the same picture), so no audit would see anything new at rest, and budgets' replay opens a shown site again from its row
+    whatever opened it (Build, Kit). The path itself (the mark, played once, the views parked and put back) is q104 once's.
+  - One screen added, race-win-long (390 x 844, needs css:.rw-ban): kitr9, kitr7's 70.3 again on Sep 22 2026 in 5:01:40, AG 1 of 170,
+    gender 2 of 600, overall 3 of 2200 (q104 html's longest banner), over the races seed with the fresh mark: "PR · #1 of 170 AG · #2
+    of 600 gender · #3 of 2200 overall 5:01:40" on three lines (276 x 65), the chequer each side, four figures. No audit walked a
+    banner past two lines; layout now walks this one at every width and text size (320 / 200%: five lines, 212 x 193, inside the 286 px
+    site; 430 / 150%: three). Alone first on the final page: contrast `OK ... (28 checks)`, motion `OK ... (27 checks)`, layout 320,
+    375, 390 and 430 `OK (1 checks)` each (at 320 the two known on main every race screen carries, the Wins tick rows at 100% and the
+    top bar's sideways scroll at 200%: their KNOWN_ON_MAIN entries already name race-win-.+), budgets `OK ... (62 checks)` (295 FW
+    nodes, 21 running, 0.99 ms a frame and the slowest insert 13.7 ms at 6x; host reference 1.27-1.41).
+  - The kit note on mut103: q103/mut103.mjs's 'nopark' patches fwViews as item 103 left it (`function fwViews(on){ FWPON=!!on;
+    fwUnpark(!on); if(on) fwPark(); }`); item 104's fwViews ORs RWPK in (`FWPON=FWPW || RWPK`), so on fred104 that patch finds its
+    text 0 times. mut103 runs only on item 103's page: MUT_SRC defaults to fred103/null.html, runkit.sh runs no mutant set,
+    tools/kit-item.js and review-item.js run none, and the one script that runs it (probe104/rv7/runs.sh's mut103 step) gives it
+    fred103. Nothing in the kit runs mut103, or an older set, on a later page, so it is left as it is (a mutant set run on a later page
+    wants its patches re-aimed first; DRY=1 names any that no longer finds its text).
+  - Run 1 (KIT_ITEMS unset, KIT_MAIN default; kit104/runkit-1.txt, logs kit2/logs/runkit-20261209-014453-77951): `kit: FAIL 1 of 23
+    steps (0 item tests skipped, 15146 s)`, every step OK but budgets, `FAIL 112`, every line "host busy" (Spotify's renderer at
+    100-150% CPU through the run, the host reference 1.8-2.3 ms; no nodes, running, off screen, background, frame or insert failure; the
+    slowest insert 45.3 ms at 6x of 4027 calls): answer 1820 pass, 0 fail; smoke 14 checks; contrast 220 screens (466 checks, 4 known
+    on main); layout 203 screens (581 opened) at 320/375/430 and 220 (632) at 390, no new failures; inventory nothing removed (7
+    checks); motion 228 screens (56 checks); q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321 (850 s whole), q99 8650,
+    q100 388, q101 428, q102 347 (one kpaint note: 2 of 74 takeover cases read 3 times), q103 262, q104 242 (437 s). No net note in
+    any log. Run 1 is after the last change (the screen above was in place when it began; the app unchanged), so it is the step's final
+    run.
+  - budgets alone (runkit's step command, kit104/budgets-loop.sh: it waited about 46 minutes for the Mac to go quiet, Spotify's renderer
+    falling from 100-150% to under 40%, then ran; kit104/runs/budgets-alone-1.log): `OK: fred world budgets: 220 screens (220 with
+    fred world art) ... (host reference 1.06-1.73 ms, quiet at most 1.8) ... (62 checks)` (1748 s): most nodes 797 and most running 30
+    (journal-world-winter), 108 screens' frames judged, costliest 3.28 ms (journal-world-winter), slowest insert 45.6 ms at 6x of 4027
+    calls (journal-world-320-200; item 103's World screens 40.3-45.6 here, 37.1-41.1 in its own kit step), 3 screens read again after
+    a busy reading (plan-crew-names-320-200, journal-world-run, desktop-race-win); the race-site screens 135-595 FW nodes (crew-off,
+    rider), 12-24 running after a new app open (0 with Animate the world off), at most 1.63 ms a frame (desktop-race-win) and 26 ms an
+    insert (race-win-rider) at 6x; race-win-long 295 nodes, 21 running, 1.38 ms, 14.5 ms.
+  - Step times against KIT_TIMEOUT's 1500 s: motion 1214 s and layout-390 1055 s (layout 976-992 s at the other widths), under about
+    1400: no new limit. budgets 2108 s of its own 2700 in run 1 (host busy re-reads), 1748 s alone.
+  - Waiting on Mark, unchanged (none an exemption, none revisited): the finish arch drawn by the app's CSS (FW.scene has none); Coach
+    Ashley not drawn; a race already on a device when the feature first ran there never plays ('old'), and an old race entered after a
+    device's mark began plays once; the computer layout's 1-5 and / doing nothing behind the race detail, race flow, barcode scanner or
+    Compare age groups; a race to come brought in by a races file plays its site but not its graffiti once its results are typed in
+    (item 1's rule on main); item 1's PR!! graffiti holes on main (an old race reaching a device later can replay it; a spreadsheet
+    Replace with a slower time keeps an old PR label); the contact sheet sign-off. For the design chat, later: the medal ribbon on a
+    coral kit, the medal's ink edge, the Covered rider's medal under v9's head covering (Ask 3; q104 holds that check until the next
+    bundle), a finish arch in the bundle.
