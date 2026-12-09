@@ -6532,6 +6532,23 @@ header .hacct .hav>.av-r>svg{width:32px;height:32px} /* the circle's own size (t
   .rd-c{forced-color-adjust:none;border-color:CanvasText} .rd-c[aria-pressed="true"]{box-shadow:0 0 0 2px Canvas,0 0 0 4px Highlight}
   .rd-c.rd-same{background-image:radial-gradient(circle,Canvas 0 8px,CanvasText 8px 9.5px,transparent 10px)}
   .rd-t[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;border-color:Highlight;color:HighlightText}}
+/* q104 (item 104): the race-site win (#rdWin; the script: rwOpen / rwDraw) at the race detail hero's foot, to its edges, the figures
+   standing on its bottom edge: a finish arch (two posts, a chequered beam: the app's own shapes) with a navy banner over its beam holding
+   what the race won and its time (white on #1C2440: AA whatever is under it), the art under it (150-210 px, the drawings fwMount's). The
+   same on the computer layout's 760 px dialog (four crew there) and on the run's side (the detail has no graphite). Print and forced
+   colours: no arch or art, the banner as plain text with an edge. The banner is never wider than the beam less 30 px a side (a long one wraps
+   inside that), so the chequer shows past both posts whatever the words or the text size */
+.rd-hero{--rw-p:16px} @media (min-width:700px){.rd-hero{--rw-p:24px}}
+.rd-hero>.rw{position:relative;z-index:1;margin:16px calc(-1 * var(--rw-p)) calc(-1 * var(--rw-p));padding:0 6px}
+.rw-ban{position:relative;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 8px;width:fit-content;max-width:calc(92% - 40px);box-sizing:border-box;margin:0 auto;padding:4px 12px;border-radius:8px;background:#1C2440;color:#fff;font:600 .8125rem/1.35 var(--font);letter-spacing:.02em;text-align:center;overflow-wrap:anywhere}
+.rw-t{font:700 1.0625rem/1.3 var(--font);letter-spacing:0;font-variant-numeric:tabular-nums}
+.rw-arch{position:absolute;inset:8px 4% 0}
+.rw-p{position:absolute;left:0;top:0;bottom:0;width:9px;box-sizing:border-box;border:1.5px solid #1C2440;border-bottom:0;border-radius:4px 4px 0 0;background:#179BCC} .rw-pr{left:auto;right:0}
+.rw-b{position:absolute;left:-4px;right:-4px;top:0;height:13px;box-sizing:border-box;border:1.5px solid #1C2440;border-radius:4px;background:repeating-conic-gradient(#1C2440 0 25%,#fff 0 50%) 0 0/10px 10px}
+.rw-art{position:relative;height:clamp(150px,46vw,210px);margin-top:4px;overflow:hidden}
+.rw-s{position:absolute;bottom:0} .rw-s>svg{display:block;width:100%;height:100%}
+@media print{ .rw-arch,.rw-art{display:none!important} .rd-hero>.rw{margin:12px 0 0;padding:0} .rw-ban{margin:0;max-width:none;border:1px solid;background:none;color:inherit} }
+@media (forced-colors:active){ .rw-arch,.rw-art{display:none!important} .rd-hero>.rw{margin:12px 0 0;padding:0} .rw-ban{margin:0;max-width:none;border:1px solid CanvasText} }
 /* r1014 (item 85): a fresh Crunch's hour bars grow up from the bottom (520 ms), the first 240 ms after the box appears, then 70 ms apart */
 #rWhy.wy-from .wy-stk{transform:scaleY(0)!important}
 #rWhy.wy-run .wy-stk{transition:transform calc(var(--t-slow) + var(--t-fast)) var(--ease-out)!important;transition-delay:calc(var(--t-base) + var(--b,0) * var(--t-fast) / 2)!important}
@@ -10171,7 +10188,7 @@ document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ AOPEN.h
 const FW_MOVE_MS=6000, FW_SETTLE_MS=8000; /* the round's rule a): about 6-8 s of idle motion, then a still pose */
 const FWM=new Map(); /* spot -> {h: its html, n: its drawing's first node, k: its key, c: its wrapper classes, s: still, lv: loopWhileVisible's stop, iv: inView's stop, due: waits to be seen, pl: seen in the page; go: its move about to start, m: moving (.fwm-go), t: the move's timer, g / gs: its play time (gs: when it last went on playing, null while paused), st: its play time at the FW_MOVE_MS step, se: its loops' own time there (a frame behind st), a: its loops already timed} */
 let FWIO=null, FWCO=null; /* FWIO: the spots that wait to be seen, at threshold 0: inView is armed only while one is on the screen at all. FWCO: each spot's class attribute: a render that rewrote it gets fwMount's classes back, and a spot paused (.mo-off) or playing again pauses or restarts its move's clock */
-const FWP=new Map(); let FWPON=false; /* q103: the parked spots (fwViews): spot -> {d: its drawing (an FW string, or the function that builds it), k: its key, o: {cls, still}, seen: seen in this app open} */
+const FWP=new Map(); let FWPON=false, FWPW=false, RWPK=false; /* FWPW: the World chosen (q103), RWPK: a race site on show (q104); q103: the parked spots (fwViews): spot -> {d: its drawing (an FW string, or the function that builds it), k: its key, o: {cls, still}, seen: seen in this app open} */
 const FWQ=[], FWA=new Set(), FWT=new WeakMap(); let FWMO=null; /* FWQ: the spots mounted in this task (fwmSweep, after it, spares them); FWMO: from a spot mounted before it was put in until fwmSweep, what this code puts in the page (FWA: spots it put in, never seen there before); FWT: each loop's timing as the stylesheet wrote it */
 const fwOn=()=>!reducedMotion() && settings.worldMotion!==false;
 function fwGate(){ const on=fwOn(); document.documentElement.classList.toggle('fw-anim', on); FWM.forEach((r,el)=>{ el.classList.toggle('fw-rm', !on); if(!on) fwmRest(el, r); }); }
@@ -10236,7 +10253,7 @@ onAppOpen(()=>{ FWM.forEach((r,el)=>{ if(!el.isConnected) return fwmDrop(el, r);
 function fwmView(el){ const v=el.closest('.view'); return !v || v.classList.contains('active'); }
 function fwPark(){ FWM.forEach((r,el)=>{ if(!el.isConnected || fwmView(el)) return; FWP.set(el, {d:r.h, k:r.k, o:{cls:r.c.join(' '), still:r.s}, seen:!r.due}); fwmDrop(el, r); el.textContent=''; el.classList.remove('fwm', 'fw-rm', 'fwm-go'); }); }
 function fwUnpark(all){ FWP.forEach((p,el)=>{ if(!el.isConnected){ FWP.delete(el); return; } if(all || fwmView(el)) fwMount(el, p.d, p.k, p.o); }); } /* (fwMount takes it out of FWP and puts its drawing back, still if seen) */
-function fwViews(on){ FWPON=!!on; fwUnpark(!on); if(on) fwPark(); }
+function fwViews(on){ if(on!==undefined) FWPW=!!on; FWPON=FWPW || RWPK; fwUnpark(!FWPON); if(FWPON) fwPark(); } /* (q104: a race site on show parks them too, rwPark: on with either; no argument keeps the World's wish) */
 try{ const q=matchMedia('(prefers-reduced-motion: reduce)'); if(q.addEventListener) q.addEventListener('change', fwGate); else q.addListener(fwGate); }catch(x){}
 fwGate();
 /* ---------- item 99: Your rider. settings.rider holds the bundle's rider fields (FW.RIDER_DEFAULT: skin, hair, helmet, glasses, kit ...).
@@ -10562,7 +10579,7 @@ function copyText(text, okMsg){ // called straight from the tap: writeText first
    (settings.rider, and the Closet card's strip that draws it); item 101: Cultural and religious holidays (settings.holidayCare: says
    something of the rider's beliefs, and no plan reads it), and the weather card's day line and fred's art out of the screen text (with the
    copy's date they would give the birthday, a race today, or the care switch: the line there or not on a care holiday). */
-const APP_BUILD='fred-shell-v127'; // = sw.js CACHE (the kit checks)
+const APP_BUILD='fred-shell-v128'; // = sw.js CACHE (the kit checks)
 const DBG_ERRS=[];
 window.addEventListener('error', e=>{ DBG_ERRS.push({t:new Date().toISOString(), msg:String(e.message||e.error||'error'), at:(e.filename||'').split('/').pop()+':'+(e.lineno||'')}); if(DBG_ERRS.length>20) DBG_ERRS.shift(); });
 window.addEventListener('unhandledrejection', e=>{ DBG_ERRS.push({t:new Date().toISOString(), msg:'promise: '+String(e.reason && (e.reason.message||e.reason))}); if(DBG_ERRS.length>20) DBG_ERRS.shift(); });
@@ -16434,7 +16451,7 @@ function restoreAll(d){
   migrateWaterRoles(settings); (settings.bikes||[]).forEach(b=>{ b.roles=bikeRoles(b); }); if(!Array.isArray(settings.setupPresets)) settings.setupPresets=[]; if(!Array.isArray(settings.ridePresets)) settings.ridePresets=[]; // same as a normal load: older backups predate roles and presets
   settings.volume=volNorm(dfcGuard({volume:d.settings && d.settings.volume ? d.settings.volume : pv}, {volume:pv}).volume); /* an older backup without Volume choices keeps this device's (item 92: one without deficits keeps this device's deficits and reminder days) */
   { const jh=jhpFromBackup(d, ph); if(jh) settings.journalHeader=jh; else delete settings.journalHeader; } // r1017 (item 91): the header (its photo below, re-encoded); a backup without one keeps this device's
-  let rr=null; if(Array.isArray(d.races) && d.races.length){ rr=mergeRaces(d.races, (r,old)=>confirm(`You already have “${old.name||'a race'}” on ${old.date||'that date'}. Replace it with the one in the backup?`)); saveRaces(); }
+  let rr=null; if(Array.isArray(d.races) && d.races.length){ rr=mergeRaces(d.races, (r,old)=>confirm(`You already have “${old.name||'a race'}” on ${old.date||'that date'}. Replace it with the one in the backup?`)); saveRaces(); const fin=raceFin(rr.ids); gfMarkSeen(fin); rwMark(fin); } /* q104: restored finished races are imported: they never play the graffiti or the race site; a race to come in the backup plays both once its results are typed in here */
   if(Array.isArray(d.chapters)){ d.chapters.forEach(x=>{ if(!x || !x.id) return; const c=normalizeChapter(x), i=chapters.findIndex(y=>y.id===c.id); if(i<0) chapters.push(c); else if(ms(c.updatedAt)>ms(chapters[i].updatedAt)) chapters[i]=c; }); saveChapters(); }
   if(Array.isArray(d.notes)){ d.notes.forEach(x=>{ if(!x || !x.id) return; const c=noteNorm(x), i=notes.findIndex(y=>y.id===c.id); if(i<0) notes.push(c); else if((+c.updatedAt||0)>(+notes[i].updatedAt||0)) notes[i]=c; }); saveNotes(); } // q40: Journal notes, merged by id (newest wins)
   const wt=wghTop(), bw=Array.isArray(d.weights) ? d.weights.filter(x=>x && x.id).map(wghNorm).filter(x=>x.lb!=null).map(x=>[wghAt(x), x]).sort((a, b)=>a[0]<b[0] ? -1 : a[0]>b[0] ? 1 : 0).map(x=>x[1]).pop() : null; if(Array.isArray(d.weights)){ d.weights.forEach(x=>{ if(!x || !x.id) return; const c=wghNorm(x), i=wghList.findIndex(y=>y.id===c.id); if(c.lb==null) return; if(i<0) wghList.push(c); else if((+c.updatedAt||0)>(+wghList[i].updatedAt||0)) wghList[i]=c; }); } const typed=wghTyped(); if(Array.isArray(d.weights)) wghSave(); /* item 92: weigh-ins, merged by id (newest wins); typed: a Profile weight typed after the newest, asked before the save (signed in, the save stamps each merged weigh-in with now) */
@@ -18664,7 +18681,7 @@ function rdBuild(){
     else if(a==='delete' && r){ if(!confirm(`Delete “${r.name||'this race'}”${r.date?' ('+r.date+')':''}? This can't be undone.`)) return; deleteRace(r.id); rdClose(); toast('Race deleted'); } });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !RD.root.hidden && !e.defaultPrevented){ e.preventDefault(); rdClose(); } });
 }
-function rdClose(keep){ if(!RD.root || RD.root.hidden) return; RD.root.hidden=true; document.documentElement.classList.remove('rf-lock'); rfInertPage(null); if(!keep) gfMaybePlay();
+function rdClose(keep){ if(!RD.root || RD.root.hidden) return; RD.root.hidden=true; rwClose(); document.documentElement.classList.remove('rf-lock'); rfInertPage(null); if(!keep) gfMaybePlay();
   if(keep) return; if(RD.back){ const f=RD.back; RD.back=null; CAG.focusRace=RD.id; f(); return; } const o=RD.opener; RD.opener=null; if(o && o.isConnected && o.focus) o.focus({preventScroll:true}); } // keep: the flow opens on top and comes back here
 /* q10: Compare age groups. One column per band raced in (oldest -> newest; the current band pinned on the right while it scrolls sideways),
    distance chips (default: the most-raced distance), rows per distance: races, best time and legs, best AG place, best / average AG
@@ -18734,7 +18751,7 @@ function openRaceDetail(id){
   RD.root.querySelector('.rd-body').innerHTML=rdHTML(r);
   const slot=RD.root.querySelector('.rd-wins-slot'); if(slot) rfRenderWins(r, slot);
   RD.root.hidden=false; document.documentElement.classList.add('rf-lock'); rfInertPage(RD.root);
-  const sh=RD.root.querySelector('.rd-shell'); sh.scrollTop=0; RD.root.querySelector('.rd-back').focus({preventScroll:true});
+  const sh=RD.root.querySelector('.rd-shell'); sh.scrollTop=0; RD.root.querySelector('.rd-back').focus({preventScroll:true}); rwOpen(getRace(id)||r); /* q104: the race site (judged on the race as this showing saved it) */
 }
 // "vs your PR" and "vs last time on this course" for one leg; flagged legs get no PR line but keep the course comparison
 function rdDeltas(r, leg){
@@ -18769,7 +18786,7 @@ function rdHTML(r){
   let h=`<section class="card rd-hero rt-${slug}"><div class="rd-eyebrow">${esc(rfDateLong(r.date)||'Date to set')}${r.startTime?' · '+esc(clockAt(r.startTime,0)):''}</div>
     <h1 class="rd-name">${esc(r.name||'Untitled race')}</h1>${where?`<div class="rd-where">${esc(where)}</div>`:''}
     <div class="rd-big">${up ? esc(cd.t) : tot!=null ? K.fmtTime(tot)+'<small>finish</small>' : '—'}</div><div class="rd-chips">${chips}</div>
-    ${up?'<button type="button" class="btn" data-rd="results">Add your results</button>':''}</section>`;
+    ${up?'<button type="button" class="btn" data-rd="results">Add your results</button>':rwHTML(r)}</section>`;
   if(!up) h+=`<section class="card rd-sec"><h2>Wins</h2><div class="rd-wins-slot"></div></section>`;
   // splits with deltas
   const LEGS=[['swim','Swim','swim',pa.swimPer100yd?K.fmtTime(pa.swimPer100yd)+' /100 yd':''],['t1','T1','swap',''],['bike','Bike','bike',pa.bikeMph?pa.bikeMph.toFixed(1)+' mph':''],['t2','T2','swap',''],['run','Run','run',pa.runPerMi?K.fmtTime(pa.runPerMi)+' /mi':''],['transition','Total transition','swap','T1 + T2'],['overall','Finish','medal','']];
@@ -18811,6 +18828,87 @@ function rdHTML(r){
       h+=`<section class="card rd-sec"><h2>Last time here <small>${esc(last.name||'')} · ${esc(rfWhen(last))}</small></h2>${kv([['Finish',t(lt)],['Transition',t(tr)],['Air temp',u(last.weather&&last.weather.tempF,'°F')],['Dew point',u(last.weather&&last.weather.dewPointF!=null?Math.round(last.weather.dewPointF):null,'°F')],['Carbs, bike',u(ln.carbsHrBike,'g/hr')]])||'<p class="rd-none">No numbers saved for that race.</p>'}<button type="button" class="btn quiet small" style="margin-top:12px" data-race-open="${esc(last.id)}">Open that race</button></section>`; } }
   return h;
 }
+/* ---------- q104 (item 104): the race-site win. A finished race with a finish time that is a PR (the graffiti's own rule, GF_PR: its
+   "Overall PR" line, all-time or in its age group, among the wins saved with it while its time is still the race's, else worked out now from
+   the races before it: a race saved before wins were, or one whose time a spreadsheet's Replace changed) or
+   a place 1-3 (AG, gender or overall: the places the app stores) shows the race site at its detail's hero's foot: a finish arch (the
+   app's own shapes: fred world has none) whose banner holds what it won and the time as real text, and under it the rider (item 99's, a
+   medal on, arms up), fred with his champagne and the crew cheering: the race date's five of item 100 (every one with recorded consent;
+   their own medals off, the medal is the rider's; rwCheer: none glum), the first two (four on a site 560 px wide or more), none with Show
+   the crew off. The banner words a place as the app does (#3 of 30 AG), never as the hero's percentile chips. No
+   holiday dress (the day is the race's, not today) and no Coach Ashley. Played once: the first time the detail shows a race this device
+   has not played, saved (updatedAt) after this device's mark began and not imported (source csv: the spreadsheet importer, which the AI's
+   file goes through, its added rows and the rows it replaces; the finished races a races file or backup brought in on this device stored:
+   rwMark there, by the ids the merge gave them; a race to come in it plays once its results are typed in here), its figures move 6-8 s
+   (fwMount's move and settle) when first seen and rest; every later showing is still (o.still), and a new app open never moves it again. Per device,
+   in bluebird.raceSite.v1 = {since, done:{raceId:ISO|'old'}} (never synced, backed up or in the troubleshooting copy): since =
+   when this device's mark began (at boot; the finished races here then are 'old': they never play, nor a finished race that reaches this device later saved at or before since, or, the first time it arrives by sync, made then:
+   rwState marks them 'old' at every read and as sync brings them in, so a later save of theirs, the Wins card's own first one included,
+   never makes them new here); a race is done once its figures started to move (rwGo: a showing that never scrolled to a site under the fold keeps it), or once
+   its site showed still under Reduce Motion and with Animate the world off (the moment passes, as the graffiti's does). The graffiti's own
+   mark (bluebird.graffitiSeen.v1, the Races tab's card) is apart: each plays once for itself. An imported race that is a win shows the
+   site still. Drawn after the detail's first paint, in a task of its own, a key per figure (what it shows); while a site shows, the art of
+   the views not showing is parked (rwPark: item 103's fwViews), so the screen holds the site and the avatars, fred once. The drawing's
+   parts are FW calls (rwFig), each an svg item 105 can hand FW.plain for a canvas. ---------- */
+const RW_KEY='bluebird.raceSite.v1', RW={id:null, go:false, k:'', t:0, ro:null, mo:null, ra:null}, RW_MEMO={k:'', v:null}, rwOwn=(o, k)=>Object.prototype.hasOwnProperty.call(o, k);
+function rwSave(o){ try{ localStorage.setItem(RW_KEY, JSON.stringify(o)); }catch(e){} }
+/* had: the race ids this device held before a sync brought more (syncApply) */
+function rwState(had){ let o=null, n=0; try{ o=JSON.parse(localStorage.getItem(RW_KEY)||'null'); }catch(e){}
+  if(!o || typeof o!=='object' || Array.isArray(o) || typeof o.since!=='string'){ o={since:nowISO(), done:{}}; races.forEach(r=>{ if(r && r.status==='done') o.done[r.id]='old'; }); n=1; }
+  if(!o.done || typeof o.done!=='object' || Array.isArray(o.done)) o.done={};
+  const at=v=>typeof v==='number' ? new Date(v).toISOString() : String(v||''); /* (a synced stamp may come as ms) */
+  races.forEach(r=>{ if(r && r.status==='done' && r.id && !rwOwn(o.done, r.id) && (at(r.updatedAt||r.createdAt)<=o.since || had && !had.has(r.id) && at(r.createdAt)<=o.since)){ o.done[r.id]='old'; n++; } }); /* finished before this device's mark: never new here */
+  if(n) rwSave(o); return o; }
+function rwMark(ids){ const o=rwState(), now=nowISO(), live=new Set(races.map(r=>r.id)); (ids||[]).forEach(id=>{ if(id) o.done[id]=now; }); Object.keys(o.done).forEach(id=>{ if(!live.has(id)) delete o.done[id]; }); rwSave(o); }
+function rwFresh(r){ if(!r || r.source==='csv') return false; const o=rwState(); return !rwOwn(o.done, r.id) && String(r.updatedAt||r.createdAt||'')>o.since; }
+// the race as a win: {pr: 'all' | 'ag' | '', places: [{k, place, finishers}] in the order AG, gender, overall}, or null (not finished, no finish time, neither)
+function rwGen(r){ const k=r.id+'|'+races.length+'|'+races.map(x=>x.updatedAt||'').join(); if(RW_MEMO.k!==k){ let v=[]; try{ v=generateWins(r, races)||[]; }catch(e){ v=[]; } RW_MEMO.k=k; RW_MEMO.v=v; } return RW_MEMO.v; }
+function rwWin(r){ const K=RaceKit; if(!r || r.status!=='done' || K.totalSec(r)==null) return null; const t=K.fmtTime(K.totalSec(r)), g=r.wins && Array.isArray(r.wins.generated) ? r.wins.generated : [];
+  const pr=L=>{ const o=L.find(x=>x && x.id==='w-overall'), m=o ? GF_PR.exec(lrPlain(o.text)) : null; return m && m[3]===t ? m : null; }; /* a saved line counts while its time is the race's (a Replace may have changed it) */
+  const m=g.length && pr(g) || pr(rwGen(r)), places=K.placings(r).filter(x=>x.place!=null && x.place<=3).map(x=>({k:x.k, place:x.place, finishers:x.finishers}));
+  return m || places.length ? {pr:m ? (m[1] ? 'ag' : 'all') : '', places} : null; }
+function rwLabels(W){ return (W.pr==='all' ? ['PR'] : W.pr==='ag' ? ['AG PR'] : []).concat(W.places.map(x=>RaceKit.rankText(x.place, x.finishers, ({ag:'AG', gender:'gender', overall:'overall'})[x.k]))); } /* a place as the app words places (the Wins line's "#3 of 30 AG"), never as the hero's chips word percentiles ("90th AG") */
+// the crew at a win (pure): each friend as item 100 draws them (skin, hair, kit, glasses: their likeness), cheering: an arm keeps its own
+// pose if it cheers (up, thumbs up, horns, a wave), else takes the spot's (the first spot both arms up, they pump; the second its right arm
+// up, it pumps; then thumbs, a wave), a straight face or a frown grins, no knitted brows. A friend drawn mid-mishap (a flat tyre, a frown:
+// Marc's own pose) is not at a win: the next of the date's five stands there (every one of them has recorded consent)
+const RW_CHEER=['up','thumb','horn','wave'], RW_ARMS=[['up','up'],['thumb','up'],['thumb','thumb'],['wave','up']];
+function rwGlum(i){ const o=((window.FW && FW.FRIENDS || [])[i]||{}).o||{}; return !!o.flat || o.mouth==='frown'; }
+function rwCheer(i, j){ const o=((window.FW && FW.FRIENDS || [])[i]||{}).o||{}, A=RW_ARMS[j]||RW_ARMS[2], arm=(v, d, own)=>own && RW_CHEER.includes(v) ? v : d;
+  return {medal:false, armL:arm(o.armL, A[0], j>0), armR:arm(o.armR, A[1], j>1), mouth:o.mouth==='flat' || o.mouth==='frown' ? 'grin' : o.mouth, brows:false, flat:false}; }
+// the figures (pure): the crew (item 100's five of the race's date, the first n not glum), then the rider and fred. x: the figure's middle in
+// % of the art's width (a 'l' / 'r': its left / right edge there), h: its height in % of the art's, z: what it stands in front of, p: a
+// friend's cheer (rwCheer), cls: fwMount's wrapper (both arms pump: the first friend and the rider; the right arm: the second friend; fred
+// flaps), at most 27 loops
+function rwComp(w, crew, date){ const n=!crew ? 0 : w>=560 ? 4 : 2, m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date||''), d=m ? new Date(+m[1], m[2]-1, +m[3]) : new Date();
+  const X=n===4 ? [[1,'l'],[14,'l'],[14,'r'],[1,'r']] : [[1,'l'],[1,'r']], out=(n ? crewOf(crewDay(d)).filter(i=>!rwGlum(i)).slice(0, n) : []).map((i,j)=>({t:'c', i, p:rwCheer(i, j), x:X[j][0], a:X[j][1], h:80, z:1, cls:j===0 ? 'fw-vm5' : j===1 ? 'fw-vm4' : ''}));
+  return out.concat([{t:'r', x:n===4 ? 43 : n ? 41 : 38, h:92, z:2, cls:'fw-vm5'}, {t:'f', x:n===4 ? 59 : 61, h:66, z:3, cls:'fw-bird'}]); }
+/* one figure's drawing (an FW call: an svg string with xmlns; item 105 hands the rider's and fred's to FW.plain for its canvas) */
+function rwFig(c, rider){ const F=window.FW; return c.t==='f' ? F.bird({champ:true}) : c.t==='r' ? F.riderOutfit(rider, [], {medal:true, armL:'up', armR:'up'}) : F.friend(c.i, c.p || rwCheer(c.i, 0)); }
+function rwHTML(r){ const W=rwWin(r); if(!W) return ''; const K=RaceKit;
+  return `<div class="rw" id="rdWin" data-race="${esc(r.id)}"><div class="rw-arch" aria-hidden="true"><i class="rw-p"></i><i class="rw-p rw-pr"></i><i class="rw-b"></i></div>
+    <p class="rw-ban"><span class="rw-l">${esc(rwLabels(W).join(' · '))}</span> <span class="rw-t">${esc(K.fmtTime(K.totalSec(r)))}</span></p><div class="rw-art" aria-hidden="true"></div></div>`; }
+function rwOpen(r){ clearTimeout(RW.t); Object.assign(RW, {t:0, id:r.id, k:'', go:false, ra:null}); if(RW.ro) RW.ro.disconnect(); if(RW.mo) RW.mo.disconnect(); if(!$('rdWin')) return rwPark(false);
+  if(window.FW && rwFresh(r)){ if(fwOn() && 'MutationObserver' in window) RW.go=true; else rwMark([r.id]); } /* its one time on this device: spent when its figures start to move (rwGo: a site under the fold, never seen, keeps it), or now if it lands still (Reduce Motion, Animate the world off: the moment passes, as the graffiti's does) */
+  requestAnimationFrame(()=>{ if(RW.id===r.id) RW.t=setTimeout(rwDraw, 0); }); } /* after the detail's first paint, in a task of its own */
+function rwDraw(){ RW.t=0; const box=$('rdWin'), F=window.FW, r=getRace(RW.id); if(!box || !RD.root || RD.root.hidden || !r || !F || !F.bird || !F.riderOutfit || !F.box) return;
+  const art=box.querySelector('.rw-art'), w=Math.round(art.clientWidth);
+  if(!RW.ro && 'ResizeObserver' in window) RW.ro=new ResizeObserver(()=>{ if(RW.id && !RW.t) RW.t=setTimeout(rwDraw, 0); }); /* a new width: four crew or two */
+  if(RW.ro && RW.ra!==art){ RW.ro.disconnect(); RW.ro.observe(art); RW.ra=art; } /* watched before a width is known, once per art (observe() reports at once: never again per run, or it loops): one not laid out at first (opened in forced colours) draws when it is */
+  if(!w) return; /* (not laid out: print, forced colours) */
+  const rider=riderNow(), C=rwComp(w, settings.crewShow!==false && !!F.friend, r.date), k=C.map(c=>c.t+(c.i!=null ? c.i : '')).join(',')+'|'+JSON.stringify(rider);
+  if(k===RW.k) return; const still=!RW.go; RW.k=k; /* (moving once on this device: drawn again for a new width or rider once it moved, it comes in still) */
+  art.querySelectorAll('.rw-s').forEach(s=>fwMount(s, '')); art.textContent='';
+  C.forEach((c,j)=>{ const s=document.createElement('div'), svg=rwFig(c, rider), b=F.box(svg); s.className='rw-s rw-'+c.t; if(c.t==='c') s.dataset.i=c.i; /* (which friend: FW.FRIENDS' index) */
+    s.style.cssText=`height:${c.h}%;aspect-ratio:${(b.w/b.h).toFixed(4)};z-index:${c.z};--fw-d:-${(j*.7).toFixed(1)}s;`+(c.a ? (c.a==='l' ? 'left:' : 'right:')+c.x+'%' : `left:${c.x}%;transform:translateX(-50%)`);
+    art.append(s); fwMount(s, svg, 'rw:'+c.t+(c.i!=null ? c.i : '')+(c.t==='r' ? ':'+JSON.stringify(rider) : ''), {cls:c.cls, still}); });
+  rwPark(true); if(RW.go){ if(!RW.mo) RW.mo=new MutationObserver(rwGo); RW.mo.disconnect(); RW.mo.observe(art, {attributes:true, attributeFilter:['class'], subtree:true}); } }
+function rwGo(){ if(!RW.go || !RW.id || !document.querySelector('#rdWin .rw-s.fwm-go')) return; RW.go=false; if(RW.mo) RW.mo.disconnect(); rwMark([RW.id]); } /* its figures started to move (fwMount's seen): the race's one time on this device spent */
+function rwClose(){ clearTimeout(RW.t); RW.t=0; RW.id=null; RW.k=''; RW.go=false; RW.ra=null; if(RW.ro) RW.ro.disconnect(); if(RW.mo) RW.mo.disconnect(); const a=document.querySelector('#rdWin .rw-art');
+  if(a){ a.querySelectorAll('.rw-s').forEach(s=>fwMount(s, '')); a.textContent=''; } rwPark(false); } /* the detail hidden: its art out of the page's count, the views' art back */
+function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; fwViews(); }
+onAppOpen(()=>{ if(RW.go) return; document.querySelectorAll('#rdWin .rw-s').forEach(s=>{ const x=FWM.get(s); if(x) fwmUnarm(s, x); }); }); /* (after fwMount's own: a new app open never moves a race site again; one not yet seen keeps its move) */
+rwState(); /* this device's mark begins (a race saved here or on another device from now on plays once here) */
 /* ===== (end races: flow+detail JS) ===== */
 // races-js-spacer-c1
 // races-js-spacer-c2
@@ -19034,7 +19132,7 @@ function riCommit(){
   const cur=i=>recs.find(x=>x.id===races[i].id) || races[i]; // a race replaced twice builds on the first replacement
   riS.rows.forEach(p=>{
     if(p.dup){ if(p.act!=='replace') return; const i=races.findIndex(x=>x.id===p.dup.id); if(i<0) return;
-      const src=riPrune(JSON.parse(JSON.stringify(p.rec))); delete src.source; // a blank cell never erases what the race already has // the race keeps its id, createdAt, source and everything the file does not carry
+      const src=riPrune(JSON.parse(JSON.stringify(p.rec))); // a blank cell never erases what the race already has // the race keeps its id, createdAt and everything the file does not carry; its results are the file's: source csv (q104: imported, so the graffiti and the race site never play it, on any device it syncs to)
       const x=normalizeRace(riMerge(JSON.parse(JSON.stringify(cur(i))), src)); x.updatedAt=now; const k=recs.findIndex(y=>y.id===x.id); if(k>=0) recs[k]=x; else recs.push(x); replaced++; return; }
     if(!p.on) return;
     const rec=JSON.parse(JSON.stringify(p.rec)); if(!String(rec.course||'').trim()) rec.course=rec.name;
@@ -19049,7 +19147,7 @@ function riApply(recs, added, replaced){
   const before=races.slice();
   recs.forEach(x=>{ const i=races.findIndex(y=>y.id===x.id); if(i>=0) races[i]=x; else races.push(x); });
   if(!saveRaces()){ races=before; return; }
-  gfMarkSeen(recs.map(x=>x.id)); // imported races never play the graffiti
+  gfMarkSeen(recs.map(x=>x.id)); rwMark(recs.map(x=>x.id)); // imported races never play the graffiti or the race site (q104)
   renderRaces(); riClose(); goTo('races');
   const bits=[]; if(added) bits.push(`${added} race${added===1?'':'s'} imported`); if(replaced) bits.push(`${replaced} replaced`); toast(bits.join(', '));
 }
@@ -19222,17 +19320,18 @@ typeSave(['cafLongHrs','cafMaxMg'], ()=>saveCaf());
 // Export: {app:'bluebird-fuel', kind:'races', version:1, exported, races}. Import takes that object or a bare array and merges by id:
 // the newer updatedAt wins. A race with the same date + name but a different id is never overwritten silently: confirm() asks.
 function mergeRaces(incoming, ask){
-  const res={added:0, updated:0, kept:0, skipped:0};
+  const res={added:0, updated:0, kept:0, skipped:0, ids:[]}; /* ids: the races it stored (added or replaced; a row with no id gets a new one) */
   incoming.forEach(raw=>{
     if(!raw || typeof raw!=='object') { res.skipped++; return; }
     const r=normalizeRace(raw), i=races.findIndex(x=>x.id===r.id);
-    if(i>=0){ if(String(r.updatedAt) > String(races[i].updatedAt)){ races[i]=r; res.updated++; } else res.kept++; return; }
+    if(i>=0){ if(String(r.updatedAt) > String(races[i].updatedAt)){ races[i]=r; res.updated++; res.ids.push(r.id); } else res.kept++; return; }
     const j=races.findIndex(x=>raceNameKey(x)===raceNameKey(r));
-    if(j>=0){ if(ask(r, races[j])){ races[j]=r; res.updated++; } else res.skipped++; return; }
-    races.push(r); res.added++;
+    if(j>=0){ if(ask(r, races[j])){ races[j]=r; res.updated++; res.ids.push(r.id); } else res.skipped++; return; }
+    races.push(r); res.added++; res.ids.push(r.id);
   });
   return res;
 }
+function raceFin(ids){ return ids.filter(id=>(getRace(id)||{}).status==='done'); } /* q104: of the races a merge stored, those whose results came with it */
 $('raceExportBtn').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify({app:'bluebird-fuel', kind:'races', version:1, exported:nowISO(), races},null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='fred-races-'+todayISO()+'.json'; document.body.appendChild(a); a.click(); a.remove();
@@ -19250,7 +19349,7 @@ $('raceJsonFile').addEventListener('change',ev=>{
 });
 function raceJsonApply(list, back){
     const res=mergeRaces(list, (r,old)=>confirm(`You already have “${old.name||'a race'}” on ${old.date||'that date'}. Replace it with the imported one?`));
-    saveRaces(); gfMarkSeen(list.map(r=>r && r.id)); renderRaces(); // imported races never play the graffiti
+    saveRaces(); gfMarkSeen(res.ids); rwMark(raceFin(res.ids)); renderRaces(); // imported races never play the graffiti or the race site (q104: the ids stored, a row with none given its new one; the site: the finished ones, a race to come plays once its results are typed in here)
     const bits=[]; if(res.added) bits.push(res.added+' added'); if(res.updated) bits.push(res.updated+' updated'); if(res.kept) bits.push(res.kept+' already up to date'); if(res.skipped) bits.push(res.skipped+' skipped');
     toast(bits.length ? 'Races: '+bits.join(', ') : 'No races imported');
     if(back) goTo('races');
@@ -19558,9 +19657,10 @@ function syncApply(plan){
       p.up.forEach(u=>{ if(u.stamp && u.rec && !u.rec.updatedAt){ u.rec.updatedAt=u.stamp; if(!u.rec.createdAt) u.rec.createdAt=u.stamp; ch[kind]=true; } });
       Object.keys(p.tomb).forEach(id=>{ SY.tombs[kind][id]=Math.max(SY.tombs[kind][id]||0, p.tomb[id]); });
       return out; };
+    const had=new Set(races.map(r=>r.id)); /* q104: what this device held: a finished race new here made before its mark is 'old' (rwState) */
     journal=patch('journal', journal); races=patch('race', races); if(plan.chapter) chapters=patch('chapter', chapters); if(plan.note) notes=patch('note', notes); if(plan.weight) wghList=patch('weight', wghList);
     if(ch.journal){ journal.sort((a,b)=>(b.date||'').localeCompare(a.date||'')); save(KEYS.journal, journal); }
-    if(ch.race) saveRaces();
+    if(ch.race){ saveRaces(); rwState(had); }
     if(ch.chapter) saveChapters();
     if(ch.note) saveNotes();
     if(ch.weight) wghSave();
@@ -19793,7 +19893,7 @@ function syncReplace(user, cloud){
   const put=(k,v)=>{ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
   const live=rows=>rows.filter(d=>!d.deleted), tomb=rows=>{ const t={}; rows.filter(d=>d.deleted).forEach(d=>{ t[d.id]=syncMs(d.updatedAt); }); return t; };
   put(KEYS.journal, live(cloud.journal).map(d=>syncFromCloud('journal', d)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')));
-  put(KEYS.races, live(cloud.race).map(d=>syncFromCloud('race', d)));
+  { const had=new Set(races.map(r=>r.id)), rl=live(cloud.race).map(d=>syncFromCloud('race', d)); put(KEYS.races, rl); races=rl; rwState(had); } /* q104: the first-arrival rule as syncApply's: a finished race new here made at or before this device's mark is 'old' (the page reloads next) */
   put(KEYS.chapters, live(cloud.chapter||[]).map(d=>syncFromCloud('chapter', d)));
   put(KEYS.notes, live(cloud.note||[]).map(d=>syncFromCloud('note', d)));
   put(KEYS.weights, live(cloud.weight||[]).map(d=>syncFromCloud('weight', d))); put(DFC_KEEP, null); /* item 92: this account's weigh-ins; the deficits are its settings' (this device's own copy goes) */
@@ -22231,7 +22331,7 @@ $('sbAcct').addEventListener('click', ()=>openSettings());
 // keyboard: 1–5 switch tabs, / goes to search (Settings), Esc closes the open panel (each panel already listens for Esc)
 document.addEventListener('keydown', e=>{ if(!dkOn() || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
   const t=e.target, typing=t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
-  if(typing || document.querySelector('.modal.open, .rf-modal.open, .rt-modal.open, .rt-modal:not([hidden]), .che-modal:not([hidden])')) return;
+  if(typing || document.querySelector('.modal.open, .rf-modal.open, .rt-modal.open, .rt-modal:not([hidden]), .che-modal:not([hidden]), .rf-modal:not([hidden]), .cag-modal:not([hidden])')) return; /* (q104: the [hidden] overlays too, the race detail first: a tab switched behind it put that view's art back under a race site, fred twice) */
   if(/^[1-5]$/.test(e.key)){ const v=DK_TABS[+e.key-1], b=document.querySelector(`nav.tabs button[data-view="${v}"]`); if(b && !b.hidden){ e.preventDefault(); goTo(v); b.focus({preventScroll:true}); } }
   else if(e.key==='/'){ e.preventDefault(); dkAct('search'); } });
 // links to other sites open in a new tab
