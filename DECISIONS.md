@@ -5913,6 +5913,11 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     insert (race-win-rider) at 6x; race-win-long 295 nodes, 21 running, 1.38 ms, 14.5 ms.
   - Step times against KIT_TIMEOUT's 1500 s: motion 1214 s and layout-390 1055 s (layout 976-992 s at the other widths), under about
     1400: no new limit. budgets 2108 s of its own 2700 in run 1 (host busy re-reads), 1748 s alone.
+  - mut104 whole (Dec 9, after run 1; the first whole run since build check round 1's 70 on 54a5caa): all 101 mutants once on the final
+    page (7a94e4c, sha1 f7f4613b, rebuilt with mknull.sh), as rv7/runs.sh's mut104 step (kit104/mut/runmut.sh, MUTS unset): every
+    patch applied (DRY=1, kit104/mut/dry.txt), all 101 FAIL (1 to 40 checks each), none on a timeout, 7489 s; no mutant or check
+    changed. notime2 still fails html by its throw (the time's span gone), as in every round. Log kit104/mut/mut104.log (header also in
+    probe104/w/mut104.log), each mutant's q104 log in kit104/mut/results/.
   - Waiting on Mark, unchanged (none an exemption, none revisited): the finish arch drawn by the app's CSS (FW.scene has none); Coach
     Ashley not drawn; a race already on a device when the feature first ran there never plays ('old'), and an old race entered after a
     device's mark began plays once; the computer layout's 1-5 and / doing nothing behind the race detail, race flow, barcode scanner or
