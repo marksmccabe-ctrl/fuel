@@ -24,7 +24,11 @@
 //            the graffiti too), whatever their place or time, their site still; a race to come in that backup or file is not (its results
 //            were not imported): typed in here later through Add your results, a PR and AG 2, its site plays once, and after a restore
 //            its graffiti on Ready, Freddy too, the finished races beside it still; a device with no races and no mark (a new rider): its
-//            mark begins at boot, before any detail or sync, so its first win saved there plays once (also reloaded before its showing)
+//            mark begins at boot, before any detail or sync, so its first win saved there plays once (also reloaded before its showing);
+//            review round 7: a race to come already here whose results come in a races file (its id with a newer save, or another id with
+//            its name and date, Replace) or a backup (its id): imported, marked at the import, the site still, the graffiti never playing on
+//            the Races tab; a race opened from another's detail (a race to come's Last time here, Open that race): its site drawn, seen,
+//            playing once (phone) or landing still (Reduce Motion, the computer layout), the views parked and put back, still the next time
 //   edit     a played race edited (saved again): still, its figures there; a race finished before the mark edited into a win (kitr2, AG
 //            place 2 added): still; one saved after the mark edited into a win plays at its next showing, '#2 of 170 AG'; a race to come
 //            entered before the mark, given its results now: plays; an upcoming race saved now, its detail shown (no site: its mark untouched), then given its results (a PR): plays; a new
@@ -37,7 +41,9 @@
 //            white on the banner 4.5:1 or more against the brightest pixel under its letters (320 px / 200%, 390 px at 100 and 150%, 430
 //            px, the computer layout); the detail's 44 px targets kept; titles only (no new explanation line in the hero); the finish
 //            arch laid out (two posts at the art's sides reaching its foot, the chequered beam across them behind the banner, 20 px of it
-//            showing each side of the banner, the longest too, at 320/375/430 px with 200% text and the computer layout); the site at the
+//            showing each side of the banner, the longest too, at 320/375/430 px with 200% text and the computer layout) and painted (review
+//            round 7: it and its parts seen, each post taken out changing 60% of its box, the beam beside the banner navy and white each
+//            side, at every width, under the longest banner too); the site at the
 //            hero's foot and edges at every width; the art 150-210 px tall (46vw clamped) at the hero's foot, every figure standing on
 //            it at its own height (a friend 80%, the rider 92%, fred 66% of the art's), none cut at its top, each at its own place across the arch (decision 2: half the crew at each side, the rider left of the
 //            middle, fred right of it), under the longest banner too; no red in
@@ -354,6 +360,38 @@ section('once', async () => {
       ok(m0.st === 'upcoming' && !m0.site && !u.has && (how === 'file' || !m0.gf && gp.play) && gp.pr && oc === 0 && s1.ban === 'PR · #2 of 40 AG 4:58:20' && !!mv && typeof s1.mark.toc1 === 'string' && s1.mark.toc1 !== 'old' && st && !!m0.k7 && m0.k7 !== 'old' && !!m0.gf7 && st7,
         `once (review round 5): a race to come in ${how === 'backup' ? 'a backup restored' : 'a races file brought in'} here is not marked; its results typed in later (Add your results: a PR, AG 2 of 40): ${how === 'backup' ? 'the graffiti on Ready, Freddy and the race site play' : 'the race site plays'} once (nothing of the site on Ready, Freddy before it), the finished races beside it still`, { m0, gp, oc, ban: s1.ban, mv: !!mv, mark: s1.mark.toc1 || null, st, st7 });
       await x.close(); } }
+  /* review round 7: a race to come already on this device (toc1, saved Aug 1; both marks from Oct 1) whose results come in a races file or a
+     backup (typed in on another device): the merge updates the race here (its id with a newer save; or another id with its name and date, the
+     Replace accepted), the toast's "1 updated". Imported all the same: marked at the import (a time, not 'old'), never playing, the site nor the
+     graffiti (watched on the Races tab from before the import: the Last race card would play it there, then mark it seen itself) */
+  { const t = '2026-10-28T20:00:00.000Z', ON = Object.assign({}, TOC, { status: 'done', overall: { sec: 17900, agPlace: 2, agFinishers: 40 }, updatedAt: t });
+    for (const how of ['file', 'name', 'backup']) {
+      const x = await openR({ storage: { 'bluebird.races.v1': SEED['bluebird.races.v1'].concat([TOC]), 'bluebird.raceSite.v1': { since: '2026-10-01T00:00:00.000Z', done: {} }, 'bluebird.graffitiSeen.v1': { since: '2026-10-01T00:00:00.000Z', seen: {} } } }), p = x.p, id = how === 'name' ? 'toc2' : 'toc1', row = Object.assign({}, ON, { id });
+      await tab(p, 'races'); await p.evaluate(() => { window.__q104g = 0; const v = document.getElementById('view-races'), f = () => { if (v.querySelector('.gf-play')) window.__q104g++; }; f(); new MutationObserver(f).observe(v, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); });
+      if (how === 'backup') { const bk = await p.evaluate(r => Object.assign(JSON.parse(JSON.stringify(window.__q104.backupData())), { races: [r] }), row); await p.setInputFiles('#backupFile', { name: 'fred-backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(bk)) }); }
+      else await p.setInputFiles('#raceJsonFile', { name: 'races.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'bluebird-fuel', kind: 'races', version: 1, races: [row] })) });
+      await until(() => p.evaluate(id => (window.__q104.getRace(id) || {}).status === 'done', id), 8000); await sleep(600);
+      const m = await p.evaluate(id => { const Q = window.__q104, r = Q.getRace(id) || {}; return { st: r.status, same: Q.races.filter(x => x.name === r.name && x.date === r.date).map(x => x.id), site: JSON.parse(localStorage.getItem(Q.RW_KEY)).done[id] || null, fresh: Q.rwFresh(r), gf: Q.gfFresh(r), play: window.__q104g }; }, id);
+      const s = await race(p, id, 4), st = await staysStill(p, 2500, 4), s2 = await S(p);
+      ok(m.st === 'done' && J(m.same) === J([id]) && typeof m.site === 'string' && m.site !== 'old' && !m.fresh && !m.gf && m.play === 0 && s.ban === 'PR · #2 of 40 AG 4:58:20' && st && s2.mark[id] === m.site,
+        `once (review round 7): a race to come already here given its results by ${how === 'backup' ? 'a backup restored (the same id, a newer save)' : how === 'name' ? 'a races file (another id, the same name and date: Replace)' : 'a races file (the same id, a newer save)'}: marked at the import, never plays, the site nor the graffiti on the Races tab: its site still`, { m, ban: s.ban, st, mark: s2.mark[id] || null });
+      await x.close(); } }
+  /* review round 7: a race opened from another race's detail (a race to come's Last time here, Open that race: the one way openRaceDetail runs
+     with the detail open): kitr8 to come (no site), then kitr7 from it. Motion on, the phone: the site drawn and seen, all four playing, the
+     mark spent, the views not showing parked while it shows and back once it closes; Back, kitr8 and the button again: still. Reduce Motion,
+     the computer layout: it lands still, its six figures there, the mark spent */
+  for (const [w, h, n, mo] of [[390, 844, 4, true], [1280, 800, 6, false]]) {
+    const x = await openR({ width: w, height: h, motion: mo }), p = x.p; await settle(p, 400);
+    const plan = () => p.evaluate(() => { const Q = window.__q104, sp = [...document.querySelectorAll('#view-plan .fwm, #view-plan [class*="crew-a"]')]; return { drawn: sp.filter(s => s.querySelector('svg')).length, rw: Q.RWPK }; });
+    const tap = async () => { await p.evaluate(() => { const b = document.querySelector('.rd-modal:not([hidden]) .rd-body [data-race-open="kitr7"]'); if (b) b.click(); }); return (await until(async () => { const s = await S(p); return s.open && s.id === 'kitr7' && s.n > 0 && s.drawn === s.n ? s : null; }, 8000)) || S(p); };
+    const p0 = await plan(), u8 = await race(p, 'kitr8', 0); if (mo) await figWatch(p);
+    const s1 = await tap(), mv = mo ? await moves(p) : null, fg = mo ? await figsAll(p, n) : null, st1 = mo ? true : await staysStill(p, 2500, n), s2 = await S(p), pk = await plan();
+    await back(p); await sleep(200); const pb = await plan(), sb = await S(p);
+    await race(p, 'kitr8', 0); const s3 = await tap(), st3 = await staysStill(p, 2500, n), s4 = await S(p);
+    ok(p0.drawn >= 2 && !u8.has && !('kitr8' in u8.mark) && s1.ban === 'PR 5:03:30' && s1.n === n && s2.seen === n && (mo ? !!mv && figsOk(fg, n) : st1 && s2.rm === n) && typeof s2.mark.kitr7 === 'string' && s2.mark.kitr7 !== 'old'
+      && pk.drawn === 0 && pk.rw && pb.drawn === p0.drawn && !pb.rw && sb.n === 0 && s3.n === n && st3 && s4.mark.kitr7 === s2.mark.kitr7,
+      `once (review round 7): ${w} px${mo ? '' : ', Reduce Motion'}: a race opened from a race to come’s detail (Last time here, Open that race): its site drawn there (${n} figures, seen), ${mo ? 'all playing' : 'landing still'}, the mark spent, the views not showing parked while it shows and back on Back; the same tap later: still`, { p0, u8: { has: u8.has, mark: u8.mark.kitr8 || null }, s1: { ban: s1.ban, n: s1.n, drawn: s1.drawn }, seen: s2.seen, mv: !!mv, fg, st1, mark: s2.mark.kitr7 || null, pk, pb, sb: sb.n, s3: s3.n, st3 });
+    await x.close(); }
   /* a site under the fold (320 px, 200% text) that is never scrolled to keeps its one move: the mark is spent when its figures start to move */
   { const x = await openR({ width: 320, height: 568, scale: 2 }), p = x.p;
     await race(p, 'kitr7', 4); await sleep(1500); const f0 = await p.evaluate(() => ({ top: Math.round(document.querySelector('#rdWin .rw-art').getBoundingClientRect().top), vh: innerHeight })), s0 = await S(p);
@@ -458,7 +496,9 @@ const ARCH = p => p.evaluate(() => { const b = document.getElementById('rdWin'),
   const red = []; [b, ...b.querySelectorAll('*')].filter(e => !e.closest('.rw-art')).forEach(e => { const cs = getComputedStyle(e);
     ['color', 'backgroundColor', 'backgroundImage', 'borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor', 'outlineColor'].forEach(k => { for (const m of String(cs[k]).matchAll(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/g)) { if (m[4] !== undefined && +m[4] === 0) continue;
       const [hh, ss] = hsl(+m[1], +m[2], +m[3]); if ((hh <= 20 || hh >= 340) && ss > .4 && !(+m[1] === 242 && +m[2] === 107 && +m[3] === 91)) red.push((e.className || e.tagName) + ' ' + k + ' ' + m[0]); } }); });
-  return { ps, beam, ban, art, site, behind: !!bm && z(bm.closest('.rw-arch')) < z(b.querySelector('.rw-ban')), red, banOver: b.querySelector('.rw-ban').scrollWidth - b.querySelector('.rw-ban').clientWidth }; });
+  /* review round 7: the arch and its parts seen (round 6's seen(): laid out, visible, it and every box over it opaque, unfiltered, unclipped, unmasked) */
+  const seen = [...b.querySelectorAll('.rw-arch, .rw-arch > *')].filter(e => { if (!e.getClientRects().length || getComputedStyle(e).visibility !== 'visible') return false; let o = 1; for (let q = e; q; q = q.parentElement) { const c = getComputedStyle(q); o *= +c.opacity; if (c.filter !== 'none' || c.clipPath !== 'none' || (c.maskImage || 'none') !== 'none') return false; } return o > .99; }).length;
+  return { ps, beam, ban, art, site, seen, behind: !!bm && z(bm.closest('.rw-arch')) < z(b.querySelector('.rw-ban')), red, banOver: b.querySelector('.rw-ban').scrollWidth - b.querySelector('.rw-ban').clientWidth }; });
 /* round 2: the chequer seen past the banner on both sides (it covers the beam's height) */
 const beamOk = a => !!a.beam && a.ban.l - a.beam.l >= 20 && a.beam.r - a.ban.r >= 20;
 /* where the site sits: the hero's last part, to its edges and its foot (each within 1 px) */
@@ -477,7 +517,7 @@ const FEET = p => p.evaluate(() => { const HT = { c: 80, r: 92, f: 66 }; const b
   return { h: +a.height.toFixed(1), want: +Math.min(210, Math.max(150, .46 * innerWidth)).toFixed(1), foot: +Math.abs(hr.bottom - parseFloat(getComputedStyle(h).borderBottomWidth) - a.bottom).toFixed(1), feet: +Math.max(0, ...sp.map(r => Math.abs(r.bottom - a.bottom))).toFixed(1), heads: +Math.max(0, ...sp.map(r => a.top - r.top)).toFixed(1), tall: +Math.max(0, ...[...b.querySelectorAll('.rw-s')].map(s => Math.abs(s.querySelector('svg').getBoundingClientRect().height - HT[s.className.match(/rw-([crf])\b/)[1]] * a.height / 100))).toFixed(1), n: sp.length }; });
 const feetOk = (f, n) => f.n === n && Math.abs(f.h - f.want) <= 1 && f.foot <= 1 && f.feet <= 1 && f.heads <= 1 && f.tall <= 2;
 const archOk = a => a.ps.length === 2 && a.ps.every(q => q.w >= 6 && q.t <= a.ban.b && q.b >= a.art.b - 2) && a.ps[0].l - a.site.l <= .1 * a.site.w && a.site.r - a.ps[1].r <= .1 * a.site.w && a.ps[1].l - a.ps[0].r >= .6 * a.site.w
-  && !!a.beam && a.beam.h >= 8 && a.beam.l <= a.ps[0].l + 2 && a.beam.r >= a.ps[1].r - 2 && a.beam.b > a.ban.t && a.beam.t < a.ban.b && a.behind;
+  && !!a.beam && a.beam.h >= 8 && a.beam.l <= a.ps[0].l + 2 && a.beam.r >= a.ps[1].r - 2 && a.beam.b > a.ban.t && a.beam.t < a.ban.b && a.behind && a.seen === 4;
 /* review round 6: what is painted. The art shot as it stands, then with one figure at a time taken out (visibility): the share of that figure's
    box that changed, in %. An svg there but see-through, covered, clipped or with nothing in it changes nothing (35-44% on the real page) */
 const PAINT = async p => { await p.$eval('#rdWin .rw-art', e => e.scrollIntoView({ block: 'center' })); await sleep(200);
@@ -487,6 +527,23 @@ const PAINT = async p => { await p.$eval('#rdWin .rw-art', e => e.scrollIntoView
     out.push(g.f[j].k + Math.round(100 * d / g.f[j].share)); }
   return out; };
 const paintOk = (a, n) => a.length === n && a.every(t => +t.slice(1) >= 25);
+/* review round 7: the arch painted (ARCH reads boxes: an arch laid out but see-through passed it). The site shot as it stands, then each post
+   and the beam taken out in turn (visibility): a post, the share of its box outside the banner and the figures that changed, in %; the beam
+   beside the banner (inside its edge, outside the figures): as shown, the share that is the chequer's navy (each channel under 80) and its
+   white (each 250 or more), each side */
+const ARCHPAINT = async p => { await p.$eval('#rdWin', e => e.scrollIntoView({ block: 'center' })); await sleep(200);
+  const g = await p.evaluate(() => { const b = document.getElementById('rdWin'), s = b.getBoundingClientRect(), R = e => { const r = e.getBoundingClientRect(); return [r.left - s.left, r.top - s.top, r.right - s.left, r.bottom - s.top]; };
+    return { clip: { x: s.left, y: s.top, width: s.width, height: s.height }, parts: [...b.querySelectorAll('.rw-arch .rw-p, .rw-arch .rw-b')].map(R), ban: R(b.querySelector('.rw-ban')), figs: [...b.querySelectorAll('.rw-s svg')].map(R) }; });
+  if (g.parts.length !== 3) return { posts: [], beam: [], n: g.parts.length };
+  const shot = async () => (await p.screenshot({ clip: g.clip })).toString('base64'), A = await shot(), H = [];
+  for (let j = 0; j < 2; j++) { const vis = v => p.evaluate(([j, v]) => { const e = document.querySelectorAll('#rdWin .rw-arch .rw-p')[j]; if (v) e.style.visibility = v; else e.style.removeProperty('visibility'); }, [j, v]); await vis('hidden'); await sleep(60); H.push(await shot()); await vis(''); }
+  return p.evaluate(async ([A, H, g, dec]) => { const px = eval(dec), a = await px(A), k = a.w / g.clip.width, inR = (x, y, r) => x >= r[0] && x < r[2] && y >= r[1] && y < r[3], out = { posts: [], beam: [], n: 3 };
+    const each = (r, f) => { for (let y = Math.ceil(r[1] * k); y < Math.floor(r[3] * k); y++) for (let x = Math.ceil(r[0] * k); x < Math.floor(r[2] * k); x++) if (x >= 0 && y >= 0 && x < a.w && y < a.h && !inR((x + .5) / k, (y + .5) / k, g.ban) && !g.figs.some(q => inR((x + .5) / k, (y + .5) / k, q))) f((y * a.w + x) * 4); };
+    for (let j = 0; j < 2; j++) { const b = await px(H[j]); let n = 0, c = 0; each(g.parts[j], i => { n++; if (Math.abs(a.d[i] - b.d[i]) + Math.abs(a.d[i + 1] - b.d[i + 1]) + Math.abs(a.d[i + 2] - b.d[i + 2]) > 60) c++; }); out.posts.push(n ? Math.round(100 * c / n) : 0); }
+    const bm = g.parts[2]; for (const [x0, x1] of [[bm[0] + 3, g.ban[0] - 2], [g.ban[2] + 2, bm[2] - 3]]) { let n = 0, d = 0, w = 0; each([x0, bm[1] + 3, x1, bm[3] - 3], i => { n++; if (a.d[i] < 80 && a.d[i + 1] < 80 && a.d[i + 2] < 80) d++; else if (a.d[i] >= 250 && a.d[i + 1] >= 250 && a.d[i + 2] >= 250) w++; }); out.beam.push(n ? [Math.round(100 * d / n), Math.round(100 * w / n), n] : [0, 0, 0]); }
+    return out; }, [A, H, g, decode]); };
+const archPaintOk = a => a.posts.length === 2 && a.posts.every(v => v >= 60) && a.beam.length === 2 && a.beam.every(([d, w, n]) => n >= 20 && d >= 35 && w >= 35); /* (the real page: posts 79-94%, the beam 49-51% each) */
+const archPaintTx = a => 'posts ' + a.posts.join('/') + '%, beam navy/white ' + a.beam.map(b => b[0] + '/' + b[1]).join(', ') + '%';
 section('html', async () => {
   for (const [w, h, sc, id, n] of [[320, 568, 2, 'kitr6', 4], [375, 667, 2, 'kitr6', 4], [390, 844, 1, 'kitr7', 4], [390, 844, 1.5, 'kitr6', 4], [430, 932, 1, 'kitr7', 4], [430, 932, 2, 'kitr6', 4], [1280, 800, 1, 'kitr7', 6], [1280, 800, 2, 'kitr7', 6]]) {
     const x = await openR({ motion: false, width: w, height: h, scale: sc }), p = x.p; await race(p, id, n);
@@ -498,7 +555,8 @@ section('html', async () => {
     ok(aa != null && aa >= 4.5, `html: ${w} px / ${sc * 100}%: white on the banner ${aa}:1 against the brightest under its letters (4.5:1 or more)`, aa);
     ok(t.targets.length >= 3 && t.targets.every(v => v >= 44), `html: ${w} px / ${sc * 100}%: the detail’s buttons keep 44 px`, t.targets);
     const a = await ARCH(p);
-    ok(archOk(a), `html: ${w} px / ${sc * 100}%: the finish arch laid out: two posts at the art’s sides down to its foot, the chequered beam across them, behind the banner`, { ps: a.ps, beam: a.beam, ban: a.ban, art: a.art, site: a.site, behind: a.behind });
+    ok(archOk(a), `html: ${w} px / ${sc * 100}%: the finish arch laid out: two posts at the art’s sides down to its foot, the chequered beam across them, behind the banner, all seen (review round 7: ${a.seen} of 4)`, { ps: a.ps, beam: a.beam, ban: a.ban, art: a.art, site: a.site, behind: a.behind, seen: a.seen });
+    const ap = await ARCHPAINT(p); ok(archPaintOk(ap), `html: ${w} px / ${sc * 100}% (review round 7): the arch painted: each post taken out changes 60% or more of its box, the beam beside the banner a chequer, 35% or more navy and 35% white each side (${archPaintTx(ap)})`, ap);
     ok(!a.red.length, `html: ${w} px / ${sc * 100}%: no red in the arch or the banner (red is warnings only; festive red is coral #F26B5B)`, a.red.slice(0, 4));
     ok(beamOk(a), `html: ${w} px / ${sc * 100}% (round 2): the chequered beam shows at least 20 px each side of the banner (${a.beam ? (a.ban.l - a.beam.l) + ' / ' + (a.beam.r - a.ban.r) : 'no beam'} px)`, { beam: a.beam, ban: a.ban });
     const geo = await GEO(p), ft = await FEET(p);
@@ -512,6 +570,7 @@ section('html', async () => {
     const fL = await FEET(p), aL = await ACROSS(p, n); ok(feetOk(fL, n) && acrossOk(aL), `html: ${w} px / ${sc * 100}% (review round 3): under the longest banner the art keeps its height (${fL.h} px), the figures on the hero’s foot, each its own height and at its place across the arch (review rounds 5, 6)`, { fL, aL });
     const aaL = await textAA(p, '#rdWin .rw-ban');
     ok(aaL != null && aaL >= 4.5, `html: ${w} px / ${sc * 100}%: the longest banner’s white 4.5:1 or more (${aaL}:1)`, aaL);
+    const apL = await ARCHPAINT(p); ok(archPaintOk(apL), `html: ${w} px / ${sc * 100}% (review round 7): under the longest banner the arch painted, the chequer each side of it (${archPaintTx(apL)})`, apL);
     await x.close(); }
 });
 
