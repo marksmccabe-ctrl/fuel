@@ -16,6 +16,9 @@ const DRAW0 = "if(!box || !RD.root || RD.root.hidden || !r || !F || !F.bird || !
 const FIG = "function rwFig(c, rider){ const F=window.FW; return c.t==='f' ? F.bird({champ:true}) : c.t==='r' ? F.riderOutfit(rider, [], {medal:true, armL:'up', armR:'up'}) : F.friend(c.i, c.p || rwCheer(c.i, 0)); }";
 const CSSP = '@media print{ .rw-arch,.rw-art{display:none!important} .rd-hero>.rw{margin:12px 0 0;padding:0} .rw-ban{margin:0;max-width:none;border:1px solid;background:none;color:inherit} }';
 const CSSF = '@media (forced-colors:active){ .rw-arch,.rw-art{display:none!important} .rd-hero>.rw{margin:12px 0 0;padding:0} .rw-ban{margin:0;max-width:none;border:1px solid CanvasText} }';
+const PARK = "function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; fwViews(); }";
+const KEYS = ", .rf-modal:not([hidden]), .cag-modal:not([hidden])')) return;";
+const CSSS = ".rw-s{position:absolute;bottom:0} .rw-s>svg{display:block;width:100%;height:100%}";
 const RO = "  if(RW.ro && RW.ra!==art){ RW.ro.disconnect(); RW.ro.observe(art); RW.ra=art; }";
 const M = [
   ['cache', 'cache', s => rep(s, "const APP_BUILD='fred-shell-v128';", "const APP_BUILD='fred-shell-v127';")],
@@ -30,6 +33,7 @@ const M = [
   ['explaindiv', 'trigger', s => rep(s, '<div class="rw-art" aria-hidden="true"></div></div>`; }', '<div class="rw-art" aria-hidden="true"></div><div class="rw-x" style="font-size:.8125rem;text-align:center;padding:4px 0">Your race site plays once on this device.</div></div>`; }')], /* round 2 (the checker's): an explanation line in a div */
   ['ordinal', 'trigger', s => rep(s, "W.places.map(x=>RaceKit.rankText(x.place, x.finishers, ({ag:'AG', gender:'gender', overall:'overall'})[x.k]))", "W.places.map(x=>RaceKit.ordinal(x.place)+' '+({ag:'AG', gender:'gender', overall:'overall'})[x.k])")], /* round 1: a place worded as the hero's percentile chips are ("3rd AG" under "90th AG") */
   ['ontab', 'trigger', s => rep(s, "<div class=\"lr-btns\">${lines.length?", "${rwHTML(r)}<div class=\"lr-btns\">${lines.length?")], /* the site on the Races tab's card too */
+  ['oncele', 'trigger,once', s => rep(s, "<p class=\"rf-cele-sub\">${up ? esc([r.name", "${up ? '' : `<div class=\"rd-hero\">${rwHTML(r).replace(' id=\"rdWin\"', '')}</div>`}<p class=\"rf-cele-sub\">${up ? esc([r.name")], /* review round 6 (the reviewer's): the arch and its banner on Ready, Freddy too, over the graffiti, no figure in it */
   ['order', 'trigger', s => rep(s, "<p class=\"gf-note${info.pr?' pr':''}\">${esc(info.note)}${info.pr?GF_STAR:''}</p>\n    ${lines.length ?", "${lines.length ?")], /* the Last race card loses its note (item 1's card changed) */
   ['explain', 'trigger', s => rep(s, "<div class=\"rw-art\" aria-hidden=\"true\"></div></div>`; }", "<div class=\"rw-art\" aria-hidden=\"true\"></div><p class=\"rw-x\">Your race site plays once.</p></div>`; }")], /* an explanation line */
   // once per race per device
@@ -71,6 +75,7 @@ const M = [
   ['beam', 'html', s => rep(s, 'width:fit-content;max-width:calc(92% - 40px);', 'width:fit-content;max-width:100%;')], /* round 2 (the checker's): a long or large banner as wide as the site: no chequer shows */
   ['artfoot', 'html', s => rep(s, '.rw-s{position:absolute;bottom:0}', '.rw-s{position:absolute;bottom:18%}')], /* review round 3: the figures float over the hero's foot, heads cut */
   ['artsmall', 'html', s => rep(s, '.rw-art{position:relative;height:clamp(150px,46vw,210px)', '.rw-art{position:relative;height:clamp(96px,28vw,120px)')], /* review round 3: the art 96-120 px, not 150-210 */
+  ['small', 'html,crew', s => rep(s, "s.style.cssText=`height:${c.h}%;", "s.style.cssText=`height:${c.h*.65}%;")], /* review round 6 (the reviewer's): every figure at 65% of its size, the arch half empty over their heads */
   ['stack', 'html', s => rep(s, "(c.a==='l' ? 'left:' : 'right:')+c.x+'%'", "'left:'+c.x+'%'")], /* review round 5 (the reviewer's): the right-hand crew drawn over the left-hand crew, the arch's right side empty */
   ['nocentre', 'html,crew', s => rep(s, "`left:${c.x}%;transform:translateX(-50%)`", "`left:${c.x}%`")], /* review round 5: the rider and fred by their left edge, not their middle: both half a figure to the right */
   ['dkplace', 'html', s => rep(s, '.rd-hero>.rw{position:relative;z-index:1;margin:16px calc(-1 * var(--rw-p)) calc(-1 * var(--rw-p));padding:0 6px}', '.rd-hero>.rw{position:relative;z-index:1;margin:16px calc(-1 * var(--rw-p)) calc(-1 * var(--rw-p));padding:0 6px} @media (min-width:1100px){.rd-hero>.rw{margin:16px 0 0}}')], /* round 2 (the checker's): on the computer layout the site off the hero's foot and edges */
@@ -98,8 +103,15 @@ const M = [
   ['selfanim', 'motion', s => rep(s, '.rw-s{position:absolute;bottom:0}', '.rw-s{position:absolute;bottom:0} html.fw-anim .rw-s.fwm-go{animation:fw-ch-bob 2s ease-in-out infinite}')], /* a self-animating wrapper */
   ['fredonly', 'once,crew,motion', s => rep(s, "{cls:c.cls, still}", "{cls:c.cls, still:still || c.t!=='f'}")], /* review round 5 (the reviewer's): only fred moves, the rider and the crew frozen through the one play */
   ['nocls', 'once,crew,motion', s => rep(s, "{cls:c.cls, still}", "{still}")], /* review round 5 (the reviewer's): no figure's own move: no arm pumps, fred never flaps */
+  ['ghost2', 'once,motion', s => rep(s, CSSS, CSSS + ' .rw-s{transition:opacity .3s} html.fw-anim .rw-s:not(.fwm-go){opacity:0}')], /* review round 6 (the reviewer's): the figures shown only while they move: with motion on an empty arch after the play and at every later showing */
+  ['overart', 'motion', s => rep(s, '.rw-art{position:relative;height:clamp(150px,46vw,210px)', '.rw-art::after{content:"";position:absolute;inset:0;z-index:9;background:#EAF6FB} .rw-art{position:relative;height:clamp(150px,46vw,210px)')], /* review round 6: the figures there and opaque, a panel painted over them (no style of theirs says so: only the shots do) */
   ['loops', 'motion', s => rep(s, "cls:j===0 ? 'fw-vm5' : j===1 ? 'fw-vm4' : ''}));", "cls:'fw-vm5'}));")], /* every friend pumping both arms: 37 loops on the computer layout */
   ['reseen', 'motion', s => rep(s, "function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; fwViews(); }", "function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; if(!on) FWP.forEach(p=>{ p.seen=false; }); fwViews(); }")], /* review round 3: the views' art put back as never seen: Plan's moves again after a site */
+  ['stripgone', 'motion', s => rep(s, PARK, PARK.replace("RWPK=!!on; fwViews(); }", "RWPK=!!on; if(!on) FWP.forEach((p,el)=>{ if(p.o.still) FWP.delete(el); }); fwViews(); }"))], /* review round 6 (the reviewer's): the views' still drawings not put back: after a Crunch the rider is gone from Plan's Closet card */
+  ['worldmoves', 'motion', s => rep(s, PARK, PARK.replace("fwViews(); }", "fwViews(); if(!on && FWPW) FWP.forEach((p,el)=>{ if(el.id==='jWorld') p.seen=false; }); }"))], /* review round 6 (the reviewer's): the World header put back as never seen: it moves again after a site */
+  ['deadkeys', 'motion', s => rep(s, KEYS, ", .rf-modal, .cag-modal')) return;")], /* review round 6 (the reviewer's): the shortcuts dead from the first race panel on (they stay in the page, hidden) until a reload */
+  ['cagkeys', 'motion', s => rep(s, KEYS, ", .rf-modal:not([hidden])')) return;")], /* review round 6: 1-5 switch the view behind Compare age groups */
+  ['flowkeys', 'motion', s => rep(s, KEYS, ", .rd-modal:not([hidden]), .cag-modal:not([hidden])')) return;")], /* review round 6: the same behind the race flow (only the detail guarded) */
   ['keys', 'motion', s => rep(s, ", .rf-modal:not([hidden]), .cag-modal:not([hidden])')) return;", "')) return;")], /* review round 4: the shortcuts' guard misses the race detail: 1-5 switch the view behind it, its art put back under the site */
   ['nopark', 'motion,budgets,fred', s => rep(s, "function rwPark(on){ if(RWPK===!!on) return; RWPK=!!on; fwViews(); }", "function rwPark(on){}")], /* the views' art left in: Plan's freds and crew stay in the page */
   ['unpark', 'motion', s => rep(s, "function fwViews(on){ if(on!==undefined) FWPW=!!on; FWPON=FWPW || RWPK; fwUnpark(!FWPON); if(FWPON) fwPark(); }", "function fwViews(on){ if(on!==undefined) FWPW=!!on; FWPON=FWPW || RWPK; if(FWPON) fwPark(); }")], /* parked, never put back */
