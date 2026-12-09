@@ -129,7 +129,7 @@
   ]
  },
  "calendar": {
-  "fetched": "2026-12-08T00:21:27Z",
+  "fetched": "2026-12-09T07:30:07Z",
   "url": "https://www.ironman.com/races",
   "races": [
    {
@@ -172,7 +172,7 @@
  },
  "attempts": {
   "calendar": {
-   "at": "2026-12-08T00:21:27Z",
+   "at": "2026-12-09T07:30:07Z",
    "ok": true,
    "status": 200
   },
