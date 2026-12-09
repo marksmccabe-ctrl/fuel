@@ -5789,3 +5789,68 @@ at 7a94e4c (cache v128, bundle v9 untouched), the page fred104/null.html as roun
 - Nothing new. Not reviewed again, not merged; the steps one at a time, no full runkit pass.
 - Everything open after round 5 stands (the arch as CSS, the medal ribbon on coral, the medal under a head covering, item 1's graffiti holes,
   a races file's race to come whose graffiti is marked seen, an old race entered after a device's mark began).
+
+### Review round 7 (Dec 9: the review's 3 confirmed findings, all test gaps; the app is right and unchanged)
+Each was reproduced first. Round 6's q104 passed on all three of the reviewer's mutants of fred104/null.html (probe104/rv7-tests/q104-imp7.log,
+q104-ghostarch.log, q104-navopen.log; the whole q104 OK on rv-mut-combo7, 221 checks). The new checks pass on the real page and FAIL on each
+mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouched) and the page fred104/null.html is round 5's build (sha1 f7f4613b).
+
+#### The tests (q104 242 checks, from 221; mut104 101 mutants, from 95)
+1. **A race already here, its results imported** (finding 1, medium). Every import q104 tried was a race new to the device, so mergeRaces'
+   two "updated" pushes into res.ids were never tested. Those pushes are the only thing that marks such a race. once: the phone holds toc1
+   (to come, saved Aug 1) with both marks from Oct 1. Its results (4:58:20, AG 2 of 40) come in three ways: a races file with the same id
+   and a newer save; a races file with another id but the same name and date (Replace accepted); a backup with the same id. Each must end
+   with the race done and stored once, its raceSite mark a time (not 'old'), rwFresh and gfFresh false, and its site 'PR · #2 of 40 AG
+   4:58:20' with its 4 figures still and the mark unchanged. A MutationObserver on the Races tab watches from before the import and must
+   see no .gf-play. On the mutant, the Last race card plays the graffiti and then marks it seen itself, so gfFresh alone passes there.
+2. **The arch painted** (finding 2, medium). ARCH read only boxes, so an arch that was laid out but never painted passed. html, at all
+   eight widths and text sizes and under the longest banner:
+   - archOk now also needs .rw-arch, both posts and the beam to be seen (round 6's seen(): opacity 1 all the way up, visible, no filter,
+     clip or mask).
+   - ARCHPAINT takes screenshots. Taking a post out must change 60% or more of its box outside the banner and the figures (the real page:
+     79-94%).
+   - Beside the banner on each side, the beam must be 35% or more navy (each channel under 80) and 35% or more white (each channel 250 or
+     more). The real page reads 49-51% of each.
+3. **A race opened from another race's detail** (finding 3, medium). Last time here's "Open that race" is the one way openRaceDetail runs
+   while the detail is open, and no check took it. once: kitr8's detail (no site, no mark), then a real click on its .rd-body
+   [data-race-open="kitr7"]:
+   - 390 px with motion on: 'PR 5:03:30', all 4 figures drawn, seen and playing (figsOk), the mark spent, Plan's art parked (RWPK) while
+     the site shows and back as before on Back.
+   - The same tap later: still, with the mark unchanged.
+   - 1280 px under Reduce Motion: 6 figures, landing still (fw-rm), the mark spent, parked and put back.
+- New mutants (6): updids, nameids and navopen (once), and ghostarch (html), all the reviewer's; ghostposts (the posts there with nothing
+  painted, which every style check passes) and nochequer (the beam a flat navy bar), both html.
+
+#### Runs (probe104/rv7/runs.sh; logs in probe104/rv7/runs/)
+- Every run used fred104/null.html (q104-race 7a94e4c, v128, sha1 f7f4613b), one at a time, and every step was OK the first time.
+  Kit commit 3f160d2 (q104, mut104); syntax: q104.test.mjs and mut104.mjs node --check; all 101 mutants build (DRY=1).
+- q104: `OK: item 104: Races, the race-site win (242 checks)` (439 s).
+- Other item tests:
+  - q103 `OK: item 103: Journal header, the World (262 checks)`
+  - q102 `OK: item 102: KOM Kitty season (347 checks)`
+  - q101 `OK: item 101: Holidays and the birthday look (428 checks)`
+  - q100 `OK: item 100: Front page, the sky card and the crew (388 checks)`
+  - q99 `OK: item 99: Your rider, and the rider on the Closet card (8650 checks)`
+  - q98a `OK (253 checks)`, q98b `OK (49 checks)`, q98c `OK (21 checks)`
+  - q97 `OK: item 97: fred world, the bundle, motion plumbing and switch (128 checks)`
+  - q91 `OK: q91 Journal: your own header photo (324 checks)`
+- motion `OK: motion audit: Reduce Motion still on 10 screens ... (27 checks)`.
+- budgets (the race screens), quiet the first time: `OK: fred world budgets: 10 screens (10 with fred world art) ... (host reference
+  1.29-1.52 ms, quiet at most 1.8) ... (62 checks)`.
+- smoke `OK: kit2 smoke: every tab opens, no errors (14 checks)`; contrast `OK: contrast AA on 10 screens, no new solid colour blocks (0
+  known on main) (46 checks)`.
+- layout 320 and 390: `OK (1 checks)` each.
+- inventory `OK: inventory nothing removed (7 checks)`.
+- npm test (wt-q104): 1867 tests, 1820 pass, 0 fail, 47 todo.
+- budgetsall was not run: the app did not change.
+- mut104: the 6 new mutants, plus noarch and beam (the arch checks this round added to). Logged in probe104/w/mut104.log under "7a94e4c
+  sha1 f7f4613b", Dec 9, 539 s. All FAIL: updids 2, nameids 1, navopen 2, ghostarch 32, ghostposts 16, nochequer 16, noarch 40, beam 18
+  (beam now also fails the new arch paint check).
+- Contact sheet not rebuilt: the site looks as it did.
+
+#### Not real
+- None: all three reproduced.
+
+#### Open (for Mark)
+- Nothing new. Not reviewed again, not merged; the steps were run one at a time, with no full runkit pass.
+- Everything still open after round 6 stands.
