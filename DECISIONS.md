@@ -5963,7 +5963,9 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
   - q104's main section taught: main before item 104 and the page before the merge (Q104_PREV, default fred/null-2fb6e2e-v127.html) have
     no race site (the race detail with no #rdWin and no fred world spot); main with any one part of item 104 (#rdWin, the .rw-ban rule,
     rwOpen or rwDraw, bluebird.raceSite.v1) must have the rest, not a part, read from main's own page (no hook; each logged decision
-    sampled there, every rule of item 104 being q104's other sections, which runkit runs on each later item's page): the build v128 or
+    sampled there [a second skeptic: not so when written, nor after the first fix; since its fix the build's decisions 1-13 and 19 of
+    the 22 choices each have a case or more on main, choices 16, 21 and 22 and choice 15's sync none: Fix (a second skeptic) below],
+    every rule of item 104 being q104's other sections, which runkit runs on each later item's page): the build v128 or
     later (sw.js CACHE = APP_BUILD); with the mark begun Jan 1 and motion on, at 390 x 844, kitr7's detail (a PR) opened from the Races
     list: the site the hero's last part, at its foot and edges under the chips; the finish arch (aria-hidden: two fred-blue posts
     reaching the art's foot at its sides, the chequered beam across them behind the banner, 20 px or more of it each side); the banner's
@@ -5976,7 +5978,8 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     old [added, a skeptic: kitr6 (a place 1-3, no PR) from the Races list, its site drawn and seen, `#3 of 30 AG 1:11:10`; at 1280 x 800
     kitr7's four crew, the rider and fred drawn, seen and on the art's foot under the arch and banner, at the hero's foot and edges,
     each moving once; the crew switched off: the rider and fred only; under Reduce Motion, and with Animate the world off, kitr7 lands
-    still, its mark spent then, and motion back on leaves it still: Fix (a skeptic) below]. A kit fix with it: q104's cache and trigger
+    still, its mark spent then, and motion back on leaves it still: Fix (a skeptic) below] [added, a second skeptic: a case or more of
+    each other logged decision, listed in Fix (a second skeptic) below]. A kit fix with it: q104's cache and trigger
     matched main's page (the bundle's two blocks, the Races page's order and the Last race card, the hero's words, Ready, Freddy after a
     win's Save), so with main now item 104 they would match item 104 against itself and pass with nothing checked; they now match
     Q104_PREV once main has item 104 (the page they matched in the kit step, 2fb6e2e's, sha1 2ce44d48; each says so in a note line; a
@@ -6029,7 +6032,9 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     page ignoring the switch, crewon, passed too); under Reduce Motion kitr7 landing still, its mark spent then (a time, not old), and
     still again once Reduce Motion is off, the mark as it was; with Animate the world off the same, and still with it back on (the page
     again with that mark). The line above now says main must have the rest, not a part, each logged decision sampled on main's own page;
-    every rule of item 104 stays in q104's other sections, which runkit runs on each later item's page.
+    every rule of item 104 stays in q104's other sections, which runkit runs on each later item's page. [A second skeptic: the fix did
+    not make that true: the choices for Mark 5, 6, 8, 10 and 12-22 (QUEUE_LOG's list) and the build's decisions 5 and 7-13 still had
+    no case on main. Fix (a second skeptic) below.]
     (2) The q95 run's note said signin, ids and move skip their main checks; signin still compares main's Account screen and its Account
     & data page (two checks), and each of the three skips only its not-vacuous check. Put right above, in item 103's words.
     (3) The csvplays note named riCommit for the importer's rwMark; the call is in riApply, beside gfMarkSeen (26db949's index.html,
@@ -6044,3 +6049,68 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     crew switched off only); the 13 above: nosite `FAIL 14`, nodraw `FAIL 11`, noban `FAIL 7`, nomark `FAIL 2`, noarch `FAIL 2`, nofred
     `FAIL 11`, nocrew `FAIL 10`, nonwin `FAIL 1`, csvplays `FAIL 1`, noold `FAIL 1`, noclose `FAIL 1`, build127 `FAIL 1`, cssonly `FAIL
     15`. Nothing loosened; no app change; main's page not rebuilt (the fix is in the kit only).
+  - Fix (a second skeptic, Dec 9): one finding, real, none rejected.
+    (1) q104's main section still did not hold main to all of item 104, as its header, the main line above, Fix (1) above, RESUME's
+    item 104 line and three pushed commits said (a400b11 "needs all of item 104", 07eb039 "each logged decision sampled on main's
+    page", 7b1afef "samples the rest of item 104"): five main pages built from main's (skep104n/mkmut.mjs, from sha1 f7f4613b), each
+    missing one logged rule, passed it as main did (`OK (19 checks)`): nopark (rwPark returns at once: the views' art stays in while a
+    site shows: decision 9), gfspend (rwGo spends the graffiti's mark too: decision 5), noprint (print no longer hides the arch and the
+    art: decision 11), friendmedal (rwCheer gives each friend a medal: decision 2) and glumok (rwGlum false: Marc at a win with his flat
+    tyre and frown). The skeptic offered two fixes (samples on main, or words naming only what is sampled); both are taken. Main's
+    page now has a case or more of each of the build's decisions 1-13 and of 19 of the 22 choices for Mark (QUEUE_LOG's list), not
+    every case of each, and the words say that and no more. Added, each read from main's own page (its app code is inside one closure,
+    so the test reads its DOM, its storage and window.FW only: the backup is the file Download a backup saves, the troubleshooting copy
+    what Copy for troubleshooting hands the clipboard, item 100's crew worked out from its rule, the holiday look read from Plan's
+    #planSky):
+    - choice 1: a 2nd in gender ("#2 of 600 gender 5:16:40") and a 1st overall ("#1 of 900 overall 5:18:20") win; a podium with no
+      time has no site.
+    - choice 5 (decision 2): each friend drawn as FW.friend(i, the cheer) draws them (rwCheer's rule written out in the test), no medal
+      of their own and none Coach Ashley (FW.ashley), at 390 and 1280 px and at the three imported sites (the restored backup's race,
+      Oct 11, has friend 3, who wears a medal of their own); a win on Oct 5 (Marc among the date's first two): he is not there, the
+      next of the five stands in, no flat tyre or frown drawn.
+    - choice 6 (decisions 7 and 8): on Dec 24 (winter on Plan) and on the race's own date (race-day), the site's fred exactly
+      FW.bird({champ:true}) and the rider FW.riderOutfit(the default rider, [], {medal, both arms up}); no Ashley, no scene cut.
+    - choice 7 (decision 12): a backup made after the site played carries nothing of the mark (its key, its start, the spent time);
+      the troubleshooting copy is the same as before the play (its times aside).
+    - choice 8: at 320 x 568 and 200% the site under the fold does not move and keeps its mark until it is scrolled to, then plays.
+    - choice 9: kitr2 (old) edited into a win by hand (AG place 2): "#2 of 44 AG 2:28:20", still, still old.
+    - choice 10: a 2019 race made and saved after the mark began plays once.
+    - choices 11-13: a spreadsheet Replace (source csv), a races file and a full backup restored (the graffiti marked too): still.
+    - choice 14: a race to come in a races file on an empty device: its results typed in later play its site once ("PR · #2 of 40 AG
+      4:58:20", nothing on Ready, Freddy), still after.
+    - choice 15's rule without sync: a race saved before the mark began (from Oct 1) is old at its first showing.
+    - choice 17 (decision 5): the site played first (over Plan) leaves the graffiti's mark, and the Races tab then plays the graffiti;
+      the graffiti played first leaves the site's, and See race plays the site.
+    - choice 18 (decision 6): the run's side: no graphite with the detail open, the crew there.
+    - choice 19 (decision 9): Plan's art parked while the site shows (none drawn), back as it was on Back.
+    - choice 20: on the computer layout 1-5 and / switch no tab behind the open detail.
+    - decision 2's loops: at most 30 running at 1280 px (as q104 motion); decision 10: no figure when the row's click returns; every
+      figure paused while the page is hidden (104.3); decision 11: print and forced colours (the arch and the art out, the banner's
+      words, an edge in forced colours); decision 13: each figure an svg with xmlns; no confetti (nothing under the arch but its
+      figures).
+    Not on main: choice 16 (the account's data taken at sign-in keeps the mark) and choice 15's sync, which need a signed-in device pair
+    (q104 devices); choices 21 and 22 (item 1's graffiti holes; the medal on a coral kit and under v9's head covering): nothing of
+    item 104's to see. Every other case of each rule stays in q104's other sections, which runkit runs on each later item's page. The
+    q104 header, the main line above and Fix (1) above (in brackets) and RESUME now say this. The three commits' words overstate main's
+    coverage as it was then; they are pushed and stay as they are (no force push): this note is the correction.
+    Runs (logs, run3.sh and runs3.txt in probe104/merge/r3/; probes in r3/probe/): `Q104_ONLY=main node q104.test.mjs NEW NEW` `OK: item
+    104: Races, the race-site win (36 checks)` (97 s; 19 before); with ../../fred/null-2fb6e2e-v127.html as main `OK: item 104: Races,
+    the race-site win (3 checks)`; `Q104_ONLY=cache,trigger,main node q104.test.mjs NEW NEW` `OK: item 104: Races, the race-site win (51
+    checks)` (114 s); q104 whole on main's page, as runkit runs it (`node q104.test.mjs NEW NEW`), `OK: item 104: Races, the race-site
+    win (276 checks)` (536 s, under KIT_TIMEOUT's 1500). Mutant main pages (q104 main with each as main), each FAIL: the skeptic's five
+    (skep104n/mut-*): nopark `FAIL 1` (Plan's art kept), gfspend `FAIL 1` (the two once-marks), noprint `FAIL 1` (print), friendmedal
+    `FAIL 3` (the friends' drawings at 390 and 1280 px and the imported sites) and glumok `FAIL 1` (Oct 5); 23 of mut104's mutants built
+    on main's page (`DRY=1 MUT_SRC=../../fred/null.html MUT_BASE=../../probe104/merge/r3/m104 node mut104.mjs <names>`), one or more for
+    each new sample: ashley `FAIL 3`, backup `FAIL 1`, confetti `FAIL 2`, csvreplace `FAIL 1`, dbgmark `FAIL 1`, fileall `FAIL 1`,
+    firstrender `FAIL 1`, foldspend `FAIL 1`, forced `FAIL 1`, gfshared `FAIL 9`, glum `FAIL 1`, holiday `FAIL 2`, jsonmark `FAIL 1`,
+    keys `FAIL 1`, loops `FAIL 1` (34 running), medal `FAIL 1` (friend 3 at the restored race), noplace `FAIL 1`, notime `FAIL 1`,
+    noxmlns `FAIL 1`, restoremark `FAIL 1`, runcrew `FAIL 1`, since `FAIL 1` and unpark `FAIL 1`; the 20 earlier again: the first
+    skeptic's (skep104m/mut-*) noplace `FAIL 7`, wide2 `FAIL 2`, nooffmark `FAIL 2`, keyonly `FAIL 23`, nocss `FAIL 7` and banhidden
+    `FAIL 1`, crewon `FAIL 1`, and the 13: nosite `FAIL 23`, nodraw `FAIL 27`, noban `FAIL 13`, nomark `FAIL 7`, noarch `FAIL 2`, nofred
+    `FAIL 26`, nocrew `FAIL 25`, nonwin `FAIL 2`, csvplays `FAIL 1`, noold `FAIL 3`, noclose `FAIL 1`, build127 `FAIL 1` and cssonly
+    `FAIL 24`. Three of the first draft's samples could not have failed a mutant (seen by reading the mutants and two probes before
+    these runs, not by a run), so they were made exact first: Coach Ashley looked for by class (FW.ashley's svg is fw-person-svg, as
+    every person's: r3/probe/ashley.mjs), now each friend's drawing against FW.friend's; the friends' own medals looked for only on
+    kitr7's crew, none of whom wears one (friends 3 and 14 do: r3/probe/friends.mjs), now at the restored race too (friend 3); and the
+    troubleshooting copy searched for the mark's words (dbgmark adds a list of played race ids, none of them), now the copy before and
+    after the play compared. Nothing loosened; no app change; main's page not rebuilt (the fix is in the kit only).
