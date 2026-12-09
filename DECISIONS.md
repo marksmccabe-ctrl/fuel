@@ -5960,54 +5960,87 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     fred/null-f3d8c1e-v125.html and fred/null-a2d78ab-v124.html), so item 104's 10 screens (race-win-pr, -place, -still, -run,
     -320-200, -motion-off, -crew-off, -rider, -long and desktop-race-win, each needing css:.rw-ban) run on main from here on. Smoke and
     the 10 screens' audits not run again: the same index.html as the page the kit step ran them on (its clean run, every line OK).
-  - q104's main section taught: main before item 104 and the page before the merge (Q104_PREV, default fred/null-2fb6e2e-v127.html)
-    have no race site (the race detail with no #rdWin and no fred world spot); main with any one part of item 104 (#rdWin, the .rw-ban
-    rule, rwOpen or rwDraw, bluebird.raceSite.v1) has all of it, not a part, read from main's own page (no hook): the build v128 or
+  - q104's main section taught: main before item 104 and the page before the merge (Q104_PREV, default fred/null-2fb6e2e-v127.html) have
+    no race site (the race detail with no #rdWin and no fred world spot); main with any one part of item 104 (#rdWin, the .rw-ban rule,
+    rwOpen or rwDraw, bluebird.raceSite.v1) must have the rest, not a part, read from main's own page (no hook; each logged decision
+    sampled there, every rule of item 104 being q104's other sections, which runkit runs on each later item's page): the build v128 or
     later (sw.js CACHE = APP_BUILD); with the mark begun Jan 1 and motion on, at 390 x 844, kitr7's detail (a PR) opened from the Races
     list: the site the hero's last part, at its foot and edges under the chips; the finish arch (aria-hidden: two fred-blue posts
-    reaching the art's foot at its sides, the chequered beam across them behind the banner, 20 px or more of it each side); the
-    banner's real text (`PR 5:03:30`, white on navy, not aria-hidden); the art aria-hidden, 150-210 px; the crew's two, the rider with
-    the medal and fred with his champagne drawn, seen and standing on the art's foot; every figure moving once (the friends and the
-    rider pumping, fred flapping, all bobbing), the race's mark spent then; settled, no figure left in the page after Back; still the
-    next time and after a reload, the mark as it was spent; kitr1 (no win) and kitr8 (to come): no site; a race the spreadsheet
-    importer brought in here (a PR, `PR 4:50:00`, source csv): still; one it brought in on another device, reaching this one (source
-    csv, saved after this device's mark began, no mark for it here): still; another device whose mark began with the races on it:
-    kitr7 still there, marked old. A kit fix with it: q104's cache and trigger matched main's page (the bundle's two blocks, the Races
-    page's order and the Last race card, the hero's words, Ready, Freddy after a win's Save), so with main now item 104 they would match
-    item 104 against itself and pass with nothing checked; they now match Q104_PREV once main has item 104 (the page they matched in the
-    kit step, 2fb6e2e's, sha1 2ce44d48; each says so in a note line; a missing Q104_PREV fails, it is not skipped). Nothing loosened; no
-    app change.
+    reaching the art's foot at its sides, the chequered beam across them behind the banner, 20 px or more of it each side); the banner's
+    real text (`PR 5:03:30`, white on navy, not aria-hidden); the art aria-hidden, 150-210 px; the crew's two, the rider with the medal
+    and fred with his champagne drawn, seen and standing on the art's foot; every figure moving once (the friends and the rider pumping,
+    fred flapping, all bobbing), the race's mark spent then; settled, no figure left in the page after Back; still the next time and
+    after a reload, the mark as it was spent; kitr1 (no win) and kitr8 (to come): no site; a race the spreadsheet importer brought in
+    here (a PR, `PR 4:50:00`, source csv): still; one it brought in on another device, reaching this one (source csv, saved after this
+    device's mark began, no mark for it here): still; another device whose mark began with the races on it: kitr7 still there, marked
+    old [added, a skeptic: kitr6 (a place 1-3, no PR) from the Races list, its site drawn and seen, `#3 of 30 AG 1:11:10`; at 1280 x 800
+    kitr7's four crew, the rider and fred drawn, seen and on the art's foot under the arch and banner, at the hero's foot and edges,
+    each moving once; the crew switched off: the rider and fred only; under Reduce Motion, and with Animate the world off, kitr7 lands
+    still, its mark spent then, and motion back on leaves it still: Fix (a skeptic) below]. A kit fix with it: q104's cache and trigger
+    matched main's page (the bundle's two blocks, the Races page's order and the Last race card, the hero's words, Ready, Freddy after a
+    win's Save), so with main now item 104 they would match item 104 against itself and pass with nothing checked; they now match
+    Q104_PREV once main has item 104 (the page they matched in the kit step, 2fb6e2e's, sha1 2ce44d48; each says so in a note line; a
+    missing Q104_PREV fails, it is not skipped). Nothing loosened; no app change.
   - Runs (Mac Studio, from kit2/qNN, FRED_REPO and every QNN_REPO wt-q104: 1baae6f, the same tests/, index.html and sw.js as 26db949;
     NEW is ../../fred/null.html; logs and runs.txt in probe104/merge/, run.sh there, the first pass in r1/): `Q104_ONLY=main node
-    q104.test.mjs NEW NEW` `OK: item 104: Races, the race-site win (14 checks)`; with ../../fred/null-2fb6e2e-v127.html as main `OK:
-    item 104: Races, the race-site win (3 checks)`; `Q104_ONLY=cache,trigger,main node q104.test.mjs NEW NEW` `OK: item 104: Races, the
-    race-site win (29 checks)` (cache and trigger on 2fb6e2e's page). Mutant main pages (probe104/merge/mkmut.mjs; q104 main with each
-    as main): nosite (rwHTML gives nothing: no site in a winning race's detail) `FAIL 9`, nodraw (rwDraw returns at once: the arch and
-    banner, no figures) `FAIL 6`, noban (the banner's text gone) `FAIL 4`, nomark (rwGo without rwMark: the mark never written, so the
-    site plays again) `FAIL 2`, noarch (the posts and beam gone) `FAIL 1`, nofred `FAIL 6`, nocrew `FAIL 6`, nonwin (every finished race
-    a win: kitr1 gets a site) `FAIL 1`, csvplays (rwFresh without its source csv rule) `FAIL 1`, noold (the races already on a device
-    when its mark begins not marked old, at boot and in the sweep) `FAIL 1`, noclose (Back leaves the figures in the page) `FAIL 1`,
-    build127 (APP_BUILD and CACHE v127) `FAIL 1`, cssonly (2fb6e2e's page with only the race site's CSS added) `FAIL 10`. The first
-    pass had the importer's race on this device only, and csvplays passed it (`OK (13 checks)`): the importer marks its own races on
-    the device that runs it (rwMark in riCommit), so the source csv rule shows only on another device; the other device's csv race
-    was added for it, and every run above is after it. On NEW as page and main: `Q97_ONLY=main node q97.test.mjs NEW NEW` `OK: item
-    97: fred world, the bundle, motion plumbing and switch (1 checks)`, q98 main `OK: item 98: Weather card, fred in the living sky (1
-    checks)`, q99 main `OK: item 99: Your rider, and the rider on the Closet card (1 checks)` (the three skip: main has their items),
-    q100 main `OK: item 100: Front page, the sky card and the crew (2 checks)`, q101 main `OK: item 101: Holidays and the birthday look
-    (3 checks)`, q102 main `OK: item 102: KOM Kitty season (5 checks)`, `Q103_ONLY=cache,sync,main node q103.test.mjs NEW NEW` `OK: item
-    103: Journal header, the World (19 checks)`; the other sections that read main: q97 still,restyle `OK: item 97: fred world, the
-    bundle, motion plumbing and switch (10 checks)`, q98 media `OK: item 98: Weather card, fred in the living sky (7 checks)`, q100
-    land `OK: item 100: Front page, the sky card and the crew (6 checks)`, `node q93.test.mjs NEW NEW` `OK: q93 Ride ticket: tap the
-    number, spin the wheel (209 checks)` (plan opens main every run), `node q95.test.mjs NEW NEW` `OK: q95 Two small bugs: sign-in with
-    sync off, the 1 L bottle label id (43 checks)` (signin, ids and move skip their main checks: main has item 95), `Q96_ONLY=fields,late
-    node q96.test.mjs NEW NEW` `OK: q96 Sync: one device can't undo another's settings, and late uploads aren't missed (30 checks)`
-    (main has item 96, so both take the pinned older build 7016e8a). The list is every kit file that takes or reads main's page (a
-    grep for fred/null, KIT_MAIN, _PREV and a [main null.html] second argument): q93, q95-q104 and runkit.sh; q91 and q92 take a
-    section list as their second argument, and the mut100-mut104 sets, which hand fred/null.html on as main, run on their own item's
-    page only (none run here).
+    q104.test.mjs NEW NEW` `OK: item 104: Races, the race-site win (14 checks)` [19 after the fix below]; with
+    ../../fred/null-2fb6e2e-v127.html as main `OK: item 104: Races, the race-site win (3 checks)`; `Q104_ONLY=cache,trigger,main node
+    q104.test.mjs NEW NEW` `OK: item 104: Races, the race-site win (29 checks)` [34 after the fix below] (cache and trigger on 2fb6e2e's
+    page). Mutant main pages (probe104/merge/mkmut.mjs; q104 main with each as main): nosite (rwHTML gives nothing: no site in a winning
+    race's detail) `FAIL 9`, nodraw (rwDraw returns at once: the arch and banner, no figures) `FAIL 6`, noban (the banner's text gone)
+    `FAIL 4`, nomark (rwGo without rwMark: the mark never written, so the site plays again) `FAIL 2`, noarch (the posts and beam gone)
+    `FAIL 1`, nofred `FAIL 6`, nocrew `FAIL 6`, nonwin (every finished race a win: kitr1 gets a site) `FAIL 1`, csvplays (rwFresh
+    without its source csv rule) `FAIL 1`, noold (the races already on a device when its mark begins not marked old, at boot and in the
+    sweep) `FAIL 1`, noclose (Back leaves the figures in the page) `FAIL 1`, build127 (APP_BUILD and CACHE v127) `FAIL 1`, cssonly
+    (2fb6e2e's page with only the race site's CSS added) `FAIL 10`. The first pass had the importer's race on this device only, and
+    csvplays passed it (`OK (13 checks)`): the importer marks its own races on the device that runs it (rwMark in riApply, which
+    riCommit calls, as does the sign-in gate's raceCsv after a sign-in), so the source csv rule shows only on another device; the other
+    device's csv race was added for it, and every run above is after it. On NEW as page and main: `Q97_ONLY=main node q97.test.mjs NEW
+    NEW` `OK: item 97: fred world, the bundle, motion plumbing and switch (1 checks)`, q98 main `OK: item 98: Weather card, fred in the
+    living sky (1 checks)`, q99 main `OK: item 99: Your rider, and the rider on the Closet card (1 checks)` (the three skip: main has
+    their items), q100 main `OK: item 100: Front page, the sky card and the crew (2 checks)`, q101 main `OK: item 101: Holidays and the
+    birthday look (3 checks)`, q102 main `OK: item 102: KOM Kitty season (5 checks)`, `Q103_ONLY=cache,sync,main node q103.test.mjs NEW
+    NEW` `OK: item 103: Journal header, the World (19 checks)`; the other sections that read main: q97 still,restyle `OK: item 97: fred
+    world, the bundle, motion plumbing and switch (10 checks)`, q98 media `OK: item 98: Weather card, fred in the living sky (7
+    checks)`, q100 land `OK: item 100: Front page, the sky card and the crew (6 checks)`, `node q93.test.mjs NEW NEW` `OK: q93 Ride
+    ticket: tap the number, spin the wheel (209 checks)` (plan opens main every run), `node q95.test.mjs NEW NEW` `OK: q95 Two small
+    bugs: sign-in with sync off, the 1 L bottle label id (43 checks)` (signin compares main's Account screen; signin, ids and move skip
+    their not-vacuous checks: main has item 95), `Q96_ONLY=fields,late node q96.test.mjs NEW NEW` `OK: q96 Sync: one device can't undo
+    another's settings, and late uploads aren't missed (30 checks)` (main has item 96, so both take the pinned older build 7016e8a). The
+    list is every kit file that takes or reads main's page (a grep for fred/null, KIT_MAIN, _PREV and a [main null.html] second
+    argument): q93, q95-q104 and runkit.sh; q91 and q92 take a section list as their second argument, and the mut100-mut104 sets, which
+    hand fred/null.html on as main, run on their own item's page only (none run here).
   - The log's fact-check: five slips put right in place above (848ce8d, in Build check round 1 and Kit step: the crew's pumping arms
     up whatever the friend's own pose, run 1's host reference 1.76-2.53 ms, the World screens' inserts 35.6-45.6 ms, the last whole
     mut104 before the kit step build check round 2's, notime2's throw since the build). One slip left in the app on purpose:
     index.html's comment above rwCheer (line 18871) says an arm keeps its own pose if it cheers, else takes the spot's, but the code
     puts the pumping arms (the first spot's two, the second's right) up whatever the friend's own pose, as Build check round 1 now
     says. The page is not touched after its kit step; item 105's build, which reuses rwFig, corrects the comment.
+  - Fix (a skeptic, Dec 9): three findings, all real, none rejected.
+    (1) q104's main section did not hold main to the rest of item 104, as the line above said it did ("has all of it, not a part"): it
+    opened only kitr7 (a PR) at 390 x 844 with motion on, so three main pages built from 26db949's page, each missing one logged rule,
+    passed it as main did (`OK (14 checks)`): noplace (a place 1-3 never wins, so kitr6's detail has no site: decision 1), wide2 (two
+    crew at every width, the computer layout's four gone: decision 2) and nooffmark (rwOpen without its rwMark for a site that lands
+    still, so a race shown under Reduce Motion or Animate the world off keeps its mark and plays later: decision 3). Each fails q104's
+    own sections as the page (noplace trigger `FAIL 3`, wide2 once `FAIL 2`, nooffmark once `FAIL 4`). Now main with item 104 must also
+    show kitr6's site from the Races list, drawn and seen, `#3 of 30 AG 1:11:10`; at 1280 x 800 kitr7's six (ccccrf, four different
+    friends) drawn, seen and on the art's foot under the arch and banner, at the hero's foot and edges, each moving once (the first two
+    friends and the rider pumping, fred flapping, all bobbing); with the crew switched off, the rider and fred only (added with them: a
+    page ignoring the switch, crewon, passed too); under Reduce Motion kitr7 landing still, its mark spent then (a time, not old), and
+    still again once Reduce Motion is off, the mark as it was; with Animate the world off the same, and still with it back on (the page
+    again with that mark). The line above now says main must have the rest, not a part, each logged decision sampled on main's own page;
+    every rule of item 104 stays in q104's other sections, which runkit runs on each later item's page.
+    (2) The q95 run's note said signin, ids and move skip their main checks; signin still compares main's Account screen and its Account
+    & data page (two checks), and each of the three skips only its not-vacuous check. Put right above, in item 103's words.
+    (3) The csvplays note named riCommit for the importer's rwMark; the call is in riApply, beside gfMarkSeen (26db949's index.html,
+    line 19150), which riCommit calls, as does the sign-in gate's raceCsv once signed in. Put right above.
+    Runs (as above, logs and runs2.txt in probe104/merge/r2/, run2.sh and mkmut2.mjs there): `Q104_ONLY=main node q104.test.mjs NEW NEW`
+    `OK: item 104: Races, the race-site win (19 checks)` (51 s); with ../../fred/null-2fb6e2e-v127.html as main `OK: item 104: Races,
+    the race-site win (3 checks)`; `Q104_ONLY=cache,trigger,main node q104.test.mjs NEW NEW` `OK: item 104: Races, the race-site win (34
+    checks)` (68 s). Mutant main pages (q104 main with each as main): the skeptic's noplace `FAIL 1`, wide2 `FAIL 1`, nooffmark `FAIL 2`
+    (Reduce Motion and Animate the world off), keyonly (2fb6e2e's page with only the once-mark's key added, the build v128) `FAIL 14`,
+    nocss (26db949's page without the race site's CSS) `FAIL 6` and banhidden (the banner aria-hidden) `FAIL 1` (skep104m/mut-*, keyonly
+    built from 2fb6e2e's page, the others from main's, sha1 f7f4613b); crewon (mkmut2.mjs: rwDraw ignores the crew switch) `FAIL 1` (the
+    crew switched off only); the 13 above: nosite `FAIL 14`, nodraw `FAIL 11`, noban `FAIL 7`, nomark `FAIL 2`, noarch `FAIL 2`, nofred
+    `FAIL 11`, nocrew `FAIL 10`, nonwin `FAIL 1`, csvplays `FAIL 1`, noold `FAIL 1`, noclose `FAIL 1`, build127 `FAIL 1`, cssonly `FAIL
+    15`. Nothing loosened; no app change; main's page not rebuilt (the fix is in the kit only).
