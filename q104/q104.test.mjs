@@ -91,19 +91,25 @@
 //   main     (with [main null.html]) main before item 104, and the page before the merge (Q104_PREV, default
 //            ../../fred/null-2fb6e2e-v127.html: main 2fb6e2e's, v127): the race detail with no race site (no #rdWin, no fred world spot);
 //            (the merge, Dec 9 2026: main 26db949, v128) main with item 104 (any one of its parts in the page: the site's box #rdWin, the
-//            banner's .rw-ban rule, rwOpen or rwDraw, the once-mark's key bluebird.raceSite.v1) has all of it, not a part, read from main's
-//            own page (no hook): the build v128 or later (APP_BUILD = sw.js CACHE beside it); a winning race's detail (kitr7, a PR) opened
-//            from the Races list at 390 x 844 with motion on: the site the hero's last part, at its foot and edges under the chips; the
-//            finish arch (aria-hidden: two posts reaching the art's foot at its sides, the chequered beam across them behind the banner, 20
-//            px of it each side); the banner's real text (PR 5:03:30: white on navy, in the accessibility tree); the art 150-210 px; the
-//            crew's two, the rider with the medal and fred with his champagne drawn, seen and standing on the art's foot; every figure
-//            moving once (the friends and the rider pumping, fred flapping), the race's mark on this device spent then
-//            (bluebird.raceSite.v1), settled, nothing left in the page after Back; still the next time and after a reload (the mark
-//            kept); a race with no win (kitr1) and a race to come (kitr8): no site; a race the spreadsheet importer brought in (a PR,
-//            source csv), here and on another device (reaching this one saved after its mark began, no mark for it here): its site
-//            drawn, still; another device holding the same races when its mark began: the PR still there, marked old; no page errors.
-//            Once main has item 104, cache and trigger match the page before the merge (PREV), not main: main's own page there would
-//            be the page matched against itself
+//            banner's .rw-ban rule, rwOpen or rwDraw, the once-mark's key bluebird.raceSite.v1) must have the rest, not a part, read
+//            from main's own page (no hook): the build v128 or later (APP_BUILD = sw.js CACHE beside it); a winning race's detail
+//            (kitr7, a PR) opened from the Races list at 390 x 844 with motion on: the site the hero's last part, at its foot and edges
+//            under the chips; the finish arch (aria-hidden: two posts reaching the art's foot at its sides, the chequered beam across
+//            them behind the banner, 20 px of it each side); the banner's real text (PR 5:03:30: white on navy, in the accessibility
+//            tree); the art 150-210 px; the crew's two, the rider with the medal and fred with his champagne drawn, seen and standing on
+//            the art's foot; every figure moving once (the friends and the rider pumping, fred flapping), the race's mark on this device
+//            spent then (bluebird.raceSite.v1), settled, nothing left in the page after Back; still the next time and after a reload
+//            (the mark kept); a race with no win (kitr1) and a race to come (kitr8): no site; a place 1-3 with no PR (kitr6): its site
+//            drawn and seen, the banner #3 of 30 AG 1:11:10; a race the spreadsheet importer brought in (a PR, source csv), here and on
+//            another device (reaching this one saved after its mark began, no mark for it here): its site drawn, still; another device
+//            holding the same races when its mark began: the PR still there, marked old; (a skeptic, Dec 9) at 1280 x 800 (the 760 px
+//            dialog) four crew, the rider and fred (ccccrf) drawn, seen and on the art's foot under the arch and banner, the site at the
+//            hero's foot and edges, each moving once; the crew switched off: the rider and fred only; a new PR under Reduce Motion, and
+//            with Animate the world off, lands still with its mark spent then, and motion back on later (Reduce Motion off; Animate on,
+//            the page again with the mark kept) leaves it still; no page errors. The main section samples each decision on main's
+//            page; every rule of item 104 is in q104's other sections, which runkit runs on each later page. Once main has item 104,
+//            cache and trigger match the page before the merge (PREV), not main: main's own page there would be the page matched
+//            against itself
 // Every check a "still" site makes needs its figures drawn and to be seen (an empty site, or an invisible one, is never still). Q104_ONLY=section,section runs some sections.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -952,16 +958,19 @@ const mStill = async (p, ms = 2500) => { const t = Date.now(); let m = 0; while 
 const mWatch = p => p.evaluate(() => { const W = window.__q104m = { f: [] }; clearInterval(window.__q104mi); window.__q104mi = setInterval(() => { [...document.querySelectorAll('#rdWin .rw-s')].forEach((s, j) => {
   const f = W.f[j] || (W.f[j] = { k: (/rw-([crf])\b/.exec(s.className) || [, '?'])[1], go: 0, run: {} }); if (s.classList.contains('fwm-go')) f.go = 1; s.getAnimations({ subtree: true }).forEach(a => { if (a.playState === 'running') f.run[String(a.animationName).replace('fw-ch-', '')] = 1; }); }); }, 50); });
 const mRead = p => p.evaluate(() => ((window.__q104m || {}).f || []).map(f => f.k + ':' + f.go + ':' + Object.keys(f.run).sort().join('+')));
-const mFigsOk = w => w.length === 4 && w.every(t => { const [k, go, run] = t.split(':'), L = run.split('+'); return go === '1' && L.includes('bob') && (k === 'f' ? L.includes('flap') : L.includes('pump')); });
+/* (n figures: the first two friends and the rider pump, fred flaps, all bob; the computer layout's third and fourth friends only bob) */
+const mFigsOk = (w, n = 4) => w.length === n && w.every((t, j) => { const [k, go, run] = t.split(':'), L = run.split('+'); return go === '1' && L.includes('bob') && (k === 'f' ? L.includes('flap') : k === 'r' || j < 2 ? L.includes('pump') : true); });
 section('main', async () => {
   for (const [what, pg] of [['main', MAIN], ['main before item 104 (2fb6e2e, PREV)', PREV && fs.existsSync(PREV) ? PREV : null]]) {
     if (!pg) { console.log('  note: no ' + what + ' page given: its check is skipped'); continue; }
     const MS = fs.readFileSync(pg, 'utf8');
     if (what === 'main' && has104(MS)) {
-      /* item 104 on main (merged as 26db949, v128, Dec 9 2026): main has all of it, not a part: the build; a winning race's detail with its
-         site (where it stands, the arch, the banner's words, the figures drawn and seen); its one play on this device, its mark spent then
-         and kept (still the next time and after a reload); no site for a race with no win or one to come; an imported race still; a
-         race already here when another device's mark began, still there (main 2fb6e2e's page, PREV, still has none of it) */
+      /* item 104 on main (merged as 26db949, v128, Dec 9 2026): main with a part of it must have the rest: the build; a winning race's
+         detail with its site (where it stands, the arch, the banner's words, the figures drawn and seen); its one play on this device,
+         its mark spent then and kept (still the next time and after a reload); no site for a race with no win or one to come; a place
+         1-3 with no PR, a site; an imported race still; a race already here when another device's mark began, still there; the computer
+         layout's four crew; the crew switched off; Reduce Motion and Animate the world off landing it still, the mark spent (main
+         2fb6e2e's page, PREV, still has none of it). The rest of item 104's rules are q104's other sections, run on each later page */
       const build = +((/const APP_BUILD='fred-shell-v(\d+)'/.exec(MS) || [])[1] || 0), swf = path.join(path.dirname(pg), 'sw.js'), cache = fs.existsSync(swf) ? (fs.readFileSync(swf, 'utf8').match(/const CACHE = '([^']+)'/) || [])[1] || null : null;
       ok(build >= 128 && cache === 'fred-shell-v' + build, 'main: item 104 merged: the build v128 or later, sw.js CACHE = APP_BUILD (v' + build + ')', { build, cache });
       const o = await open(pg, { athlete: 'A', browser, motion: true, now: NOW, width: 390, height: 844, settings: RSET, storage: Object.assign({}, SEED, FRESH), route: () => null }); const p = o.p; ERRS.push(o.errors); p.on('dialog', d => d.accept());
@@ -981,6 +990,9 @@ section('main', async () => {
       ok(st2 && st3 && s2.drawn === 4 && s3.drawn === 4 && !!s3.mark && !!s3.mark.done && s3.mark.done.kitr7 === at, 'main: the once-mark kept on this device: the race again, and after a reload, still (its figures drawn and seen), the mark as it was spent', { st2, st3, at, now: s3.mark && s3.mark.done && s3.mark.done.kitr7 });
       const n1 = await mRace(p, 'kitr1', false); await back(p); const n8 = await mRace(p, 'kitr8', false); await back(p);
       ok(n1.open && n8.open && !n1.has && !n8.has && n1.parts === 0 && n8.parts === 0 && n1.fwm === 0 && n8.fwm === 0, 'main: a race with no win (kitr1, the first at its distance) and a race to come (kitr8): their details with no race site', { n1: { open: n1.open, parts: n1.parts, fwm: n1.fwm }, n8: { open: n8.open, parts: n8.parts, fwm: n8.fwm } });
+      /* (a skeptic, Dec 9) decision 1's other half: a place 1-3 with no PR wins too */
+      const k6 = await mRace(p, 'kitr6'); await back(p);
+      ok(k6.ban === '#3 of 30 AG 1:11:10' && k6.kinds === 'ccrf' && k6.drawn === 4 && k6.seen === 4, 'main: a place 1-3 with no PR (kitr6, #3 of 30 AG, its first sprint) opened from the Races list: its site drawn and seen, the banner its place and time', { ban: k6.ban, kinds: k6.kinds, drawn: k6.drawn, seen: k6.seen });
       /* the spreadsheet importer bringing in a race faster than every 70.3 here: a PR, imported (source csv): its site drawn, still */
       await tab(p, 'races'); await p.evaluate(() => document.getElementById('raceImportBtn').click()); await sleep(400);
       await p.setInputFiles('#riFile', { name: 'results.csv', mimeType: 'text/csv', buffer: Buffer.from('Race name,Date,Type,Overall time\nIRONMAN 70.3 Harbor,2026-10-10,70.3,4:50:00\n') }); await sleep(800);
@@ -1000,7 +1012,30 @@ section('main', async () => {
       const o3 = await open(pg, { athlete: 'A', browser, motion: true, now: NOW, width: 390, height: 844, settings: RSET, storage: Object.assign({}, SEED, FRESH, { 'bluebird.races.v1': SEED['bluebird.races.v1'].concat([CX]) }), route: () => null }); ERRS.push(o3.errors);
       await tab(o3.p, 'races'); const c0 = await mRace(o3.p, 'csvx'), cst = await mStill(o3.p, 3000), c1 = await MS0(o3.p);
       ok(c0.ban === 'PR 4:50:00' && c0.kinds === 'ccrf' && cst, 'main: a race the spreadsheet importer brought in on another device, reaching this one (source csv, saved after this device’s mark began, no mark for it here): its site drawn and seen, still', { ban: c0.ban, kinds: c0.kinds, still: cst, mark: c1.mark && c1.mark.done && c1.mark.done.csvx });
-      await o3.close(); continue; }
+      await o3.close();
+      /* (a skeptic, Dec 9) decision 2's widths and the crew switch: the computer layout (the 760 px dialog: four crew from 560 px), all six
+         drawn, seen, standing on the art's foot under the arch and banner, each moving once; the crew switched off: the rider and fred only */
+      const mo = (o = {}) => open(pg, Object.assign({ athlete: 'A', browser, motion: true, now: NOW, width: 390, height: 844, route: () => null }, o, { settings: Object.assign({}, RSET, o.settings || {}), storage: Object.assign({}, SEED, o.storage || FRESH) })).then(x => { ERRS.push(x.errors); x.p.on('dialog', d => d.accept()); return x; });
+      { const z = await mo({ width: 1280, height: 800 }), q = z.p; await tab(q, 'races'); await mWatch(q); const w0 = await mRace(q, 'kitr7'), wg = w0.has ? await MGEO(q) : null, wf = wg ? wg.figs : [], wc = wf.filter(f => f.k === 'c');
+        const wfg = (await until(async () => { const w = await mRead(q); return mFigsOk(w, 6) ? w : null; }, 8000, 100)) || await mRead(q), wp = wg && wg.place;
+        ok(w0.kinds === 'ccccrf' && w0.drawn === 6 && w0.seen === 6 && w0.ban === 'PR 5:03:30' && wc.length === 4 && new Set(wc.map(f => f.i)).size === 4 && wc.every(f => /^\d+$/.test(f.i || '')) && wf.every(f => f.foot <= 1.5 && f.h > 50)
+          && !!wp && wp.inHero && wp.last && wp.afterChips && wp.foot <= 1 && wp.left <= 1 && wp.right <= 1 && archOK(wg) && mFigsOk(wfg, 6),
+          'main: the computer layout (1280 x 800, the 760 px dialog): kitr7’s site with four crew, the rider and fred, six drawn, seen and standing on the art’s foot, under the arch and banner at the hero’s foot and edges; each moves once', { kinds: w0.kinds, drawn: w0.drawn, seen: w0.seen, ban: w0.ban, crew: wc.map(f => f.i), place: wp, arch: archOK(wg), figs: wfg });
+        await z.close(); }
+      { const z = await mo({ settings: { crewShow: false } }), q = z.p; await tab(q, 'races'); const c0 = await mRace(q, 'kitr7');
+        ok(c0.kinds === 'rf' && c0.drawn === 2 && c0.seen === 2 && c0.ban === 'PR 5:03:30', 'main: the crew switched off: kitr7’s site with the rider and fred only, drawn and seen', { kinds: c0.kinds, drawn: c0.drawn, seen: c0.seen, ban: c0.ban });
+        await z.close(); }
+      /* (a skeptic, Dec 9) decision 3's still landing: a new PR shown under Reduce Motion, or with Animate the world off, lands still and
+         spends its mark then, so motion back on later never plays it */
+      { const z = await mo({ motion: false }), q = z.p; await tab(q, 'races'); const r0 = await mRace(q, 'kitr7'), rst = await mStill(q, 3000), r1 = await MS0(q), rat = r1.mark && r1.mark.done ? r1.mark.done.kitr7 : null;
+        await back(q); await q.emulateMedia({ reducedMotion: 'no-preference' }); await sleep(300); const r2 = await mRace(q, 'kitr7'), rst2 = await mStill(q, 3000), r3 = await MS0(q);
+        ok(r0.drawn === 4 && rst && typeof rat === 'string' && rat !== 'old' && r2.drawn === 4 && rst2 && !!r3.mark && !!r3.mark.done && r3.mark.done.kitr7 === rat, 'main: Reduce Motion: a new PR’s site (kitr7) lands still, drawn and seen, the race’s mark spent then; Reduce Motion turned off afterwards: the race again still, the mark as it was', { drawn: [r0.drawn, r2.drawn], still: [rst, rst2], at: rat, now: r3.mark && r3.mark.done && r3.mark.done.kitr7 });
+        await z.close(); }
+      { const z = await mo({ settings: { worldMotion: false } }), q = z.p; await tab(q, 'races'); const a0 = await mRace(q, 'kitr7'), ast = await mStill(q, 3000), a1 = await MS0(q), aat = a1.mark && a1.mark.done ? a1.mark.done.kitr7 : null; await z.close();
+        const y = await mo({ storage: { 'bluebird.raceSite.v1': a1.mark || {} } }), u = y.p; await tab(u, 'races'); const a2 = await mRace(u, 'kitr7'), ast2 = await mStill(u, 3000), a3 = await MS0(u);
+        ok(a0.drawn === 4 && ast && typeof aat === 'string' && aat !== 'old' && a2.drawn === 4 && ast2 && !!a3.mark && !!a3.mark.done && a3.mark.done.kitr7 === aat, 'main: Animate the world off: a new PR’s site (kitr7) lands still, drawn and seen, the race’s mark spent then; Animate the world back on (the page again, the mark kept): still', { drawn: [a0.drawn, a2.drawn], still: [ast, ast2], at: aat, now: a3.mark && a3.mark.done && a3.mark.done.kitr7 });
+        await y.close(); }
+      continue; }
     const o = await open(pg, { athlete: 'A', browser, motion: false, now: NOW, settings: RSET, storage: SEED, route: () => null }); const p = o.p;
     await tab(p, 'races'); await p.evaluate(() => document.querySelector('[data-race-open="kitr7"]').click()); await sleep(800);
     const r = await p.evaluate(() => ({ open: !document.querySelector('.rd-modal').hidden, site: !!document.getElementById('rdWin'), art: document.querySelectorAll('.rd-modal .fwm').length }));
