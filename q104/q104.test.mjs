@@ -88,7 +88,22 @@
 //            it now: still on both; the spreadsheet importer on A replacing a race already in the list (an upcoming race given its results)
 //            and adding one that is not (2019, AG 2): source csv, still on A and, synced, on B; a device holding its own data (or another account's) taking the account's data at sign-in
 //            (Replace: syncReplace and a reload): an old race first arriving with a later save's stamp is old there, still; a new one plays
-//   main     (with [main null.html]) main before item 104: the race detail with no race site, no .rw-ban rule
+//   main     (with [main null.html]) main before item 104, and the page before the merge (Q104_PREV, default
+//            ../../fred/null-2fb6e2e-v127.html: main 2fb6e2e's, v127): the race detail with no race site (no #rdWin, no fred world spot);
+//            (the merge, Dec 9 2026: main 26db949, v128) main with item 104 (any one of its parts in the page: the site's box #rdWin, the
+//            banner's .rw-ban rule, rwOpen or rwDraw, the once-mark's key bluebird.raceSite.v1) has all of it, not a part, read from main's
+//            own page (no hook): the build v128 or later (APP_BUILD = sw.js CACHE beside it); a winning race's detail (kitr7, a PR) opened
+//            from the Races list at 390 x 844 with motion on: the site the hero's last part, at its foot and edges under the chips; the
+//            finish arch (aria-hidden: two posts reaching the art's foot at its sides, the chequered beam across them behind the banner, 20
+//            px of it each side); the banner's real text (PR 5:03:30: white on navy, in the accessibility tree); the art 150-210 px; the
+//            crew's two, the rider with the medal and fred with his champagne drawn, seen and standing on the art's foot; every figure
+//            moving once (the friends and the rider pumping, fred flapping), the race's mark on this device spent then
+//            (bluebird.raceSite.v1), settled, nothing left in the page after Back; still the next time and after a reload (the mark
+//            kept); a race with no win (kitr1) and a race to come (kitr8): no site; a race the spreadsheet importer brought in (a PR,
+//            source csv), here and on another device (reaching this one saved after its mark began, no mark for it here): its site
+//            drawn, still; another device holding the same races when its mark began: the PR still there, marked old; no page errors.
+//            Once main has item 104, cache and trigger match the page before the merge (PREV), not main: main's own page there would
+//            be the page matched against itself
 // Every check a "still" site makes needs its figures drawn and to be seen (an empty site, or an invisible one, is never still). Q104_ONLY=section,section runs some sections.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -102,7 +117,14 @@ const PAGE = path.resolve(process.argv[2] || '../../fred104/null.html'), MAIN = 
 const ONLY = (process.env.Q104_ONLY || '').split(',').filter(Boolean);
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const REPO = process.env.Q104_REPO || path.resolve(HERE, '../../wt-q104');
-const MAINREF = MAIN || path.resolve(HERE, '../../fred/null.html'); /* main's page: the bundle blocks, the Races page and the card to match */
+const PREV = process.env.Q104_PREV === undefined ? path.resolve(HERE, '../../fred/null-2fb6e2e-v127.html') : process.env.Q104_PREV; /* main's page before the merge (2fb6e2e, v127): the main section, and the page cache and trigger match once main has item 104 */
+/* item 104 in a page: any one of its parts (the site's box, the banner's rule, rwOpen or rwDraw, the once-mark's key), so a main with a part
+   of it is held to all of it */
+const has104 = s => s.includes('id="rdWin"') || s.includes('.rw-ban{') || /\nfunction rw(Open|Draw)\(/.test(s) || s.includes('bluebird.raceSite.v1');
+/* main's page: the bundle blocks, the Races page and the card to match (main before item 104; once main has it, the page before the merge,
+   PREV: main's own would be the page matched against itself) */
+const MAIN0 = MAIN || path.resolve(HERE, '../../fred/null.html'), MAINREF = fs.existsSync(MAIN0) && has104(fs.readFileSync(MAIN0, 'utf8')) ? PREV : MAIN0;
+const refGone = name => { if (MAINREF && fs.existsSync(MAINREF)) { if (MAINREF !== MAIN0) console.log('  note: ' + name + ': main has item 104, so the page matched here is the one before the merge (' + MAINREF + ')'); return false; } ok(false, name + ': main has item 104, and the page before it (Q104_PREV, ' + PREV + ') is not there', { MAIN: MAIN0, PREV }); return true; };
 const C = checker('q104 '), ok = C.ok, ERRS = [];
 const SRC = fs.readFileSync(PAGE, 'utf8');
 const HAS = /\nfunction rwDraw\(/.test(SRC) && SRC.includes('.rw-ban{');
@@ -184,12 +206,14 @@ const section = (name, fn) => sections.push([name, fn]);
 section('cache', async () => {
   const sw = fs.readFileSync(path.join(path.dirname(PAGE), 'sw.js'), 'utf8'), cache = (/const CACHE = '([^']+)'/.exec(sw) || [])[1], build = (/const APP_BUILD='([^']+)'/.exec(SRC) || [])[1], v = s => +((/v(\d+)$/.exec(s || '') || [])[1] || 0);
   ok(cache && cache === build && v(build) >= 128, 'cache: sw.js CACHE = APP_BUILD, v128 or later (' + build + ')', { cache, build });
+  if (refGone('cache')) return;
   const blk = s => [(/<style id="fwCss">[\s\S]*?<\/style>/.exec(s) || [''])[0], (/<script id="fwJs">[\s\S]*?<\/script>/.exec(s) || [''])[0]], m = fs.readFileSync(MAINREF, 'utf8'), a = blk(SRC), b = blk(m);
   ok(a[0].length > 1000 && a[1].length > 1000 && a[0] === b[0] && a[1] === b[1] && /fred world v9 start/.test(a[1]), 'cache: the fred world bundle, both blocks, byte for byte main’s (v9 unchanged)', { css: a[0] === b[0], js: a[1] === b[1] });
 });
 
 /* ---------------------------------------------------------------- which races, where */
 section('trigger', async () => {
+  if (refGone('trigger')) return;
   const x = await openR({ motion: false }), p = x.p;
   const chips = () => p.evaluate(() => [...document.querySelectorAll('.rd-modal:not([hidden]) .rd-hero .rd-chip')].map(e => e.textContent.replace(/\s+/g, ' ').trim()));
   const W = {}, CH = {}; for (const id of ['kitr1', 'kitr2', 'kitr3', 'kitr4', 'kitr5', 'kitr6', 'kitr7', 'kitr8']) { W[id] = (await race(p, id, null, { direct: true })).ban; CH[id] = await chips(); await back(p); }
@@ -896,14 +920,91 @@ section('devices', async () => {
 });
 
 /* ---------------------------------------------------------------- main */
+/* main's page read from the page alone (main's own page, as built: no hook): the race detail's site, its parts and its figures, the
+   modal's race-site parts and fred world spots, the race-site spots left anywhere, the once-mark */
+const MS0 = p => p.evaluate(() => { const seen = s => { const v = s.querySelector('svg'); if (!v || !v.getClientRects().length || getComputedStyle(v).visibility !== 'visible') return false; let o = 1; for (let e = v; e; e = e.parentElement) { const c = getComputedStyle(e); o *= +c.opacity; if (c.filter !== 'none' || c.clipPath !== 'none' || (c.maskImage || 'none') !== 'none') return false; } return o > .99; };
+  const m = document.querySelector('.rd-modal'), b = document.getElementById('rdWin'), sp = b ? [...b.querySelectorAll('.rw-s')] : [], A = b ? b.getAnimations({ subtree: true }).filter(a => String(a.animationName || '').startsWith('fw-') && a.playState === 'running') : [];
+  let mark = null; try { mark = JSON.parse(localStorage.getItem('bluebird.raceSite.v1') || 'null'); } catch (e) {}
+  return { open: !!m && !m.hidden, has: !!b, parts: m ? m.querySelectorAll('#rdWin, .rw-ban, .rw-arch, .rw-art, .rw-s').length : 0, fwm: m ? m.querySelectorAll('.fwm').length : 0, left: document.querySelectorAll('.rw-s').length,
+    ban: b && b.querySelector('.rw-ban') ? b.querySelector('.rw-ban').textContent.replace(/\s+/g, ' ').trim() : null, n: sp.length, drawn: sp.filter(s => s.querySelector('svg')).length, seen: sp.filter(seen).length,
+    go: sp.filter(s => s.classList.contains('fwm-go')).length, run: A.length, kinds: sp.map(s => (/rw-([crf])\b/.exec(s.className) || [, '?'])[1]).join(''), mark }; });
+/* where it stands and what it is made of: the hero's foot; the arch's posts and beam, the banner, the art; each figure's drawing */
+const MGEO = p => p.evaluate(() => { const b = document.getElementById('rdWin'), h = b && b.closest('.rd-hero'); if (!b || !h) return null;
+  const R = e => e.getBoundingClientRect(), bx = e => { if (!e) return null; const r = R(e), c = getComputedStyle(e); return { l: +r.left.toFixed(1), r: +r.right.toFixed(1), t: +r.top.toFixed(1), b: +r.bottom.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1), vis: c.display !== 'none' && c.visibility === 'visible' && +c.opacity === 1, bg: c.backgroundColor, img: c.backgroundImage.slice(0, 32) }; };
+  const hr = R(h), br = R(b), cs = getComputedStyle(h), ch = h.querySelector('.rd-chips'), ban = b.querySelector('.rw-ban'), arch = b.querySelector('.rw-arch'), art = b.querySelector('.rw-art'), bc = ban && getComputedStyle(ban), tx = s => { const e = ban && ban.querySelector(s); return e ? e.textContent.trim() : null; };
+  return { place: { inHero: !!h.parentElement && h.parentElement.classList.contains('rd-body') && h === h.parentElement.firstElementChild, last: h.lastElementChild === b, afterChips: !!ch && br.top >= R(ch).bottom - .5,
+      foot: +Math.abs(hr.bottom - parseFloat(cs.borderBottomWidth) - br.bottom).toFixed(1), left: +Math.abs(hr.left + parseFloat(cs.borderLeftWidth) - br.left).toFixed(1), right: +Math.abs(hr.right - parseFloat(cs.borderRightWidth) - br.right).toFixed(1) },
+    arch: arch ? { hidden: arch.getAttribute('aria-hidden'), posts: [...arch.querySelectorAll('.rw-p')].map(bx), beam: bx(arch.querySelector('.rw-b')) } : null,
+    art: art ? Object.assign(bx(art), { hidden: art.getAttribute('aria-hidden') }) : null,
+    ban: ban ? Object.assign(bx(ban), { label: tx('.rw-l'), time: tx('.rw-t'), color: bc.color, hidden: !!ban.closest('[aria-hidden="true"]') }) : null,
+    figs: [...b.querySelectorAll('.rw-s')].map(s => { const v = s.querySelector('svg'); return { k: (/rw-([crf])\b/.exec(s.className) || [, '?'])[1], i: s.dataset.i == null ? null : s.dataset.i, svg: v ? v.getAttribute('class') : null,
+      medal: !!s.querySelector('circle[fill="#F2C14E"]'), champ: !!s.querySelector('rect[fill="#F7D774"]'), foot: art ? +Math.abs(R(s).bottom - R(art).bottom).toFixed(1) : null, h: +R(s).height.toFixed(1) }; }) }; });
+const archOK = g => { const a = g && g.arch, P = a && a.posts, m = g && g.ban, t = g && g.art; if (!a || !P || P.length !== 2 || !a.beam || !m || !t) return false; const mid = (t.l + t.r) / 2;
+  return a.hidden === 'true' && P.every(q => q.vis && q.w >= 8 && q.h >= t.h * .5 && Math.abs(q.b - t.b) <= 1.5 && q.bg === 'rgb(23, 155, 204)') && P[0].r < mid && P[1].l > mid && P[1].r - P[0].l >= t.w * .6
+    && a.beam.vis && /conic-gradient/.test(a.beam.img) && a.beam.l <= P[0].l + 1 && a.beam.r >= P[1].r - 1 && a.beam.t < m.b && a.beam.b > m.t && m.l - a.beam.l >= 20 && a.beam.r - m.r >= 20; };
+/* the race's detail opened from the Races list as a rider opens it; with a site, until its figures are drawn */
+const mRace = async (p, id, site = true) => { if (!(await p.evaluate(() => document.getElementById('view-races').classList.contains('active')))) await tab(p, 'races');
+  await p.evaluate(id => (document.querySelector('#raceList [data-race-open="' + id + '"]') || document.querySelector('[data-race-open="' + id + '"]')).click(), id);
+  if (!site) { await until(async () => (await MS0(p)).open, 8000); await sleep(800); return MS0(p); }
+  return (await until(async () => { const s = await MS0(p); return s.open && s.n > 0 && s.drawn === s.n ? s : null; }, 15000)) || MS0(p); };
+const mStill = async (p, ms = 2500) => { const t = Date.now(); let m = 0; while (Date.now() - t < ms) { const s = await MS0(p); m = Math.max(m, s.go, s.run); await sleep(100); } const s = await MS0(p); return m === 0 && s.n > 0 && s.drawn === s.n && s.seen === s.n; };
+/* each figure while it moves (a sampler in the page every 50 ms): in .fwm-go, and the loops it ran */
+const mWatch = p => p.evaluate(() => { const W = window.__q104m = { f: [] }; clearInterval(window.__q104mi); window.__q104mi = setInterval(() => { [...document.querySelectorAll('#rdWin .rw-s')].forEach((s, j) => {
+  const f = W.f[j] || (W.f[j] = { k: (/rw-([crf])\b/.exec(s.className) || [, '?'])[1], go: 0, run: {} }); if (s.classList.contains('fwm-go')) f.go = 1; s.getAnimations({ subtree: true }).forEach(a => { if (a.playState === 'running') f.run[String(a.animationName).replace('fw-ch-', '')] = 1; }); }); }, 50); });
+const mRead = p => p.evaluate(() => ((window.__q104m || {}).f || []).map(f => f.k + ':' + f.go + ':' + Object.keys(f.run).sort().join('+')));
+const mFigsOk = w => w.length === 4 && w.every(t => { const [k, go, run] = t.split(':'), L = run.split('+'); return go === '1' && L.includes('bob') && (k === 'f' ? L.includes('flap') : L.includes('pump')); });
 section('main', async () => {
-  if (!MAIN) { console.log('  note: main: no main page given'); return; }
-  const m = fs.readFileSync(MAIN, 'utf8'), has = /\nfunction rwDraw\(/.test(m) || m.includes('.rw-ban{');
-  if (has) { console.log('  note: main has item 104 (the race site): its own checks run on it as the page'); return; }
-  const o = await open(MAIN, { athlete: 'A', browser, motion: false, now: NOW, settings: RSET, storage: SEED, route: () => null }); const p = o.p;
-  await tab(p, 'races'); await p.evaluate(() => document.querySelector('[data-race-open="kitr7"]').click()); await sleep(800);
-  const r = await p.evaluate(() => ({ open: !document.querySelector('.rd-modal').hidden, site: !!document.getElementById('rdWin'), art: document.querySelectorAll('.rd-modal .fwm').length }));
-  ok(r.open && !r.site && r.art === 0, 'main’s page: the race detail with no race site', r); await o.close();
+  for (const [what, pg] of [['main', MAIN], ['main before item 104 (2fb6e2e, PREV)', PREV && fs.existsSync(PREV) ? PREV : null]]) {
+    if (!pg) { console.log('  note: no ' + what + ' page given: its check is skipped'); continue; }
+    const MS = fs.readFileSync(pg, 'utf8');
+    if (what === 'main' && has104(MS)) {
+      /* item 104 on main (merged as 26db949, v128, Dec 9 2026): main has all of it, not a part: the build; a winning race's detail with its
+         site (where it stands, the arch, the banner's words, the figures drawn and seen); its one play on this device, its mark spent then
+         and kept (still the next time and after a reload); no site for a race with no win or one to come; an imported race still; a
+         race already here when another device's mark began, still there (main 2fb6e2e's page, PREV, still has none of it) */
+      const build = +((/const APP_BUILD='fred-shell-v(\d+)'/.exec(MS) || [])[1] || 0), swf = path.join(path.dirname(pg), 'sw.js'), cache = fs.existsSync(swf) ? (fs.readFileSync(swf, 'utf8').match(/const CACHE = '([^']+)'/) || [])[1] || null : null;
+      ok(build >= 128 && cache === 'fred-shell-v' + build, 'main: item 104 merged: the build v128 or later, sw.js CACHE = APP_BUILD (v' + build + ')', { build, cache });
+      const o = await open(pg, { athlete: 'A', browser, motion: true, now: NOW, width: 390, height: 844, settings: RSET, storage: Object.assign({}, SEED, FRESH), route: () => null }); const p = o.p; ERRS.push(o.errors); p.on('dialog', d => d.accept());
+      await tab(p, 'races'); await mWatch(p); const s0 = await mRace(p, 'kitr7'), g = s0.has ? await MGEO(p) : null, pl = g && g.place;
+      ok(!!pl && pl.inHero && pl.last && pl.afterChips && pl.foot <= 1 && pl.left <= 1 && pl.right <= 1, 'main: a winning race’s detail (kitr7, a PR) opened from the Races list: the race site at its hero’s foot (its last part, under the chips, to the hero’s edges and bottom)', { has: s0.has, pl });
+      ok(archOK(g), 'main: the finish arch (aria-hidden): two posts reaching the art’s foot at its sides, the chequered beam across them behind the banner, 20 px or more of it each side', g && { arch: g.arch, ban: g.ban, art: g.art });
+      ok(!!g && !!g.ban && g.ban.label === 'PR' && g.ban.time === '5:03:30' && s0.ban === 'PR 5:03:30' && g.ban.vis && !g.ban.hidden && g.ban.color === 'rgb(255, 255, 255)' && g.ban.bg === 'rgb(28, 36, 64)' && !!g.art && g.art.hidden === 'true' && g.art.h >= 150 && g.art.h <= 210,
+        'main: the banner’s real text (PR 5:03:30: what it won and its time, white on navy, in the accessibility tree), the art aria-hidden, 150-210 px', g && { ban: g.ban, art: g.art, text: s0.ban });
+      const F = g ? g.figs : [], cr = F.filter(f => f.k === 'c');
+      ok(s0.kinds === 'ccrf' && s0.drawn === 4 && s0.seen === 4 && cr.length === 2 && cr.every(f => /^\d+$/.test(f.i || '') && f.svg === 'fw-person-svg') && cr[0].i !== cr[1].i && F[2].svg === 'fw-person-svg' && F[2].medal && F[3].svg === 'fw-bird-svg' && F[3].champ && F.every(f => f.foot <= 1.5 && f.h > 50),
+        'main: its figures drawn and seen: the crew’s two, the rider with the medal, fred with his champagne, each standing on the art’s foot', { kinds: s0.kinds, drawn: s0.drawn, seen: s0.seen, figs: F });
+      const fg = (await until(async () => { const w = await mRead(p); return mFigsOk(w) ? w : null; }, 6000, 100)) || await mRead(p), s1 = await MS0(p), at = s1.mark && s1.mark.done ? s1.mark.done.kitr7 : null;
+      ok(mFigsOk(fg) && typeof at === 'string' && at !== 'old', 'main: a new PR’s site plays once: every figure moves (the friends and the rider pump, fred flaps, all bob), the race’s mark on this device spent then (bluebird.raceSite.v1)', { fg, mark: s1.mark });
+      const end = await until(async () => { const s = await MS0(p); return s.go === 0 && s.run === 0 ? true : null; }, 12000, 100); await back(p); const shut = await MS0(p);
+      ok(!!end && !shut.open && shut.left === 0, 'main: it settles with nothing left running; Back: no figure of it left in the page', { end, shut: { open: shut.open, left: shut.left } });
+      const s2 = await mRace(p, 'kitr7'), st2 = await mStill(p); await back(p); await reload(p); await sleep(500); const s3 = await mRace(p, 'kitr7'), st3 = await mStill(p); await back(p);
+      ok(st2 && st3 && s2.drawn === 4 && s3.drawn === 4 && !!s3.mark && !!s3.mark.done && s3.mark.done.kitr7 === at, 'main: the once-mark kept on this device: the race again, and after a reload, still (its figures drawn and seen), the mark as it was spent', { st2, st3, at, now: s3.mark && s3.mark.done && s3.mark.done.kitr7 });
+      const n1 = await mRace(p, 'kitr1', false); await back(p); const n8 = await mRace(p, 'kitr8', false); await back(p);
+      ok(n1.open && n8.open && !n1.has && !n8.has && n1.parts === 0 && n8.parts === 0 && n1.fwm === 0 && n8.fwm === 0, 'main: a race with no win (kitr1, the first at its distance) and a race to come (kitr8): their details with no race site', { n1: { open: n1.open, parts: n1.parts, fwm: n1.fwm }, n8: { open: n8.open, parts: n8.parts, fwm: n8.fwm } });
+      /* the spreadsheet importer bringing in a race faster than every 70.3 here: a PR, imported (source csv): its site drawn, still */
+      await tab(p, 'races'); await p.evaluate(() => document.getElementById('raceImportBtn').click()); await sleep(400);
+      await p.setInputFiles('#riFile', { name: 'results.csv', mimeType: 'text/csv', buffer: Buffer.from('Race name,Date,Type,Overall time\nIRONMAN 70.3 Harbor,2026-10-10,70.3,4:50:00\n') }); await sleep(800);
+      await p.click('#riModal [data-ri="preview"]'); await sleep(500); await p.click('#riModal [data-ri="commit"]');
+      const imp = await until(() => p.evaluate(() => { const r = (JSON.parse(localStorage.getItem('bluebird.races.v1') || '[]') || []).find(r => r && r.date === '2026-10-10'); return r ? { id: r.id, source: r.source || null } : null; }), 8000);
+      const si = imp ? await mRace(p, imp.id) : null, sti = si ? await mStill(p, 3000) : false;
+      ok(!!imp && imp.source === 'csv' && !!si && si.ban === 'PR 4:50:00' && si.kinds === 'ccrf' && sti, 'main: a race the spreadsheet importer brought in (a PR, source csv): its site drawn and seen, still (an imported race never plays)', { imp, ban: si && si.ban, kinds: si && si.kinds, still: sti });
+      await o.close();
+      /* another device holding the same races when its mark began (no mark yet): the PR there is old, still */
+      const o2 = await open(pg, { athlete: 'A', browser, motion: true, now: NOW, width: 390, height: 844, settings: RSET, storage: SEED, route: () => null }); ERRS.push(o2.errors);
+      await tab(o2.p, 'races'); const d0 = await mRace(o2.p, 'kitr7'), dst = await mStill(o2.p, 3000), d1 = await MS0(o2.p);
+      ok(d0.drawn === 4 && dst && !!d1.mark && !!d1.mark.done && d1.mark.done.kitr7 === 'old', 'main: a device whose mark began with the race already on it: the PR’s site there still, marked old (it never plays)', { drawn: d0.drawn, still: dst, mark: d1.mark });
+      await o2.close();
+      /* a race the spreadsheet importer brought in on another device, reaching this one (source csv, saved after this device's mark began,
+         no mark for it here: the importer's own mark is that device's): still here too (imported never plays, on any device) */
+      const CX = Object.assign(R70('csvx', '2026-09-20', 17400), { source: 'csv', createdAt: '2026-09-21T18:00:00.000Z', updatedAt: '2026-09-21T18:00:00.000Z' });
+      const o3 = await open(pg, { athlete: 'A', browser, motion: true, now: NOW, width: 390, height: 844, settings: RSET, storage: Object.assign({}, SEED, FRESH, { 'bluebird.races.v1': SEED['bluebird.races.v1'].concat([CX]) }), route: () => null }); ERRS.push(o3.errors);
+      await tab(o3.p, 'races'); const c0 = await mRace(o3.p, 'csvx'), cst = await mStill(o3.p, 3000), c1 = await MS0(o3.p);
+      ok(c0.ban === 'PR 4:50:00' && c0.kinds === 'ccrf' && cst, 'main: a race the spreadsheet importer brought in on another device, reaching this one (source csv, saved after this device’s mark began, no mark for it here): its site drawn and seen, still', { ban: c0.ban, kinds: c0.kinds, still: cst, mark: c1.mark && c1.mark.done && c1.mark.done.csvx });
+      await o3.close(); continue; }
+    const o = await open(pg, { athlete: 'A', browser, motion: false, now: NOW, settings: RSET, storage: SEED, route: () => null }); const p = o.p;
+    await tab(p, 'races'); await p.evaluate(() => document.querySelector('[data-race-open="kitr7"]').click()); await sleep(800);
+    const r = await p.evaluate(() => ({ open: !document.querySelector('.rd-modal').hidden, site: !!document.getElementById('rdWin'), art: document.querySelectorAll('.rd-modal .fwm').length }));
+    ok(r.open && !r.site && r.art === 0, (what === 'main' ? 'main’s page' : what) + ': the race detail with no race site', r); await o.close(); }
 });
 
 for (const [name, fn] of sections) {
