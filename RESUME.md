@@ -324,18 +324,21 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   (sha1 f7f4613b, byte for byte fred104's 7a94e4c page; the pages before it kept as fred/null-2fb6e2e-v127.html,
   fred/null-b55b7a5-v126.html, fred/null-f3d8c1e-v125.html and fred/null-a2d78ab-v124.html), so the 10 run on main from here on, and
   q104's main section needs the rest of item 104 when main has any part of it: the build's decisions 1-13 and 19 of the 22 choices
-  for Mark each have a case or more on main's own page, not every case (four skeptics' fixes, Dec 9: the first added a place 1-3,
+  for Mark each have a case or more on main's own page, not every case (five skeptics' fixes, Dec 9-10: the first added a place 1-3,
   the computer layout's four crew, the crew switched off, and Reduce Motion and Animate the world off spending the mark; the second
   the rest, among them parking, the two once-marks, the crew's medals and a glum friend, print and forced colours, the run's side,
   the 320/200% fold, the importers and restore, the shortcuts, the backup and the troubleshooting copy; the third made the backup
   and the copy by value (the same before and after a play and beside another device's, no start or spent time in them whole or as
   ms), the crew on the holiday dates, and friend 4's straight face grinning at a Sep 26 win; the fourth gave that other device a
-  start of its own (Feb 1, not Jan 1), so the start in any spelling the comparison keeps shows, and reads back each time it sets
-  aside: no start in any spelling, no spent time whole or to the ms; main 38 checks, q104 whole on main's page 278 in 546 s).
+  start of its own (Feb 1, not Jan 1) and read back each time the comparison set aside by shape (ISO, ms, the date string), but
+  the start's day in such a shape still passed [skeptic 5]; the fifth (Dec 10) sets aside only the backup's and the copy's own
+  times, by place, each the time it was made, so the start in any spelling that tells Jan 1 from Feb 1 (its day in any shape)
+  shows, and a spent time whole, to the ms or to the second; main 38 checks, q104 whole on main's page 278 in 546 s at the fourth).
   Not on main: choice 16 and choice 15's sync (a signed-in device pair: q104 devices), choices 21 and 22 (nothing of item 104's to
-  see), the cheer's frown, brows and flat tyre (Marc's alone, never at a win). The page before the merge, Q104_PREV, default
-  fred/null-2fb6e2e-v127.html, still none. q104's cache and trigger sections match Q104_PREV, not main, once main has item 104
-  (DECISIONS.md Item 104, Merge).
+  see), the cheer's frown, brows and flat tyre (Marc's alone, never at a win); not seen in the backup or the copy: a spent time to
+  the minute or coarser where the text's own time stood before the play, a start as its year or time of day alone. The page
+  before the merge, Q104_PREV, default fred/null-2fb6e2e-v127.html, still none. q104's cache and trigger sections match
+  Q104_PREV, not main, once main has item 104 (DECISIONS.md Item 104, Merge).
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with

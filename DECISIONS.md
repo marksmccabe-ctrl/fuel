@@ -6081,7 +6081,9 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
       and before and after: Fix (skeptic 3) below.] [Skeptic 4: by value then for the start's two spellings only (ISO to the second,
       ms): every device compared began its mark on Jan 1, so the comparison could not see the start, and a backup carrying it as
       seconds and a copy carrying its day passed; since its fix the other device's mark begins on Feb 1 and each time set aside is
-      read back: Fix (skeptic 4) below.]
+      read back: Fix (skeptic 4) below.] [Skeptic 5: the comparison still set aside every time by its shape, so the start's day in
+      such a shape (ms, ISO, the date string) passed; since its fix only the backup's and the copy's own times are set aside, by
+      place: Fix (skeptic 5) below.]
     - choice 8: at 320 x 568 and 200% the site under the fold does not move and keeps its mark until it is scrolled to, then plays.
     - choice 9: kitr2 (old) edited into a win by hand (AG place 2): "#2 of 44 AG 2:28:20", still, still old.
     - choice 10: a 2019 race made and saved after the mark began plays once.
@@ -6197,7 +6199,10 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     no start in any spelling (one the comparison keeps differs between Jan 1 and Feb 1; one it sets aside is read back to the
     second); no spent time whole, or read back to the ms; a spent time added in any spelling changes the backup or copy between
     before and after the play. Not seen: a spent time written to the second only, in place of a time already there (the copy's
-    own date string, say).
+    own date string, say). [Skeptic 5: not so for the start: one in a shape TT sets aside but less precise than the second (its
+    day: local midnight as ms, ISO or the date string), or with a zone TT left outside ('+0900'), read '<t>' on both devices and
+    was never at either start's second, so it passed; since its fix only the backup's and the copy's own times are set aside, by
+    place, each the time it was made, and that spent time to the second is seen too: Fix (skeptic 5) below.]
     (2, a nit) mCrew's comment writes the cheer out as "no brows, no flat tyre" but named only the frown and the brows as never
     reached on main. The flat tyre (flat:false) is not reached either: friend 10, Marc, alone has one (skep104o4/probe/brows.mjs, run
     again: `[[10,true,"frown",true]]`, r5/logs/probe-brows-skep.log), and he never stands at a win (rwGlum; Oct 5 samples him giving
@@ -6222,6 +6227,59 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     r4: the first device's search of the copy as it is now finds its start too), skeptic 3's bkplayed `FAIL 1` and bkstart `FAIL 2`.
     The other earlier mutants were not run again: the fix adds to two checks, takes nothing out and makes nothing easier. Nothing
     loosened; no app change; main's page not rebuilt (the fix is in the kit only).
+  - Fix (skeptic 5, Dec 10): one finding, real, none rejected.
+    (1) Fix (skeptic 4)'s "no start in any spelling" (its "What the words now say", RESUME, the header's by-value line, and the
+    first device's check, which hands "the start spelt otherwise" to the by-value check) said more than the checks held. The
+    by-value comparison set aside every time by its shape (TT: ISO, ms, the date string), so the start written less precisely
+    than the second in one of those shapes (its day: local midnight as ms, as ISO or as the date string) read '<t>' on the Jan 1
+    device and the Feb 1 device alike, and markIn, which reads each such time back to either start's second, never met it (local
+    midnight, Dec 31 08:00Z or Jan 31 08:00Z, is neither). Four main pages built from main's (skep104o5/mkmut.mjs, from sha1
+    f7f4613b) passed q104 main as main did (`OK (38 checks)`): bkdayms (the backup carries the start's day as ms), dbgdaystr (the
+    copy, as the date string), dbgdayiso (the copy, as ISO) and bkbasic (the backup carries the start as
+    '2026-01-01T09:00:00+0900', a zone with no colon, which TT left outside the time and ttAt read as UTC or Pacific; borderline
+    against "ISO in any zone", since ISO 8601's extended form needs '+09:00', but caught now all the same). The skeptic's second
+    way taken, the one that makes the check bite: the comparison now sets aside only the times the backup and the copy write
+    about themselves, picked out by place (TS: the backup's "exported", the copy's head line date and its "when", the first of
+    each), and only a time in TT's own shape there, so anything else in the place, or after the date on the head line, is
+    compared as it is (any pair TS makes the same, TT made the same too: nothing loosened). Every other time stays in, so the
+    start in any spelling that tells Jan 1 from Feb 1 (its day or month, in any shape) differs between the two devices (B0 and
+    b2, D0 and d2). The places set aside could then hide the start themselves, so each is held to the time its text was made
+    (selfBad: the page's clock read just before and just after each backup and copy, MADE; to the second for the date string):
+    the start's day there fails, and so does a spent time written there, since every backup and copy after a play is made
+    seconds after its spent time. kitr7 is now opened 1.1 s after b0 and d0 are made (checked: its spent time falls in a later
+    second than d0's clock), so a spent time to the second in any other place differs from what that place held before the
+    play. That closes Fix (skeptic 4)'s named gap (a spent time written to the second only, in place of a time already there).
+    ttAt also reads a zone with no colon ('+0900'), so the first device's search finds bkbasic's start too. The first device's
+    copy before and after the play is compared the same way (TS) and its backup's and copies' own times held to their making
+    (selfBad). TT no longer sets anything aside in a comparison (dbgCopy is gone); TTR stays for ttAt. A cost: if main later
+    writes its own time under another key, the comparison sees it change and q104 main fails there; the places are then to be
+    named again, never a shape put back. What the words now say: no start in any spelling that tells Jan 1 from Feb 1; no spent
+    time whole, to the ms or to the second, in any place. Not seen: a spent time to the minute or coarser in a place that held
+    the time its text was made before the play (the two fall in the same minute), and a start in a spelling that cannot tell
+    the two devices apart (its UTC year, or its time of day: midnight UTC on both).
+    The words put right: Fix (skeptic 4)'s words and choice 7 above (in brackets), the q104 header's by-value lines (skeptic 4's
+    bracketed, skeptic 5's added with what is not seen), the two checks' words and comments, the helpers' comments, and RESUME.
+    Runs (logs, run6.sh, runs6.txt and mkmut6.mjs in probe104/merge/r6/; the runs above runs6.txt's "restart" line used places
+    that took the whole value and are not counted; probes in r6/probe/: times.mjs, every time in main's backup and copy on the
+    two devices, where only "exported", the head line, "when" and the copy's wxDate (a day, the same on both) are not the races'
+    own; ts.mjs, TS and selfBad on those texts): `Q104_ONLY=main node q104.test.mjs NEW NEW` `OK: item 104: Races, the
+    race-site win (38 checks)` (111 s; 38 before: the fix tightens two checks, no new one; run again last on the committed
+    file, comments having changed after the batch began); with ../../fred/null-2fb6e2e-v127.html as main `OK: item 104: Races,
+    the race-site win (3 checks)`; `Q104_ONLY=cache,trigger,main node q104.test.mjs NEW NEW` `OK: item 104: Races, the
+    race-site win (53 checks)` (127 s). q104 whole not run again: the fix changes only the main section's checks and helpers no
+    other section uses. Mutant main pages (q104 main with each as main), each FAIL: the skeptic's four (skep104o5/mut-*):
+    bkdayms `FAIL 1` (bOld: siteDay 1769846400000 on the Feb 1 device), dbgdaystr `FAIL 1` (dOld: "Sat Jan 31 2026 00:00:00
+    GMT-0800 ..."), dbgdayiso `FAIL 1` (dOld: "2026-01-31T08:00:00.000Z") and bkbasic `FAIL 2` (bOld, and the first device's
+    search reads its '+0900' back to Jan 1); three of the fix's own (r6/mkmut6.mjs, from sha1 f7f4613b), each `OK (38 checks)`
+    against 46b4332's q104 (r6/oldkit/q104/q104.test.mjs, `git show 46b4332:`): bkexpday (the backup's "exported" is the start's
+    day as ISO) `FAIL 2` and dbgheadspent (the copy's head line date is the latest spent time, to the second) `FAIL 2`, both by
+    selfBad alone (every comparison the same), and bkfirstsec (the backup carries the first spent time to the second, before
+    any play the time it is made) `FAIL 1`, by b01 alone. The by-value sample's earlier mutants again, since its comparison
+    changed, each with the same count as before: r4's bkold `FAIL 1`, bkms `FAIL 2`, dbgsince `FAIL 2`; r5's bkstr `FAIL 2`,
+    dbgzone `FAIL 2`, bkzone `FAIL 2`; skeptic 3's bkplayed `FAIL 1`, bkstart `FAIL 2`; skeptic 4's bksec `FAIL 1`, dbgday `FAIL
+    1`; and the skeptic's seven that failed 46b4332's q104 (skep104o5/mut-*): bkjst `FAIL 2`, dbgwhen `FAIL 2`, bkexpzone `FAIL
+    2`, bkspentsec `FAIL 1`, sincefloor `FAIL 1`, bkkey64 `FAIL 1`, dbgheadstart `FAIL 2`. Nothing loosened; no app change;
+    main's page not rebuilt (the fix is in the kit only).
 
 ## Item 105 · Races: the share card (cache v129)
 

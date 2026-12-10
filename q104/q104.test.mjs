@@ -109,7 +109,7 @@
 //            the page again with the mark kept) leaves it still; (a second skeptic, Dec 9) each friend their own drawing, cheering, with
 //            no medal of their own (friend 3, who wears one, at a restored backup's race) and none Coach Ashley, no scene cut, nothing
 //            under the arch but its figures, each an svg with xmlns, at most 30 loops; a backup (Download a backup) after the play
-//            naming none of the mark (its key; its start and the spent time as found by value, skeptic 3's and 4's lines below) and
+//            naming none of the mark (its key; its start and the spent time as found by value, skeptics 3-5's lines below) and
 //            the troubleshooting copy as it was before the play; 1-5 and / switch no tab behind the open detail (1280 px); a win on
 //            Oct 5: Marc (flat tyre, frown) not there, the next of the
 //            five standing in; a 2nd in gender and a 1st overall win, a podium with no time does not; built after the detail opens (no
@@ -126,7 +126,14 @@
 //            old (their times aside), none holding the mark's start or a spent time (whole or as ms) under any key; (skeptic 4, Dec 9)
 //            that other device's mark begun on Feb 1, not Jan 1, so the start in any spelling the comparison keeps (seconds, its day)
 //            shows as a difference, and each time it sets aside (ISO in any zone, ms, the date string) read back: none holds either
-//            start (to the second) or a spent time (to the ms); on Dec 24 and the
+//            start (to the second) or a spent time (to the ms) [skeptic 5: the comparison then set aside every time by its shape, so the
+//            start's day as ms, ISO or the date string, and a time whose '+0900' it left outside, passed]; (skeptic 5, Dec 10) only
+//            the times each writes about itself set aside, by place (the backup's "exported", the copy's head line and "when"), each
+//            the time it was made, and every other time compared, so the start in any spelling that tells Jan 1 from Feb 1 (its day
+//            in any shape) differs, and a spent time to the second differs from what its place held before the play (kitr7 opened
+//            1.1 s after); a zone with no colon ('+0900') read back too. Not seen: a spent time to the minute or coarser in a place
+//            that held the time the text was made (the two fall in the same minute), a start in a spelling that does not tell Jan 1
+//            from Feb 1 (its year or time of day alone); on Dec 24 and the
 //            race's own date each friend their own drawing, cheering (none Coach Ashley), no scene cut, nothing else under the arch; a
 //            win on Sep 26 (friends 3 and 4): friend 4's own straight face a grin, friend 3's own medal off; no page errors.
 //            What main is held to: the build's decisions 1-13 and 19 of the 22 choices for Mark (QUEUE_LOG) each have a case or more
@@ -1005,19 +1012,39 @@ const mCrew = p => p.evaluate(() => { const ARMS = [['up', 'up'], ['thumb', 'up'
   return [...document.querySelectorAll('#rdWin .rw-c')].map((s, j) => { const i = +s.dataset.i, v = s.querySelector('svg'), d = ds(v); return { i, own: !!v && d.length > 100 && d === ds(el(FW.friend(i, cheer(i, j)))), gold: !!v && v.outerHTML.includes('#F2C14E'), ashley: !!v && d === ash }; }); });
 const crewOk = c => c.length > 0 && c.every(f => f.own && !f.gold && !f.ashley);
 /* (a second skeptic, Dec 9) the troubleshooting copy as Copy for troubleshooting hands it to the clipboard (navigator.clipboard
-   stood in for), its times made <t> (as q104 copy); (skeptic 3, Dec 9) as it is (dbgRaw), and a backup as Download a backup saves
-   it (bkRaw: the file's text, '' if none came) */
-/* (skeptic 4, Dec 9) TT's three spellings, in TT's order (ISO, ms, the date string), kept here so ttAt reads back the same ones */
-const TTR = [/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)?/g, /\b1\d{12}\b/g, /[A-Z][a-z]{2} [A-Z][a-z]{2} \d\d \d{4} \d\d:\d\d:\d\d GMT[+-]\d{4}( \([^)]*\))?/g];
+   stood in for), its times made <t> (as q104 copy) [skeptic 5: now its own times only, TS]; (skeptic 3, Dec 9) as it is (dbgRaw),
+   and a backup as Download a backup saves it (bkRaw: the file's text, '' if none came). (skeptic 5, Dec 10) Each made with the
+   page's clock read just before and just after (MADE: its kind, text and that span) */
+/* (skeptic 4, Dec 9) TT's three spellings, in TT's order (ISO, ms, the date string), kept here so ttAt reads back the same ones;
+   (skeptic 5, Dec 10) an ISO zone with or without its colon ('+09:00', '+0900': strftime's %z). TT no longer sets anything aside
+   in a comparison here (TS below does, by place, and dbgCopy, the copy with TT's times made <t>, is gone); TTR stays for ttAt */
+const TTR = [/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:?\d\d)?/g, /\b1\d{12}\b/g, /[A-Z][a-z]{2} [A-Z][a-z]{2} \d\d \d{4} \d\d:\d\d:\d\d GMT[+-]\d{4}( \([^)]*\))?/g];
 const TT = s => TTR.reduce((t, r) => t.replace(r, '<t>'), String(s));
 /* (skeptic 4, Dec 9) each time TT sets aside, read back to its instant: [ms, whether its spelling holds ms]; an ISO time with no zone
    read as UTC and as the page's Pacific time (-07:00, -08:00), the date string by its GMT offset */
 const ttAt = s => { const t = String(s); return [...t.matchAll(TTR[0])].flatMap(m => (m[2] ? [m[0]] : [m[0] + 'Z', m[0] + '-07:00', m[0] + '-08:00']).map(v => [Date.parse(v), !!m[1]]))
   .concat([...t.matchAll(TTR[1])].map(m => [+m[0], true]), [...t.matchAll(TTR[2])].map(m => [Date.parse(m[0].replace(/ \(.*$/, '')), false])); };
-const dbgRaw = p => p.evaluate(() => { window.__q104clip = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => { window.__q104clip = String(t); return Promise.resolve(); } } }); document.getElementById('dbgCopyBtn').click();
-  return String(window.__q104clip || ''); });
-const dbgCopy = async p => TT(await dbgRaw(p));
-const bkRaw = p => Promise.all([p.waitForEvent('download', { timeout: 10000 }), p.evaluate(() => document.getElementById('backupDownload').click())]).then(([d]) => d.path()).then(f => fs.readFileSync(f, 'utf8')).catch(() => '');
+/* (skeptic 5, Dec 10) the times a backup and the copy write about themselves, set aside by place, not by shape: the backup's
+   "exported" (its first), the copy's head line's date and its "when" (its first). TT set aside every time-shaped value, so the
+   start's day as ms, ISO or the date string (and a time whose '+0900' TT left outside) read '<t>' on both devices and passed.
+   Every other time now stays in the comparison; each time set aside here is held to the span its text was made in (selfBad).
+   Only a time in TT's own shape is set aside there (ISO up to its closing quote; the date string with its zone's name), so
+   anything else in the place, or after the time on the head line, is compared as it is: any pair TS makes the same, TT made the
+   same too. If main later writes its own time under another key, the comparison sees it change and fails: the places here are
+   then to be named again, never a shape put back */
+const ISO1 = '\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:?\\d\\d)?', DS1 = '[A-Z][a-z]{2} [A-Z][a-z]{2} \\d\\d \\d{4} \\d\\d:\\d\\d:\\d\\d GMT[+-]\\d{4}(?: \\([^)\\n]*\\))?';
+const SELF = { bk: [new RegExp('("exported"\\s*:\\s*")(' + ISO1 + ')(")')], dbg: [new RegExp('(copy for troubleshooting · [^·\\n]* · )(' + DS1 + ')()'), new RegExp('("when"\\s*:\\s*")(' + ISO1 + ')(")')] };
+const TS = (s, k) => SELF[k].reduce((t, r) => t.replace(r, '$1<t>$3'), String(s));
+const MADE = [], clk = p => p.evaluate(() => Date.now());
+/* (skeptic 5, Dec 10) each place set aside by TS that is there, read back: between the page's clock just before and just after its
+   text was made (to the second for a spelling with no ms: the head line's date string); one outside (the start's day, a spent time
+   written there instead) or not read back is named */
+const selfBad = m => SELF[m.k].map(r => r.exec(m.t)).filter(Boolean).map(x => { const v = Date.parse(x[2].replace(/ \(.*$/, '')), lo = /\.\d{3}/.test(x[2]) ? m.tb : Math.floor(m.tb / 1000) * 1000;
+  return v >= lo && v <= m.ta ? null : m.k + ': ' + x[2] + ' not made between ' + new Date(m.tb).toISOString() + ' and ' + new Date(m.ta).toISOString(); }).filter(Boolean);
+const dbgRaw = async p => { const tb = await clk(p), t = await p.evaluate(() => { window.__q104clip = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => { window.__q104clip = String(t); return Promise.resolve(); } } });
+  document.getElementById('dbgCopyBtn').click(); return String(window.__q104clip || ''); }), ta = await clk(p); MADE.push({ k: 'dbg', t, tb, ta }); return t; };
+const bkRaw = async p => { const tb = await clk(p), t = await Promise.all([p.waitForEvent('download', { timeout: 10000 }), p.evaluate(() => document.getElementById('backupDownload').click())]).then(([d]) => d.path()).then(f => fs.readFileSync(f, 'utf8')).catch(() => ''), ta = await clk(p);
+  MADE.push({ k: 'bk', t, tb, ta }); return t; };
 /* (n figures: the first two friends and the rider pump, fred flaps, all bob; the computer layout's third and fourth friends only bob) */
 const mFigsOk = (w, n = 4) => w.length === n && w.every((t, j) => { const [k, go, run] = t.split(':'), L = run.split('+'); return go === '1' && L.includes('bob') && (k === 'f' ? L.includes('flap') : k === 'r' || j < 2 ? L.includes('pump') : true); });
 /* (skeptic 3, Dec 9) the once-mark by value, under any key: its start (FRESH's, Jan 1: to the second, and as ms) and each spent time
@@ -1046,7 +1073,7 @@ section('main', async () => {
       const build = +((/const APP_BUILD='fred-shell-v(\d+)'/.exec(MS) || [])[1] || 0), swf = path.join(path.dirname(pg), 'sw.js'), cache = fs.existsSync(swf) ? (fs.readFileSync(swf, 'utf8').match(/const CACHE = '([^']+)'/) || [])[1] || null : null;
       ok(build >= 128 && cache === 'fred-shell-v' + build, 'main: item 104 merged: the build v128 or later, sw.js CACHE = APP_BUILD (v' + build + ')', { build, cache });
       const o = await open(pg, { athlete: 'A', browser, motion: true, now: NOW, width: 390, height: 844, settings: RSET, storage: Object.assign({}, SEED, FRESH), route: () => null }); const p = o.p; ERRS.push(o.errors); p.on('dialog', d => d.accept());
-      await tab(p, 'races'); const db0 = await dbgCopy(p); await mWatch(p); const s0 = await mRace(p, 'kitr7'), g = s0.has ? await MGEO(p) : null, pl = g && g.place;
+      await tab(p, 'races'); const M1 = MADE.length, db0 = TS(await dbgRaw(p), 'dbg'); await mWatch(p); const s0 = await mRace(p, 'kitr7'), g = s0.has ? await MGEO(p) : null, pl = g && g.place;
       ok(!!pl && pl.inHero && pl.last && pl.afterChips && pl.foot <= 1 && pl.left <= 1 && pl.right <= 1, 'main: a winning race’s detail (kitr7, a PR) opened from the Races list: the race site at its hero’s foot (its last part, under the chips, to the hero’s edges and bottom)', { has: s0.has, pl });
       ok(archOK(g), 'main: the finish arch (aria-hidden): two posts reaching the art’s foot at its sides, the chequered beam across them behind the banner, 20 px or more of it each side', g && { arch: g.arch, ban: g.ban, art: g.art });
       ok(!!g && !!g.ban && g.ban.label === 'PR' && g.ban.time === '5:03:30' && s0.ban === 'PR 5:03:30' && g.ban.vis && !g.ban.hidden && g.ban.color === 'rgb(255, 255, 255)' && g.ban.bg === 'rgb(28, 36, 64)' && !!g.art && g.art.hidden === 'true' && g.art.h >= 150 && g.art.h <= 210,
@@ -1071,12 +1098,14 @@ section('main', async () => {
          the backup before and after a play, and beside another device's, is compared further down (a list of the races played here
          passed the word search). (skeptic 4, Dec 9) markIn reads back each time set aside (ISO in any zone, ms, the date string),
          and the copy is searched as it is (dbgRaw) too, not only with its times made <t>, where no time could be found; the start
-         spelt as nothing set aside (seconds, its day) is the by-value check's below, whose other device has a start of its own */
-      const dl = await Promise.all([p.waitForEvent('download', { timeout: 10000 }), p.evaluate(() => document.getElementById('backupDownload').click())]).then(([d]) => d.path()).catch(() => null);
-      const bkt = dl ? fs.readFileSync(dl, 'utf8') : '', db1r = await dbgRaw(p), db1 = TT(db1r), has = s => /raceSite/.test(s) || /"since"\s*:\s*"2026-01-01/.test(s) || (!!at && s.includes(at)) || markIn(s, at).length > 0;
-      const cp = { bk: has(bkt), races: /"kitr7"/.test(bkt), dbg: has(db1r) || has(db1) || /"done"\s*:\s*\{/.test(db1), same: db0 === db1, sizes: [bkt.length, db0.length, db1.length], diff: db0 === db1 ? null : (k => [db0.slice(Math.max(0, k - 60), k + 80), db1.slice(Math.max(0, k - 60), k + 80)])([...db0].findIndex((c, k) => c !== db1[k])),
-        found: { bk: markIn(bkt, at), dbg: markIn(db1r, at) } };
-      ok(typeof at === 'string' && !cp.bk && cp.races && !cp.dbg && cp.same && cp.sizes.every(n => n > 200), 'main: the once-mark stays on the device: a backup made after the site played, and the troubleshooting copy then, name none of it (its key; under any key, its start as a time in any zone, as ms or the date string, or the race’s spent time to the ms: the start spelt otherwise is the by-value check’s below), and the copy is as it was before it played (its times aside)', cp);
+         spelt as nothing set aside (seconds, its day) is the by-value check's below, whose other device has a start of its own.
+         (skeptic 5, Dec 10) The copy before and after compared with only its own times aside, by place (TS), each of those the time
+         it was made (selfBad), and the backup's own time too; the start's day in a shape TT would set aside is the by-value
+         check's below (one device here has nothing to tell it from) */
+      const bkt = await bkRaw(p), db1r = await dbgRaw(p), db1 = TS(db1r, 'dbg'), has = s => /raceSite/.test(s) || /"since"\s*:\s*"2026-01-01/.test(s) || (!!at && s.includes(at)) || markIn(s, at).length > 0;
+      const cp = { bk: has(bkt), races: /"kitr7"/.test(bkt), dbg: has(db1r) || /"done"\s*:\s*\{/.test(db1r), same: db0 === db1, sizes: [bkt.length, db0.length, db1.length], diff: db0 === db1 ? null : (k => [db0.slice(Math.max(0, k - 60), k + 80), db1.slice(Math.max(0, k - 60), k + 80)])([...db0].findIndex((c, k) => c !== db1[k])),
+        found: { bk: markIn(bkt, at), dbg: markIn(db1r, at) }, self: MADE.slice(M1).flatMap(selfBad) };
+      ok(typeof at === 'string' && !cp.bk && cp.races && !cp.dbg && cp.same && !cp.self.length && cp.sizes.every(n => n > 200), 'main: the once-mark stays on the device: a backup made after the site played, and the troubleshooting copy then, name none of it (its key; under any key, its start as a time in any zone, as ms or the date string, or the race’s spent time to the ms: the start spelt otherwise, its day say, is the by-value check’s below), and the copy is as it was before it played (only its own times aside, by place, and those and the backup’s own the times they were made)', cp);
       const s2 = await mRace(p, 'kitr7'), st2 = await mStill(p); await back(p); await reload(p); await sleep(500); const s3 = await mRace(p, 'kitr7'), st3 = await mStill(p); await back(p);
       ok(st2 && st3 && s2.drawn === 4 && s3.drawn === 4 && !!s3.mark && !!s3.mark.done && s3.mark.done.kitr7 === at, 'main: the once-mark kept on this device: the race again, and after a reload, still (its figures drawn and seen), the mark as it was spent', { st2, st3, at, now: s3.mark && s3.mark.done && s3.mark.done.kitr7 });
       const n1 = await mRace(p, 'kitr1', false); await back(p); const n8 = await mRace(p, 'kitr8', false); await back(p);
@@ -1149,22 +1178,30 @@ section('main', async () => {
          That device's mark begins on Feb 1 (Y0S), not on Jan 1 as here: with the same start on both, the comparison could not see
          the start in any spelling, so a backup carrying it as seconds and a copy carrying its day passed. Now the start in any
          spelling the comparison keeps differs between B0 and b2 (D0 and d2), and each time it sets aside is read back (markIn: either
-         start to the second, a spent time to the ms); that device keeping its own start is checked */
-      { const y0 = await mo({ motion: false, storage: { 'bluebird.raceSite.v1': { since: Y0S, done: { kitr6: 'old', kitr7: 'old' } } } }), q0 = y0.p;
+         start to the second, a spent time to the ms); that device keeping its own start is checked. (skeptic 5, Dec 10) Its times
+         were set aside by shape (TT), so the start's day as ms, ISO or the date string (and a time whose '+0900' TT left outside)
+         read '<t>' on both devices and passed. Now only the times each text writes about itself are set aside, by place (TS: the
+         backup's "exported", the copy's head line and "when"), and each of those is the time it was made (selfBad): any other time
+         stays in, so the start in any spelling that tells Jan 1 from Feb 1 (its day, its month, in any shape) differs between B0 and
+         b2 (D0 and d2). kitr7 is opened 1.1 s after b0 and d0 are made, so its spent time falls in a later second than their own
+         times: a spent time to the second in any place differs between b0 and b1 (d0 and d1), and in their own places is not the
+         time they were made */
+      { const M2 = MADE.length, y0 = await mo({ motion: false, storage: { 'bluebird.raceSite.v1': { since: Y0S, done: { kitr6: 'old', kitr7: 'old' } } } }), q0 = y0.p;
         await tab(q0, 'races'); for (const id of ['kitr7', 'kitr6']) { await mRace(q0, id); await back(q0); }
         const RS = await q0.evaluate(() => JSON.parse(localStorage.getItem('bluebird.races.v1') || '[]')), B0 = await bkRaw(q0), D0 = await dbgRaw(q0), MK0 = (await MS0(q0)).mark || {}, M0 = MK0.done || {}; await y0.close();
-        const y = await mo({ storage: Object.assign({}, FRESH, { 'bluebird.races.v1': RS }) }), q = y.p; await tab(q, 'races'); const b0 = await bkRaw(q), d0 = await dbgRaw(q); await mRace(q, 'kitr7');
+        const y = await mo({ storage: Object.assign({}, FRESH, { 'bluebird.races.v1': RS }) }), q = y.p; await tab(q, 'races'); const b0 = await bkRaw(q), d0 = await dbgRaw(q), t0 = MADE[MADE.length - 1].ta; await sleep(1100); await mRace(q, 'kitr7');
         const pl = await until(async () => { const s = await MS0(q); return s.go > 0 && s.mark && s.mark.done && typeof s.mark.done.kitr7 === 'string' && s.mark.done.kitr7 !== 'old' ? s : null; }, 6000, 50);
         await until(async () => { const s = await MS0(q); return s.go === 0 && s.run === 0 ? true : null; }, 12000, 100); await back(q); const b1 = await bkRaw(q), d1 = await dbgRaw(q);
         await q.emulateMedia({ reducedMotion: 'reduce' }); await sleep(200); const v6 = await mRace(q, 'kitr6'), st6 = await mStill(q, 1500); await back(q);
         const b2 = await bkRaw(q), d2 = await dbgRaw(q), m2 = ((await MS0(q)).mark || {}).done || {}, at7 = m2.kitr7, at6 = m2.kitr6; await y.close();
-        const df = (a, b) => { a = TT(a); b = TT(b); if (a === b) return null; let i = 0; while (i < a.length && a[i] === b[i]) i++; return [a.slice(Math.max(0, i - 60), i + 80), b.slice(Math.max(0, i - 60), i + 80)]; };
+        const df = (a, b, k) => { a = TS(a, k); b = TS(b, k); if (a === b) return null; let i = 0; while (i < a.length && a[i] === b[i]) i++; return [a.slice(Math.max(0, i - 60), i + 80), b.slice(Math.max(0, i - 60), i + 80)]; };
         const all = { B0, b0, b1, b2, D0, d0, d1, d2 }, found = Object.fromEntries(Object.entries(all).map(([k, t]) => [k, markIn(t, at7, at6)]).filter(([, v]) => v.length));
-        const cmp = { b01: df(b0, b1), b12: df(b1, b2), bOld: df(B0, b2), d01: df(d0, d1), d12: df(d1, d2), dOld: df(D0, d2) }, w7 = (RS.find(r => r && r.id === 'kitr7') || {}).wins;
+        const cmp = { b01: df(b0, b1, 'bk'), b12: df(b1, b2, 'bk'), bOld: df(B0, b2, 'bk'), d01: df(d0, d1, 'dbg'), d12: df(d1, d2, 'dbg'), dOld: df(D0, d2, 'dbg') }, w7 = (RS.find(r => r && r.id === 'kitr7') || {}).wins;
+        const self = MADE.slice(M2).flatMap(selfBad), later = typeof at7 === 'string' && Math.floor(Date.parse(at7) / 1000) > Math.floor(t0 / 1000);
         ok(MK0.since === Y0S && M0.kitr6 === 'old' && M0.kitr7 === 'old' && !!w7 && (w7.generated || []).length > 0 && !!pl && pl.mark.done.kitr7 === at7 && v6.drawn === 4 && st6 && typeof at6 === 'string' && at6 !== 'old'
-          && Object.values(all).every(t => t.length > 200) && /"kitr7"/.test(b1) && Object.values(cmp).every(v => v === null) && !Object.keys(found).length,
-          'main: the once-mark stays on the device, by value: a backup and the troubleshooting copy made before kitr7 plays, after it plays and after kitr6 lands still are the same (their times aside), and the same as on a device whose mark began on Feb 1, not Jan 1, and holds every race old, so the start in any spelling they keep differs; none holds either start as a time (in any zone, as ms or the date string) or a spent time (whole, or to the ms) under any key',
-          { since0: MK0.since, old: [M0.kitr6, M0.kitr7], wins7: !!w7, played: !!pl, at7, at6, still6: [v6.drawn, st6], sizes: Object.fromEntries(Object.entries(all).map(([k, t]) => [k, t.length])), cmp, found }); }
+          && Object.values(all).every(t => t.length > 200) && /"kitr7"/.test(b1) && Object.values(cmp).every(v => v === null) && !Object.keys(found).length && !self.length && later,
+          'main: the once-mark stays on the device, by value: a backup and the troubleshooting copy made before kitr7 plays, after it plays and after kitr6 lands still are the same (only their own times aside, by place: the backup’s “exported”, the copy’s head line and “when”, each the time it was made), and the same as on a device whose mark began on Feb 1, not Jan 1, and holds every race old, so the start in any spelling that tells the two apart (its day, in any shape) differs, and a spent time to the second differs from what was there before the play; none holds either start as a time (in any zone, as ms or the date string) or a spent time (whole, or to the ms) under any key',
+          { since0: MK0.since, old: [M0.kitr6, M0.kitr7], wins7: !!w7, played: !!pl, at7, at6, still6: [v6.drawn, st6], sizes: Object.fromEntries(Object.entries(all).map(([k, t]) => [k, t.length])), cmp, found, self, later: [later, t0 && new Date(t0).toISOString()] }); }
       /* (a second skeptic, Dec 9) the rest of the logged choices and the build's decisions, each sampled on main's own page (its app code
          is inside one closure, so only its DOM, its storage and the bundle's window.FW are read; item 100's crewOf(crewDay(date)) is
          worked out here from its rule, 19 friends) */
