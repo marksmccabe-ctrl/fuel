@@ -6468,3 +6468,70 @@ Not a finding: the checkers' mirror mutant (the rider drawn flipped in its own b
 - Contact sheet not regenerated: the card and the button are unchanged (make.mjs's comment only: 275 letters).
 - Kit: q105/q105.test.mjs (shown(), links(), the icon in geo, the new share and motion checks; its header says each), q105/mut105.mjs
   (8 mutants). Round 2's harnesses: probe105/r2/runs.sh (q105 sections), probe105/r2/kit.sh (the kit).
+
+### Review round 3 (Dec 10)
+Six findings from the reviewers, each with three skeptics' notes: all six reproduced and real; two app fixes (1, 2), four gaps in q105
+where the app was already right (3-6). App commit 564cb80 on q105-share (part 1; cache v129 kept, bundle v9 unchanged); fred105/null.html
+rebuilt (sha1 b753191e). Kit commit 1c8fa51 (q105, mut105). Each reproduced first (the reviewers' probes in probe105/rv3-share,
+rv3-perf, rv3-tests and the skeptics' in probe105/rv3-verify; mine in probe105/rv3fix/), each new check run on the fixed page (passes)
+and on a mutant that copies the bug (fails).
+1. **Share image dead when a sync takes the win away (real, low).** With a race's detail open, a sync pull (syncApply on
+   visibilitychange or online) can store a change that ends its win (kitr6 placed 9th); nothing draws the open detail again (main's
+   behaviour: the banner stays stale too), and scTap's guard `!rwWin(r)` returned at once: no card, no sheet, no download, no toast.
+   Fix: scTap, when the saved race no longer wins, toasts decision 5's "The card could not be made", lets any kept card go (scClose)
+   and draws the detail again from the saved race (openRaceDetail: no site, no button, focus on the back button); a tap is never
+   silent. Not done here (main's, for Mark if wanted): syncRender drawing an open race detail again whenever its race changes, which
+   would also put right item 104's stale banner and main's dead Edit and Delete for a race a sync deleted. q105 share (shared and
+   downloaded): kitr6's detail open, the race stored placed 9th (upsertRace, as a pull stores it), a tap: one toast, no make, no share,
+   no download, the detail drawn again with no site and no button, not busy. Mutant deadtap (8aa6a8b's silent guard) FAILs 2; prtap
+   rewritten for the new guard, FAILs.
+2. **A name with no spaces froze the tap (real, low: the reviewers' medium for input no real race has).** scLines broke a unit wider
+   than a line by counting down from its full length, measuring every prefix, and scWrap did it again for all 8 sizes and the cut:
+   2,000 letters with no spaces took 605,902 measures and 2.3 s in Chromium, 1,000 took 5.9 s in WebKit (past the tap's ~5 s
+   activation, so a phone would refuse share() and download after the freeze). Fix: the most that fits found by halving (the same k
+   wherever prefix widths only grow), and scLines(U, sep, m, w, n) stops past n lines (scWrap passes each size's n, the cut's too).
+   Measured (probe105/rv3fix/eq.mjs, the real canvas and --font): the same layout as 8aa6a8b for 14 of 15 names in both engines (a
+   real name, 300 letters with spaces, a 200-character URL, 120 CJK, 100 emoji, 'Wm' x150, 'il' x200, K x150 to x2000, 2,000 letters
+   with spaces, mixed); family emoji (joined characters, whose prefix widths do not always grow) break at other points, every line
+   still fitting. K x1000 in WebKit 5,865 ms -> 12 ms; K x2000 in Chromium 2,341 ms / 605,902 measures -> 1 ms / 518. No name cap
+   added (five lines at 32 px hold more than 400 narrow letters). q105 card: K x2000 in Chromium and x1000 in WebKit tapped: at most
+   1,500 measures in the tap (518 and 474 measured), five lines at 32 px ending in "…" inside the card, share() inside the activation
+   (44 and 53 ms after the click). Engine test: a 2,000-letter unit in a few measures a line, the line limit, the card's layout.
+   Mutants countdown (8aa6a8b's break) and nolimit (halving without the limit) FAIL.
+3. **strokeText and putImageData unseen (real, a test gap).** The deep stub hooked six calls by name, and the pixel test's background is
+   scMake's own card, so an outlined word, confetti put as image data or a shadow passed every section. Now every function and every
+   state setter on CanvasRenderingContext2D is wrapped (S.log: each call and state set on a 1080 x 1080 context, in order, with its own
+   arguments; the stub's inner calls and the replay not logged): only the card's own calls (fillRect, strokeRect, fillText,
+   measureText, save, restore, beginPath, roundRect, rect, clip, fill, stroke, drawImage, getImageData) and states (fillStyle,
+   strokeStyle, lineWidth 3, font, textAlign, textBaseline), so no strokeText, putImageData, clearRect, shadow, filter, alpha or
+   composite; and the log replayed on a fresh canvas in the same engine must be the shared PNG pixel for pixel (any mark by a route the
+   log does not see differs): the card and RIDER99. Mutants strokeword, putconfetti and shadow FAIL.
+4. **Every q105 page at DPR 1 (real, a test gap).** The card is the same bytes at every pixel ratio today (Chromium 179,032 B, WebKit
+   166,498 B). q105 card: the same PNG at DPR 3 (an iPhone) and on the computer layout at DPR 2; share: WebKit at DPR 3 tapped, its
+   card byte for byte WebKit's at DPR 1. Mutant dpr (the canvas W x round(devicePixelRatio), scaled: 3240 px on an iPhone) FAILs 3.
+5. **"Closing the detail lets the card go" unchecked (real, a test gap).** q105 share (shared and downloaded): after a share, back:
+   SC.f null, SC.k empty, not busy; another race's detail opened and closed; kitr7 again, a tap makes the card again (one more make)
+   and shares (or downloads) the same bytes. Mutant keepclose (scClose without letting go) FAILs 2.
+6. **"Revoked after 10 s" unchecked (real, a test gap).** The download checks asked only that the URL was revoked by 10.5 s. Now each
+   revoke's time since the click is kept: at 9,900 ms or later (setTimeout never fires early; base about 10,040), the URL read 1 s after
+   it is made still the PNG (notallowed, cannot, none, native); WebKit's canShare-false download revoked 10 s after too. Mutant revokenow
+   (revoked at once) FAILs 6. The offline and copy downloads check the download itself, not its revoke.
+Nothing for Mark's look: the card and the button are unchanged (the contact sheet not regenerated). For Mark: the sync follow-up in 1.
+
+#### Runs (fred105 at 564cb80, sha1 b753191e; main's page fred/null.html 26db949 second; one at a time; probe105/rv3/kit.sh, logs in rv3/runs/)
+- q105 OK (87 checks, 287 s; was 81: the log and its replay, DPR, unbroken names, the dead tap x2, the card let go x2; the click to
+  share() 37 ms Chromium 1x, 132 ms at 6x, 36 ms WebKit, 37 ms WebKit DPR 3; the card at 6x a median of 78 ms, longest task 0 ms).
+  q104 OK (278, 547 s). q103 OK (262, 863 s). q102 OK (347, 639 s). q101 OK (428, 712 s). q100 OK (388, 538 s). q99 OK (8650, 962 s;
+  its first run hit the 2,700 s timeout with the host busy, FAIL 4 "browser has been closed", rv3/runs/q99-1.log; run again alone).
+  q98a OK (253). q98b OK (49). q98c OK (21). q97 OK (128). q91 OK (324). motion OK (27). budgets: host busy, four runs (the
+  gate: the owner's own apps and a Time Machine backup kept the load at 3.7-5.9): in the walk, FAIL 2 (rv3/runs/budgets-1.log): the
+  five Share screens all judged (at most 4 ms a frame at 6x: costliest 1.56 ms), only the two frame self-tests not judged (reference
+  1.72-2.24 ms, quiet at most 1.8); alone three times (budgets-2, -3, -4: FAIL 6, 7, 5), every failure a "host busy" line (the reference
+  1.41-3.11 ms a frame next to the screens; run 4's self-tests all judged and passing); every other rule passed in all four (at most
+  480 FW nodes, 20 animations running, no fwMount call over 50 ms at 6x: slowest 14.9-19.7 ms). The app's change touches neither
+  fwMount nor anything a screen shows until a Share tap, so budgetsall was not run. smoke OK (14). contrast OK (36).
+  layout320 OK. layout390 OK. inventory OK (7). npm test: 1874 tests, 1827 pass, 0 fail, 47 todo (sharecard.test.mjs 7 of 7).
+  Syntax: every inline script of index.html parses (rv3fix/syn.mjs: OK 5), sw.js, q105.test.mjs and mut105.mjs node --check.
+- mut105 (probe105/w/mut105.log under 564cb80): the 9 new FAIL (deadtap 2, countdown 1, nolimit 1, strokeword 3, putconfetti 2, shadow
+  2, dpr 3, keepclose 2, revokenow 6), and again those whose code the fixes changed or moved (scTap's guard, scLines): prtap 1, twice 1,
+  online 6, notoast 1, closemid 3, keyid 1, nokeep 1, oneline 2, longcut 2, undername 1; 81 mutants in all (all 81 build, DRY=1).
