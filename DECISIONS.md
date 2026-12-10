@@ -6631,3 +6631,57 @@ Nothing for Mark: the card and the button are unchanged (the contact sheet not r
   change is the kit's q105 alone (no app change), so budgetsall was not run.
 - mut105 (probe105/w/mut105.log under 564cb80): bandcut FAIL 5; no app code changed, so no other mutant's source moved (82 mutants in
   all).
+
+### Review round 5 (Dec 10)
+Two findings from the reviewers, each with three skeptics' notes: both reproduced and real, none rejected. App commit aae97a1 on
+q105-share (part 1; cache v129 kept, bundle v9 unchanged), fred105/null.html rebuilt (sha1 3758c8ec). Kit commit d79d98f (q105,
+mut105). Fixer's probes and logs in probe105/rv5fix/ and probe105/rv5/.
+1. **A word wider than the line split mid-word at 76 px (real, an app bug; the skeptics rate it low to medium).** scWrap took the first
+   [size, lines] whose scLines fitted, and scLines breaks a unit wider than the line by characters, so one long word always "fitted" in
+   three lines at 76 px and no smaller size was tried: "Schwarzwald-Halbmaratho" over a lone "n" (993 px against the 968 px line),
+   "Triathlon-Landesmeistersc" / "haft Bayern", "Sparkassen-Jedermann-Tri" / "athlon", "IRONMAN 70.3" / "SAINT-POURÇAIN-SUR-SI" / "OULE"
+   (reproduced in Chromium and WebKit with the app's own scWrap and --font: probe105/rv5-verify/wrap.mjs). Since cf9fd47, not round
+   3's halving. Fix: scWrap takes the first [size, lines] that holds the name with every word whole (each word measured at that size,
+   only where the lines fit); a word no size holds whole is broken by characters at the first size that holds it so (round 3's fallback
+   for a name with no spaces, unchanged), then the "…" cut. Now Schwarzwald-Halbmarathon one line at 68 px, Triathlon-Landesmeisterschaft
+   / Bayern at 68, Sparkassen-Jedermann-Triathlon, Hamburg-Wasser-World-Triathlon and IRONMAN 70.3 / SAINT-POURÇAIN-SUR-SIOULE at 60,
+   Internationaler-Bodensee-Marathon at 52; ordinary names at 76 as before (Rennsteig-Supermarathon, Challenge / Walchsee-Kaiserwinkl).
+   The measures: a name with no spaces still 518 (Chromium, 2,000 letters) and 474 (WebKit, 1,000); share() 52-55 ms after the click.
+   Not done (optional in the finding): a break after a hyphen before the character break, for a hyphenated word no size holds whole
+   (about 57 letters or more at 32 px); such a word still breaks by characters. Checks: tests/engine/sharecard.test.mjs, a new test (the
+   shrink with a monospace measure, the character fallback, and six real names through scLay with the page's canvas and --font, every
+   line whole words); q105 card, a new check: three names tapped (Schwarzwald-Halbmarathon one line at 68 px, Sparkassen-Jedermann-
+   Triathlon one at 60, Triathlon-Landesmeisterschaft / Bayern at 68), drawn inside the card above the arch and the banner, and twelve
+   names through the page's own scLay, every line whole words, the three ordinary ones at 76 px. Mutant midword (564cb80's first fit)
+   FAILs 2 in card (this check and the long names' "whole"); the new engine test fails on 564cb80's scWrap.
+2. **q105's share and canShare stand-ins took any receiver (real, a gap in q105; the app was right).** canShare was an arrow function and
+   share never read `this`, so a scSend that takes them off navigator (`const {share, canShare}=navigator`) passed every section, though
+   every engine refuses such a call (Chrome "Illegal invocation", WebKit "Can only call Navigator.canShare on instances of Navigator"),
+   scSend's catch swallows it and every tap downloads with no sheet. Reproduced: the reviewers' mutant (probe105/rv-mut-rv5-detach)
+   passed Q105_ONLY=share, "OK ... (21 checks)" (probe105/rv5fix/repro-detach-before.log). Fix (q105 only): the stand-ins throw
+   TypeError('Illegal invocation') for a receiver that is not a Navigator (share's as a rejection, it being async), each refusal kept
+   in S.bad; a new stub mode, thru, records WebKit's own canShare and share and calls them through with the receiver given (Playwright's
+   WebKit has both; headless, share resolves with no sheet and no download). New check in share: Chromium and WebKit with the stand-ins
+   and WebKit with its own: canShare true, share called once inside the tap's activation and resolved, nothing refused, no download, no
+   toast. Mutants detach (both taken off navigator) FAIL 14 and detachshare (share alone, `const sh=N.share`) FAIL 15 in share. No run
+   in Google Chrome (channel 'chrome'): WebKit's own share covers the real engine without a dependency on the host's Chrome.
+For Mark: nothing new to decide. The contact sheet regenerated (probe105/looks/make.mjs) with one card added, card-hyphen.png
+(Schwarzwald-Halbmarathon, 68 px, one line); the other cards are the same cards as before.
+
+#### Runs (fred105 at aae97a1, sha1 3758c8ec; main's page fred/null.html 26db949 second; one at a time; probe105/rv5/kit.sh, logs in rv5/runs/)
+- q105 OK (91 checks, 296 s; was 89). q104 OK (278, 549 s). q103 OK (262, 870 s). q102 OK (347, 638 s). q101 OK (428, 710 s). q100 OK
+  (388, 538 s). q99 OK (8650, 986 s). q98a OK (253). q98b OK (49). q98c OK (21). q97 OK (128). q91 OK (324). motion OK (27). smoke OK
+  (14). contrast OK (36). layout320 OK. layout390 OK. inventory OK (7). npm test: 1875 tests, 1828 pass, 0 fail, 47 todo. Syntax: every
+  inline script of index.html parses (rv3fix/syn.mjs: OK 5), sw.js, q105.test.mjs, mut105.mjs and sharecard.test.mjs node --check.
+- mut105 (probe105/w/mut105.log under aae97a1): midword FAIL 2, detach FAIL 14, detachshare FAIL 15; rerun with the stricter stand-ins
+  and the new scWrap: title FAIL 1, nocanshare FAIL 3, late FAIL 2, longcut FAIL 2, countdown FAIL 1, nolimit FAIL 1 (85 mutants in
+  all). No other mutant's source text moved (none patches scWrap).
+- budgets: host busy in all three runs (load 6.2-8.1; the owner's Chrome, its helper and Spotify's renderer at 45-67% CPU), every
+  failure a "host busy" line or a self-test that needs a quiet host: in the walk FAIL 5 (budgets-1.log: the reference 1.53-4.31 ms
+  next to the five screens, quiet at most 1.8; no screen judged), alone FAIL 7 (budgets-2: the reference 1.93-2.28 at the start, the
+  five screens not judged, the one-scene and one-bird self-tests read as "the screen pushed it up"), alone FAIL 7 (budgets-3:
+  desktop-race-share judged, 1.64 ms a frame of 4.5; four not judged; three self-tests unjudged on the busy host, the walk()
+  self-test's made-up screen read "host busy" before its insert). Every other rule passed in all three (at most 480 FW nodes, 0
+  running at rest, nothing off screen or hidden, no fwMount call over 50 ms at 6x: slowest 12.2-14.7 ms). The fix touches only what
+  the tap draws (scWrap) and q105, nothing fwMount, the race site or any screen shows, so budgetsall was not run. The gate needs a
+  quiet Mac.
