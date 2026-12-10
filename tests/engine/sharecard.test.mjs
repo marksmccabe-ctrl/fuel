@@ -85,6 +85,20 @@ test('wrapping: by words within the width, a word too long broken by characters 
   assert.equal(r.cut.s, 20); assert.equal(r.cut.cut, true); assert.equal(r.cut.L.length, 3); assert.ok(r.cut.L[2].endsWith('…') && r.cut.L.every(l => l.length * 10 <= 140), JSON.stringify(r.cut));
 });
 
+test('a word too wide at the largest size: the name shrinks to keep it whole (never split mid-word where a smaller size holds it), broken by characters only where no size does', async () => {
+  const r = await page.evaluate(MONO => { const S = window.__sc, m = eval(MONO), W = (t, z) => S.scWrap(t, ' ', (x, s) => m(x, 700, s), 140, z), g = document.createElement('canvas').getContext('2d'),
+      ff = getComputedStyle(document.documentElement).getPropertyValue('--font').trim(), real = (t, w, s) => { g.font = w + ' ' + s + 'px ' + ff; return g.measureText(t).width; };
+    const names = ['Schwarzwald-Halbmarathon', 'Triathlon-Landesmeisterschaft Bayern', 'Sparkassen-Jedermann-Triathlon', 'IRONMAN 70.3 SAINT-POURÇAIN-SUR-SIOULE', 'Internationaler-Bodensee-Marathon', 'Kit Lake'];
+    return { shrink: W('abcdefghij kl', [[40, 3], [20, 3]]), more: W('abcdefghij kl mn op qr st', [[40, 3], [20, 3]]), none: W('abcdefghijklmnopqrstuvwxyz ab', [[40, 3], [20, 3]]),
+      real: names.map(t => [t, S.scLay({ name: t, label: 'PR', time: '5:03:30', date: 'Sun, Jun 7, 2026' }, real).name]) }; }, MONO);
+  assert.deepEqual(r.shrink, { s: 20, L: ['abcdefghij kl'] }, 'whole at 20 px, not "abcdefg" / "hij kl" at 40');
+  assert.deepEqual(r.more, { s: 20, L: ['abcdefghij kl', 'mn op qr st'] });
+  assert.deepEqual(r.none, { s: 20, L: ['abcdefghijklmn', 'opqrstuvwxyz', 'ab'] }, 'no size holds the word whole: by characters at the first size that holds the name so');
+  /* the card's own sizes, the real canvas and --font: every line of each name whole words (each holds whole at some size) */
+  for (const [t, l] of r.real) assert.ok(!l.cut && J(l.L.join(' ').split(' ')) === J(t.split(' ')) && l.L.every(x => !/^\s|\s$/.test(x)), t + ': ' + J(l));
+  function J(v) { return JSON.stringify(v); }
+});
+
 test('a name with no spaces (a pasted URL, a run of letters): broken where the most fits, found by halving (a few measures a line, never one per letter), stopping past its lines', async () => {
   const r = await page.evaluate(MONO => { const S = window.__sc, m0 = eval(MONO); let n = 0; const m = (x, w, s) => { n++; return m0(x, w, s); }, K = 'K'.repeat(2000), T = { name: K, label: 'PR', time: '5:03:30', date: 'Sun, Jun 7, 2026' };
     const all = S.scLines([K], ' ', x => m(x, 700, 20), 968), na = n; n = 0; const five = S.scLines([K], ' ', x => m(x, 700, 20), 968, 5), n5 = n; n = 0; const lay = S.scLay(T, m), nl = n;
