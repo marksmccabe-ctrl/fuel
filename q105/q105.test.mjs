@@ -25,7 +25,8 @@
 //            its foot: computed here, not taken from scMake); no friend, no Coach Ashley, no scene drawn for it; no red but coral (none
 //            of the four reds near any pixel, no saturated red of any shade outside the figures); the beam's pixels a two-row chequer;
 //            long names (91, 159, 284 letters) wrap and shrink inside the card, whole, above the arch and the banner, the longest banner
-//            its parts over the time; the user's rider (RIDER99) theirs at the rider's box, the default rider else; the same bytes with
+//            its parts over the time; a word wider than the line at 76 px (Schwarzwald-Halbmarathon) kept whole, the name shrunk to
+//            hold it, never split mid-word (review round 5); the user's rider (RIDER99) theirs at the rider's box, the default rider else; the same bytes with
 //            Show the crew off, Reduce Motion off, Animate the world off, on the run's side, on the computer layout, at 320 px / 200%, on
 //            Dec 24 and on the race's own date (no holiday look), at DPR 3 (an iPhone) and the computer layout at DPR 2 (1080 x 1080 at
 //            any pixel ratio); a name with no spaces (2,000 letters, Chromium; 1,000, WebKit) laid out in a few measures a line (1,500
@@ -53,7 +54,8 @@
 //            detail open, then the race's time, each next tap makes a fresh card for them; the tap's activation
 //            still on when share() is called, and how long after the click (Chromium 1x and 6x, WebKit at DPR 1 and 3, its card the
 //            same bytes at both; logged); WebKit: share and
-//            download
+//            download; canShare and share called on navigator (the stand-ins refuse any other receiver, as every engine does), and
+//            WebKit's own canShare and share called through: true, called once and resolved, no download (review round 5)
 //   offline  Chromium and WebKit: the app served by its own service worker (sw.js, registered at a local http origin; the app registers
 //            it only on https), the context offline (Chromium reloaded from the worker; Playwright's WebKit cannot load a page offline,
 //            so the open app): the card made and shared (the stub) and downloaded, no request leaving the page during either (WebKit's
@@ -107,7 +109,8 @@ function hooked(page, name) { const src = fs.readFileSync(page, 'utf8'), k = src
 const HOOKED = HAS ? hooked(PAGE, 'null.html') : PAGE;
 
 // in every page: navigator.share / canShare stood in for (mode: ok, abort, notallowed, slow, cannot (canShare false), none (no share at
-// all), native (left as the engine has it)); each call recorded (its keys, files, the File's bytes, the tap's activation, ms since the
+// all), native (left as the engine has it), thru (the engine's own, recorded and called through, WebKit)); canShare and share refuse a
+// receiver other than a Navigator, as every engine's do; each call recorded (its keys, files, the File's bytes, the tap's activation, ms since the
 // click); the toast's words; the card's canvas calls (fillText, drawImage on a 1080 x 1080 canvas); canvases made; nodes the page gains.
 // With S.deep (the card section) every paint on a 1080 x 1080 canvas too (fillRect, strokeRect, fill, stroke: its colour, transform,
 // alpha, the rect last pathed) and each word's box (measureText's): the share of its pixels under 4.5:1 against its colour just before
@@ -115,7 +118,7 @@ const HOOKED = HAS ? hooked(PAGE, 'null.html') : PAGE;
 // word's ink unclamped (raw: [left, top, right, bottom], measureText's actualBoundingBox; review round 4: the clamped box and the anchor
 // passed a date and "fred" cut in half by the card's bottom edge)
 const STUB = mode => {
-  const S = window.__sh = { mode, calls: [], t0: 0, toast: [], ft: [], di: [], cv: 0, added: [], deep: false, ops: [], snap: [], rr: null, log: [], inner: 0, rp: false, mt: 0 };
+  const S = window.__sh = { mode, calls: [], t0: 0, toast: [], ft: [], di: [], cv: 0, added: [], deep: false, ops: [], snap: [], rr: null, log: [], inner: 0, rp: false, mt: 0, bad: [] };
   const X = CanvasRenderingContext2D.prototype, T1 = c => !!c && c.width === 1080 && c.height === 1080, LU = []; for (let i = 0; i < 256; i++) { const v = i / 255; LU.push(v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); }
   const lum = (r, g, b) => 0.2126 * LU[r] + 0.7152 * LU[g] + 0.0722 * LU[b], rgb = c => { const m = /^#([0-9a-f]{6})$/i.exec(String(c)); if (!m) return null; const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
   const st = (g, k) => ({ style: String(k === 'stroke' ? g.strokeStyle : g.fillStyle).toLowerCase(), id: g.getTransform().isIdentity, alpha: g.globalAlpha, comp: g.globalCompositeOperation });
@@ -147,8 +150,19 @@ const STUB = mode => {
   if (mode === 'native') return;
   const P = Navigator.prototype, def = (k, v) => Object.defineProperty(P, k, { configurable: true, writable: true, value: v });
   if (mode === 'none') { def('share', undefined); def('canShare', undefined); return; }
-  def('canShare', d => S.mode !== 'cannot' && !!(d && d.files && d.files.length && [...d.files].every(f => f instanceof File && f.type === 'image/png')));
-  def('share', async function (d) { const t = performance.now(), f = (d && d.files) || [], rec = { dt: S.t0 ? Math.round(t - S.t0) : null, act: navigator.userActivation ? navigator.userActivation.isActive : null, keys: Object.keys(d || {}).sort(), n: f.length, name: f[0] && f[0].name, type: f[0] && f[0].type, size: f[0] && f[0].size, file: f[0] instanceof File, url: null };
+  /* thru (WebKit): the engine's own canShare and share, each call recorded and passed on with the receiver it was given (no sheet opens
+     headless: share resolves) */
+  if (mode === 'thru') { const C = P.canShare, Sh = P.share; if (typeof C !== 'function' || typeof Sh !== 'function') return;
+    def('canShare', function (d) { try { const v = C.call(this, d); S.can = v; return v; } catch (e) { S.bad.push('canShare: ' + e.message); throw e; } });
+    def('share', async function (d) { const f = (d && d.files) || [], rec = { dt: S.t0 ? Math.round(performance.now() - S.t0) : null, act: navigator.userActivation ? navigator.userActivation.isActive : null, keys: Object.keys(d || {}).sort(), n: f.length, name: f[0] && f[0].name, type: f[0] && f[0].type, size: f[0] && f[0].size, file: f[0] instanceof File, url: null, can: S.can, res: null };
+      S.calls.push(rec); let pr; try { pr = Sh.call(this, d); } catch (e) { pr = Promise.reject(e); } if (f[0]) rec.url = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(f[0]); });
+      try { const v = await pr; rec.res = 'resolved'; return v; } catch (e) { rec.res = e.name + ': ' + e.message; if (e instanceof TypeError) S.bad.push('share: ' + e.message); throw e; } });
+    return; }
+  /* each refuses a receiver other than a Navigator, as every engine's does (WebIDL: Chrome's "Illegal invocation", WebKit's "Can only call
+     Navigator.canShare on instances of Navigator"; review round 5: stand-ins taking any receiver passed a share and canShare taken off
+     navigator, which on every phone downloads the card and never opens the sheet); each refusal recorded (S.bad) */
+  def('canShare', function (d) { if (!(this instanceof Navigator)) { S.bad.push('canShare'); throw new TypeError('Illegal invocation'); } return S.mode !== 'cannot' && !!(d && d.files && d.files.length && [...d.files].every(f => f instanceof File && f.type === 'image/png')); });
+  def('share', async function (d) { if (!(this instanceof Navigator)) { S.bad.push('share'); throw new TypeError('Illegal invocation'); } const t = performance.now(), f = (d && d.files) || [], rec = { dt: S.t0 ? Math.round(t - S.t0) : null, act: navigator.userActivation ? navigator.userActivation.isActive : null, keys: Object.keys(d || {}).sort(), n: f.length, name: f[0] && f[0].name, type: f[0] && f[0].type, size: f[0] && f[0].size, file: f[0] instanceof File, url: null };
     S.calls.push(rec); if (f[0]) rec.url = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(f[0]); });
     if (S.mode === 'slow') await new Promise(r => setTimeout(r, 800));
     if (S.mode === 'abort') throw new DOMException('Share canceled', 'AbortError'); if (S.mode === 'notallowed') throw new DOMException('Not allowed', 'NotAllowedError'); });
@@ -356,18 +370,30 @@ section('card', async () => {
     await y.close(); }
   /* long names: each wraps (then shrinks) inside the card, whole, above the arch and the banner, nothing painted over it; the longest banner's
      parts over its time. 91 letters (three lines), 159 (36 px) and 284 (32 px, five lines): no real race name is that long */
+  /* (review round 5) one word wider than the line at 76 px (hyphenated German and French event names): the name shrinks to keep it whole,
+     never split mid-word at 76 px ("Schwarzwald-Halbmaratho" over a lone "n"); tapped, 68 px one line, 60 px one line, 68 px two lines */
+  const HYPH = [['hyph1', '2026-09-26', 'Schwarzwald-Halbmarathon'], ['hyph2', '2026-09-27', 'Sparkassen-Jedermann-Triathlon'], ['hyph3', '2026-09-28', 'Triathlon-Landesmeisterschaft Bayern']];
   const LONG = 'IRONMAN 70.3 Oceanside presented by Kit Lake Health and the Southern California Triathletes', MORE = ' Club with the City of Oceanside Parks and Recreation Department and the Harbor Lifeguards Association of North San Diego County and Friends of the Pier and the Rotary Club of Carlsbad with the Oceanside Chamber of Commerce and Visit Oceanside Tourism Board';
-  const cut = n => { let t = LONG; for (const w of MORE.trim().split(' ')) { if ((t + ' ' + w).length > n) break; t += ' ' + w; } return t; }, NAMES = [['long1', '2026-09-22', LONG], ['long2', '2026-09-23', cut(160)], ['long3', '2026-09-24', cut(290)]];
+  const cut = n => { let t = LONG; for (const w of MORE.trim().split(' ')) { if ((t + ' ' + w).length > n) break; t += ' ' + w; } return t; }, NAMES = [['long1', '2026-09-22', LONG], ['long2', '2026-09-23', cut(160)], ['long3', '2026-09-24', cut(290)], ...HYPH];
   { const y = await openR(), q = y.p, R = {};
     await q.evaluate(N => { const Q = window.__q105, k7 = Q.getRace('kitr7'); N.forEach(([id, date, name], i) => Q.upsertRace(Object.assign(JSON.parse(JSON.stringify(k7)), { id, date, name, run: Object.assign({}, k7.run, { sec: k7.run.sec - 110 - i }), overall: { sec: 18100 - i, place: 3, finishers: 2200, genderPlace: 2, genderFinishers: 600, agPlace: 1, agFinishers: 170 } }))); }, NAMES);
     for (const [id, date, name] of NAMES) { await race(q, id, 4); await deep(q, true); const t = await tap(q); await deep(q, false); const dd = await drawn(q), ban = await q.evaluate(() => document.querySelector('#rdWin .rw-ban').textContent.replace(/\s+/g, ' ').trim());
       const nl = dd.ft.filter(f => f.style === '#0d0d0d'), sizes = [...new Set(nl.map(f => f.font.replace(/^\D*(\d+)px.*$/, '$1')))], s2 = shapes(dd.ops, dd.ft);
       R[id] = { len: name.length, file: t && t.calls[t.calls.length - 1].name === 'fred-race-' + date + '.png', lines: nl.length, size: sizes, whole: nl.map(f => f.t).join(' ') === name && !nl.some(f => /…/.test(f.t)), inside: dd.ft.every(whole) && !!s2.G && dd.ft.slice(-2).every(f => f.raw[1] >= s2.G),
-        clear: dd.ft.every(f => !!f.box && f.cov <= .01 && f.lo <= .02) && nl.every(f => s2.beam != null && f.box[1] + f.box[3] <= s2.beam && !!s2.ban && f.box[1] + f.box[3] <= s2.ban[1]), look: s2.ok, words: dd.ft.slice(nl.length).map(f => f.t), ban, cov: dd.ft.map(f => f.cov) };
+        clear: dd.ft.every(f => !!f.box && f.cov <= .01 && f.lo <= .02) && nl.every(f => s2.beam != null && f.box[1] + f.box[3] <= s2.beam && !!s2.ban && f.box[1] + f.box[3] <= s2.ban[1]), look: s2.ok, words: dd.ft.slice(nl.length).map(f => f.t), ban, cov: dd.ft.map(f => f.cov), L: nl.map(f => f.t) };
       await back(q); }
     const r1 = R.long1;
     ok(Object.values(R).every(r => r.file && r.whole && r.inside && r.clear && r.look) && r1.lines === 3 && R.long2.lines >= 3 && R.long3.lines === 5 && R.long3.len >= 280 && r1.words.length === 5 && r1.words.slice(0, 2).join(' · ') === 'PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall' && r1.words[2] === '5:01:40' && r1.ban === 'PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall 5:01:40',
       'card: long names wrap and shrink inside the card, whole (91, 159 and 284 letters: three lines at 60 px, then 36 px, then five lines at 32 px), each line above the arch and the banner with nothing painted over it; the longest banner’s parts over its time', R);
+    /* every line of a name whole words wherever some size holds each word whole: the page's own scLay with the card's canvas and --font
+       (ordinary names at 76 px as before; the hyphenated ones shrunk, never split) */
+    const WW = await q.evaluate(N => { const Q = window.__q105, g = document.createElement('canvas').getContext('2d'), ff = getComputedStyle(document.documentElement).getPropertyValue('--font').trim(), m = (t, w, s) => { g.font = w + ' ' + s + 'px ' + ff; return g.measureText(t).width; };
+      return N.map(t => { const l = Q.scLay({ name: t, label: 'PR', time: '5:03:30', date: 'Sun, Jun 7, 2026' }, m).name; return { t, s: l.s, L: l.L, ok: !l.cut && JSON.stringify(l.L.join(' ').split(' ')) === JSON.stringify(t.split(' ')) }; }); },
+      ['Schwarzwald-Halbmarathon', 'Volksbank-Münster-Marathon', 'Allgäu-Panorama-Marathon', 'Sparkassen-Jedermann-Triathlon', 'Hamburg-Wasser-World-Triathlon', 'Internationaler-Bodensee-Marathon', 'IRONMAN 70.3 SAINT-POURÇAIN-SUR-SIOULE', 'Rennsteiglauf-Supermarathon', 'Vierdaagse-Nijmegen-Wandelmars', 'Challenge Walchsee-Kaiserwinkl', 'Mitteldeutscher Marathon Spergau-Halle', 'IRONMAN 70.3 Kit Lake']);
+    const H = HYPH.map(([id]) => R[id]);
+    ok(H.every(r => r.file && r.whole && r.inside && r.clear && r.look) && H[0].lines === 1 && J(H[0].size) === J(['68']) && H[1].lines === 1 && J(H[1].size) === J(['60']) && J(H[2].L) === J(['Triathlon-Landesmeisterschaft', 'Bayern']) && J(H[2].size) === J(['68'])
+      && WW.every(w => w.ok) && WW.slice(-3).every(w => w.s === 76),
+      'card: a word wider than the line at 76 px keeps whole, the name shrunk to hold it (tapped: Schwarzwald-Halbmarathon one line at 68 px, Sparkassen-Jedermann-Triathlon one at 60, Triathlon-Landesmeisterschaft / Bayern at 68), never split mid-word; every line of twelve names whole words (ordinary ones at 76 px as before)', { H: Object.fromEntries(HYPH.map(([id]) => [id, { size: R[id].size, L: R[id].L, whole: R[id].whole }])), WW: WW.filter(w => !w.ok || w.s !== 76).map(w => [w.t, w.s, w.L]) });
     await y.close(); }
   /* a name with no spaces (a pasted URL, a run of letters): broken by characters, the most that fits found by halving, so laying it out is a
      few measures a line, never one per letter (8aa6a8b: 605,902 measures and 2.3 s for 2,000 letters in Chromium, 5.9 s for 1,000 in
@@ -512,6 +538,17 @@ section('share', async () => {
     const [d] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); const f = d ? fs.readFileSync(await d.path()) : null, a = await links(p); await sleep(11500); const u = await p.evaluate(() => window.__urls.at);
     ok(!!d && d.suggestedFilename() === 'fred-race-2026-06-07.png' && J(pngWH(f)) === J([1080, 1080]) && a === 0 && u.length === 1 && u[0] >= 9900, 'share: WebKit, canShare false: the download, a 1080 px PNG, its <a download> gone at once, its blob: URL revoked 10 s after the click (not before)', { file: d && d.suggestedFilename(), wh: f && pngWH(f), links: a, revoked: u });
     await x.close(); }
+  /* (review round 5) canShare and share called on navigator: the stand-ins refuse any other receiver, as every engine does, and WebKit's own
+     share and canShare (Playwright's WebKit has both; headless, share resolves with no sheet) called through: canShare true, share called
+     once and resolved; no refusal, no download, no toast (a share or canShare taken off navigator is refused on every phone: the card
+     downloads and the sheet never opens) */
+  { const R = {}; for (const [k, o] of [['chromium', {}], ['webkit', { wk: true }], ['webkit, its own share and canShare', { wk: true, mode: 'thru' }]]) {
+      const x = await openR(o), p = x.p; await race(p, 'kitr7', 4); let dl = 0; p.on('download', () => dl++); const has = await p.evaluate(() => ({ share: typeof navigator.share, canShare: typeof navigator.canShare }));
+      await p.click('#rdShare'); await until(async () => dl || (await SH(p)).calls.some(c => c.len && (o.mode !== 'thru' || c.res)) || (await p.evaluate(() => window.__sh.bad.length)), 8000, 50); await sleep(400);
+      const s = await SH(p), c = s.calls[0]; R[k] = { has, calls: s.calls.length, bad: await p.evaluate(() => window.__sh.bad.slice()), dl, toast: s.toast, name: c && c.name, can: c && c.can, res: c && c.res, act: c && c.act, links: await links(p) }; await x.close(); }
+    const T = R['webkit, its own share and canShare'];
+    ok(Object.values(R).every(r => r.calls === 1 && !r.bad.length && r.dl === 0 && !r.toast.length && r.name === 'fred-race-2026-06-07.png' && r.act === true && r.links === 0) && T.has.share === 'function' && T.can === true && T.res === 'resolved',
+      'share: canShare and share called on navigator (the stand-ins refuse any other receiver, as every engine does; Chromium and WebKit) and WebKit’s own canShare and share called through: canShare true, share called once inside the tap’s activation and resolved; no refusal, no download, no toast', R); }
 });
 
 /* ---------------------------------------------------------------- offline */

@@ -85,6 +85,10 @@ const M = [
   ['revokenow', 'share', s => rep(s, 'a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 10000);', 'a.click(); a.remove(); URL.revokeObjectURL(u);')], /* the download's URL revoked at once */
   // review round 4 (the reviewers' finding): passed q105 (card, pixels) and the engine test before it
   ['bandcut', 'card', s => rep(s, "if(T.date) g.fillText(T.date, P, L.G+38); g.textAlign='right'; g.font=fo(700, 40); g.fillText('fred', W-P, L.G+38);", "if(T.date) g.fillText(T.date, P, W-4); g.textAlign='right'; g.font=fo(700, 40); g.fillText('fred', W-P, W-4);")], /* the band's words at the card's foot: their lower half cut by the edge */
+  // review round 5 (the reviewers' findings): each passed q105 before it
+  ['midword', 'card', s => rep(s, 'if(L.length>n) continue; if(U.every(u=>M(u)<=w)) return {s, L}; f=f || {s, L}; }', 'if(L.length>n) continue; return {s, L}; }')], /* 564cb80's first fit: "Schwarzwald-Halbmaratho" over a lone "n" at 76 px */
+  ['detach', 'share', s => rep(s, 'async function scSend(f){ const N=navigator; let can=false; try{ can=!!(N.share && N.canShare && N.canShare({files:[f]})); }catch(e){}\n  if(can){ try{ await N.share({files:[f]});', 'async function scSend(f){ const {share, canShare}=navigator; let can=false; try{ can=!!(share && canShare && canShare({files:[f]})); }catch(e){}\n  if(can){ try{ await share({files:[f]});')], /* share and canShare taken off navigator: refused by every engine, every tap downloads */
+  ['detachshare', 'share', s => rep(s, 'if(can){ try{ await N.share({files:[f]});', 'if(can){ try{ const sh=N.share; await sh({files:[f]});')], /* share alone taken off navigator: its refusal downloads */
   // the QA's pixel test
   ['shift', 'pixels', s => rep(s, DRAW, 'g.drawImage(img, fx+2, fy, fw, fh);')], /* the figures 2 px off their boxes */
   ['blur', 'pixels', s => rep(s, '`<svg width="${fw}" height="${fh}" `', '`<svg width="${fw>>1}" height="${fh>>1}" `')], /* rastered at half size and stretched */
