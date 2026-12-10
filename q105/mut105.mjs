@@ -83,6 +83,8 @@ const M = [
   ['dpr', 'card', s => rep(s, "cv.width=cv.height=W; const g=cv.getContext('2d', {willReadFrequently:true}); if(!g) return null;", "const D=Math.round(devicePixelRatio)||1; cv.width=cv.height=W*D; const g=cv.getContext('2d', {willReadFrequently:true}); if(!g) return null; g.scale(D, D);")], /* the card sized by the screen's pixel ratio: 3240 px on an iPhone */
   ['keepclose', 'share', s => rep(s, "function scClose(){ SC.n++; SC.busy=false; SC.k=''; SC.f=null; }", 'function scClose(){ SC.n++; SC.busy=false; }')], /* the card kept after the detail closes */
   ['revokenow', 'share', s => rep(s, 'a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 10000);', 'a.click(); a.remove(); URL.revokeObjectURL(u);')], /* the download's URL revoked at once */
+  // review round 4 (the reviewers' finding): passed q105 (card, pixels) and the engine test before it
+  ['bandcut', 'card', s => rep(s, "if(T.date) g.fillText(T.date, P, L.G+38); g.textAlign='right'; g.font=fo(700, 40); g.fillText('fred', W-P, L.G+38);", "if(T.date) g.fillText(T.date, P, W-4); g.textAlign='right'; g.font=fo(700, 40); g.fillText('fred', W-P, W-4);")], /* the band's words at the card's foot: their lower half cut by the edge */
   // the QA's pixel test
   ['shift', 'pixels', s => rep(s, DRAW, 'g.drawImage(img, fx+2, fy, fw, fh);')], /* the figures 2 px off their boxes */
   ['blur', 'pixels', s => rep(s, '`<svg width="${fw}" height="${fh}" `', '`<svg width="${fw>>1}" height="${fh>>1}" `')], /* rastered at half size and stretched */

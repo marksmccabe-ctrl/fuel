@@ -12,8 +12,9 @@
 //            button with an edge
 //   card     105.1, the card (Chromium): a tap shares one File, image/png, fred-race-2026-06-07.png (the race's date only), a 1080 x
 //            1080 PNG; the share passes files only (no title, no text); what it draws (the canvas's own calls): the race's name, what
-//            it won and its time as the banner says them (#rdWin), the date and "fred", each inside the card, in the app's --font
-//            exactly (nothing before the system stack), no other word; each word at 4.5:1 or more against the pixels under it just
+//            it won and its time as the banner says them (#rdWin), the date and "fred", each inside the card (its ink, unclamped,
+//            inside the 40 px margins and top to bottom on the card; the date and "fred" wholly on the band; the PNG's outer 4 px only the
+//            tint and the band's navy: nothing cut by the edge), in the app's --font exactly (nothing before the system stack), no other word; each word at 4.5:1 or more against the pixels under it just
 //            before it is drawn, and no later paint over it; the paints are the decided look and nothing else (the tint, the arch:
 //            fred-blue posts with navy edges, a navy beam with white 10 px squares in two rows; the navy banner and band; every paint and
 //            word in the card's five colours, untransformed, opaque: no confetti, no stray mark); nothing by any other route (every
@@ -110,7 +111,9 @@ const HOOKED = HAS ? hooked(PAGE, 'null.html') : PAGE;
 // click); the toast's words; the card's canvas calls (fillText, drawImage on a 1080 x 1080 canvas); canvases made; nodes the page gains.
 // With S.deep (the card section) every paint on a 1080 x 1080 canvas too (fillRect, strokeRect, fill, stroke: its colour, transform,
 // alpha, the rect last pathed) and each word's box (measureText's): the share of its pixels under 4.5:1 against its colour just before
-// it is drawn (lo), and at toBlob the share of them changed since it was drawn (cov: a word covered by a later paint)
+// it is drawn (lo), and at toBlob the share of them changed since it was drawn (cov: a word covered by a later paint); every pass, each
+// word's ink unclamped (raw: [left, top, right, bottom], measureText's actualBoundingBox; review round 4: the clamped box and the anchor
+// passed a date and "fred" cut in half by the card's bottom edge)
 const STUB = mode => {
   const S = window.__sh = { mode, calls: [], t0: 0, toast: [], ft: [], di: [], cv: 0, added: [], deep: false, ops: [], snap: [], rr: null, log: [], inner: 0, rp: false, mt: 0 };
   const X = CanvasRenderingContext2D.prototype, T1 = c => !!c && c.width === 1080 && c.height === 1080, LU = []; for (let i = 0; i < 256; i++) { const v = i / 255; LU.push(v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); }
@@ -126,7 +129,9 @@ const STUB = mode => {
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#rdShare')) S.t0 = performance.now(); }, true);
   const ce = Document.prototype.createElement; Document.prototype.createElement = function (t) { if (String(t).toLowerCase() === 'canvas') S.cv++; return ce.apply(this, arguments); };
   const ft = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, x, y) { if (!T1(this.canvas) || S.rp) return ft.apply(this, arguments);
-    const m = this.measureText(t), rec = { t: String(t), x, y, w: m.width, align: this.textAlign, font: this.font }; S.ft.push(rec); S.snap.push(null); if (!S.deep) return ft.apply(this, arguments);
+    /* raw: the word's ink as measureText gives it, not clamped to the canvas (box, below, is clamped for the pixel reads: a word cut by
+       the card's edge would pass any test on it) */
+    const m = this.measureText(t), rec = { t: String(t), x, y, w: m.width, align: this.textAlign, font: this.font, raw: [x - m.actualBoundingBoxLeft, y - m.actualBoundingBoxAscent, x + m.actualBoundingBoxRight, y + m.actualBoundingBoxDescent].map(v => Math.round(v * 10) / 10) }; S.ft.push(rec); S.snap.push(null); if (!S.deep) return ft.apply(this, arguments);
     Object.assign(rec, st(this, 'fill')); const c = rgb(rec.style), b = rec.box = box(this, m, x, y), d = this.getImageData(b[0], b[1], b[2], b[3]).data; let lo = 0, mn = 99;
     if (c) { const lf = lum(c[0], c[1], c[2]); for (let k = 0; k < d.length; k += 4) { const l = lum(d[k], d[k + 1], d[k + 2]), q = (Math.max(l, lf) + .05) / (Math.min(l, lf) + .05); if (q < 4.5) lo++; if (q < mn) mn = q; } }
     rec.lo = c ? +(lo / (b[2] * b[3])).toFixed(4) : 1; rec.min = +mn.toFixed(2); const r = ft.apply(this, arguments); S.snap[S.snap.length - 1] = this.getImageData(b[0], b[1], b[2], b[3]).data; return r; };
@@ -281,8 +286,11 @@ const pix = (p, u, boxes, sh) => p.evaluate(async ([u, boxes, sh]) => { const i 
     if (!inB(x, y)) { const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b); if (mx > 60 && (mx - mn) / mx > .5 && mx === r) { const h = 60 * (gg - b) / (mx - mn); if (h <= 15 && h >= -15) hue++; } } }
   const P = (x, y) => { const k = (y * 1080 + x) * 4; return [D[k], D[k + 1], D[k + 2]]; }, cls = q => Math.max(Math.abs(q[0] - 0x1C), Math.abs(q[1] - 0x24), Math.abs(q[2] - 0x40)) <= 48 ? 'n' : Math.min(...q) >= 200 ? 'w' : '?';
   const beam = []; if (sh.beam != null && sh.bx != null && sh.ban) for (let k = 0, x = sh.bx + 8; x < sh.bx + sh.bW - 8; k++, x += 10) { if (x >= sh.ban[0] - 6 && x <= sh.ban[0] + sh.ban[2] + 6) continue; beam.push([k, cls(P(x, sh.beam + 8)), cls(P(x, sh.beam + 18))]); }
+  /* the card's edge, its outer 4 px all round: only the tint above the band and the band's navy (within 2), so nothing is cut by the edge */
+  let edge = 0; const eg = []; if (sh.G != null) for (let y = 0; y < 1080; y++) for (let x = 0; x < 1080; x++) { if (x >= 4 && x < 1076 && y >= 4 && y < 1076) continue; const q = P(x, y), w = y < sh.G ? [0xE6, 0xF1, 0xF6] : [0x1C, 0x24, 0x40];
+    if (Math.max(Math.abs(q[0] - w[0]), Math.abs(q[1] - w[1]), Math.abs(q[2] - w[2])) > 2) { edge++; if (eg.length < 4) eg.push([x, y, q]); } }
   const f = beam.length ? beam[0] : null, two = beam.length >= 40 && beam.every(([k, a, b]) => a !== '?' && b !== '?' && a !== b && (a === f[1]) === ((k - f[0]) % 2 === 0));
-  return { n, coral, hue, beam: { n: beam.length, two, odd: beam.filter(([k, a, b]) => a === '?' || b === '?' || a === b).slice(0, 4) } }; }, [u, boxes, sh]);
+  return { n, coral, hue, edge: sh.G != null ? edge : -1, eg, beam: { n: beam.length, two, odd: beam.filter(([k, a, b]) => a === '?' || b === '?' || a === b).slice(0, 4) } }; }, [u, boxes, sh]);
 /* the card's whole drawing (S.log) against what the card is: every call one the card makes (the paints above, its words by fillText,
    save, restore, a rect or rounded rect pathed and clipped, measureText, the two images, the readback per figure) and every state set one
    it sets (its colours, fonts, alignments, a 3 px line): no strokeText, putImageData, clearRect, shadow, filter, alpha or composite, no
@@ -298,6 +306,9 @@ const replay = (p, u) => p.evaluate(async ([u, CALLS, SETS]) => { const S = wind
 const replayOk = r => !!r && r.n > 100 && !r.odd.length && J(r.lw) === J([3]) && r.words.every(w => w.startsWith('fillText:')) && r.d === 0;
 /* a word's left edge as drawn */
 const left = f => f.align === 'center' ? f.x - f.w / 2 : f.align === 'right' ? f.x - f.w : f.x;
+/* a word whole on the card: its advance inside the 40 px margins and its ink (raw, unclamped) inside them too, top to bottom on the card
+   (1 px for the ink's rounding); not the anchor or a box clamped to the canvas, which a word cut by the card's edge passes */
+const whole = f => left(f) >= 40 && left(f) + f.w <= 1040 && !!f.raw && f.raw[0] >= 39 && f.raw[2] <= 1041 && f.raw[1] >= 0 && f.raw[3] <= 1080;
 section('card', async () => {
   const x = await openR({ settings: { holidayLooks: true } }), p = x.p; await race(p, 'kitr7', 4);
   await p.evaluate(() => { window.__q105fr = 0; window.__q105wr = ['friend', 'ashley', 'scene'].map(k => { const f = FW[k]; FW[k] = function () { window.__q105fr++; return f.apply(this, arguments); }; return FW[k] !== f; }); });
@@ -309,16 +320,20 @@ section('card', async () => {
   /* (the app's --font as a canvas spells it back: Chromium's canvas names BlinkMacSystemFont system-ui) */
   const ui = await p.evaluate(() => { const f = getComputedStyle(document.documentElement).getPropertyValue('--font').trim(), g = document.createElement('canvas').getContext('2d'); g.font = '700 40px ' + f;
     return { name: document.querySelector('.rd-modal .rd-name').textContent.trim(), label: document.querySelector('#rdWin .rw-l').textContent, time: document.querySelector('#rdWin .rw-t').textContent, date: window.__q105.rfDateLong('2026-06-07'), font: f, canvas: g.font.replace(/^.*?\d+px\s*/, '') }; });
-  const words = d.ft.map(f => f.t), inside = d.ft.every(f => left(f) >= 40 && left(f) + f.w <= 1040 && f.y >= 0 && f.y <= 1080);
+  const words = d.ft.map(f => f.t), inside = d.ft.every(whole);
   const fam = s => s.replace(/["']/g, '').replace(/\s*,\s*/g, ','), fams = [...new Set(d.ft.map(f => fam(f.font.replace(/^.*?\d+px\s*/, ''))))];
   ok(J(words) === J([ui.name, ui.label, ui.time, ui.date, 'fred']) && inside && fams.length === 1 && fams[0] === fam(ui.canvas) && fam(ui.font).split(',').length === fams[0].split(',').length,
-    'card: its words are the race’s name, what it won and its time as the banner says them, the date and “fred”, each inside the card in the app’s --font exactly (the system stack: no web font, none put before it); no other word', { words, ui, inside, fams });
+    'card: its words are the race’s name, what it won and its time as the banner says them, the date and “fred”, each inside the card in the app’s --font exactly (the system stack: no web font, none put before it); no other word', { words, ui, inside, raw: d.ft.map(f => f.raw), fams });
   /* each word at AA contrast with what lies under it, and nothing painted over it after: 4.5:1 for every word, the large ones too (the
      card is seen scaled down: on a 375 px screen its 34 px date is about 12 px) */
   ok(d.ft.length === 5 && d.ft.every(f => !!f.box && f.lo <= .02 && f.cov <= .01), 'card: every word at AA contrast (4.5:1 or more against what lies under it, for all but 2% of its box) and no later paint over it (1% of its box changed at most)',
     d.ft.map(f => ({ t: f.t.slice(0, 24), style: f.style, lo: f.lo, min: f.min, cov: f.cov })));
   const sh = shapes(d.ops, d.ft), art = sh.ban ? sh.ban[1] + sh.ban[3] + 12 : null, exp = sh.G && art ? await expBoxes(p, art, sh.G) : null;
   ok(replayOk(rp), 'card: nothing drawn by any other route: every canvas call one the card makes and every state it sets one of its own (no strokeText, putImageData, clearRect, shadow, filter, alpha or composite; its lines 3 px), and its drawing replayed on a fresh canvas is the shared PNG pixel for pixel', rp);
+  /* the band's two words (the date, "fred": the last two) each wholly on the navy band, its top (G) to the card's foot */
+  const bw = d.ft.slice(-2);
+  console.log('  note: card: the words’ ink (left, top, right, bottom): ' + d.ft.map(f => f.t.slice(0, 12) + ' ' + (f.raw || []).join(',')).join('; ') + ' (the band from ' + sh.G + ')');
+  ok(sh.G != null && J(bw.map(f => f.t)) === J([ui.date, 'fred']) && bw.every(f => !!f.raw && f.raw[1] >= sh.G && f.raw[3] <= 1080), 'card: the date and “fred” each wholly on the band (their ink from the band’s top to the card’s foot: none cut by the card’s edge or off the band)', { G: sh.G, band: bw.map(f => ({ t: f.t, raw: f.raw })) });
   ok(sh.ok, 'card: it paints the decided look and nothing else: the tint, the arch (two fred-blue posts with navy edges from the beam to the band; the beam navy with white 10 px squares in two rows, its outline), the navy banner and band; every paint and word in the card’s five colours, untransformed and opaque (no confetti, no stray mark)', sh);
   const [dr, df] = d.di, okFig = (g, w) => !!g && g.data && !!g.svg && /^<svg width="\d+" height="\d+" xmlns="http:\/\/www\.w3\.org\/2000\/svg"/.test(g.svg) && !g.svg.includes('var(--') && g.svg.replace(/^<svg width="\d+" height="\d+" /, '<svg ') === w && g.a.length === 4 && +g.svg.match(/width="(\d+)"/)[1] === g.a[2] && +g.svg.match(/height="(\d+)"/)[1] === g.a[3];
   ok(d.di.length === 2 && okFig(dr, want.r) && okFig(df, want.f) && !!exp && near(dr.a, exp.r) && near(df.a, exp.f) && fr === 0,
@@ -326,6 +341,7 @@ section('card', async () => {
   /* no red but coral; the beam's two rows */
   const px = await pix(p, 'data:image/png;base64,' + bytes.toString('base64'), exp || {}, sh), reds = [dr, df].map(g => g && (g.svg.match(/#(E2463F|FF4D5E|EA233A|F00|FF0000)\b|\bred\b/gi) || []).length);
   ok(px.n <= 20 && px.coral > 500 && px.hue <= 20 && reds.every(n => n === 0), 'card: no red but coral (the medal’s ribbon): no red in either drawing, no pixel within 12 of a red but a few edge blends (20 allowed), and outside the figures no saturated red of any shade (20 allowed)', { n: px.n, coral: px.coral, hue: px.hue, reds });
+  ok(px.edge === 0, 'card: its edge (the outer 4 px all round) only the tint and the band’s navy: no word or mark cut by the card’s edge', { edge: px.edge, first: px.eg });
   ok(px.beam.two, 'card: the beam a two-row chequer, as the site’s (either side of the banner, each square’s top and bottom rows opposite and alternating along it)', px.beam);
   await x.close();
   /* the same bytes whatever the switches, the side, the layout, the text size or the day (no holiday look) */
@@ -346,7 +362,7 @@ section('card', async () => {
     await q.evaluate(N => { const Q = window.__q105, k7 = Q.getRace('kitr7'); N.forEach(([id, date, name], i) => Q.upsertRace(Object.assign(JSON.parse(JSON.stringify(k7)), { id, date, name, run: Object.assign({}, k7.run, { sec: k7.run.sec - 110 - i }), overall: { sec: 18100 - i, place: 3, finishers: 2200, genderPlace: 2, genderFinishers: 600, agPlace: 1, agFinishers: 170 } }))); }, NAMES);
     for (const [id, date, name] of NAMES) { await race(q, id, 4); await deep(q, true); const t = await tap(q); await deep(q, false); const dd = await drawn(q), ban = await q.evaluate(() => document.querySelector('#rdWin .rw-ban').textContent.replace(/\s+/g, ' ').trim());
       const nl = dd.ft.filter(f => f.style === '#0d0d0d'), sizes = [...new Set(nl.map(f => f.font.replace(/^\D*(\d+)px.*$/, '$1')))], s2 = shapes(dd.ops, dd.ft);
-      R[id] = { len: name.length, file: t && t.calls[t.calls.length - 1].name === 'fred-race-' + date + '.png', lines: nl.length, size: sizes, whole: nl.map(f => f.t).join(' ') === name && !nl.some(f => /…/.test(f.t)), inside: dd.ft.every(f => left(f) >= 40 && left(f) + f.w <= 1040 && (!f.box || f.box[1] + f.box[3] <= 1080)),
+      R[id] = { len: name.length, file: t && t.calls[t.calls.length - 1].name === 'fred-race-' + date + '.png', lines: nl.length, size: sizes, whole: nl.map(f => f.t).join(' ') === name && !nl.some(f => /…/.test(f.t)), inside: dd.ft.every(whole) && !!s2.G && dd.ft.slice(-2).every(f => f.raw[1] >= s2.G),
         clear: dd.ft.every(f => !!f.box && f.cov <= .01 && f.lo <= .02) && nl.every(f => s2.beam != null && f.box[1] + f.box[3] <= s2.beam && !!s2.ban && f.box[1] + f.box[3] <= s2.ban[1]), look: s2.ok, words: dd.ft.slice(nl.length).map(f => f.t), ban, cov: dd.ft.map(f => f.cov) };
       await back(q); }
     const r1 = R.long1;
@@ -359,8 +375,8 @@ section('card', async () => {
      “…”, inside the card; at most 1,500 measures in the tap (518 measured), share() inside the tap's activation, under 2 s after the click */
   { const U = {}; for (const [eng, n] of [['chromium', 2000], ['webkit', 1000]]) { const y = await openR({ wk: eng === 'webkit' }), q = y.p;
       await q.evaluate(n => { const Q = window.__q105, k7 = Q.getRace('kitr7'); Q.upsertRace(Object.assign(JSON.parse(JSON.stringify(k7)), { id: 'unb1', date: '2026-09-25', name: 'K'.repeat(n), run: Object.assign({}, k7.run, { sec: k7.run.sec - 120 }), overall: { sec: 18090, place: 3, finishers: 2200, genderPlace: 2, genderFinishers: 600, agPlace: 1, agFinishers: 170 } })); }, n);
-      await race(q, 'unb1', 4); await q.evaluate(() => { window.__sh.mt = 0; window.__sh.ft.length = 0; }); const t = await tap(q), c = t && t.calls[0], st = await q.evaluate(() => ({ mt: window.__sh.mt, ft: window.__sh.ft.map(f => ({ t: f.t, x: f.x, w: f.w, align: f.align, font: f.font })) }));
-      const nl = st.ft.filter(f => /^K+…?$/.test(f.t)); U[eng] = { len: n, calls: t ? t.calls.length : 0, dt: c && c.dt, act: c && c.act, mt: st.mt, lines: nl.length, size: [...new Set(nl.map(f => f.font.replace(/^\D*(\d+)px.*$/, '$1')))], cut: nl.length ? nl[nl.length - 1].t.endsWith('…') : false, inside: nl.every(f => left(f) >= 40 && left(f) + f.w <= 1040), png: c && J(pngWH(b64(await lastUrl(q)))) };
+      await race(q, 'unb1', 4); await q.evaluate(() => { window.__sh.mt = 0; window.__sh.ft.length = 0; }); const t = await tap(q), c = t && t.calls[0], st = await q.evaluate(() => ({ mt: window.__sh.mt, ft: window.__sh.ft.map(f => ({ t: f.t, x: f.x, w: f.w, align: f.align, font: f.font, raw: f.raw })) }));
+      const nl = st.ft.filter(f => /^K+…?$/.test(f.t)); U[eng] = { len: n, calls: t ? t.calls.length : 0, dt: c && c.dt, act: c && c.act, mt: st.mt, lines: nl.length, size: [...new Set(nl.map(f => f.font.replace(/^\D*(\d+)px.*$/, '$1')))], cut: nl.length ? nl[nl.length - 1].t.endsWith('…') : false, inside: st.ft.every(whole), png: c && J(pngWH(b64(await lastUrl(q)))) };
       await y.close(); }
     console.log('  note: card: a name with no spaces: ' + Object.entries(U).map(([k, u]) => k + ' ' + u.len + ' letters ' + u.mt + ' measures, share() ' + u.dt + ' ms after the click').join('; '));
     ok(Object.values(U).every(u => u.calls === 1 && u.act === true && u.dt != null && u.dt < 2000 && u.mt > 0 && u.mt <= 1500 && u.lines === 5 && J(u.size) === J(['32']) && u.cut && u.inside && u.png === '[1080,1080]'),
