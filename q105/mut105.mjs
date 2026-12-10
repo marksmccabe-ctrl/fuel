@@ -14,6 +14,10 @@ const FIGS = "for(const [t, h, x] of [['r', .92, .38], ['f', .66, .61]]){ const 
 const DRAW = 'g.drawImage(img, fx, fy, fw, fh);';
 const ABORT = "if(e && e.name==='AbortError') return 'cancel';";
 const KEPT = 'SC.k=k; SC.f=f; }';
+const POSTS = "g.fillStyle='#179BCC'; g.fillRect(x, L.beam, 18, L.G-L.beam); g.strokeRect(x+1.5, L.beam+1.5, 15, L.G-L.beam);";
+const BEAM = "g.save(); rr(bx, L.beam, bW, 26, 8); g.clip(); g.fillStyle=NV; g.fillRect(bx, L.beam, bW, 26); g.fillStyle='#fff';\n  for(let x=0; x<bW-6; x+=20) for(const y of [0, 10]) g.fillRect(bx+3+x+y, L.beam+3+y, 10, 10); g.restore(); rr(bx+1.5, L.beam+1.5, bW-3, 23, 7); g.stroke();";
+const BAND = "g.fillText('fred', W-P, L.G+38); /* the band */";
+const FIG0 = "for(const [t, h, x] of [['r', .92, .38], ['f', .66, .61]]){";
 const M = [
   ['cache', 'cache', s => rep(s, "const APP_BUILD='fred-shell-v129';", "const APP_BUILD='fred-shell-v128';")],
   ['bundle', 'cache', s => rep(s, '<script id="fwJs">', '<script id="fwJs">/* q105 */')], /* the bundle edited by hand */
@@ -38,10 +42,28 @@ const M = [
   ['crew', 'card', s => rep(s, FIGS, "for(const [t, h, x] of [['r', .92, .38], ['f', .66, .61], ['c', .6, .86]]){ const svg=rwFig({t, i:3}, rider),")], /* a friend drawn in */
   ['norider', 'card', s => rep(s, 'const rider=riderNow(), H=L.G-L.art,', 'const rider=riderNorm({}), H=L.G-L.art,')], /* the default rider always */
   ['red', 'card', s => rep(s, "B=L.ban, NV='#1C2440';", "B=L.ban, NV='#E2463F';")], /* a red banner and band */
-  ['oneline', 'card', s => rep(s, '[76, 68, 60, 52, 46, 40], 3)', '[76, 68, 60, 52, 46, 40], 1)')], /* a long name cut to one line */
+  ['oneline', 'card', s => rep(s, '[[76, 3], [68, 3], [60, 3], [52, 3], [46, 3], [40, 3], [36, 4], [32, 5]]', '[[76, 1], [68, 1], [60, 1], [52, 1], [46, 1], [40, 1]]')], /* a long name cut to one line */
   ['tagline', 'card', s => rep(s, "g.fillText('fred', W-P, L.G+38);", "g.fillText('fred · fuel planner', W-P, L.G+38);")], /* another word */
   ['font', 'card', s => rep(s, "fo=(w, s)=>w+' '+s+'px '+ff,", "fo=(w, s)=>w+' '+s+'px Georgia,serif',")],
   ['noxmlns', 'card', s => rep(s, 'await scImg(F.plain(svg).replace(', "await scImg(F.plain(svg).replace(' xmlns=\"http://www.w3.org/2000/svg\"', '').replace(")], /* the image fails to load: no card */
+  // build check round 1 (the acceptance checkers' findings): each passed q105 before it
+  ['longcut', 'card', s => rep(s, '[[76, 3], [68, 3], [60, 3], [52, 3], [46, 3], [40, 3], [36, 4], [32, 5]]', '[[76, 3], [68, 3], [60, 3], [52, 3], [46, 3], [40, 3]]')], /* round 1's names: cut with "…" from about 140 letters */
+  ['beam20', 'card', s => rep(s, BEAM, "g.save(); rr(bx, L.beam, bW, 26, 8); g.clip(); for(let x=0; x<bW; x+=20) for(let y=0; y<26; y+=20){ g.fillStyle=((x+y)/20)%2 ? '#fff' : NV; g.fillRect(bx+x, L.beam+y, 20, 20); } g.restore(); rr(bx+1.5, L.beam+1.5, bW-3, 23, 7); g.stroke();")], /* round 1's beam: one row of 20 px squares over a 3 px strip */
+  ['readback', 'card', s => rep(s, "const g=cv.getContext('2d', {willReadFrequently:true});", "const g=cv.getContext('2d');")], /* a GPU canvas read back per figure: Chromium's readback warning */
+  ['hidetime', 'card', s => rep(s, "g.fillStyle='#fff'; g.textAlign='center'; /* the banner", "g.fillStyle=NV; g.textAlign='center'; /* the banner")], /* the banner's words navy on navy */
+  ['lowname', 'card', s => rep(s, "g.textAlign='left'; g.fillStyle='#0D0D0D'; L.name.L.forEach", "g.textAlign='left'; g.fillStyle='#B4C2CC'; L.name.L.forEach")], /* the name pale grey on the tint, 1.6:1 */
+  ['undername', 'card', s => rep(s, 'A=48+nm.L.length*nh+36', 'A=48+nh+36')], /* the banner placed as for a one-line name: a long name's lines under the beam and banner */
+  ['darkred', 'card', s => rep(s, "B=L.ban, NV='#1C2440';", "B=L.ban, NV='#B3261E';")], /* banner, beam, edges and band a dark red */
+  ['confetti', 'card', s => rep(s, BAND, BAND + " for(let i=0; i<70; i++){ g.save(); g.fillStyle=['#F26B5B', '#F5C542', '#179BCC'][i%3]; g.translate(90+(i*137)%900, 300+(i*71)%640); g.rotate(i*.7); g.fillRect(-10, -4, 20, 8); g.restore(); }")],
+  ['bluebits', 'card', s => rep(s, BAND, BAND + " g.fillStyle='#179BCC'; for(let i=0; i<12; i++) g.fillRect(120+i*70, 300+(i%3)*90, 14, 14);")], /* confetti in the card's own colours, square to it */
+  ['noarch', 'card', s => rep(rep(s, POSTS, ''), BEAM, '')], /* no posts, no beam */
+  ['marker', 'card', s => rep(s, "fo=(w, s)=>w+' '+s+'px '+ff,", "fo=(w, s)=>w+' '+s+'px \"Permanent Marker\",'+ff,")], /* the graffiti web font put before the system stack */
+  ['scale75c', 'card', s => rep(s, FIG0, "for(const [t, h, x] of [['r', .75, .38], ['f', .66, .61]]){")], /* the rider at 75% of the art's height */
+  ['moved2c', 'card', s => rep(s, FIG0, "for(const [t, h, x] of [['r', .92, .30], ['f', .66, .70]]){")], /* the rider 30% across, fred 70% */
+  ['notoast', 'share', s => rep(s, "catch(e){ if(n===SC.n) toast('The card could not be made'); }\n  finally{ if(n===SC.n) SC.busy=false; } }", "catch(e){ return; }\n  SC.busy=false; }")], /* a failed make: no toast, the button left busy */
+  ['idb', 'copy', s => rep(s, KEPT, "SC.k=k; SC.f=f; try{ const q=indexedDB.open('fred-share', 1); q.onupgradeneeded=()=>q.result.createObjectStore('cards'); q.onsuccess=()=>{ const t=q.result.transaction('cards', 'readwrite'); t.objectStore('cards').put(c.blob, id); }; }catch(e){} }")], /* the card kept in IndexedDB */
+  ['scale75', 'pixels', s => rep(s, FIG0, "for(const [t, h, x] of [['r', .75, .38], ['f', .66, .61]]){")], /* the pixel test alone: the rider at 75% */
+  ['moved2', 'pixels', s => rep(s, FIG0, "for(const [t, h, x] of [['r', .92, .30], ['f', .66, .70]]){")], /* the pixel test alone: moved apart */
   // the QA's pixel test
   ['shift', 'pixels', s => rep(s, DRAW, 'g.drawImage(img, fx+2, fy, fw, fh);')], /* the figures 2 px off their boxes */
   ['blur', 'pixels', s => rep(s, '`<svg width="${fw}" height="${fh}" `', '`<svg width="${fw>>1}" height="${fh>>1}" `')], /* rastered at half size and stretched */

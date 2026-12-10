@@ -12,28 +12,37 @@
 //            button with an edge
 //   card     105.1, the card (Chromium): a tap shares one File, image/png, fred-race-2026-06-07.png (the race's date only), a 1080 x
 //            1080 PNG; the share passes files only (no title, no text); what it draws (the canvas's own calls): the race's name, what
-//            it won and its time as the banner says them (#rdWin), the date and "fred", each inside the card, in the app's --font, no
-//            other word; two images only, each a data: SVG with xmlns and no var(), the rider exactly riderOutfit(rider, [], the medal,
-//            both arms up) and fred exactly bird({champ:true}) through FW.plain, sized to their boxes on the art's foot (item 104's
-//            figures, rwFig); no friend, no Coach Ashley, no scene drawn for it; no red but coral (none of the four reds near any
-//            pixel); a long name wraps inside the card (three lines), the longest banner its parts over the time; the user's rider
-//            (RIDER99) theirs, the default rider else; the same bytes with Show the crew off, Reduce Motion off, Animate the world off,
-//            on the run's side, on the computer layout, at 320 px / 200%, on Dec 24 and on the race's own date (no holiday look)
+//            it won and its time as the banner says them (#rdWin), the date and "fred", each inside the card, in the app's --font
+//            exactly (nothing before the system stack), no other word; each word at 4.5:1 or more against the pixels under it just
+//            before it is drawn, and no later paint over it; the paints are the decided look and nothing else (the tint, the arch:
+//            fred-blue posts with navy edges, a navy beam with white 10 px squares in two rows; the navy banner and band; every paint and
+//            word in the card's five colours, untransformed, opaque: no confetti, no stray mark); two images only, each a data: SVG with
+//            xmlns and no var(), the rider exactly riderOutfit(rider, [], the medal, both arms up) and fred exactly bird({champ:true})
+//            through FW.plain, each at the box the logged choice gives (the rider 92% of the art's height, 38% across; fred 66%, 61%; on
+//            its foot: computed here, not taken from scMake); no friend, no Coach Ashley, no scene drawn for it; no red but coral (none
+//            of the four reds near any pixel, no saturated red of any shade outside the figures); the beam's pixels a two-row chequer;
+//            long names (91, 159, 284 letters) wrap and shrink inside the card, whole, above the arch and the banner, the longest banner
+//            its parts over the time; the user's rider (RIDER99) theirs at the rider's box, the default rider else; the same bytes with
+//            Show the crew off, Reduce Motion off, Animate the world off, on the run's side, on the computer layout, at 320 px / 200%, on
+//            Dec 24 and on the race's own date (no holiday look)
 //   pixels   the QA's pixel test (Chromium and WebKit, the default rider and RIDER99): the PNG against the same figures' live SVG (fresh
-//            rwFig strings in the page, the page's CSS, Reduce Motion, DPR 1) laid on the card drawn without its figures at the same
-//            boxes: inside the boxes at most 0.35% of pixels differ by more than 16, at most 150 by more than 48, none by more than
+//            rwFig strings in the page, the page's CSS, Reduce Motion, DPR 1) laid on the card drawn without its figures at the boxes
+//            the logged choice gives (scMake's own within 1 px of them): inside the boxes at most 0.35% of pixels differ by more than 16, at most 150 by more than 48, none by more than
 //            110 (measured 0.11-0.20%, 1-37 and 53-59); outside them none by more than 16
 //   share    the share sheet and the download (decided): share called once per tap with the PNG where canShare takes it; a second tap
 //            while the card is made or shared makes nothing more (one make, one share), a later tap shares the kept card at once; a
 //            cancel (AbortError) shows nothing (no download, no toast, no error) and the button works again; NotAllowedError (or any
 //            other refusal) downloads it; canShare false, or no navigator.share (Chromium's headless shell): a download named
-//            fred-race-2026-06-07.png whose bytes are the PNG the share hands over, its blob: URL revoked after; the tap's activation
+//            fred-race-2026-06-07.png whose bytes are the PNG the share hands over, its blob: URL revoked after; a card that cannot be
+//            made (FW.plain fails once): one toast, no share or download, the next tap shares; the tap's activation
 //            still on when share() is called, and how long after the click (Chromium 1x and 6x, WebKit; logged); WebKit: share and
 //            download
-//   offline  Chromium: the app served by its own service worker (sw.js, registered at a local http origin; the app registers it only on
-//            https), the context offline, reloaded: the card made and shared (the stub) and downloaded, no request leaving the page
-//            during either; WebKit (its setOffline breaks blob: loads in Playwright): every request aborted and navigator.onLine
-//            false: the card made, shared and downloaded
+//   offline  Chromium and WebKit: the app served by its own service worker (sw.js, registered at a local http origin; the app registers
+//            it only on https), the context offline (Chromium reloaded from the worker; Playwright's WebKit cannot load a page offline,
+//            so the open app): the card made and shared (the stub) and downloaded, no request leaving the page during either (WebKit's
+//            shared File checked by name, type and size: Playwright's WebKit offline emulation fails every Blob read, though its
+//            <a download> of a blob: URL saves; real offline WebKit is not known to); WebKit again with every request aborted and
+//            navigator.onLine false: the card made, shared (its bytes read) and downloaded
 //   motion   nothing of the card in the detail's first render or while its site plays (no make until the tap); the site plays once
 //            with the button there (its figures move, the race's mark spent), a tap while it moves changes neither its motion nor its
 //            mark; the tap mounts nothing (no fwMount call), adds no drawing, image or canvas to the page (only the download's <a>,
@@ -41,8 +50,9 @@
 //   budgets  the button adds no FW nodes and no running animation (the race detail on main's page and this one, at rest and after a
 //            play, 390 px and the computer layout, the ride's and the run's side); the card at 6x (Chromium): its time (median of 5,
 //            logged), no long task over 50 ms in it (read again on a busy host), no FW insert on the page while it is made
-//   copy     nothing new saved, synced or reported: every localStorage key the same before and after a share and a download, the
-//            troubleshooting copy and a backup the same (their times aside), the privacy note exactly main's
+//   copy     nothing new saved, synced or reported: every localStorage and sessionStorage key, every IndexedDB database and store (its key
+//            count) and Cache Storage the same before and after a share and a download, the troubleshooting copy and a backup the same
+//            (their times aside), the privacy note exactly main's
 //   main     (with [main null.html]) main 26db949 (and any main before item 105): no Share button on a win's detail (kitr7), no
 //            share card in its code; main with any part of item 105 (the .sc-btn rule, #rdShare, scMake) must have the button on kitr7's
 //            detail sharing a 1080 px PNG named for the race's date, none on kitr1's
@@ -58,7 +68,7 @@ const PAGE = path.resolve(process.argv[2] || '../../fred105/null.html'), MAIN = 
 const ONLY = (process.env.Q105_ONLY || '').split(',').filter(Boolean);
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const REPO = process.env.Q105_REPO || path.resolve(HERE, '../../wt-q105');
-const C = checker('q105 '), ok = C.ok, ERRS = [];
+const C = checker('q105 '), ok = C.ok, ERRS = [], WARNS = [];
 const SRC = fs.readFileSync(PAGE, 'utf8');
 /* item 105 in a page: any one of its parts */
 const has105 = s => s.includes('.sc-btn') || s.includes('id="rdShare"') || /\n(async )?function scMake\(/.test(s);
@@ -71,19 +81,37 @@ const browser = await chromium.launch(); let wk = null; const WK = async () => w
 // the hooked copy: the app's own state handed out; scMake and fwMount counted (a make, an insert on the page)
 const HOOK = "\nObject.defineProperty(window,'__q105',{configurable:true,get(){ return {SC, scMake, scText, scLay, scName, rwWin, rwLabels, riderNow, getRace, upsertRace, rfWins, openRaceDetail, rdClose, RW_KEY, dbgDump, backupData, rfDateLong, get races(){ return races; }, get settings(){ return settings; }, rwFig(c, r){ return rwFig(c, r); }, setFig(f){ const o=rwFig; rwFig=f; return o; }}; }});\n"
   + "{ const m0=scMake; scMake=function(){ window.__q105m=(window.__q105m||0)+1; return m0.apply(this, arguments); }; }\n"
-  + "{ const f0=fwMount; fwMount=function(){ window.__q105fw=(window.__q105fw||0)+1; return f0.apply(this, arguments); }; }\n";
+  + "{ const f0=fwMount; fwMount=function(){ window.__q105fw=(window.__q105fw||0)+1; return f0.apply(this, arguments); }; }\n"
+  + "{ const t0=toast; toast=function(m){ (window.__q105t=window.__q105t||[]).push(String(m)); return t0.apply(this, arguments); }; }\n";
 function hooked(page, name) { const src = fs.readFileSync(page, 'utf8'), k = src.indexOf("\n'use strict';\n"); if (k < 0) throw new Error("no 'use strict' line in " + page);
   const d = path.join(path.dirname(page), 'q105h'); fs.mkdirSync(d, { recursive: true }); const f = path.join(d, name); fs.writeFileSync(f, src.slice(0, k + "\n'use strict';".length) + HOOK + src.slice(k + "\n'use strict';".length)); return f; }
 const HOOKED = HAS ? hooked(PAGE, 'null.html') : PAGE;
 
 // in every page: navigator.share / canShare stood in for (mode: ok, abort, notallowed, slow, cannot (canShare false), none (no share at
 // all), native (left as the engine has it)); each call recorded (its keys, files, the File's bytes, the tap's activation, ms since the
-// click); the toast's words; the card's canvas calls (fillText, drawImage on a 1080 x 1080 canvas); canvases made; nodes the page gains
+// click); the toast's words; the card's canvas calls (fillText, drawImage on a 1080 x 1080 canvas); canvases made; nodes the page gains.
+// With S.deep (the card section) every paint on a 1080 x 1080 canvas too (fillRect, strokeRect, fill, stroke: its colour, transform,
+// alpha, the rect last pathed) and each word's box (measureText's): the share of its pixels under 4.5:1 against its colour just before
+// it is drawn (lo), and at toBlob the share of them changed since it was drawn (cov: a word covered by a later paint)
 const STUB = mode => {
-  const S = window.__sh = { mode, calls: [], t0: 0, toast: [], ft: [], di: [], cv: 0, added: [] };
+  const S = window.__sh = { mode, calls: [], t0: 0, toast: [], ft: [], di: [], cv: 0, added: [], deep: false, ops: [], snap: [], rr: null };
+  const X = CanvasRenderingContext2D.prototype, T1 = c => !!c && c.width === 1080 && c.height === 1080, LU = []; for (let i = 0; i < 256; i++) { const v = i / 255; LU.push(v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); }
+  const lum = (r, g, b) => 0.2126 * LU[r] + 0.7152 * LU[g] + 0.0722 * LU[b], rgb = c => { const m = /^#([0-9a-f]{6})$/i.exec(String(c)); if (!m) return null; const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const st = (g, k) => ({ style: String(k === 'stroke' ? g.strokeStyle : g.fillStyle).toLowerCase(), id: g.getTransform().isIdentity, alpha: g.globalAlpha, comp: g.globalCompositeOperation });
+  const box = (g, m, x, y) => { const L = Math.max(0, Math.floor(x - m.actualBoundingBoxLeft)), T = Math.max(0, Math.floor(y - m.actualBoundingBoxAscent)), R = Math.min(1080, Math.ceil(x + m.actualBoundingBoxRight)), B = Math.min(1080, Math.ceil(y + m.actualBoundingBoxDescent)); return [L, T, Math.max(1, R - L), Math.max(1, B - T)]; };
+  ['roundRect', 'rect'].forEach(k => { const f = X[k]; if (f) X[k] = function (x, y, w, h) { S.rr = [x, y, w, h]; return f.apply(this, arguments); }; });
+  ['fillRect', 'strokeRect'].forEach(k => { const f = X[k]; X[k] = function (x, y, w, h) { if (S.deep && T1(this.canvas)) S.ops.push(Object.assign({ op: k, a: [x, y, w, h] }, st(this, k === 'fillRect' ? 'fill' : 'stroke'))); return f.apply(this, arguments); }; });
+  ['fill', 'stroke'].forEach(k => { const f = X[k]; X[k] = function () { if (S.deep && T1(this.canvas)) S.ops.push(Object.assign({ op: k, a: S.rr }, st(this, k))); return f.apply(this, arguments); }; });
+  const tb = HTMLCanvasElement.prototype.toBlob; HTMLCanvasElement.prototype.toBlob = function () { if (S.deep && T1(this)) { const g = this.getContext('2d');
+    S.ft.forEach((f, i) => { const sn = S.snap[i]; if (!f.box || !sn) return; const [L, T, W, H] = f.box, d = g.getImageData(L, T, W, H).data; let n = 0; for (let k = 0; k < d.length; k += 4) if (Math.max(Math.abs(d[k] - sn[k]), Math.abs(d[k + 1] - sn[k + 1]), Math.abs(d[k + 2] - sn[k + 2])) > 8) n++; f.cov = +(n / (W * H)).toFixed(4); S.snap[i] = null; }); }
+    return tb.apply(this, arguments); };
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#rdShare')) S.t0 = performance.now(); }, true);
   const ce = Document.prototype.createElement; Document.prototype.createElement = function (t) { if (String(t).toLowerCase() === 'canvas') S.cv++; return ce.apply(this, arguments); };
-  const ft = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, x, y) { if (this.canvas.width === 1080 && this.canvas.height === 1080) S.ft.push({ t: String(t), x, y, w: this.measureText(t).width, align: this.textAlign, font: this.font }); return ft.apply(this, arguments); };
+  const ft = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, x, y) { if (!T1(this.canvas)) return ft.apply(this, arguments);
+    const m = this.measureText(t), rec = { t: String(t), x, y, w: m.width, align: this.textAlign, font: this.font }; S.ft.push(rec); S.snap.push(null); if (!S.deep) return ft.apply(this, arguments);
+    Object.assign(rec, st(this, 'fill')); const c = rgb(rec.style), b = rec.box = box(this, m, x, y), d = this.getImageData(b[0], b[1], b[2], b[3]).data; let lo = 0, mn = 99;
+    if (c) { const lf = lum(c[0], c[1], c[2]); for (let k = 0; k < d.length; k += 4) { const l = lum(d[k], d[k + 1], d[k + 2]), q = (Math.max(l, lf) + .05) / (Math.min(l, lf) + .05); if (q < 4.5) lo++; if (q < mn) mn = q; } }
+    rec.lo = c ? +(lo / (b[2] * b[3])).toFixed(4) : 1; rec.min = +mn.toFixed(2); const r = ft.apply(this, arguments); S.snap[S.snap.length - 1] = this.getImageData(b[0], b[1], b[2], b[3]).data; return r; };
   const di = CanvasRenderingContext2D.prototype.drawImage; CanvasRenderingContext2D.prototype.drawImage = function (img) { if (this.canvas.width === 1080 && this.canvas.height === 1080) S.di.push({ src: img && img.src || '', a: [].slice.call(arguments, 1) }); return di.apply(this, arguments); };
   document.addEventListener('DOMContentLoaded', () => { const t = document.getElementById('toast'); if (t) new MutationObserver(() => { if (t.classList.contains('show')) S.toast.push(t.textContent); }).observe(t, { attributes: true, childList: true, characterData: true, subtree: true });
     new MutationObserver(rs => rs.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 && (n.matches('canvas, img, svg, a[download]') || n.querySelector('canvas, img, a[download]'))) S.added.push(n.tagName + (n.closest && n.closest('.rd-modal') ? '@detail' : '') + (n.matches('a[download]') ? ':' + n.getAttribute('download') : '')); }))).observe(document.documentElement, { childList: true, subtree: true }); });
@@ -106,7 +134,7 @@ async function openR(o = {}) {
   const x = await open(o.file || HOOKED, Object.assign({ athlete: 'A', browser: o.wk ? await WK() : browser, motion: false, repo: REPO, now: NOW, settle: 300 }, o, {
     settings: Object.assign({}, RSET, o.settings || {}), storage: Object.assign({}, SEED, FRESH, o.storage || {}), route: o.route || (() => null) }));
   await x.ctx.addInitScript(STUB, o.mode || 'ok'); await reload(x.p); await sleep(400);
-  if (!o.noErrs) ERRS.push(x.errors); x.p.on('dialog', d => d.accept()); return x;
+  if (!o.noErrs) ERRS.push(x.errors); x.p.on('console', m => { if (m.type() === 'warning') WARNS.push((o.wk ? 'webkit: ' : '') + m.text()); }); x.p.on('dialog', d => d.accept()); return x;
 }
 const tab = async (p, v) => { await p.click('nav.tabs button[data-view=' + v + ']'); await until(() => p.evaluate(v => document.getElementById('view-' + v).classList.contains('active'), v)); await settle(p, 150); };
 const sport = async (p, s) => { await p.click('#sportBtn'); await p.click('#sportMenu [data-sport=' + s + ']'); await until(() => p.evaluate(s => document.documentElement.classList.contains('run-theme') === (s === 'run'), s)); await settle(p, 150); };
@@ -180,45 +208,100 @@ section('button', async () => {
 /* ---------------------------------------------------------------- the card */
 const figSvg = (p, rider) => p.evaluate(rider => { const F = window.FW, Q = window.__q105, n = s => s.replace(/fw-([pb])\d+/g, 'fw-$1#'), rd = rider || Q.riderNow();
   return { r: n(F.plain(F.riderOutfit(rd, [], { medal: true, armL: 'up', armR: 'up' }))), f: n(F.plain(F.bird({ champ: true }))) }; }, rider || null);
-const drawn = p => p.evaluate(() => { const S = window.__sh, n = s => s.replace(/fw-([pb])\d+/g, 'fw-$1#'); return { ft: S.ft.slice(), di: S.di.map(d => { const svg = d.src.startsWith('data:image/svg+xml') ? decodeURIComponent(d.src.slice(d.src.indexOf(',') + 1)) : null; return { data: d.src.startsWith('data:image/svg+xml'), svg: svg && n(svg), a: d.a }; }) }; });
+const drawn = p => p.evaluate(() => { const S = window.__sh, n = s => s.replace(/fw-([pb])\d+/g, 'fw-$1#'); return { ops: S.ops.slice(), ft: S.ft.slice(), di: S.di.map(d => { const svg = d.src.startsWith('data:image/svg+xml') ? decodeURIComponent(d.src.slice(d.src.indexOf(',') + 1)) : null; return { data: d.src.startsWith('data:image/svg+xml'), svg: svg && n(svg), a: d.a }; }) }; });
+const deep = (p, on) => p.evaluate(on => { const S = window.__sh; if (on) { S.ft.length = 0; S.snap.length = 0; S.di.length = 0; S.ops.length = 0; } S.deep = on; }, on);
+/* the card's five colours (the tint, the name's ink, fred blue, navy, white): every paint and word in one of them */
+const PAL = ['#e6f1f6', '#0d0d0d', '#179bcc', '#1c2440', '#ffffff'];
+/* what the card paints (S.ops) against the decided look: the tint; two fred-blue posts 4% in (18 px, navy edges) from the beam to the band;
+   the chequered beam (a navy 26 px bar, white 10 px squares in two rows: the site's at twice its size) and its navy outline; the navy
+   banner (the one fill); the navy band at the foot; every paint and word in the five colours, untransformed, opaque; nothing else (no
+   confetti, no stray mark) */
+function shapes(ops, ft) {
+  const fr = ops.filter(o => o.op === 'fillRect'), sr = ops.filter(o => o.op === 'strokeRect'), fl = ops.filter(o => o.op === 'fill'), sk = ops.filter(o => o.op === 'stroke');
+  const plain = [...ops, ...ft].every(o => PAL.includes(o.style) && o.id === true && o.alpha === 1 && o.comp === 'source-over');
+  const tint = !!fr[0] && J(fr[0].a) === J([0, 0, 1080, 1080]) && fr[0].style === '#e6f1f6';
+  const band = fr.filter(o => o.a[0] === 0 && o.a[2] === 1080 && o.a[1] + o.a[3] === 1080 && o.a[1] > 900 && o.style === '#1c2440'), G = band.length === 1 ? band[0].a[1] : null;
+  const beam = fr.filter(o => o.style === '#1c2440' && o.a[3] === 26 && o.a[2] > 1000), by = beam.length === 1 ? beam[0].a[1] : null, bx = beam.length === 1 ? beam[0].a[0] : null;
+  const posts = fr.filter(o => o.style === '#179bcc'), pe = sr.filter(o => o.style === '#1c2440');
+  const postsOk = posts.length === 2 && J(posts.map(o => o.a[0])) === J([43, 1019]) && posts.every(o => o.a[2] === 18 && o.a[1] === by && o.a[1] + o.a[3] === G) && pe.length === 2 && sr.length === 2;
+  const sq = fr.filter(o => o.style === '#ffffff'), sqOk = sq.length > 80 && sq.every(o => o.a[2] === 10 && o.a[3] === 10 && o.a[0] >= bx && o.a[1] >= by && o.a[1] + o.a[3] <= by + 26) && new Set(sq.map(o => o.a[1])).size === 2;
+  const ban = fl.length === 1 && fl[0].style === '#1c2440' && fl[0].a ? fl[0].a : null, outline = sk.length === 1 && sk[0].style === '#1c2440' && !!sk[0].a && sk[0].a[1] === by + 1.5;
+  const known = fr.length === 1 + band.length + beam.length + posts.length + sq.length && ops.length === fr.length + sr.length + fl.length + sk.length;
+  return { ok: !!(plain && tint && G && by != null && postsOk && sqOk && ban && outline && known), plain, tint, G, beam: by, bx, bW: beam.length === 1 ? beam[0].a[2] : null, posts: postsOk, squares: [sq.length, sqOk], ban, outline, known, n: ops.length,
+    odd: [...ops, ...ft].filter(o => !(PAL.includes(o.style) && o.id === true && o.alpha === 1 && o.comp === 'source-over')).slice(0, 4).map(o => ({ op: o.op || o.t, style: o.style, id: o.id, alpha: o.alpha })) };
+}
+/* where the figures must stand, from the logged choice alone (never scMake's own boxes): the art from 12 px under the banner to the band;
+   the rider 92% of its height, its middle 38% across; fred 66%, 61%; each on the art's foot, its aspect FW.box's of a fresh rwFig */
+const expBoxes = (p, art, G, rider) => p.evaluate(([art, G, rider]) => { const Q = window.__q105, rd = rider || Q.riderNow(), o = {};
+  for (const [t, h, x] of [['r', .92, .38], ['f', .66, .61]]) { const b = FW.box(Q.rwFig({ t }, rd)), fh = Math.round((G - art) * h), fw = Math.round(fh * b.w / b.h); o[t] = [Math.round(12 + 1056 * x - fw / 2), G - fh, fw, fh]; } return o; }, [art, G, rider || null]);
+const near = (a, b, k = 1) => !!a && !!b && a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) <= k);
+/* the PNG's pixels: reds near the four the round swapped out (n) and coral (the medal's); outside the figures' boxes any saturated red at
+   all (a hue within 15 degrees of red, saturation over .5: nothing outside the figures is red); the beam's two rows of squares (each
+   10 px sample across the beam either side of the banner: the top row's and the bottom row's opposite, alternating along it) */
+const pix = (p, u, boxes, sh) => p.evaluate(async ([u, boxes, sh]) => { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+  const D = g.getImageData(0, 0, 1080, 1080).data, R = [[0xE2, 0x46, 0x3F], [0xFF, 0x4D, 0x5E], [0xEA, 0x23, 0x3A], [0xFF, 0, 0]], inB = (x, y) => Object.values(boxes).some(([X, Y, W, H]) => x >= X && x < X + W && y >= Y && y < Y + H);
+  let n = 0, coral = 0, hue = 0; for (let y = 0; y < 1080; y++) for (let x = 0; x < 1080; x++) { const k = (y * 1080 + x) * 4, r = D[k], gg = D[k + 1], b = D[k + 2];
+    if (R.some(q => Math.max(Math.abs(r - q[0]), Math.abs(gg - q[1]), Math.abs(b - q[2])) <= 12)) n++; if (Math.max(Math.abs(r - 0xF2), Math.abs(gg - 0x6B), Math.abs(b - 0x5B)) <= 10) coral++;
+    if (!inB(x, y)) { const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b); if (mx > 60 && (mx - mn) / mx > .5 && mx === r) { const h = 60 * (gg - b) / (mx - mn); if (h <= 15 && h >= -15) hue++; } } }
+  const P = (x, y) => { const k = (y * 1080 + x) * 4; return [D[k], D[k + 1], D[k + 2]]; }, cls = q => Math.max(Math.abs(q[0] - 0x1C), Math.abs(q[1] - 0x24), Math.abs(q[2] - 0x40)) <= 48 ? 'n' : Math.min(...q) >= 200 ? 'w' : '?';
+  const beam = []; if (sh.beam != null && sh.bx != null && sh.ban) for (let k = 0, x = sh.bx + 8; x < sh.bx + sh.bW - 8; k++, x += 10) { if (x >= sh.ban[0] - 6 && x <= sh.ban[0] + sh.ban[2] + 6) continue; beam.push([k, cls(P(x, sh.beam + 8)), cls(P(x, sh.beam + 18))]); }
+  const f = beam.length ? beam[0] : null, two = beam.length >= 40 && beam.every(([k, a, b]) => a !== '?' && b !== '?' && a !== b && (a === f[1]) === ((k - f[0]) % 2 === 0));
+  return { n, coral, hue, beam: { n: beam.length, two, odd: beam.filter(([k, a, b]) => a === '?' || b === '?' || a === b).slice(0, 4) } }; }, [u, boxes, sh]);
+/* a word's left edge as drawn */
+const left = f => f.align === 'center' ? f.x - f.w / 2 : f.align === 'right' ? f.x - f.w : f.x;
 section('card', async () => {
   const x = await openR({ settings: { holidayLooks: true } }), p = x.p; await race(p, 'kitr7', 4);
-  await p.evaluate(() => { window.__sh.ft.length = 0; window.__sh.di.length = 0; window.__q105fr = 0; window.__q105wr = ['friend', 'ashley', 'scene'].map(k => { const f = FW[k]; FW[k] = function () { window.__q105fr++; return f.apply(this, arguments); }; return FW[k] !== f; }); });
-  const s = await tap(p), c = s && s.calls[0], bytes = b64(await lastUrl(p)), wh = pngWH(bytes), d = await drawn(p), want = await figSvg(p);
+  await p.evaluate(() => { window.__q105fr = 0; window.__q105wr = ['friend', 'ashley', 'scene'].map(k => { const f = FW[k]; FW[k] = function () { window.__q105fr++; return f.apply(this, arguments); }; return FW[k] !== f; }); });
+  await deep(p, true); const s = await tap(p); await deep(p, false); const c = s && s.calls[0], bytes = b64(await lastUrl(p)), wh = pngWH(bytes), d = await drawn(p), want = await figSvg(p);
   const fr = await p.evaluate(() => window.__q105wr.every(Boolean) ? window.__q105fr : -1); /* (-1: FW could not be watched) */
   ok(!!c && s.calls.length === 1 && c.n === 1 && c.file && c.type === 'image/png' && c.name === 'fred-race-2026-06-07.png' && J(c.keys) === J(['files']) && J(wh) === J([1080, 1080]) && bytes.length === c.size,
     'card: a tap shares one File: image/png, fred-race-2026-06-07.png (the race’s date only), a 1080 x 1080 PNG; files only (no title, no text)', { c, wh, len: bytes.length });
   /* what it draws: the words, each inside the card in the app's font; the two figures */
-  const ui = await p.evaluate(() => ({ name: document.querySelector('.rd-modal .rd-name').textContent.trim(), label: document.querySelector('#rdWin .rw-l').textContent, time: document.querySelector('#rdWin .rw-t').textContent, date: window.__q105.rfDateLong('2026-06-07'), font: getComputedStyle(document.documentElement).getPropertyValue('--font').trim() }));
-  const words = d.ft.map(f => f.t), inside = d.ft.every(f => { const l = f.align === 'center' ? f.x - f.w / 2 : f.align === 'right' ? f.x - f.w : f.x; return l >= 40 && l + f.w <= 1040 && f.y >= 0 && f.y <= 1080; });
-  const fam = f => f.font.replace(/^.*?\d+px\s*/, '').replace(/["']/g, '').replace(/\s*,\s*/g, ',');
-  ok(J(words) === J([ui.name, ui.label, ui.time, ui.date, 'fred']) && inside && d.ft.every(f => fam(f) === ui.font.replace(/["']/g, '').replace(/\s*,\s*/g, ',') || /system-ui/.test(fam(f))),
-    'card: its words are the race’s name, what it won and its time as the banner says them, the date and “fred”, each inside the card in the app’s font; no other word', { words, ui, inside, fonts: [...new Set(d.ft.map(f => f.font))] });
+  /* (the app's --font as a canvas spells it back: Chromium's canvas names BlinkMacSystemFont system-ui) */
+  const ui = await p.evaluate(() => { const f = getComputedStyle(document.documentElement).getPropertyValue('--font').trim(), g = document.createElement('canvas').getContext('2d'); g.font = '700 40px ' + f;
+    return { name: document.querySelector('.rd-modal .rd-name').textContent.trim(), label: document.querySelector('#rdWin .rw-l').textContent, time: document.querySelector('#rdWin .rw-t').textContent, date: window.__q105.rfDateLong('2026-06-07'), font: f, canvas: g.font.replace(/^.*?\d+px\s*/, '') }; });
+  const words = d.ft.map(f => f.t), inside = d.ft.every(f => left(f) >= 40 && left(f) + f.w <= 1040 && f.y >= 0 && f.y <= 1080);
+  const fam = s => s.replace(/["']/g, '').replace(/\s*,\s*/g, ','), fams = [...new Set(d.ft.map(f => fam(f.font.replace(/^.*?\d+px\s*/, ''))))];
+  ok(J(words) === J([ui.name, ui.label, ui.time, ui.date, 'fred']) && inside && fams.length === 1 && fams[0] === fam(ui.canvas) && fam(ui.font).split(',').length === fams[0].split(',').length,
+    'card: its words are the race’s name, what it won and its time as the banner says them, the date and “fred”, each inside the card in the app’s --font exactly (the system stack: no web font, none put before it); no other word', { words, ui, inside, fams });
+  /* each word at AA contrast with what lies under it, and nothing painted over it after: 4.5:1 for every word, the large ones too (the
+     card is seen scaled down: on a 375 px screen its 34 px date is about 12 px) */
+  ok(d.ft.length === 5 && d.ft.every(f => !!f.box && f.lo <= .02 && f.cov <= .01), 'card: every word at AA contrast (4.5:1 or more against what lies under it, for all but 2% of its box) and no later paint over it (1% of its box changed at most)',
+    d.ft.map(f => ({ t: f.t.slice(0, 24), style: f.style, lo: f.lo, min: f.min, cov: f.cov })));
+  const sh = shapes(d.ops, d.ft), art = sh.ban ? sh.ban[1] + sh.ban[3] + 12 : null, exp = sh.G && art ? await expBoxes(p, art, sh.G) : null;
+  ok(sh.ok, 'card: it paints the decided look and nothing else: the tint, the arch (two fred-blue posts with navy edges from the beam to the band; the beam navy with white 10 px squares in two rows, its outline), the navy banner and band; every paint and word in the card’s five colours, untransformed and opaque (no confetti, no stray mark)', sh);
   const [dr, df] = d.di, okFig = (g, w) => !!g && g.data && !!g.svg && /^<svg width="\d+" height="\d+" xmlns="http:\/\/www\.w3\.org\/2000\/svg"/.test(g.svg) && !g.svg.includes('var(--') && g.svg.replace(/^<svg width="\d+" height="\d+" /, '<svg ') === w && g.a.length === 4 && +g.svg.match(/width="(\d+)"/)[1] === g.a[2] && +g.svg.match(/height="(\d+)"/)[1] === g.a[3];
-  const L = await p.evaluate(async () => { const Q = window.__q105, m = await Q.scMake(Q.getRace('kitr7')); return { box: m.box, G: m.L.G }; });
-  ok(d.di.length === 2 && okFig(dr, want.r) && okFig(df, want.f) && J(dr.a) === J(L.box.r) && J(df.a) === J(L.box.f) && dr.a[1] + dr.a[3] === L.G && df.a[1] + df.a[3] === L.G && fr === 0,
-    'card: two images only, each a data: SVG with xmlns and no var(): the rider exactly riderOutfit(rider, [], the medal, both arms up) and fred exactly bird({champ:true}) through FW.plain, each sized to its box on the art’s foot; no friend, Coach Ashley or scene drawn for it', { n: d.di.length, r: dr && { a: dr.a, same: dr.svg && dr.svg.replace(/^<svg width="\d+" height="\d+" /, '<svg ') === want.r }, f: df && { a: df.a, same: df.svg && df.svg.replace(/^<svg width="\d+" height="\d+" /, '<svg ') === want.f }, box: L.box, fr });
-  /* no red but coral: no pixel near the reds the round swapped out (#E2463F, #FF4D5E), the app's warning red (#EA233A) or pure red */
-  const red = await p.evaluate(async u => { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const D = g.getImageData(0, 0, 1080, 1080).data, R = [[0xE2, 0x46, 0x3F], [0xFF, 0x4D, 0x5E], [0xEA, 0x23, 0x3A], [0xFF, 0, 0]];
-    let n = 0, coral = 0; for (let k = 0; k < D.length; k += 4) { if (R.some(r => Math.max(Math.abs(D[k] - r[0]), Math.abs(D[k + 1] - r[1]), Math.abs(D[k + 2] - r[2])) <= 12)) n++; if (Math.max(Math.abs(D[k] - 0xF2), Math.abs(D[k + 1] - 0x6B), Math.abs(D[k + 2] - 0x5B)) <= 10) coral++; } return { n, coral }; }, 'data:image/png;base64,' + bytes.toString('base64'));
-  const reds = [dr, df].map(g => g && (g.svg.match(/#(E2463F|FF4D5E|EA233A|F00|FF0000)\b|\bred\b/gi) || []).length);
-  ok(red.n <= 20 && red.coral > 500 && reds.every(n => n === 0), 'card: no red but coral (the medal’s ribbon): no red in either drawing, no pixel within 12 of a red but a few edge blends (20 allowed)', { red, reds });
+  ok(d.di.length === 2 && okFig(dr, want.r) && okFig(df, want.f) && !!exp && near(dr.a, exp.r) && near(df.a, exp.f) && fr === 0,
+    'card: two images only, each a data: SVG with xmlns and no var(): the rider exactly riderOutfit(rider, [], the medal, both arms up) and fred exactly bird({champ:true}) through FW.plain, each where the logged choice stands it (the rider 92% of the art’s height, 38% across; fred 66%, 61%; on the art’s foot; within 1 px); no friend, Coach Ashley or scene drawn for it', { n: d.di.length, r: dr && { a: dr.a, same: dr.svg && dr.svg.replace(/^<svg width="\d+" height="\d+" /, '<svg ') === want.r }, f: df && { a: df.a, same: df.svg && df.svg.replace(/^<svg width="\d+" height="\d+" /, '<svg ') === want.f }, exp, art, G: sh.G, fr });
+  /* no red but coral; the beam's two rows */
+  const px = await pix(p, 'data:image/png;base64,' + bytes.toString('base64'), exp || {}, sh), reds = [dr, df].map(g => g && (g.svg.match(/#(E2463F|FF4D5E|EA233A|F00|FF0000)\b|\bred\b/gi) || []).length);
+  ok(px.n <= 20 && px.coral > 500 && px.hue <= 20 && reds.every(n => n === 0), 'card: no red but coral (the medal’s ribbon): no red in either drawing, no pixel within 12 of a red but a few edge blends (20 allowed), and outside the figures no saturated red of any shade (20 allowed)', { n: px.n, coral: px.coral, hue: px.hue, reds });
+  ok(px.beam.two, 'card: the beam a two-row chequer, as the site’s (either side of the banner, each square’s top and bottom rows opposite and alternating along it)', px.beam);
   await x.close();
   /* the same bytes whatever the switches, the side, the layout, the text size or the day (no holiday look) */
   const V = [['crew off', { settings: { crewShow: false } }], ['motion on', { motion: true }], ['Animate the world off', { motion: true, settings: { worldMotion: false } }], ['run side', { sp: 'run' }], ['computer layout', { width: 1280, height: 800, n: 6 }],
     ['320 px / 200%', { width: 320, height: 568, scale: 2 }], ['Dec 24', { now: '2026-12-24T10:00:00-08:00', settings: { holidayLooks: true } }], ['the race’s own date', { now: '2026-06-07T10:00:00-07:00', settings: { holidayLooks: true } }]];
   const same = {}; for (const [k, o] of V) { const y = await openR(o), q = y.p; if (o.sp) await sport(q, o.sp); await race(q, 'kitr7', o.n || 4); const t = await tap(q); same[k] = t ? b64(await lastUrl(q)).equals(bytes) : 'no share'; await y.close(); }
   ok(Object.values(same).every(v => v === true), 'card: the same PNG, byte for byte, with Show the crew off, motion on, Animate the world off, on the run’s side, on the computer layout, at 320 px / 200%, on Dec 24 and on the race’s own date (no holiday look)', same);
-  /* the user's own rider; a long name; the longest banner */
-  { const y = await openR({ settings: { rider: RIDER99 } }), q = y.p; await race(q, 'kitr7', 4); await q.evaluate(() => { window.__sh.di.length = 0; }); const t = await tap(q), w = await figSvg(q, RIDER99), dd = await drawn(q), b = b64(await lastUrl(q));
-    ok(!!t && !b.equals(bytes) && !!dd.di[0] && dd.di[0].svg.replace(/^<svg width="\d+" height="\d+" /, '<svg ') === w.r && w.r.includes('#D94F92'), 'card: Your rider (RIDER99) drawn as built; the default rider otherwise', { t: !!t, differs: !b.equals(bytes) });
+  /* the user's own rider */
+  { const y = await openR({ settings: { rider: RIDER99 } }), q = y.p; await race(q, 'kitr7', 4); await deep(q, true); const t = await tap(q); await deep(q, false); const w = await figSvg(q, RIDER99), dd = await drawn(q), b = b64(await lastUrl(q));
+    const s2 = shapes(dd.ops, dd.ft), e2 = s2.ban && s2.G ? await expBoxes(q, s2.ban[1] + s2.ban[3] + 12, s2.G, RIDER99) : null;
+    ok(!!t && !b.equals(bytes) && !!dd.di[0] && dd.di[0].svg.replace(/^<svg width="\d+" height="\d+" /, '<svg ') === w.r && w.r.includes('#D94F92') && !!e2 && near(dd.di[0].a, e2.r) && near(dd.di[1].a, e2.f), 'card: Your rider (RIDER99) drawn as built, where the rider stands; the default rider otherwise', { t: !!t, differs: !b.equals(bytes), a: dd.di.map(g => g.a), e2 });
     await y.close(); }
-  { const y = await openR(), q = y.p;
-    await q.evaluate(() => { const Q = window.__q105, k7 = Q.getRace('kitr7'); Q.upsertRace(Object.assign(JSON.parse(JSON.stringify(k7)), { id: 'long1', date: '2026-09-22', name: 'IRONMAN 70.3 Oceanside presented by Kit Lake Health and the Southern California Triathletes', run: Object.assign({}, k7.run, { sec: k7.run.sec - 110 }), overall: { sec: 18100, place: 3, finishers: 2200, genderPlace: 2, genderFinishers: 600, agPlace: 1, agFinishers: 170 } })); });
-    await race(q, 'long1', 4); await q.evaluate(() => { window.__sh.ft.length = 0; }); const t = await tap(q), dd = await drawn(q), ban = await q.evaluate(() => document.querySelector('#rdWin .rw-ban').textContent.replace(/\s+/g, ' ').trim());
-    const words = dd.ft.map(f => f.t), inside = dd.ft.every(f => { const l = f.align === 'center' ? f.x - f.w / 2 : f.align === 'right' ? f.x - f.w : f.x; return l >= 40 && l + f.w <= 1040; });
-    ok(!!t && t.calls[t.calls.length - 1].name === 'fred-race-2026-09-22.png' && words.length === 3 + 3 + 2 && words.slice(0, 3).join(' ') === 'IRONMAN 70.3 Oceanside presented by Kit Lake Health and the Southern California Triathletes' && words.slice(3, 5).join(' · ') === 'PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall' && words[5] === '5:01:40' && ban === 'PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall 5:01:40' && inside,
-      'card: a long name wraps inside the card (three lines, never clipped), the longest banner’s parts over its time', { words, ban, inside });
+  /* long names: each wraps (then shrinks) inside the card, whole, above the arch and the banner, nothing painted over it; the longest banner's
+     parts over its time. 91 letters (three lines), 159 (36 px) and 284 (32 px, five lines): no real race name is that long */
+  const LONG = 'IRONMAN 70.3 Oceanside presented by Kit Lake Health and the Southern California Triathletes', MORE = ' Club with the City of Oceanside Parks and Recreation Department and the Harbor Lifeguards Association of North San Diego County and Friends of the Pier and the Rotary Club of Carlsbad with the Oceanside Chamber of Commerce and Visit Oceanside Tourism Board';
+  const cut = n => { let t = LONG; for (const w of MORE.trim().split(' ')) { if ((t + ' ' + w).length > n) break; t += ' ' + w; } return t; }, NAMES = [['long1', '2026-09-22', LONG], ['long2', '2026-09-23', cut(160)], ['long3', '2026-09-24', cut(290)]];
+  { const y = await openR(), q = y.p, R = {};
+    await q.evaluate(N => { const Q = window.__q105, k7 = Q.getRace('kitr7'); N.forEach(([id, date, name], i) => Q.upsertRace(Object.assign(JSON.parse(JSON.stringify(k7)), { id, date, name, run: Object.assign({}, k7.run, { sec: k7.run.sec - 110 - i }), overall: { sec: 18100 - i, place: 3, finishers: 2200, genderPlace: 2, genderFinishers: 600, agPlace: 1, agFinishers: 170 } }))); }, NAMES);
+    for (const [id, date, name] of NAMES) { await race(q, id, 4); await deep(q, true); const t = await tap(q); await deep(q, false); const dd = await drawn(q), ban = await q.evaluate(() => document.querySelector('#rdWin .rw-ban').textContent.replace(/\s+/g, ' ').trim());
+      const nl = dd.ft.filter(f => f.style === '#0d0d0d'), sizes = [...new Set(nl.map(f => f.font.replace(/^\D*(\d+)px.*$/, '$1')))], s2 = shapes(dd.ops, dd.ft);
+      R[id] = { len: name.length, file: t && t.calls[t.calls.length - 1].name === 'fred-race-' + date + '.png', lines: nl.length, size: sizes, whole: nl.map(f => f.t).join(' ') === name && !nl.some(f => /…/.test(f.t)), inside: dd.ft.every(f => left(f) >= 40 && left(f) + f.w <= 1040 && (!f.box || f.box[1] + f.box[3] <= 1080)),
+        clear: dd.ft.every(f => !!f.box && f.cov <= .01 && f.lo <= .02) && nl.every(f => s2.beam != null && f.box[1] + f.box[3] <= s2.beam && !!s2.ban && f.box[1] + f.box[3] <= s2.ban[1]), look: s2.ok, words: dd.ft.slice(nl.length).map(f => f.t), ban, cov: dd.ft.map(f => f.cov) };
+      await back(q); }
+    const r1 = R.long1;
+    ok(Object.values(R).every(r => r.file && r.whole && r.inside && r.clear && r.look) && r1.lines === 3 && R.long2.lines >= 3 && R.long3.lines === 5 && R.long3.len >= 280 && r1.words.length === 5 && r1.words.slice(0, 2).join(' · ') === 'PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall' && r1.words[2] === '5:01:40' && r1.ban === 'PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall 5:01:40',
+      'card: long names wrap and shrink inside the card, whole (91, 159 and 284 letters: three lines at 60 px, then 36 px, then five lines at 32 px), each line above the arch and the banner with nothing painted over it; the longest banner’s parts over its time', R);
     await y.close(); }
 });
 
@@ -230,14 +313,16 @@ section('pixels', async () => {
       const full = await Q.scMake(r), orig = Q.setFig((c, rd) => { const s = orig(c, rd); return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + /viewBox="([^"]+)"/.exec(s)[1] + '"></svg>'; }); /* the card without its figures (the same boxes) */
       let bg; try { bg = await Q.scMake(r); } finally { Q.setFig(orig); }
       const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;top:0;width:1080px;height:1080px;z-index:2147483647;background:url(' + await url(bg.blob) + ') 0 0/1080px 1080px no-repeat';
-      for (const t of ['r', 'f']) { const [X, Y, W, H] = full.box[t], s = document.createElement('div'); s.style.cssText = `position:absolute;left:${X}px;top:${Y}px;width:${W}px;height:${H}px`; s.innerHTML = Q.rwFig({ t }, rider); s.firstElementChild.style.cssText = 'display:block;width:100%;height:100%'; d.append(s); }
-      document.body.append(d); window.scrollTo(0, 0); return { png: await url(full.blob), box: full.box, same: J0(full.box) === J0(bg.box) }; function J0(v) { return JSON.stringify(v); } });
+      /* the boxes from the logged choice (the rider 92% of the art's height, 38% across; fred 66%, 61%; on its foot), not scMake's own */
+      const E = {}; for (const [t, h, x] of [['r', .92, .38], ['f', .66, .61]]) { const b = FW.box(Q.rwFig({ t }, rider)), fh = Math.round((full.L.G - full.L.art) * h), fw = Math.round(fh * b.w / b.h); E[t] = [Math.round(12 + 1056 * x - fw / 2), full.L.G - fh, fw, fh]; }
+      for (const t of ['r', 'f']) { const [X, Y, W, H] = E[t], s = document.createElement('div'); s.style.cssText = `position:absolute;left:${X}px;top:${Y}px;width:${W}px;height:${H}px`; s.innerHTML = Q.rwFig({ t }, rider); s.firstElementChild.style.cssText = 'display:block;width:100%;height:100%'; d.append(s); }
+      document.body.append(d); window.scrollTo(0, 0); return { png: await url(full.blob), box: E, made: full.box, same: J0(full.box) === J0(bg.box), at: ['r', 'f'].every(t => full.box[t].every((v, i) => Math.abs(v - E[t][i]) <= 1)) }; function J0(v) { return JSON.stringify(v); } });
     await sleep(300); const shot = (await p.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 1080 } })).toString('base64');
     const c = await p.evaluate(async ([png, shot, box]) => { const px = async u => { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, 1080, 1080).data; };
       const A = await px(png), B = await px('data:image/png;base64,' + shot); let n = 0, n16 = 0, n48 = 0, mx = 0, out = 0; const inBox = (x, y) => Object.values(box).some(([X, Y, W, H]) => x >= X && x < X + W && y >= Y && y < Y + H);
       for (let y = 0; y < 1080; y++) for (let x = 0; x < 1080; x++) { const i = (y * 1080 + x) * 4, d = Math.max(Math.abs(A[i] - B[i]), Math.abs(A[i + 1] - B[i + 1]), Math.abs(A[i + 2] - B[i + 2])); if (!inBox(x, y)) { if (d > 16) out++; continue; } n++; if (d > 16) n16++; if (d > 48) n48++; if (d > mx) mx = d; }
       return { n, pct16: +(100 * n16 / n).toFixed(3), n48, max: mx, out }; }, [a.png, shot, a.box]);
-    ok(a.same && c.n > 300000 && c.pct16 <= 0.35 && c.n48 <= 150 && c.max <= 110 && c.out === 0, `pixels: ${eng}, ${rider ? 'RIDER99' : 'the default rider'}: the PNG’s rider and fred against the same figures’ live SVG at the same boxes (DPR 1): ${c.pct16}% over 16, ${c.n48} over 48, max ${c.max} (0.35%, 150, 110 allowed); nothing else differs`, c);
+    ok(a.same && a.at && c.n > 300000 && c.pct16 <= 0.35 && c.n48 <= 150 && c.max <= 110 && c.out === 0, `pixels: ${eng}, ${rider ? 'RIDER99' : 'the default rider'}: the PNG’s rider and fred against the same figures’ live SVG at the boxes the logged choice gives (DPR 1): ${c.pct16}% over 16, ${c.n48} over 48, max ${c.max} (0.35%, 150, 110 allowed); nothing else differs`, Object.assign({ made: a.made, box: a.box }, c));
     await x.close(); }
 });
 
@@ -256,6 +341,14 @@ section('share', async () => {
     const t = await tap(p); await sleep(1500); const s = await SH(p), vis = await p.evaluate(() => { const t = document.getElementById('toast'); return t.classList.contains('show'); });
     await p.evaluate(() => { window.__sh.mode = 'ok'; }); const t2 = await tap(p);
     ok(!!t && s.calls.length === 1 && dl === 0 && !s.toast.length && !vis && !s.added.some(a => /^A/.test(a)) && !!t2 && t2.calls.length === 2, 'share: the rider cancelling the sheet (AbortError) shows nothing: no download, no toast, no error; the button shares again after', { calls: s.calls.length, dl, toast: s.toast, added: s.added });
+    await x.close(); }
+  /* the card cannot be made (FW.plain fails once): one toast, no share, no download, the button not left busy; the next tap makes and shares */
+  { const x = await openR(), p = x.p; await race(p, 'kitr7', 4); let dl = 0; p.on('download', () => dl++);
+    await p.evaluate(() => { const f = FW.plain; let n = 0; FW.plain = function () { if (!n++) throw new Error('q105: the art failed'); return f.apply(this, arguments); }; window.__q105t = []; });
+    await p.click('#rdShare'); await until(() => p.evaluate(() => window.__q105t.length > 0), 5000); await sleep(800); const s = await SH(p), t = await p.evaluate(() => ({ toasts: window.__q105t.slice(), busy: window.__q105.SC.busy }));
+    const t2 = await tap(p), t3 = await p.evaluate(() => window.__q105t.slice());
+    ok(J(t.toasts) === J(['The card could not be made']) && !s.calls.length && dl === 0 && !s.added.some(a => /^A/.test(a)) && t.busy === false && !!t2 && t2.calls.length === 1 && t2.makes === 2 && t3.length === 1,
+      'share: a card that cannot be made shows one toast (“The card could not be made”), shares and downloads nothing, and leaves the button working: the next tap makes and shares it', { t, calls: s.calls.length, dl, added: s.added, t2: t2 && [t2.calls.length, t2.makes], t3 });
     await x.close(); }
   /* any other refusal, canShare false, no share at all: the download, its bytes the PNG */
   const ref = await (async () => { const x = await openR(), p = x.p; await race(p, 'kitr7', 4); await tap(p); const b = b64(await lastUrl(p)); await x.close(); return b; })();
@@ -291,21 +384,23 @@ section('offline', async () => {
   const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', webmanifest: 'application/manifest+json', png: 'image/png', woff2: 'font/woff2' };
   const srv = http.createServer((q, s) => { const f = FILES[q.url.split('?')[0]]; if (!f || !fs.existsSync(f)) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream', 'cache-control': 'no-cache' }); s.end(fs.readFileSync(f)); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const O = 'http://127.0.0.1:' + srv.address().port;
-  try { for (const mode of ['ok', 'cannot']) {
-    const ctx = await browser.newContext({ serviceWorkers: 'allow', viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', timezoneId: 'America/Los_Angeles', locale: 'en-US', acceptDownloads: true });
+  try { for (const eng of ['chromium', 'webkit']) for (const mode of ['ok', 'cannot']) {
+    const ctx = await (eng === 'webkit' ? await WK() : browser).newContext({ serviceWorkers: 'allow', viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', timezoneId: 'America/Los_Angeles', locale: 'en-US', acceptDownloads: true });
     const st = Object.assign({}, SEED, FRESH, { 'bluebird.settings.v2': Object.assign({}, RSET, { disclaimerSeen: true, profileSeen: true, setupDone: true }) });
     await ctx.addInitScript(st => { if (!localStorage.getItem('__q105k')) { for (const [k, v] of Object.entries(st)) localStorage.setItem(k, JSON.stringify(v)); localStorage.setItem('__q105k', '1'); } }, st); await ctx.addInitScript(STUB, mode);
     await ctx.route('**/*', r => r.request().url().startsWith(O) || /^(data|blob):/.test(r.request().url()) ? r.continue() : r.abort()); /* (no forecast or anything else off the page's origin) */
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(O + '/'); const reg = await p.evaluate(async () => { await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready; return true; }).catch(e => String(e));
     await sleep(600); await p.reload(); await sleep(600); const ctl = await p.evaluate(() => !!navigator.serviceWorker.controller);
-    await ctx.setOffline(true); await p.reload(); await sleep(900); const st0 = await p.evaluate(() => ({ online: navigator.onLine, ctl: !!navigator.serviceWorker.controller, app: !!document.querySelector('nav.tabs') }));
+    await ctx.setOffline(true); if (eng === 'chromium') await p.reload(); await sleep(900); /* (Playwright's WebKit cannot load a page offline: the open app goes on) */ const st0 = await p.evaluate(() => ({ online: navigator.onLine, ctl: !!navigator.serviceWorker.controller, app: !!document.querySelector('nav.tabs') }));
     await tab(p, 'races'); await race(p, 'kitr7', 4); const req = []; const onReq = r => { if (!/^(data|blob):/.test(r.url())) req.push(r.url()); }; p.on('request', onReq);
     let ok1 = false, info = {};
-    if (mode === 'ok') { const t = await tap(p); const b = t ? b64(await lastUrl(p)) : null; ok1 = !!t && J(pngWH(b)) === J([1080, 1080]) && t.calls[0].name === 'fred-race-2026-06-07.png'; info = { calls: t && t.calls.length }; }
+    if (mode === 'ok' && eng === 'webkit') { /* (Playwright's WebKit offline emulation fails every Blob read, the stub's FileReader too: the File is checked by its name, type and size) */
+      await p.click('#rdShare'); const t = await until(async () => { const s = await SH(p); return s.calls.length ? s : null; }, 10000, 50), c = t && t.calls[0]; ok1 = !!c && t.calls.length === 1 && c.file && c.name === 'fred-race-2026-06-07.png' && c.type === 'image/png' && c.size > 50000 && !t.toast.length; info = { c }; }
+    else if (mode === 'ok') { const t = await tap(p); const b = t ? b64(await lastUrl(p)) : null; ok1 = !!t && J(pngWH(b)) === J([1080, 1080]) && t.calls[0].name === 'fred-race-2026-06-07.png'; info = { calls: t && t.calls.length }; }
     else { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); const f = d ? fs.readFileSync(await d.path()) : null; ok1 = !!d && d.suggestedFilename() === 'fred-race-2026-06-07.png' && J(pngWH(f)) === J([1080, 1080]); info = { file: d && d.suggestedFilename() }; }
     await sleep(300); p.off('request', onReq); const online = await p.evaluate(() => navigator.onLine);
-    ok(reg === true && ctl && !st0.online && st0.ctl && st0.app && ok1 && !req.length && !online && !errs.length, `offline: Chromium, the app served by its service worker, the context offline: the card made and ${mode === 'ok' ? 'shared' : 'downloaded'}, no request leaving the page`, { reg, ctl, st0, info, req, online, errs });
+    ok(reg === true && ctl && !st0.online && st0.ctl && st0.app && ok1 && !req.length && !online && !errs.length, `offline: ${eng === 'webkit' ? 'WebKit' : 'Chromium'}, the app served by its service worker, the context offline${eng === 'webkit' ? ' (the open app: no reload)' : ''}: the card made and ${mode === 'ok' ? 'shared' : 'downloaded'}, no request leaving the page`, { reg, ctl, st0, info, req, online, errs });
     await ctx.close(); } }
   finally { srv.close(); }
   /* WebKit: every request aborted (the kit's open()) and navigator.onLine false */
@@ -354,11 +449,16 @@ section('budgets', async () => {
 /* ---------------------------------------------------------------- nothing saved, synced or reported */
 section('copy', async () => {
   const x = await openR(), p = x.p; await race(p, 'kitr7', 4); await sleep(300); await back(p); await race(p, 'kitr7', 4); await sleep(300);
-  const snap = () => p.evaluate(() => { const Q = window.__q105, T = v => String(v).replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)?/g, '<t>').replace(/\b1\d{12}\b/g, '<t>').replace(/[A-Z][a-z]{2} [A-Z][a-z]{2} \d\d \d{4} \d\d:\d\d:\d\d GMT[+-]\d{4}( \([^)]*\))?/g, '<t>'), d = Q.dbgDump(), ls = {};
-    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); ls[k] = localStorage.getItem(k); } return { ls, dbg: T(typeof d === 'string' ? d : JSON.stringify(d)), bk: T(JSON.stringify(Q.backupData())) }; });
+  const snap = () => p.evaluate(async () => { const Q = window.__q105, T = v => String(v).replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)?/g, '<t>').replace(/\b1\d{12}\b/g, '<t>').replace(/[A-Z][a-z]{2} [A-Z][a-z]{2} \d\d \d{4} \d\d:\d\d:\d\d GMT[+-]\d{4}( \([^)]*\))?/g, '<t>'), d = Q.dbgDump(), ls = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); ls[k] = localStorage.getItem(k); } for (let i = 0; i < sessionStorage.length; i++) { const k = sessionStorage.key(i); ls['session:' + k] = sessionStorage.getItem(k); }
+    /* IndexedDB (every database, each store's key count) and Cache Storage: the app keeps a journal and Strava there; a card kept would show */
+    const idb = {}; for (const db of indexedDB.databases ? await indexedDB.databases() : []) idb[db.name] = await new Promise(ok => { const q = indexedDB.open(db.name); q.onerror = () => ok('?'); q.onsuccess = async () => { const D = q.result, o = {};
+      for (const n of D.objectStoreNames) o[n] = await new Promise(k => { const r = D.transaction(n).objectStore(n).count(); r.onsuccess = () => k(r.result); r.onerror = () => k(-1); }); D.close(); ok(o); }; });
+    let cs = null; try { cs = typeof caches === 'undefined' ? null : (await caches.keys()).sort(); } catch (e) { cs = 'n/a'; }
+    return { ls, idb, cs, dbg: T(typeof d === 'string' ? d : JSON.stringify(d)), bk: T(JSON.stringify(Q.backupData())) }; });
   const a = await snap(); await tap(p); await sleep(300); const b = await snap(); await p.evaluate(() => { window.__sh.mode = 'cannot'; }); await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); await sleep(500); const c = await snap();
   const keys = [a, b, c].map(s => Object.keys(s.ls).sort().join(','));
-  ok(J(a.ls) === J(b.ls) && J(b.ls) === J(c.ls) && a.dbg === b.dbg && b.dbg === c.dbg && a.bk === b.bk && b.bk === c.bk, 'copy: nothing new saved, synced or reported: every localStorage key the same before and after a share and a download, the troubleshooting copy and a backup the same (their times aside)', { keys, ls: J(a.ls) === J(c.ls), dbg: a.dbg === c.dbg, bk: a.bk === c.bk });
+  ok(J(a.ls) === J(b.ls) && J(b.ls) === J(c.ls) && J(a.idb) === J(b.idb) && J(b.idb) === J(c.idb) && J(a.cs) === J(b.cs) && J(b.cs) === J(c.cs) && Object.keys(a.idb).length > 0 && a.dbg === b.dbg && b.dbg === c.dbg && a.bk === b.bk && b.bk === c.bk, 'copy: nothing new saved, synced or reported: every localStorage and sessionStorage key the same before and after a share and a download, every IndexedDB database and store (its key count) and Cache Storage the same, the troubleshooting copy and a backup the same (their times aside)', { keys, idb: [a.idb, b.idb, c.idb], cs: [a.cs, c.cs], ls: J(a.ls) === J(c.ls), dbg: a.dbg === c.dbg, bk: a.bk === c.bk });
   await x.close();
   const priv = async f => { const y = await open(f, { athlete: 'A', browser, motion: false, now: NOW, settings: RSET, storage: SEED, route: () => null }); const h = await y.p.evaluate(() => document.getElementById('privacyBody').innerHTML); await y.close(); return h; };
   const pm = await priv(PAGE), pr = await priv(MAIN); ok(pm === pr && pm.length > 500, 'copy: the privacy note exactly main’s (the card leaves the device only by the rider’s own share or download)', { same: pm === pr });
@@ -388,6 +488,7 @@ for (const [name, fn] of sections) {
 }
 const errs = ERRS.flat().filter(quiet);
 ok(!errs.length, 'no page errors or console errors', errs.slice(0, 5));
+ok(!WARNS.length, 'no console warnings (a canvas read back without willReadFrequently warns in Chromium)', [...new Set(WARNS)].slice(0, 5));
 await browser.close(); if (wk) await wk.close();
 try { if (HOOKED !== PAGE) fs.unlinkSync(HOOKED); } catch (e) {}
 C.done('item 105: Races, the share card');

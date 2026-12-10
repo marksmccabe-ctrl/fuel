@@ -6244,7 +6244,9 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
   on ids (so each figure is its own <img>, never inlined); a preview would show fred twice (none); share is stubbed in every test
   (Chromium's headless shell has no navigator.share; WebKit's would open nothing); the tap's activation lasts about 5 s in both engines;
   WebKit under Playwright's setOffline loads no blob: URL (data: for the figures, blob: only for the download, the WebKit offline test
-  aborts every request instead); canvas text differs by engine (tested by its words and their boxes, never by pixels); each figure
+  aborts every request instead) [build check round 1: wrong as put: it is Playwright's WebKit offline emulation, not WebKit, and it
+  fails every Blob read (FileReader, arrayBuffer, an <img> from a blob: URL), while an <a download> of a blob: URL still saves; real
+  offline WebKit is not known to do this. The figures stay data: URLs, which need no Blob read]; canvas text differs by engine (tested by its words and their boxes, never by pixels); each figure
   rastered in a task of its own (no long task); in-place pixel tests are loose, so the pixel test lays the live SVGs at the card's own
   integer boxes at DPR 1.
 
@@ -6257,7 +6259,9 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
    (20 px at 100%, 40 at 200%). Print hides the row; forced colours give the button a 1 px ButtonText edge.
 2. **The card.** 1080 x 1080 (a square every share target takes, sharp on a phone), the hero as a picture: the hero's tint
    (#E6F1F6), the race's name at the top (700 weight, 76 px down to 40, up to three lines; past that the third ends in "…": a 300-letter
-   name, never a real one), item 104's arch (fred-blue posts with navy edges, a chequered beam) with its navy banner (what it won and the
+   name, never a real one) [build check round 1: wrong: names were cut from about 140 letters. Now 76 px down to 40 in three lines,
+   then 36 px in four, 32 px in five; whole to about 300 letters (measured: 299 whole, 310 ends in "…")], item 104's arch (fred-blue posts with navy edges, a chequered beam [build check round 1: it was one row of
+   20 px squares over a 3 px strip; now two rows of 10 px squares, the site's beam at twice its size]) with its navy banner (what it won and the
    time, white: 15.3:1; the label's parts over the time when one line will not hold them), the rider and fred standing on the art's
    foot as the site stands them with no crew (the rider 92% of the art's height, its middle 38% across; fred 66%, 61%, in front), and a
    navy band (the race's date, white, left; "fred", white, right: the app's name, no URL). The name is #0D0D0D on the tint (17:1).
@@ -6344,3 +6348,72 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
 - Run theme: the race detail has no run theme of its own on main (the hero is the same on both sides), so the card is the same bytes
   on both; no run version of the card was made.
 - The QA's real-device steps are Mark's (above); share sheets are stubbed in every test (no engine here opens a real one).
+
+### Build check round 1 (Dec 10)
+Twelve findings from the acceptance checkers: ten real (each fixed and now caught by q105, a mutant for each in mut105), two of them
+needing an app change only for the look (1, 2), one an app change and a check (3), one a comment and a fact (4); none rejected. App
+commit 8aa6a8b on q105-share (cache v129 kept; bundle v9 unchanged). Each finding reproduced first (the checkers' probes and pages in
+probe105/check1-*, mine in probe105/r1/); the new checks run on round 0's page (probe105/r1/old/null.html, cc776d7) fail where it was
+wrong (card: the look, the beam, the long names; the console warning: probe105/r1/old-card.log).
+1. **Long names cut at about 140 letters (real).** scWrap now takes [size, lines] pairs: 76 px down to 40 in three lines, then 36 px in
+   four, 32 px in five; the art (the space under the banner) gives way, the figures standing as before at 92% and 66% of it. Measured
+   on the card (probe105/r1/names.mjs, the system font in headless Chromium): 84 letters 60 px in three lines, 138 at 40 px, 160 at
+   36 px, 198 at 36 px in four lines, 239 at 32 px, 256-299 at 32 px in five lines, all whole; 310 and past end in "…" (the cut moved
+   from about 140 to about 300 letters: no real race name is that long). Decision 2's "300-letter" line was wrong for round 0 and is
+   bracketed. q105 card: names of 91, 159 and 284 letters whole, inside the card, each line above the beam and the banner, nothing
+   painted over it; sharecard.test.mjs: names of 160-400 letters (whole to 290, then five lines ending "…"), every line above the beam
+   and the banner. Mutants longcut (round 0's sizes) and oneline FAIL.
+2. **The beam one row of squares (real).** Now the site's beam at twice its size: a navy 26 px bar, white 10 px squares in two rows
+   (white first, as the site's conic tile), its 3 px navy outline. q105 card: the paints include that bar and the squares in two rows,
+   and the PNG's pixels across the beam either side of the banner are a two-row chequer (top and bottom opposite, alternating along
+   it). Mutant beam20 (round 0's beam) FAILs 3. Contact sheet regenerated.
+3. **Chromium's readback warning (real).** scMake's canvas is getContext('2d', {willReadFrequently:true}) (a one-off CPU canvas, read
+   back once per figure to raster it in its own task). Chromium's PNG unchanged; WebKit's bytes changed and the pixel test passes
+   (WebKit 0% over 16, max 0: its canvas and its page now raster the SVG alike; Chromium 0.11% over 16, max 59). The card at 6x: a
+   median of 91 ms (76-144), its longest task 0 ms; the click to share() 39 ms (1x), 130 ms (6x), 36 ms (WebKit). q105 now fails on
+   any console warning in its pages; mutant readback FAILs.
+4. **The scImg comment and the offline fact (real, words only).** Both now say it is Playwright's WebKit offline emulation, which fails
+   every Blob read (FileReader, arrayBuffer, an <img> from a blob: URL) while an <a download> of a blob: URL still saves; real offline
+   WebKit is not known to. q105 offline adds WebKit with the app's own service worker and setOffline (the open app: Playwright's WebKit
+   cannot load a page offline): the card shared (the File checked by name, type and size, its bytes unreadable there) and downloaded
+   (a 1080 px PNG), nothing fetched. Not a fault in the app, so no mutant.
+5. **Text contrast never checked (real).** The stub now reads, for each word drawn on the card, the pixels under its box (measureText's)
+   just before it is drawn: at most 2% of them under 4.5:1 against the word's colour. 4.5:1 for every word, the big ones too: the card
+   is seen scaled down (on a 375 px screen its 34 px date is about 12 px). Measured: the name 17:1, the banner and the band 15.3:1.
+   Mutants hidetime and lowname FAIL.
+6. **The pixel test's boxes from scMake (real).** The boxes now come from the logged choice alone: the art from 12 px under the banner
+   (the one navy fill the card paints) to the band (its navy foot rect), the rider 92% of it and 38% across, fred 66% and 61%, each
+   figure's aspect FW.box's of a fresh rwFig. The card section requires the drawImage boxes within 1 px of them; the pixel test lays
+   the live SVGs there and requires scMake's own within 1 px. Mutants scale75 and moved2 FAIL the pixel test alone (24% and 57% of
+   pixels over 16, every engine and rider), scale75c and moved2c the card section.
+7. **A long name hidden under the banner (real).** Each word's box is read again at toBlob: at most 1% of it changed since it was
+   drawn (no later paint over it); long names' lines must sit above the beam and the banner. Mutant undername FAILs (and the engine
+   test's layout check fails on it too).
+8. **Dark red passes (real).** The PNG outside the figures may hold no saturated red of any shade (hue within 15 degrees of red,
+   saturation over .5; 20 edge pixels allowed); every paint and word is in the card's five colours (#E6F1F6, #0D0D0D, #179BCC,
+   #1C2440, white). Mutant darkred FAILs 6.
+9. **A card kept in IndexedDB passes (real).** The copy check now compares every IndexedDB database with each store's key count,
+   Cache Storage and sessionStorage too, before and after a share and a download. Mutant idb FAILs.
+10. **Confetti or no arch passes (real).** The stub records every paint on the card (fillRect, strokeRect, fill, stroke: colour,
+   transform, alpha, the rect): it must be the decided look and nothing else (the tint; two fred-blue posts 4% in, 18 px, navy edges,
+   from the beam to the band; the beam bar, its squares and outline; the one banner; the band), every paint untransformed, opaque and
+   in the five colours. Mutants confetti, noarch and bluebits (square fred-blue bits, in the card's own colours) FAIL.
+11. **The font check lets a web font in (real).** The words' family must now be the app's --font exactly as a canvas spells it back
+   (Chromium's canvas names BlinkMacSystemFont system-ui: why round 0 let any stack with system-ui through), the same number of
+   families, nothing before them. Mutant marker FAILs.
+12. **The failed make never tried (real).** q105 share: FW.plain fails once: exactly one toast "The card could not be made" (toast()
+   counted in the hooked copy), no share, no download, the button not left busy; the next tap makes and shares. Mutant notoast FAILs.
+
+#### Runs (fred105 at 8aa6a8b, sha1 3a429188; main's page fred/null.html 26db949 second; one at a time; probe105/r1/runs/)
+- q105 OK (69 checks, 239 s; was 62: the card's look, contrast and cover, the beam, the long names, the failed make, WebKit offline
+  through the service worker, the console warnings). q104 OK (278, 549 s). q97 OK (128). q99 OK (8650, 964 s). q100 OK (388). q101 OK
+  (428). q103 OK (262, 873 s). npm test: 1873 tests, 1826 pass, 0 fail, 47 todo (sharecard.test.mjs 6 of 6). smoke OK (14). inventory
+  OK (7). contrast OK on the 5 Share screens (36). layout 320 and 390 OK on them. motion OK on them (27). budgets OK alone on them (62
+  checks, 267 s). mut105: 64 of 64 FAIL (the 47 of round 0 again, oneline rewritten for scWrap's pairs, and 17 new: longcut, beam20,
+  readback, hidetime, lowname, undername, darkred, confetti, bluebits, noarch, marker, scale75c, moved2c, notoast, idb, scale75,
+  moved2; probe105/w/mut105.log under "build check round 1"). The engine test fails on undername and longcut (5 of 6 pass).
+- Contact sheet regenerated (handoff/item105-share/): the beam in two rows on every card, and a new card-longest.png (a 276-letter
+  name, five lines at 32 px, whole).
+- Kit: q105/q105.test.mjs (the stub's deep paint and word hooks, the five colours, the expected boxes, the pixel test at them, the
+  WebKit service-worker offline, the failed make, IndexedDB, Cache Storage and sessionStorage, the console warnings; its header says
+  each), q105/mut105.mjs (17 mutants; oneline). Round 1's harness: probe105/r1/runs.sh.
