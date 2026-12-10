@@ -6222,3 +6222,125 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     r4: the first device's search of the copy as it is now finds its start too), skeptic 3's bkplayed `FAIL 1` and bkstart `FAIL 2`.
     The other earlier mutants were not run again: the fix adds to two checks, takes nothing out and makes nothing easier. Nothing
     loosened; no app change; main's page not rebuilt (the fix is in the kit only).
+
+## Item 105 · Races: the share card (cache v129)
+
+### Build
+- Branch q105-share (worktree wt-q105, from main 26db949, v128); app commits cf9fd47 (the share card, cache v129, the rwCheer comment put
+  right, tests/engine/sharecard.test.mjs in npm test) and cc776d7 (the button's icon grows with the text). Pushed to origin q105-share.
+  Bundle v9 unchanged (both blocks byte for byte main's: q105 cache). Cache v129 (sw.js CACHE and APP_BUILD), once. fred105/null.html
+  built with mknull.sh. Contact sheet: handoff/item105-share/ (PNG cards and detail shots, index.html; by probe105/looks/make.mjs).
+- Decisions given (followed): 105.1 a Share button for every race whose site shows (rwWin: a PR or a place 1-3 with a finish time,
+  played here, still or imported), its label only, a 44 px target, never over the arch, the banner or the figures, item 104's site
+  keeping its place and size, print hiding it, forced colours keeping it a button with an edge; the card a square PNG drawn from rwFig
+  through FW.plain into an <img> and onto a canvas (no html2canvas, no library, no network, no foreignObject), the rider (Your rider,
+  else the default) with the medal and fred with his champagne, the race's name and time as canvas text in the app's font, no crew, no
+  Coach Ashley, no holiday look, no confetti, red only coral, AA text, long names wrapped or shrunk and never clipped; navigator.share
+  with the file where canShare takes it, else a download; a cancel shows nothing; nothing drawn before the tap, nothing put in the page,
+  once-mark and motion unchanged, fred once on screen; nothing new saved, synced or reported; the budgets.
+- The bundle check's facts (followed): FW.plain is not idempotent (called once, on a fresh rwFig string, then sized: width and height
+  written on the plained root, so the <img> rasters at the box's own size); the medal's coral ribbon is invisible on a coral kit and a
+  Covered rider's head covering is drawn over the medal (v9: the design-chat asks carry over from item 104); inline SVGs in one page clash
+  on ids (so each figure is its own <img>, never inlined); a preview would show fred twice (none); share is stubbed in every test
+  (Chromium's headless shell has no navigator.share; WebKit's would open nothing); the tap's activation lasts about 5 s in both engines;
+  WebKit under Playwright's setOffline loads no blob: URL (data: for the figures, blob: only for the download, the WebKit offline test
+  aborts every request instead); canvas text differs by engine (tested by its words and their boxes, never by pixels); each figure
+  rastered in a task of its own (no long task); in-place pixel tests are loose, so the pixel test lays the live SVGs at the card's own
+  integer boxes at DPR 1.
+
+#### My decisions (logged for Mark)
+1. **Where the button sits.** Centred right under the hero (the site the hero's last part) and above the Wins card, in a row of its own
+   (.sc-row): outside the hero, so the site keeps its place and size to the pixel (q105 button: the hero and #rdWin laid out exactly as
+   on main's page at 390, 390/150%, 320/200%, 430/200%, the run's side and the computer layout) and nothing can lie over the figures.
+   A quiet button (the app's .btn.quiet) with a share icon and the words "Share image": "Share" alone sat oddly under the Wins card's
+   "Tick the lines to share" (which copies text); "image" says what the tap makes. 44 px tall, 132 px wide at least; the icon 1.25em
+   (20 px at 100%, 40 at 200%). Print hides the row; forced colours give the button a 1 px ButtonText edge.
+2. **The card.** 1080 x 1080 (a square every share target takes, sharp on a phone), the hero as a picture: the hero's tint
+   (#E6F1F6), the race's name at the top (700 weight, 76 px down to 40, up to three lines; past that the third ends in "…": a 300-letter
+   name, never a real one), item 104's arch (fred-blue posts with navy edges, a chequered beam) with its navy banner (what it won and the
+   time, white: 15.3:1; the label's parts over the time when one line will not hold them), the rider and fred standing on the art's
+   foot as the site stands them with no crew (the rider 92% of the art's height, its middle 38% across; fred 66%, 61%, in front), and a
+   navy band (the race's date, white, left; "fred", white, right: the app's name, no URL). The name is #0D0D0D on the tint (17:1).
+   Canvas text in the app's --font (the system font stack: no web font, so offline and with no wait). No crew: the friends are the
+   date's cheering crew, other people's likenesses (consent covers the app, not a picture sent anywhere); no Coach Ashley; no holiday
+   look (rwFig never dresses for a date); red only the medal's coral.
+3. **The file.** fred-race-YYYY-MM-DD.png (the race's date only: never the race's name, which can be anything, nor the rider's);
+   fred-race.png for a race with no date. image/png, about 150-180 KB. share() gets the file only (no title, no text: some targets send
+   text as a message of its own or drop the image for it; the card says it all).
+4. **When it is made.** On the tap, never before (nothing of it in the detail's first render, nothing while the site plays), and kept
+   while the detail stays open for the same race, words and rider (a second tap shares at once). Measured: Chromium 14-25 ms at 1x and
+   75-143 ms at 6x (median 87 ms), WebKit 19-29 ms; no long task over 50 ms (each figure rastered in a task of its own); the click to
+   share() 36-38 ms at 1x, 131-165 ms at 6x: well inside the tap's 5 s activation in both engines, so share() is called straight from
+   the tap's own chain, with no second tap and no prompt. A tap while one is made or the sheet is open does nothing; closing the detail
+   lets the card go (scClose).
+5. **Errors.** A cancelled sheet (AbortError) shows nothing. Any other refusal (NotAllowedError past the activation, a target that will
+   not take a file, canShare false, no navigator.share: Firefox, Chrome on Linux, the headless shell) downloads the PNG instead (an <a
+   download> with a blob: URL, revoked 10 s after). A card that could not be made (the art failed to load) toasts "The card could not be
+   made"; nothing else is shown.
+6. **Offline.** Nothing the card needs is fetched: the figures come from the bundle in the page, the font is the system's. Checked
+   with the app served by its own service worker and the context offline (Chromium) and with every request aborted (WebKit).
+7. **Nothing saved, synced or reported.** No new key, no field on the race, nothing in a backup or the troubleshooting copy. The
+   privacy note needs no line: the card leaves the device only by the rider's own share or download, like a screenshot. docs/LEGAL.md
+   needs none either: no friend is drawn on the card.
+8. **The rider in the card.** q99's private check names the functions that may read the rider; item 105 adds two: scMake (draws the
+   race site's rider, as rwDraw) and scTap (keeps the card for the rider it drew). The rider leaves the device only as the picture the
+   rider shares. q99's scan now reads an async function as its own (it took scMake's and scTap's code as the function before them).
+9. **The run's side and the computer layout.** The card is the race's, not the plan's: the same bytes on the run's side, on the
+   computer layout, at 320 px / 200%, with Show the crew off, Reduce Motion off, Animate the world off, on Dec 24 and on the race's date.
+
+#### The kit (kit_base 46b4332)
+- lib/screens.mjs: five screens, each needing the button's rule (css:.sc-btn: skipped on main and before item 105), over the races seed
+  with kitr6 and kitr7 played already on this device (RW_DONE2: still): race-share-pr (kitr7), race-share-place (kitr6), race-share-run
+  (the run's side), race-share-320-200 (kitr6, 320 px, 200% text), desktop-race-share (the computer layout); share105 opens the detail
+  (race104) and scrolls the button on screen under the site. Each shot read (probe105/screens/shots.mjs): the button under the whole
+  site, seen, inside the screen; all five skipped on main.
+- q105/q105.test.mjs (q104's style: a hooked copy of the page, scMake and fwMount counted, navigator.share and canShare stubbed in
+  every page): sections cache, button, card, pixels, share, offline, motion, budgets, copy, main; 62 checks. q105/mut105.mjs: 47 mutants
+  (probe105/mut105-<name>/), every one FAIL (the log: probe105/w/mut105.log). Two were not caught at first and the test was made
+  stronger: an explanation line put in the button's row (titles only now strips the button alone, not its row) and a share that draws
+  the detail again (the settled tap now must mount nothing). An earlier "replay" mutant (fwm-go added by hand) was dropped as
+  equivalent: fwMount's own dressing takes the class off at once.
+- tools/runkit.sh: q105 after q104 (the loop already sorts by item number; its comments now say so). q97: LATER item 105 (no spot;
+  scMake may read FW: FW.plain, FW.box). q99: the private check allows scMake and scTap (decision 8) and reads an async function as its
+  own. layout: the two race-detail entries known on main (the Wins tick boxes at 100%, the top bar at 320 px / 200%) cover the Share
+  screens too: the same detail scrolled to the button, the Wins card under it; nothing about the button fails. q104 unchanged.
+- tests/engine/sharecard.test.mjs (app): 6 tests (which races get the button, the file's name, the words, wrapping with emoji and the
+  banner's parts, the layout, the card's PNG and boxes).
+
+#### Runs (fred105 at cc776d7, main's page fred/null.html 26db949 second; one at a time; probe105/kit105/runs/)
+- q105 OK (62 checks, 228 s). q104 OK (278 checks, 549 s). q97 OK (128). q99 OK (8650, 965 s). q100 OK (388). q101 OK (428). q103 OK
+  (262, 861 s). npm test: 1873 tests, 1826 pass, 0 fail, 47 todo. smoke OK (14). inventory OK (nothing removed, no new duplicate ids
+  or nameless controls). contrast OK on the 5 new screens (36 checks). layout 320 and 390 OK on the new screens (after the known-on-main
+  entries above; before them: the two known race-detail failures, nothing of the button). motion OK on the new screens (27 checks).
+  budgets OK alone on the new screens (62 checks; at most 1,200 FW nodes, 50 ms an insert at 6x). mut105: 47 of 47 FAIL (45 on the first run, explain and redraw after the two fixes; the fixes only add to checks).
+- Measured in q105: the card at 6x a median of 87 ms (75-143), its longest task 0 ms; the click to share() 37 ms at 1x, 131 ms at 6x
+  (Chromium), 36 ms (WebKit); the pixel test 0.11-0.20% of the figures' pixels over 16 (0.35% allowed), max 53-59 (110 allowed).
+
+#### Mark's phone steps
+1. iPhone, the installed app (Safari): Races, a race with a PR (the arch shows). Under the site, "Share image". Tap it: the share sheet
+   opens at once with one square image (fred-race-<date>.png). Save Image: Photos has a 1080 x 1080 card with the race's name, the
+   banner as on the site, your rider with the medal and fred with his champagne, the date and "fred" in the band. Check the text is
+   the iPhone's own font and reads well.
+2. Tap Share image again and close the sheet without choosing: nothing else happens (no message, no download). Tap again: the sheet
+   opens straight away.
+3. Send it in Messages to yourself: one image, no extra text message.
+4. Airplane mode on, the app opened from the home screen: the same race, Share image, Save Image: it works.
+5. A podium race (a place 1-3) and a race with no win: the first has the button, the second none. A very long race name wraps on the
+   card, never cut at the edge.
+6. Android, Chrome: the same, through Android's share sheet. On a computer: Safari on the Mac opens its share menu; Chrome or Firefox
+   on a PC (no file sharing) download fred-race-<date>.png instead.
+7. Settings, Your rider built: the card shows that rider. Larger Text (200%): the button grows and stays whole under the site.
+
+#### For the design chat
+- Ask 1 (from item 104, still open): the medal's coral ribbon disappears on a coral kit (no ink edge in v9); the card shows it as the
+  site does.
+- Ask 2 (from item 104, still open): a Covered rider's head covering is drawn over the medal (the card shows it as the site does).
+- Ask 3 (new, optional): FW.plain idempotent, or a note that it must be called once (a second call breaks the drawing's colours).
+- Ask 4 (new): the card's look (the hero as a picture: tint, arch, banner, the rider and fred, a navy band with the date and "fred")
+  was decided here with no design of its own; a designed card (a frame, the app's mark) would replace scMake's drawing only.
+
+#### Not done / differs
+- Nothing of 105.1 left out. Item 106: nothing built.
+- Run theme: the race detail has no run theme of its own on main (the hero is the same on both sides), so the card is the same bytes
+  on both; no run version of the card was made.
+- The QA's real-device steps are Mark's (above); share sheets are stubbed in every test (no engine here opens a real one).

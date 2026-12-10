@@ -1,0 +1,86 @@
+// item 105's mutants: each a copy of the item page with one change, in <BASE>/mut105-<name>/ (null.html and sw.js); q105 runs the sections
+// that guard it (Q105_ONLY) and must end FAIL. node mut105.mjs [name,name]  -> <BASE>/w/mut105.log (one line per mutant)
+// MUT_SRC (default fred105/null.html, q105-share) and MUT_BASE (default probe105) override the paths. DRY=1 only builds them.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+const SRC = process.env.MUT_SRC || '/Users/markmccabe/code/fuel-work/fred105/null.html', BASE = process.env.MUT_BASE || '/Users/markmccabe/code/fuel-work/probe105';
+const KIT = path.dirname(new URL(import.meta.url).pathname), MAIN = process.env.MUT_MAIN || '/Users/markmccabe/code/fuel-work/fred/null.html';
+const src = fs.readFileSync(SRC, 'utf8'), sw = fs.readFileSync(path.join(path.dirname(SRC), 'sw.js'), 'utf8');
+const rep = (s, a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error('mutant: ' + JSON.stringify(a.slice(0, 80)) + ' found ' + n + ' times'); return s.replace(a, () => b); };
+const HTML = 'function scHTML(r){ return rwWin(r) ?';
+const ROW = '.sc-row{display:flex;justify-content:center;margin:0 0 12px}';
+const FIGS = "for(const [t, h, x] of [['r', .92, .38], ['f', .66, .61]]){ const svg=rwFig({t}, rider),";
+const DRAW = 'g.drawImage(img, fx, fy, fw, fh);';
+const ABORT = "if(e && e.name==='AbortError') return 'cancel';";
+const KEPT = 'SC.k=k; SC.f=f; }';
+const M = [
+  ['cache', 'cache', s => rep(s, "const APP_BUILD='fred-shell-v129';", "const APP_BUILD='fred-shell-v128';")],
+  ['bundle', 'cache', s => rep(s, '<script id="fwJs">', '<script id="fwJs">/* q105 */')], /* the bundle edited by hand */
+  // 105.1: the button, which races, where
+  ['alldone', 'button', s => rep(s, HTML, "function scHTML(r){ return r && r.status==='done' ?")], /* a button on every finished race */
+  ['nocsv', 'button', s => rep(s, HTML, "function scHTML(r){ return rwWin(r) && r.source!=='csv' ?")], /* an imported win left out */
+  ['small', 'button', s => rep(s, 'min-width:132px;min-height:44px;', 'min-width:132px;min-height:30px;')], /* a 30 px target */
+  ['wide', 'button', s => rep(s, 'min-width:132px;', 'min-width:360px;')], /* wider than a 320 px screen */
+  ['overlap', 'button', s => rep(s, ROW, '.sc-row{display:flex;justify-content:center;margin:-56px 0 12px;position:relative;z-index:3}')], /* pulled up over the figures */
+  ['inhero', 'button', s => rep(rep(s, "rwHTML(r)}</section>`;", "scHTML(r)+rwHTML(r)}</section>`;"), 'if(!up) h+=scHTML(r)+`<section', 'if(!up) h+=`<section')], /* in the hero, over the site: the site moved down */
+  ['label', 'button', s => rep(s, 'aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>Share image</button>', 'aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>Share your win as an image</button>')],
+  ['explain', 'button', s => rep(s, 'Share image</button></div>`', 'Share image</button><p class="sc-x">Makes a picture of your win to send.</p></div>`')], /* an explanation line: titles only */
+  ['print', 'button', s => rep(s, '@media print{ .sc-row{display:none!important} }', '')],
+  ['fcedge', 'button', s => rep(s, '@media (forced-colors:active){ .sc-btn.btn{border:1px solid ButtonText} }', '@media (forced-colors:active){ .sc-btn.btn{border:0} }')],
+  // the card
+  ['title', 'card', s => rep(s, 'await N.share({files:[f]});', "await N.share({files:[f], title:'My race'});")], /* a title passed with the file */
+  ['privname', 'card', s => rep(s, "'fred-race-'+r.date+'.png'", "'fred-'+String(r.name||'race').replace(/\\W+/g, '-')+'.png'")], /* the race's name in the file's */
+  ['size', 'card', s => rep(s, 'SC_W=1080,', 'SC_W=1000,')],
+  ['jpeg', 'card', s => rep(s, "cv.toBlob(ok, 'image/png');", "cv.toBlob(ok, 'image/jpeg', .9);")], /* JPEG bytes in a file called image/png */
+  ['noplain', 'card', s => rep(s, 'await scImg(F.plain(svg).replace(', 'await scImg(svg.replace(')], /* var() left in: the figures' colours lost */
+  ['nomedal', 'card', s => rep(s, FIGS, "for(const [t, h, x] of [['r', .92, .38], ['f', .66, .61]]){ const svg=t==='r' ? F.riderOutfit(rider, [], {armL:'up', armR:'up'}) : rwFig({t}, rider),")],
+  ['crew', 'card', s => rep(s, FIGS, "for(const [t, h, x] of [['r', .92, .38], ['f', .66, .61], ['c', .6, .86]]){ const svg=rwFig({t, i:3}, rider),")], /* a friend drawn in */
+  ['norider', 'card', s => rep(s, 'const rider=riderNow(), H=L.G-L.art,', 'const rider=riderNorm({}), H=L.G-L.art,')], /* the default rider always */
+  ['red', 'card', s => rep(s, "B=L.ban, NV='#1C2440';", "B=L.ban, NV='#E2463F';")], /* a red banner and band */
+  ['oneline', 'card', s => rep(s, '[76, 68, 60, 52, 46, 40], 3)', '[76, 68, 60, 52, 46, 40], 1)')], /* a long name cut to one line */
+  ['tagline', 'card', s => rep(s, "g.fillText('fred', W-P, L.G+38);", "g.fillText('fred · fuel planner', W-P, L.G+38);")], /* another word */
+  ['font', 'card', s => rep(s, "fo=(w, s)=>w+' '+s+'px '+ff,", "fo=(w, s)=>w+' '+s+'px Georgia,serif',")],
+  ['noxmlns', 'card', s => rep(s, 'await scImg(F.plain(svg).replace(', "await scImg(F.plain(svg).replace(' xmlns=\"http://www.w3.org/2000/svg\"', '').replace(")], /* the image fails to load: no card */
+  // the QA's pixel test
+  ['shift', 'pixels', s => rep(s, DRAW, 'g.drawImage(img, fx+2, fy, fw, fh);')], /* the figures 2 px off their boxes */
+  ['blur', 'pixels', s => rep(s, '`<svg width="${fw}" height="${fh}" `', '`<svg width="${fw>>1}" height="${fh>>1}" `')], /* rastered at half size and stretched */
+  // share, download, cancel
+  ['twice', 'share', s => rep(s, 'async function scTap(r){ if(SC.busy || !r', 'async function scTap(r){ if(!r')], /* no guard: a second tap makes and shares again */
+  ['nokeep', 'share', s => rep(s, 'let f=SC.k===k ? SC.f : null;', 'let f=null;')], /* made again at every tap */
+  ['abortdl', 'share', s => rep(s, ABORT, '')], /* a cancel downloads it */
+  ['aborttoast', 'share', s => rep(s, ABORT, "if(e && e.name==='AbortError'){ toast('Not shared'); return 'cancel'; }")],
+  ['errquiet', 'share', s => rep(s, ABORT, "return 'cancel';")], /* any refusal does nothing (no download) */
+  ['nocanshare', 'share', s => rep(s, 'can=!!(N.share && N.canShare && N.canShare({files:[f]}));', 'can=!!N.share;')],
+  ['norevoke', 'share', s => rep(s, 'setTimeout(()=>URL.revokeObjectURL(u), 10000);', '')],
+  ['late', 'share', s => rep(s, 'async function scSend(f){ const N=navigator;', 'async function scSend(f){ await new Promise(ok=>setTimeout(ok, 5600)); const N=navigator;')], /* shared after the tap's activation ended */
+  // offline
+  ['webfont', 'offline', s => rep(s, 'async function scMake(r){ const T=scText(r), F=window.FW;', "async function scMake(r){ try{ await fetch('https://fonts.googleapis.com/css2?family=Inter:wght@600;700'); }catch(e){} const T=scText(r), F=window.FW;")], /* a web font fetched for the card */
+  ['online', 'offline', s => rep(s, 'async function scTap(r){ if(SC.busy || !r', "async function scTap(r){ if(!navigator.onLine){ toast('Sharing needs a connection'); return; } if(SC.busy || !r")],
+  // motion, mounting
+  ['eager', 'motion', s => rep(s, HTML, 'function scHTML(r){ if(rwWin(r)) setTimeout(()=>scMake(r), 0); return rwWin(r) ?')], /* the card made on the detail's first render */
+  ['preview', 'motion', s => rep(s, KEPT, "SC.k=k; SC.f=f; const im=new Image(); im.src=URL.createObjectURL(c.blob); im.style.cssText='display:block;width:120px;margin:8px auto'; document.querySelector('.rd-modal .sc-row').after(im); }")], /* a preview: fred twice on screen */
+  ['mounted', 'motion', s => rep(s, 'const rider=riderNow(), H=L.G-L.art,', "const rider=riderNow(), H=L.G-L.art; { const d=document.createElement('div'); d.style.cssText='position:fixed;left:-2000px;width:200px;height:200px'; document.body.append(d); fwMount(d, rwFig({t:'f'}, rider), 'sc:f', {still:true}); } const")], /* the art put in the page off-screen to draw it */
+  ['redraw', 'motion', s => rep(s, 'await scSend(f); }', 'await scSend(f); openRaceDetail(id); }')], /* the detail drawn again after a share: the site's figures mounted anew */
+  // budgets
+  ['heavy', 'budgets', s => rep(s, FIGS, "{ const t0=performance.now(); while(performance.now()-t0<70); } " + FIGS)], /* a 70 ms block */
+  ['pulse', 'budgets', s => rep(s, ROW, ROW + ' @keyframes fw-scp{to{opacity:.7}} .sc-btn{animation:fw-scp 1s infinite alternate}')], /* the button pulses */
+  ['fwrow', 'budgets', s => rep(s, '`<div class="sc-row">', '`<div class="sc-row fwm">')], /* the row counted as FW art */
+  // nothing saved, synced or reported
+  ['saved', 'copy', s => rep(s, KEPT, "SC.k=k; SC.f=f; localStorage.setItem('bluebird.shareCard.v1', JSON.stringify({id, at:Date.now()})); }")],
+  ['dbg', 'copy', s => rep(s, 'hoursTable:r && r.rows, errors:DBG_ERRS.slice()};', 'hoursTable:r && r.rows, errors:DBG_ERRS.slice(), shareCards:SC.n};')],
+  ['privacy', 'copy', s => rep(s, '<p class="priv-lead">Nothing leaves this device until you sign in with Google. After that:</p>', '<p class="priv-lead">Nothing leaves this device until you sign in with Google. After that:</p><p>A share card stays on this device until you share it.</p>')],
+];
+const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut105.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
+for (const [name, only, f] of M) {
+  if (pick.length && !pick.includes(name)) continue;
+  const dir = path.join(BASE, 'mut105-' + name); fs.mkdirSync(dir, { recursive: true });
+  let t; try { t = f(src); } catch (e) { fs.appendFileSync(out, name + ': BUILD ' + e.message + '\n'); console.log(name, 'BUILD', e.message); continue; }
+  fs.writeFileSync(path.join(dir, 'null.html'), t); fs.writeFileSync(path.join(dir, 'sw.js'), sw);
+  if (process.env.DRY) { console.log(name, 'built'); continue; }
+  let log = ''; try { log = execFileSync('perl', ['../tools/timeout.pl', '1800', process.execPath, 'q105.test.mjs', path.join(dir, 'null.html'), MAIN], { cwd: KIT, env: Object.assign({}, process.env, { Q105_ONLY: only }), encoding: 'utf8', maxBuffer: 64e6 }); } catch (e) { log = (e.stdout || '') + (e.stderr || ''); }
+  fs.writeFileSync(path.join(dir, 'q105.log'), log);
+  const last = log.trim().split('\n').pop(), fails = log.split('\n').filter(l => /^\s+FAIL /.test(l)).map(l => l.trim().slice(0, 160));
+  const line = name + ' (' + only + '): ' + last + (fails.length ? ' | ' + fails.slice(0, 2).join(' | ') : '');
+  fs.appendFileSync(out, line + '\n'); console.log(line);
+}
