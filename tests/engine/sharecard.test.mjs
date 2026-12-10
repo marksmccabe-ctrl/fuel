@@ -85,6 +85,16 @@ test('wrapping: by words within the width, a word too long broken by characters 
   assert.equal(r.cut.s, 20); assert.equal(r.cut.cut, true); assert.equal(r.cut.L.length, 3); assert.ok(r.cut.L[2].endsWith('…') && r.cut.L.every(l => l.length * 10 <= 140), JSON.stringify(r.cut));
 });
 
+test('a name with no spaces (a pasted URL, a run of letters): broken where the most fits, found by halving (a few measures a line, never one per letter), stopping past its lines', async () => {
+  const r = await page.evaluate(MONO => { const S = window.__sc, m0 = eval(MONO); let n = 0; const m = (x, w, s) => { n++; return m0(x, w, s); }, K = 'K'.repeat(2000), T = { name: K, label: 'PR', time: '5:03:30', date: 'Sun, Jun 7, 2026' };
+    const all = S.scLines([K], ' ', x => m(x, 700, 20), 968), na = n; n = 0; const five = S.scLines([K], ' ', x => m(x, 700, 20), 968, 5), n5 = n; n = 0; const lay = S.scLay(T, m), nl = n;
+    return { all: all.map(l => l.length), na, five: five.map(l => l.length), n5, lay: { s: lay.name.s, L: lay.name.L.map(l => l.length), cut: lay.name.cut, last: lay.name.L[4] && lay.name.L[4].slice(-1) }, nl }; }, MONO);
+  assert.deepEqual(r.all, Array(20).fill(96).concat([80]), 'every line the most that fits (96 letters of 10 px in 968)');
+  assert.ok(r.na <= 21 * 14, 'a few measures a line: ' + r.na);
+  assert.deepEqual(r.five.slice(0, 5), Array(5).fill(96)); assert.ok(r.five.length > 5 && r.n5 <= 7 * 14, 'stopped past five lines: ' + JSON.stringify([r.five.length, r.n5]));
+  assert.ok(r.lay.s === 32 && r.lay.cut === true && r.lay.L.length === 5 && r.lay.last === '…' && r.nl <= 600, 'the card: five lines at 32 px ending in “…”, ' + r.nl + ' measures: ' + JSON.stringify(r.lay));
+});
+
 test('the layout: the name inside the card (three lines down to 40 px, then four at 36, five at 32: whole to about 300 letters), above the arch and the banner; the banner on one line or its parts over the time, the art under it to the band', async () => {
   const LONG = 'IRONMAN 70.3 Oceanside presented by Kit Lake Health and the Southern California Triathletes of the Pacific Coast', LBL = 'PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall';
   const N = n => { let t = ''; for (let i = 0; t.length < n; i++) t += (t ? ' ' : '') + ['Oceanside', 'Kit', 'Lake', 'Health', 'and', 'the', 'Harbor', 'Pier'][i % 8]; return t.slice(0, n).trim(); };

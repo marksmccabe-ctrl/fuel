@@ -18937,16 +18937,18 @@ function scName(r){ return /^\d{4}-\d{2}-\d{2}$/.test(r && r.date || '') ? 'fred
 /* the card's words (pure): the race's name (the app's fallback), the banner's (what it won, the time: rwLabels as #rdWin), the date; null:
    no win, no card */
 function scText(r){ const W=rwWin(r), K=RaceKit; return W ? {name:String(r.name||'').trim() || 'Untitled race', label:rwLabels(W).join(' · '), time:K.fmtTime(K.totalSec(r)), date:rfDateLong(r.date)} : null; }
-/* units joined by sep into lines no wider than w (m: a width); a unit wider than a line is broken by characters, never cut */
-function scLines(U, sep, m, w){ const out=[]; let cur='';
-  U.forEach(u=>{ const nx=cur ? cur+sep+u : u; if(m(nx)<=w){ cur=nx; return; } if(cur) out.push(cur); cur=u;
-    while(m(cur)>w){ const c=Array.from(cur); if(c.length<2) break; let k=c.length-1; while(k>1 && m(c.slice(0, k).join(''))>w) k--; out.push(c.slice(0, k).join('')); cur=c.slice(k).join(''); } });
+/* units joined by sep into lines no wider than w (m: a width); a unit wider than a line is broken by characters, never cut (the most
+   that fits found by halving: a name with no spaces, a pasted URL, is a few measures a line, not one per letter); past n lines it stops
+   (the first n as they would be: the caller only needs to know there are more) */
+function scLines(U, sep, m, w, n=Infinity){ const out=[]; let cur='';
+  for(const u of U){ if(out.length>n) break; const nx=cur ? cur+sep+u : u; if(m(nx)<=w){ cur=nx; continue; } if(cur) out.push(cur); cur=u;
+    while(out.length<=n && m(cur)>w){ const c=Array.from(cur); if(c.length<2) break; let k=1, hi=c.length-1; while(k<hi){ const md=(k+hi+1)>>1; if(m(c.slice(0, md).join(''))<=w) k=md; else hi=md-1; } out.push(c.slice(0, k).join('')); cur=c.slice(k).join(''); } }
   if(cur) out.push(cur); return out; }
 /* t at the first [size, lines] that holds it (largest first); past the last, its first lines there, the last ended by an ellipsis (a name
    longer than any real one shrinks, wraps, then ends in "…": never clipped by the card's edge) */
 function scWrap(t, sep, m, w, sizes){ const U=String(t).split(sep===' ' ? /\s+/ : sep).filter(Boolean);
-  for(const [s, n] of sizes){ const L=scLines(U, sep, x=>m(x, s), w); if(L.length<=n) return {s, L}; }
-  const [s, n]=sizes[sizes.length-1], L=scLines(U, sep, x=>m(x, s), w).slice(0, n), c=Array.from(L[n-1]); while(c.length>1 && m(c.join('').replace(/[\s·]+$/, '')+'…', s)>w) c.pop();
+  for(const [s, n] of sizes){ const L=scLines(U, sep, x=>m(x, s), w, n); if(L.length<=n) return {s, L}; }
+  const [s, n]=sizes[sizes.length-1], L=scLines(U, sep, x=>m(x, s), w, n).slice(0, n), c=Array.from(L[n-1]); while(c.length>1 && m(c.join('').replace(/[\s·]+$/, '')+'…', s)>w) c.pop();
   L[n-1]=c.join('').replace(/[\s·]+$/, '')+'…'; return {s, L, cut:true}; }
 /* where everything goes on the 1080 px card (pure; m(text, weight, size) a width): the name at the top (700: 76 px down to 40 in three lines,
    then 36 in four, 32 in five, the art giving way; whole to about 300 letters),
@@ -18984,7 +18986,10 @@ function scSave(f){ const u=URL.createObjectURL(f), a=document.createElement('a'
 async function scSend(f){ const N=navigator; let can=false; try{ can=!!(N.share && N.canShare && N.canShare({files:[f]})); }catch(e){}
   if(can){ try{ await N.share({files:[f]}); return 'shared'; }catch(e){ if(e && e.name==='AbortError') return 'cancel'; } } /* any other refusal (NotAllowedError past the tap's activation, a target that will not take it): the download */
   scSave(f); return 'saved'; }
-async function scTap(r){ if(SC.busy || !r || RD.id!==r.id || !rwWin(r)) return; SC.busy=true; const n=++SC.n, id=r.id;
+async function scTap(r){ if(SC.busy || !r || RD.id!==r.id) return;
+  if(!rwWin(r)){ scClose(); openRaceDetail(r.id); toast('The card could not be made'); return; } /* the saved race no longer wins (a sync changed it under the
+   open detail): never a silent tap; said, and the detail drawn again from it (no site, no button) */
+  SC.busy=true; const n=++SC.n, id=r.id;
   try{ const k=JSON.stringify([id, scText(r), riderNow()]); let f=SC.k===k ? SC.f : null;
     if(!f){ const c=await scMake(r); if(!c) throw new Error('card'); if(n!==SC.n) return; f=new File([c.blob], scName(r), {type:'image/png'}); SC.k=k; SC.f=f; }
     if(n!==SC.n || RD.id!==id || RD.root.hidden) return; /* (the detail closed while it was made) */
