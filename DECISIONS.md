@@ -6269,7 +6269,8 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
    date's cheering crew, other people's likenesses (consent covers the app, not a picture sent anywhere); no Coach Ashley; no holiday
    look (rwFig never dresses for a date); red only the medal's coral.
 3. **The file.** fred-race-YYYY-MM-DD.png (the race's date only: never the race's name, which can be anything, nor the rider's);
-   fred-race.png for a race with no date. image/png, about 150-180 KB. share() gets the file only (no title, no text: some targets send
+   fred-race.png for a race with no date. image/png, about 170-230 KB [build check round 2: was "about 150-180 KB"; 175-227 KB
+   measured in Chromium, a long name's the most]. share() gets the file only (no title, no text: some targets send
    text as a message of its own or drop the image for it; the card says it all).
 4. **When it is made.** On the tap, never before (nothing of it in the detail's first render, nothing while the site plays), and kept
    while the detail stays open for the same race, words and rider (a second tap shares at once). Measured: Chromium 14-25 ms at 1x and
@@ -6412,8 +6413,58 @@ wrong (card: the look, the beam, the long names; the console warning: probe105/r
   checks, 267 s). mut105: 64 of 64 FAIL (the 47 of round 0 again, oneline rewritten for scWrap's pairs, and 17 new: longcut, beam20,
   readback, hidetime, lowname, undername, darkred, confetti, bluebits, noarch, marker, scale75c, moved2c, notoast, idb, scale75,
   moved2; probe105/w/mut105.log under "build check round 1"). The engine test fails on undername and longcut (5 of 6 pass).
-- Contact sheet regenerated (handoff/item105-share/): the beam in two rows on every card, and a new card-longest.png (a 276-letter
+- Contact sheet regenerated (handoff/item105-share/): the beam in two rows on every card, and a new card-longest.png (a 275-letter
   name, five lines at 32 px, whole).
 - Kit: q105/q105.test.mjs (the stub's deep paint and word hooks, the five colours, the expected boxes, the pixel test at them, the
   WebKit service-worker offline, the failed make, IndexedDB, Cache Storage and sessionStorage, the console warnings; its header says
   each), q105/mut105.mjs (17 mutants; oneline). Round 1's harness: probe105/r1/runs.sh.
+
+### Build check round 2 (Dec 10)
+Seven findings from the acceptance checkers: all real, none rejected; one a fact in these notes (1), six gaps in q105 where the app was
+already right (2-7). No app change: q105-share stays at 8aa6a8b (cache v129, bundle v9 unchanged; no app commit this round). Each
+reproduced first from the checkers' probes and logs (probe105/check2-tests: behave.mjs and behave2.mjs show what each mutant does,
+runs/*.log q105 passing on it), then the new check run on 8aa6a8b (passes) and on the mutant, now in mut105 (fails). Round 2's runs
+are in probe105/r2/ (runs.sh for q105 sections, kit.sh for the kit).
+1. **Two facts (real, words only).** The contact sheet's longest name has 275 letters, not 276 (round 1's runs line and make.mjs's
+   comment put right). Decision 3's size was "about 150-180 KB"; the cards measure 175-227 KB in Chromium (171 KB a place, 179 KB
+   kitr7, 198 KB a 91-letter name, 227 KB the 275-letter one): now "about 170-230 KB", bracketed.
+2. **The detail closed while the card is made (real, a test gap).** scTap's two guards (after scMake, and before scSend) were never
+   both tested: round 0's mutant removed one, which the other covers. q105 share now taps and presses the back button in one task
+   (rdClose is synchronous, so no CPU throttle is needed), shared and downloaded: one make, no share, no download, no toast, the
+   button not left busy, the Races list showing; the race opened again, a tap shares (or downloads) once. Mutant closemid (both
+   guards gone) FAILs 2.
+3. **Only kitr7-like PRs tapped (real, a test gap).** q105 share now taps a place 1-3 (kitr6), an imported win (source csv) and an
+   old PR (kitr3, its site still): each one share of a 1080 px image/png named for its own date, one make, no toast, its card's words
+   the race's name, the banner's label and time as #rdWin shows them (kitr6 "#3 of 30 AG"), the date and "fred". Mutant prtap (the
+   tap only for a fresh PR) FAILs.
+4. **A preview by CSS passes (real, a test gap).** Two checks now. q105 share, shared and downloaded: the screen before and after the
+   tap is the same, pixel for pixel (the button scrolled to the middle, focus and pointer put aside both times, no toast in either
+   path). q105 share and motion: no element or ::before / ::after gains a background, border image, mask, list marker or content, and
+   no img, image, source, video, object or embed gains a src, href, srcset, poster or data, naming a data: PNG, JPEG or WebP or a
+   blob: URL (the page's own before the tap are set aside). Mutants bgpreview (share) and bgpreviewm (motion: the checkers' bgpreview2,
+   a data: URL as the button's background) FAIL.
+5. **Decision 4's key untested (real, a test gap).** q105 share: share kitr7, set settings.rider to RIDER99 with the detail open (as
+   a synced rider would), tap: a second make, bytes not the first card's and equal to a fresh scMake for the new rider; then cut 60 s
+   from the race's run through upsertRace, tap: made again, its bytes a fresh card's for the new time. Mutant keyid (the key the race
+   id alone) FAILs.
+6. **The <a download> left in the page (real, a test gap).** After every download (share: NotAllowedError, canShare false, no share,
+   the headless shell, WebKit; the detail closed and opened again; offline through the service worker and with no network; copy) the
+   page holds no a[download]. Mutants keepa (share) FAILs 6 and keepac (copy) FAILs.
+7. **The icon's size unchecked (real, a test gap).** q105 button, at every look: the icon's box is 1.25 x the button's font size each
+   way (within 1 px), and 20 px x the text scale (within 1.5 px): 20 at 390, 30 at 150%, 40 at 320 and 430 at 200%, 20 on the run's
+   side and the computer layout. Mutant icon20 (round 0's fixed 20 px) FAILs 3.
+Not a finding: the checkers' mirror mutant (the rider drawn flipped in its own box) already failed q105's pixel test (FAIL 4).
+
+#### Runs (fred105 at 8aa6a8b, sha1 3a429188; main's page fred/null.html 26db949 second; one at a time; probe105/r2/)
+- q105 OK (81 checks, 257 s; was 69: the icon at six looks, the screen and the page unchanged after a share and a download, the detail
+  closed mid-make shared and downloaded, the three other kinds of win tapped, the key, the a[download] gone; click to share() 42 ms
+  Chromium 1x, 145 ms at 6x, 30 ms WebKit; the card at 6x a median of 86 ms, longest task 0 ms). q104 OK (278, 549 s). q97 OK (128).
+  q99 OK (8650, 974 s). q100 OK (388). q101 OK (428, 712 s). q103 OK (262, 864 s). npm test: 1873 tests, 1826 pass, 0 fail, 47 todo.
+  smoke OK (14). inventory OK (7). contrast OK on the 5 Share screens (36). layout 320 and 390 OK on them. motion OK on them (27).
+  budgets OK, run alone, on them (62 checks, 318 s). The new checks first on 8aa6a8b alone (button, share, motion: OK, 54 checks;
+  r2/runs/base-bsm.log). mut105: the 8 new mutants all FAIL (closemid 2, prtap 1, bgpreview 2, bgpreviewm 1, keyid 1, keepa 6, keepac
+  1, icon20 3; probe105/w/mut105.log under "build check round 2"), 72 mutants in all. The 64 of rounds 0 and 1 were not run again:
+  the app is unchanged and q105 only gained checks (none loosened).
+- Contact sheet not regenerated: the card and the button are unchanged (make.mjs's comment only: 275 letters).
+- Kit: q105/q105.test.mjs (shown(), links(), the icon in geo, the new share and motion checks; its header says each), q105/mut105.mjs
+  (8 mutants). Round 2's harnesses: probe105/r2/runs.sh (q105 sections), probe105/r2/kit.sh (the kit).

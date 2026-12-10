@@ -7,8 +7,8 @@
 //            finish time; always with the site (#rdWin) and never without it; its place: right after the hero (the site the hero's
 //            last part), before the Wins card, never over the arch, the banner or the figures; item 104's site keeps its place and
 //            size (the hero and #rdWin laid out exactly as on main's page); a 44 px target, inside the screen and seen (nothing over
-//            it) at 390 px (100% and 150%), 320 px / 200%, 430 px / 200%, the run's side and the computer layout's 760 px dialog;
-//            titles only (the detail says what main's says plus the button's label); print hides it; forced colours keep it a
+//            it) at 390 px (100% and 150%), 320 px / 200%, 430 px / 200%, the run's side and the computer layout's 760 px dialog, its
+//            icon 1.25 x the button's font size (20 px at 100%, 40 at 200%: decision 1); titles only (the detail says what main's says plus the button's label); print hides it; forced colours keep it a
 //            button with an edge
 //   card     105.1, the card (Chromium): a tap shares one File, image/png, fred-race-2026-06-07.png (the race's date only), a 1080 x
 //            1080 PNG; the share passes files only (no title, no text); what it draws (the canvas's own calls): the race's name, what
@@ -33,8 +33,15 @@
 //            while the card is made or shared makes nothing more (one make, one share), a later tap shares the kept card at once; a
 //            cancel (AbortError) shows nothing (no download, no toast, no error) and the button works again; NotAllowedError (or any
 //            other refusal) downloads it; canShare false, or no navigator.share (Chromium's headless shell): a download named
-//            fred-race-2026-06-07.png whose bytes are the PNG the share hands over, its blob: URL revoked after; a card that cannot be
-//            made (FW.plain fails once): one toast, no share or download, the next tap shares; the tap's activation
+//            fred-race-2026-06-07.png whose bytes are the PNG the share hands over, its blob: URL revoked after, its <a download> gone
+//            from the page at once (here, WebKit's, offline and in copy too); a card that cannot be made (FW.plain fails once): one
+//            toast, no share or download, the next tap shares; after a share and a download the detail as before the tap, pixel for
+//            pixel, and no preview of the card by any route (no element, background, content or source naming a data: PNG or blob:
+//            URL); the detail closed while the card is made (the tap and the back button in one task; shared and downloaded): one
+//            make, nothing shared, downloaded or shown, the button not left busy, opened again a tap shares once; a place 1-3 (kitr6),
+//            an imported win (csv) and an old PR (kitr3) each tapped: one share of its own card (its date's name, its banner's words),
+//            one make, no toast; the kept card is the race's, its words' and the rider's (decision 4): the rider changed with the
+//            detail open, then the race's time, each next tap makes a fresh card for them; the tap's activation
 //            still on when share() is called, and how long after the click (Chromium 1x and 6x, WebKit; logged); WebKit: share and
 //            download
 //   offline  Chromium and WebKit: the app served by its own service worker (sw.js, registered at a local http origin; the app registers
@@ -45,8 +52,9 @@
 //            navigator.onLine false: the card made, shared (its bytes read) and downloaded
 //   motion   nothing of the card in the detail's first render or while its site plays (no make until the tap); the site plays once
 //            with the button there (its figures move, the race's mark spent), a tap while it moves changes neither its motion nor its
-//            mark; the tap mounts nothing (no fwMount call), adds no drawing, image or canvas to the page (only the download's <a>,
-//            gone at once) and leaves nothing running; fred once on screen and in the page before and after it
+//            mark; the tap mounts nothing (no fwMount call), adds no drawing, image or canvas to the page, shows the card by no route
+//            (no background, content or source naming a data: PNG or blob: URL) and leaves nothing running; fred once on screen and
+//            in the page before and after it
 //   budgets  the button adds no FW nodes and no running animation (the race detail on main's page and this one, at rest and after a
 //            play, 390 px and the computer layout, the ride's and the run's side); the card at 6x (Chromium): its time (median of 5,
 //            logged), no long task over 50 ms in it (read again on a busy host), no FW insert on the page while it is made
@@ -156,8 +164,19 @@ const pngWH = b => b.length > 24 && b.slice(1, 4).toString() === 'PNG' ? [b.read
 /* the race's detail's button and site, laid out */
 const geo = p => p.evaluate(() => { const b = document.getElementById('rdShare'), w = document.getElementById('rdWin'), h = document.querySelector('.rd-modal:not([hidden]) .rd-hero'), R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(v => Math.round(v * 10) / 10); };
   if (b) b.scrollIntoView({ block: 'nearest' }); const r = b ? b.getBoundingClientRect() : null, top = r ? document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) : null, sh = document.querySelector('.rd-modal .rd-shell');
-  return { btn: R(b), site: R(w), hero: R(h), seen: !!(top && b && (top === b || b.contains(top))), vw: innerWidth, vh: innerHeight, text: b ? b.textContent.trim() : null, type: b ? b.type : null, tag: b ? b.tagName : null,
+  const ic = b && b.querySelector('svg'), ir = ic ? ic.getBoundingClientRect() : null;
+  return { btn: R(b), site: R(w), hero: R(h), icon: ir ? [Math.round(ir.width * 10) / 10, Math.round(ir.height * 10) / 10] : null, fs: b ? parseFloat(getComputedStyle(b).fontSize) : null, seen: !!(top && b && (top === b || b.contains(top))), vw: innerWidth, vh: innerHeight, text: b ? b.textContent.trim() : null, type: b ? b.type : null, tag: b ? b.tagName : null,
     after: !!(b && h && h.nextElementSibling === b.parentElement), beforeWins: !!(b && b.parentElement.nextElementSibling && /Wins/.test(b.parentElement.nextElementSibling.textContent || '')), siteInHero: !!(w && h && h.lastElementChild === w), shellRight: sh ? sh.getBoundingClientRect().right : innerWidth }; });
+/* images the page shows by a data: PNG, JPEG or WebP or a blob: URL, by any route: an element's or its ::before / ::after's background,
+   border image, mask, list marker or content, or an img, image, source, video, object or embed's src, href, srcset or poster (a preview
+   of the card is one, whatever carries it); each as tag#id:property */
+const shown = p => p.evaluate(() => { const re = /(data:image\/(png|jpeg|webp)|blob:)/i, out = [], nm = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : '');
+  for (const e of document.querySelectorAll('*')) { for (const ps of [null, '::before', '::after']) { const c = getComputedStyle(e, ps); for (const k of ['backgroundImage', 'borderImageSource', 'maskImage', 'webkitMaskImage', 'listStyleImage', 'content']) if (re.test(c[k] || '')) out.push(nm(e) + (ps || '') + ':' + k); }
+    for (const k of ['src', 'href', 'xlink:href', 'srcset', 'poster', 'data']) if (re.test(e.getAttribute(k) || '')) out.push(nm(e) + ':' + k); }
+  return out; });
+const newShown = (a, b) => b.filter(v => !a.includes(v));
+/* the page's <a download> links (the download's is gone at once) */
+const links = p => p.evaluate(() => document.querySelectorAll('a[download]').length);
 const overlaps = (a, b) => !!(a && b) && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
 
 const sections = [];
@@ -192,6 +211,7 @@ section('button', async () => {
     const [g, m] = G;
     ok(!!g.btn && g.tag === 'BUTTON' && g.type === 'button' && g.text === 'Share image' && g.btn[2] >= 44 && g.btn[3] >= 44 && g.seen && g.btn[0] >= 0 && g.btn[0] + g.btn[2] <= Math.min(g.vw, g.shellRight) + .5 && g.btn[1] >= 0 && g.btn[1] + g.btn[3] <= g.vh,
       `button: ${name}: “Share image”, a button, 44 px or more each way, inside the screen and seen (nothing over it)`, g);
+    ok(!!g.icon && g.icon.every(v => Math.abs(v - 1.25 * g.fs) <= 1) && Math.abs(g.icon[0] - 20 * scale) <= 1.5, `button: ${name}: its icon grows with the text: 1.25 x the button’s font size each way (${1.25 * g.fs} px; 20 px at 100%, 40 at 200%)`, { icon: g.icon, fs: g.fs, scale });
     ok(g.after && g.beforeWins && g.siteInHero && !overlaps(g.btn, g.site) && !overlaps(g.btn, g.hero), `button: ${name}: right after the hero (the site its last part), before the Wins card: never over the arch, the banner or the figures`, { after: g.after, beforeWins: g.beforeWins, siteInHero: g.siteInHero, btn: g.btn, site: g.site, hero: g.hero });
     ok(!m.btn && J(g.atTop) === J(m.atTop), `button: ${name}: item 104’s site keeps its place and size (the hero and #rdWin laid out exactly as on main’s page)`, { mine: g.atTop, main: m.atTop });
     ok(g.text0 === m.text0, `button: ${name}: titles only: the detail says exactly what main’s says, the button’s label aside`, { mine: g.text0.slice(0, 200), main: m.text0.slice(0, 200) });
@@ -336,6 +356,50 @@ section('share', async () => {
     ok(s1.calls.length === 1 && s1.makes === 1 && s2.calls.length === 2 && s3.calls.length === 3 && s3.makes === 1 && u.every(v => v === u[0]) && s3.calls.slice(1).every(c => c.act === true), /* (the first two clicks are the page's own, no gesture) */
       'share: a tap shares once; a second tap while the card is made, and a third while the sheet is open, make nothing more (one make, one share); later taps share the kept card at once (the same bytes), each within the tap’s activation', { s1: [s1.calls.length, s1.makes], s2: s2.calls.length, s3: [s3.calls.length, s3.makes], dt: s3.calls.map(c => c.dt) });
     await x.close(); }
+  /* the detail looks the same after a share and after a download: no preview of the card by any route (an element, a background, a
+     thumbnail on the button), the page and its pixels as before the tap (focus and pointer put aside both times), no <a download> left */
+  for (const mode of ['ok', 'none']) { const x = await openR({ mode }), p = x.p; await race(p, 'kitr7', 4); let dl = 0; p.on('download', () => dl++);
+    const rest = async () => { await p.evaluate(() => { document.getElementById('rdShare').scrollIntoView({ block: 'center' }); if (document.activeElement) document.activeElement.blur(); }); await p.mouse.move(1, 1); await sleep(700); };
+    await rest(); const v0 = await shown(p), i0 = await p.screenshot();
+    if (mode === 'ok') await tap(p); else await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]);
+    await sleep(500); await rest(); const v1 = await shown(p), i1 = await p.screenshot(), s = await SH(p), a = await links(p);
+    ok((mode === 'ok' ? s.calls.length === 1 && dl === 0 : !s.calls.length && dl === 1) && s.makes === 1 && !newShown(v0, v1).length && i1.equals(i0) && a === 0 && !s.toast.length,
+      `share: ${mode === 'ok' ? 'shared' : 'downloaded (no navigator.share)'}: the detail looks as it did before the tap, pixel for pixel: no preview of the card by any route (no element, background or thumbnail naming a data: PNG or blob: URL), no <a download> left in the page`, { calls: s.calls.length, dl, makes: s.makes, shown: newShown(v0, v1).slice(0, 4), same: i1.equals(i0), links: a, toast: s.toast });
+    await x.close(); }
+  /* the detail closed while the card is made (the tap and the back button in one task): nothing shared, downloaded or shown; one make; the
+     button not left busy; the race opened again, a tap makes and shares (or downloads) it once */
+  for (const mode of ['ok', 'none']) { const x = await openR({ mode }), p = x.p; await race(p, 'kitr7', 4); let dl = 0; p.on('download', () => dl++);
+    await p.evaluate(() => { document.getElementById('rdShare').click(); document.querySelector('.rd-modal .rd-back').click(); });
+    await until(() => p.evaluate(() => (window.__q105m || 0) >= 1), 5000); await sleep(1500);
+    const s = await SH(p), st = await p.evaluate(() => ({ busy: window.__q105.SC.busy, hidden: document.querySelector('.rd-modal').hidden, races: document.getElementById('view-races').classList.contains('active'), links: document.querySelectorAll('a[download]').length, toast: document.getElementById('toast').classList.contains('show') }));
+    await race(p, 'kitr7', 4); if (mode === 'ok') await tap(p); else await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); await sleep(300); const s2 = await SH(p);
+    ok(s.makes === 1 && !s.calls.length && dl === (mode === 'ok' ? 0 : 1) && !s.toast.length && !st.toast && st.busy === false && st.hidden && st.races && st.links === 0 && !s.added.some(a => /^A/.test(a)) && s2.makes === 2 && s2.calls.length === (mode === 'ok' ? 1 : 0) && !s2.toast.length,
+      `share: ${mode === 'ok' ? 'shared' : 'downloaded'}: the detail closed while the card is made: one make, nothing shared or downloaded, no toast, the button not left busy; opened again, a tap ${mode === 'ok' ? 'shares' : 'downloads'} it once`, { makes: [s.makes, s2.makes], calls: [s.calls.length, s2.calls.length], dl, toast: s.toast, st, added: s.added });
+    await x.close(); }
+  /* every kind of win shares its own card: a place 1-3 (kitr6), an imported win (source csv), an old PR (kitr3, its site still): one share
+     each, a 1080 px PNG named for its own date, one make, no toast; the card's words the banner's (#rdWin: what it won, its time) */
+  { const x = await openR(), p = x.p, R = {};
+    await p.evaluate(() => { const Q = window.__q105, k7 = Q.getRace('kitr7'); Q.upsertRace(Object.assign(JSON.parse(JSON.stringify(k7)), { id: 'csv1', date: '2026-09-20', name: 'Harvest 70.3', source: 'csv', wins: null, overall: Object.assign({}, k7.overall, { agPlace: 2, agFinishers: 90 }) })); });
+    for (const id of ['kitr6', 'csv1', 'kitr3']) { await race(p, id); await until(() => p.evaluate(() => !!document.getElementById('rdShare')), 5000);
+      const w = await p.evaluate(id => { window.__sh.ft.length = 0; window.__sh.snap.length = 0; const r = window.__q105.getRace(id); return { date: r.date, label: document.querySelector('#rdWin .rw-l').textContent, time: document.querySelector('#rdWin .rw-t').textContent, name: document.querySelector('.rd-modal .rd-name').textContent.trim(), dl: window.__q105.rfDateLong(r.date) }; }, id);
+      const m0 = (await SH(p)).makes, t = await tap(p), c = t && t.calls[t.calls.length - 1], b = c ? b64(await lastUrl(p)) : null, ws = await p.evaluate(() => window.__sh.ft.map(f => f.t));
+      R[id] = { calls: t ? t.calls.length : 0, name: c && c.name, type: c && c.type, wh: b && pngWH(b), size: b && b.length, makes: t ? t.makes - m0 : 0, toast: t ? t.toast.length : -1, words: ws, want: w,
+        ok: !!c && c.name === 'fred-race-' + w.date + '.png' && c.type === 'image/png' && J(pngWH(b)) === J([1080, 1080]) && ws.includes(w.label) && ws.includes(w.time) && ws.includes(w.dl) && ws[ws.length - 1] === 'fred' && ws.slice(0, ws.indexOf(w.label)).join(' ') === w.name };
+      await back(p); }
+    ok(R.kitr6.calls === 1 && R.csv1.calls === 2 && R.kitr3.calls === 3 && Object.values(R).every(r => r.ok && r.makes === 1 && r.toast === 0) && R.kitr6.want.label === '#3 of 30 AG',
+      'share: a place 1-3 (kitr6: “#3 of 30 AG”), an imported win (source csv) and an old PR (kitr3, its site still) each share their own card: one share, a 1080 px PNG named for its own date, one make, no toast; its words the race’s name, the banner’s (what it won, its time), the date and “fred”', R);
+    await x.close(); }
+  /* the kept card is the race's, its words' and the rider's (decision 4): the rider changed with the detail open (as a synced one would),
+     then the race's time, each tap makes it again, its bytes a fresh card's for the new rider or words, never the old card */
+  { const x = await openR(), p = x.p; await race(p, 'kitr7', 4);
+    const fresh = () => p.evaluate(async () => { const Q = window.__q105, c = await Q.scMake(Q.getRace('kitr7')); return new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(c.blob); }); });
+    const t1 = await tap(p), b1 = b64(await lastUrl(p)); await p.evaluate(R => { window.__q105.settings.rider = R; }, RIDER99);
+    const t2 = await tap(p), b2 = b64(await lastUrl(p)), f2 = b64(await fresh());
+    await p.evaluate(() => { const Q = window.__q105, r = JSON.parse(JSON.stringify(Q.getRace('kitr7'))); r.run = Object.assign({}, r.run, { sec: r.run.sec - 60 }); if (r.overall && r.overall.sec) r.overall.sec -= 60; Q.upsertRace(r); });
+    const t3 = await tap(p), b3 = b64(await lastUrl(p)), f3 = b64(await fresh()), tm = await p.evaluate(() => window.__sh.ft.slice(-5).map(f => f.t));
+    ok(!!t1 && !!t2 && !!t3 && t1.makes === 1 && t2.makes === 2 && t3.makes >= 4 && !b2.equals(b1) && b2.equals(f2) && !b3.equals(b2) && !b3.equals(b1) && b3.equals(f3),
+      'share: the kept card is the race’s, its words’ and the rider’s: the rider changed with the detail open, then the race’s time, each next tap makes it again, its bytes a fresh card’s for the new rider or words (never the old card)', { makes: [t1 && t1.makes, t2 && t2.makes, t3 && t3.makes], d21: !b2.equals(b1), f2: b2.equals(f2), d32: !b3.equals(b2), f3: b3.equals(f3), words: tm });
+    await x.close(); }
   /* a cancel shows nothing */
   { const x = await openR({ mode: 'abort' }), p = x.p; await race(p, 'kitr7', 4); let dl = 0; p.on('download', () => dl++);
     const t = await tap(p); await sleep(1500); const s = await SH(p), vis = await p.evaluate(() => { const t = document.getElementById('toast'); return t.classList.contains('show'); });
@@ -358,9 +422,9 @@ section('share', async () => {
     const has = await p.evaluate(() => ({ share: typeof navigator.share, canShare: typeof navigator.canShare }));
     if (mode === 'native' && has.share === 'function') { ok(true, 'share: native: this Chromium has navigator.share (the stubs cover it)', has); await x.close(); continue; }
     const [d] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]);
-    const f = d ? fs.readFileSync(await d.path()) : null, s = await SH(p); await sleep(10500); const u = await p.evaluate(() => window.__urls);
-    ok(!!d && d.suggestedFilename() === 'fred-race-2026-06-07.png' && !!f && f.equals(ref) && J(pngWH(f)) === J([1080, 1080]) && s.calls.length === (mode === 'notallowed' ? 1 : 0) && !s.toast.length && u.made.length === 1 && J(u.gone) === J(u.made) && s.added.filter(a => /^A:/.test(a)).length === 1,
-      `share: ${mode === 'notallowed' ? 'share refused (NotAllowedError)' : mode === 'cannot' ? 'canShare false' : mode === 'none' ? 'no navigator.share' : 'Chromium’s headless shell, as it is (no navigator.share)'}: a download named fred-race-2026-06-07.png whose bytes are the PNG the share hands over, its blob: URL revoked after`, { file: d && d.suggestedFilename(), same: !!f && f.equals(ref), calls: s.calls.length, toast: s.toast, urls: u, has, added: s.added });
+    const f = d ? fs.readFileSync(await d.path()) : null, s = await SH(p), a = await links(p); await sleep(10500); const u = await p.evaluate(() => window.__urls);
+    ok(!!d && d.suggestedFilename() === 'fred-race-2026-06-07.png' && !!f && f.equals(ref) && J(pngWH(f)) === J([1080, 1080]) && s.calls.length === (mode === 'notallowed' ? 1 : 0) && !s.toast.length && u.made.length === 1 && J(u.gone) === J(u.made) && s.added.filter(a => /^A:/.test(a)).length === 1 && a === 0,
+      `share: ${mode === 'notallowed' ? 'share refused (NotAllowedError)' : mode === 'cannot' ? 'canShare false' : mode === 'none' ? 'no navigator.share' : 'Chromium’s headless shell, as it is (no navigator.share)'}: a download named fred-race-2026-06-07.png whose bytes are the PNG the share hands over, its blob: URL revoked after, its <a download> gone from the page at once`, { file: d && d.suggestedFilename(), same: !!f && f.equals(ref), calls: s.calls.length, toast: s.toast, urls: u, has, added: s.added, links: a });
     await x.close(); }
   /* the tap's activation when share() is called, and how long after the click: Chromium 1x and 6x, WebKit (share and download) */
   const act = {};
@@ -370,8 +434,8 @@ section('share', async () => {
   console.log('  note: share: the click to share() ' + Object.entries(act).map(([k, v]) => k + ' ' + (v && v.dt) + ' ms').join(', ') + ' (the tap’s activation lasts about 5 s in both engines)');
   ok(Object.values(act).every(v => v && v.act === true && v.dt != null && v.dt < 2000 && v.name === 'fred-race-2026-06-07.png' && v.type === 'image/png' && v.png === '[1080,1080]'), 'share: made on the tap and shared inside its activation (navigator.userActivation still on; under 2 s after the click, Chromium at 1x and 6x, WebKit)', act);
   { const x = await openR({ wk: true, mode: 'cannot' }), p = x.p; await race(p, 'kitr7', 4);
-    const [d] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); const f = d ? fs.readFileSync(await d.path()) : null;
-    ok(!!d && d.suggestedFilename() === 'fred-race-2026-06-07.png' && J(pngWH(f)) === J([1080, 1080]), 'share: WebKit, canShare false: the download, a 1080 px PNG', { file: d && d.suggestedFilename(), wh: f && pngWH(f) });
+    const [d] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); const f = d ? fs.readFileSync(await d.path()) : null, a = await links(p);
+    ok(!!d && d.suggestedFilename() === 'fred-race-2026-06-07.png' && J(pngWH(f)) === J([1080, 1080]) && a === 0, 'share: WebKit, canShare false: the download, a 1080 px PNG, its <a download> gone at once', { file: d && d.suggestedFilename(), wh: f && pngWH(f), links: a });
     await x.close(); }
 });
 
@@ -398,7 +462,7 @@ section('offline', async () => {
     if (mode === 'ok' && eng === 'webkit') { /* (Playwright's WebKit offline emulation fails every Blob read, the stub's FileReader too: the File is checked by its name, type and size) */
       await p.click('#rdShare'); const t = await until(async () => { const s = await SH(p); return s.calls.length ? s : null; }, 10000, 50), c = t && t.calls[0]; ok1 = !!c && t.calls.length === 1 && c.file && c.name === 'fred-race-2026-06-07.png' && c.type === 'image/png' && c.size > 50000 && !t.toast.length; info = { c }; }
     else if (mode === 'ok') { const t = await tap(p); const b = t ? b64(await lastUrl(p)) : null; ok1 = !!t && J(pngWH(b)) === J([1080, 1080]) && t.calls[0].name === 'fred-race-2026-06-07.png'; info = { calls: t && t.calls.length }; }
-    else { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); const f = d ? fs.readFileSync(await d.path()) : null; ok1 = !!d && d.suggestedFilename() === 'fred-race-2026-06-07.png' && J(pngWH(f)) === J([1080, 1080]); info = { file: d && d.suggestedFilename() }; }
+    else { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); const f = d ? fs.readFileSync(await d.path()) : null, a = await links(p); ok1 = !!d && d.suggestedFilename() === 'fred-race-2026-06-07.png' && J(pngWH(f)) === J([1080, 1080]) && a === 0; info = { file: d && d.suggestedFilename(), links: a }; }
     await sleep(300); p.off('request', onReq); const online = await p.evaluate(() => navigator.onLine);
     ok(reg === true && ctl && !st0.online && st0.ctl && st0.app && ok1 && !req.length && !online && !errs.length, `offline: ${eng === 'webkit' ? 'WebKit' : 'Chromium'}, the app served by its service worker, the context offline${eng === 'webkit' ? ' (the open app: no reload)' : ''}: the card made and ${mode === 'ok' ? 'shared' : 'downloaded'}, no request leaving the page`, { reg, ctl, st0, info, req, online, errs });
     await ctx.close(); } }
@@ -408,7 +472,7 @@ section('offline', async () => {
     const x = await openR({ wk: true, mode }), p = x.p; await x.ctx.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'onLine', { configurable: true, get: () => false }); }); await reload(p); await sleep(400);
     await race(p, 'kitr7', 4); let r;
     if (mode === 'ok') { const t = await tap(p); r = !!t && J(pngWH(b64(await lastUrl(p)))) === J([1080, 1080]); }
-    else { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); r = !!d && J(pngWH(fs.readFileSync(await d.path()))) === J([1080, 1080]); }
+    else { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); r = !!d && J(pngWH(fs.readFileSync(await d.path()))) === J([1080, 1080]) && (await links(p)) === 0; }
     const on = await p.evaluate(() => navigator.onLine);
     ok(r && on === false, `offline: WebKit, no network (every request aborted, navigator.onLine false): the card made and ${mode === 'ok' ? 'shared' : 'downloaded'}`, { r, on }); await x.close(); }
 });
@@ -420,10 +484,10 @@ section('motion', async () => {
   const S0 = () => p.evaluate(() => { const sp = [...document.querySelectorAll('#rdWin .rw-s')], A = document.getAnimations().filter(a => String(a.animationName || '').startsWith('fw-') && a.playState === 'running'); let mark = {}; try { mark = JSON.parse(localStorage.getItem('bluebird.raceSite.v1')).done || {}; } catch (e) {}
     return { go: sp.filter(s => s.classList.contains('fwm-go')).length, run: A.length, nodes: document.querySelectorAll('.fwm *').length, mark: mark.kitr7 || null, imgs: document.querySelectorAll('.rd-modal img, .rd-modal canvas').length }; });
   const first = await SH(p), mv = await until(async () => (await S0(p)).go > 0 ? S0(p) : null, 4000, 50);
-  await sleep(600); const s0 = await S0(p), f0 = await freds(p), h0 = await SH(p); await p.click('#rdShare'); await until(async () => (await SH(p)).calls.length > 0, 8000); const s1 = await S0(p), h1 = await SH(p), f1 = await freds(p);
+  await sleep(600); const s0 = await S0(p), f0 = await freds(p), h0 = await SH(p), v0 = await shown(p); await p.click('#rdShare'); await until(async () => (await SH(p)).calls.length > 0, 8000); const s1 = await S0(p), h1 = await SH(p), f1 = await freds(p), v1 = await shown(p);
   ok(first.makes === 0 && first.cv === 0 && h0.makes === 0, 'motion: nothing of the card in the detail’s first render or while its site plays (no make, no canvas, until the tap)', { first, h0: [h0.makes, h0.cv] });
   ok(!!mv && typeof s0.mark === 'string' && s0.mark !== 'old' && s1.go > 0 && s1.run > 0 && s1.mark === s0.mark, 'motion: the site plays once with the button there (its figures move, the mark spent); a tap while it moves changes neither its motion nor its mark', { mv, s0, s1 });
-  ok(h1.fw === h0.fw && s1.nodes === s0.nodes && s1.imgs === 0 && !h1.added.slice(h0.added.length).filter(a => !/^A:/.test(a)).length && f0.screen === 1 && f0.page === 1 && f1.screen === 1 && f1.page === 1, 'motion: the tap mounts nothing (no fwMount call), adds no drawing, image or canvas to the page, fred once on screen and in the page before and after it', { fw: [h0.fw, h1.fw], nodes: [s0.nodes, s1.nodes], imgs: s1.imgs, added: h1.added.slice(h0.added.length), f0, f1 });
+  ok(h1.fw === h0.fw && s1.nodes === s0.nodes && s1.imgs === 0 && !h1.added.slice(h0.added.length).filter(a => !/^A:/.test(a)).length && f0.screen === 1 && f0.page === 1 && f1.screen === 1 && f1.page === 1 && !newShown(v0, v1).length, 'motion: the tap mounts nothing (no fwMount call), adds no drawing, image or canvas to the page, shows the card by no route (no background, content or source naming a data: PNG or blob: URL), fred once on screen and in the page before and after it', { shown: newShown(v0, v1).slice(0, 4), fw: [h0.fw, h1.fw], nodes: [s0.nodes, s1.nodes], imgs: s1.imgs, added: h1.added.slice(h0.added.length), f0, f1 });
   const end = await until(async () => { const s = await S0(p); return s.go === 0 && s.run === 0 ? s : null; }, 12000, 200); await sleep(400); const h2 = await SH(p); await p.click('#rdShare'); await sleep(800); const s2 = await S0(p), h3 = await SH(p);
   ok(!!end && s2.run === 0 && s2.go === 0 && s2.mark === s0.mark && h3.calls.length === h2.calls.length + 1 && h3.fw === h2.fw && s2.nodes === end.nodes, 'motion: settled, a tap (the kept card shared) leaves nothing running and mounts nothing, the mark as it was', { end, s2, fw: [h2.fw, h3.fw], calls: [h2.calls.length, h3.calls.length] });
   await x.close();
@@ -456,9 +520,9 @@ section('copy', async () => {
       for (const n of D.objectStoreNames) o[n] = await new Promise(k => { const r = D.transaction(n).objectStore(n).count(); r.onsuccess = () => k(r.result); r.onerror = () => k(-1); }); D.close(); ok(o); }; });
     let cs = null; try { cs = typeof caches === 'undefined' ? null : (await caches.keys()).sort(); } catch (e) { cs = 'n/a'; }
     return { ls, idb, cs, dbg: T(typeof d === 'string' ? d : JSON.stringify(d)), bk: T(JSON.stringify(Q.backupData())) }; });
-  const a = await snap(); await tap(p); await sleep(300); const b = await snap(); await p.evaluate(() => { window.__sh.mode = 'cannot'; }); await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); await sleep(500); const c = await snap();
+  const a = await snap(); await tap(p); await sleep(300); const b = await snap(); await p.evaluate(() => { window.__sh.mode = 'cannot'; }); await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); await sleep(500); const c = await snap(), lk = await links(p);
   const keys = [a, b, c].map(s => Object.keys(s.ls).sort().join(','));
-  ok(J(a.ls) === J(b.ls) && J(b.ls) === J(c.ls) && J(a.idb) === J(b.idb) && J(b.idb) === J(c.idb) && J(a.cs) === J(b.cs) && J(b.cs) === J(c.cs) && Object.keys(a.idb).length > 0 && a.dbg === b.dbg && b.dbg === c.dbg && a.bk === b.bk && b.bk === c.bk, 'copy: nothing new saved, synced or reported: every localStorage and sessionStorage key the same before and after a share and a download, every IndexedDB database and store (its key count) and Cache Storage the same, the troubleshooting copy and a backup the same (their times aside)', { keys, idb: [a.idb, b.idb, c.idb], cs: [a.cs, c.cs], ls: J(a.ls) === J(c.ls), dbg: a.dbg === c.dbg, bk: a.bk === c.bk });
+  ok(J(a.ls) === J(b.ls) && J(b.ls) === J(c.ls) && J(a.idb) === J(b.idb) && J(b.idb) === J(c.idb) && J(a.cs) === J(b.cs) && J(b.cs) === J(c.cs) && Object.keys(a.idb).length > 0 && a.dbg === b.dbg && b.dbg === c.dbg && a.bk === b.bk && b.bk === c.bk && lk === 0, 'copy: nothing new saved, synced or reported: every localStorage and sessionStorage key the same before and after a share and a download, every IndexedDB database and store (its key count) and Cache Storage the same, the troubleshooting copy and a backup the same (their times aside); the download’s <a download> not left in the page', { lk, keys, idb: [a.idb, b.idb, c.idb], cs: [a.cs, c.cs], ls: J(a.ls) === J(c.ls), dbg: a.dbg === c.dbg, bk: a.bk === c.bk });
   await x.close();
   const priv = async f => { const y = await open(f, { athlete: 'A', browser, motion: false, now: NOW, settings: RSET, storage: SEED, route: () => null }); const h = await y.p.evaluate(() => document.getElementById('privacyBody').innerHTML); await y.close(); return h; };
   const pm = await priv(PAGE), pr = await priv(MAIN); ok(pm === pr && pm.length > 500, 'copy: the privacy note exactly main’s (the card leaves the device only by the rider’s own share or download)', { same: pm === pr });
