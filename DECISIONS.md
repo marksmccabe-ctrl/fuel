@@ -6593,3 +6593,41 @@ Nothing for Mark's look: the card and the button are unchanged (the contact shee
 - mut105 (probe105/w/mut105.log under 564cb80): the 9 new FAIL (deadtap 2, countdown 1, nolimit 1, strokeword 3, putconfetti 2, shadow
   2, dpr 3, keepclose 2, revokenow 6), and again those whose code the fixes changed or moved (scTap's guard, scLines): prtap 1, twice 1,
   online 6, notoast 1, closemid 3, keyid 1, nokeep 1, oneline 2, longcut 2, undername 1; 81 mutants in all (all 81 build, DRY=1).
+
+### Review round 4 (Dec 10)
+One finding from the reviewers, with three skeptics' notes: reproduced and real, a gap in q105 (the app was already right; the skeptics
+rate it low, the reviewers medium). No app change: q105-share stays at 564cb80 (cache v129, bundle v9 unchanged), fred105/null.html
+not rebuilt (sha1 b753191e). Kit commit 056a057 (q105, mut105). Reproduced first: the reviewers' mutant (probe105/rv-mut-rv4-bandcut,
+the band's two words drawn at y W-4 instead of L.G+38) passed q105 card with the old test, "OK ... (14 checks)"
+(probe105/rv4fix/repro-bandcut-card.log), as the reviewers found for pixels and the engine test.
+1. **"Each word inside the card" empty top to bottom (real, a test gap).** The stub's box() clamps each word's box to the canvas, the
+   card's `inside` read only the anchor (0 <= y <= 1080) and the long names' only the clamped sum (box top + height <= 1080, always true
+   for a word whose top is on the card), and contrast and cover are read on the clamped part; so the date and "fred" cut in half by the
+   card's bottom edge (ink to 1091.8 and 1089.3) passed card, pixels and tests/engine/sharecard.test.mjs. Fix (q105 only): the stub keeps
+   each word's ink unclamped on every pass (raw: measureText's actualBoundingBox left, top, right, bottom; box stays clamped for the pixel
+   reads). One rule, `whole`: the advance inside the 40 px margins as before and the ink inside them too (1 px for rounding), top to
+   bottom on the card; used by the card's words check, the long names (with their date and "fred" below the band's top) and the name
+   with no spaces (now every word, not the name's lines alone). New checks: the date and "fred" each wholly on the band (ink from G, the
+   navy foot rect's top, to 1080); the PNG's outer 4 px all round only the tint above G and the navy from G (within 2), so a word or mark
+   cut by any edge shows on the pixels themselves even if measureText misread. A note logs the ink boxes: on the card as built the name
+   60.5-868.4 x 54.2-111.3, the date 57.1-311.2 x 1028.5-1057.8, "fred" 948.9-1021.7 x 1026.2-1055.3, the band from 1004 (Chromium).
+   Mutant bandcut (the reviewers' change) FAILs 5 in card: the words inside, the band, the edge (630 pixels), the long names and the
+   name with no spaces. Not done: the engine test still pins scLay's numbers, not where scMake draws the band (scMake returns no word
+   anchors; q105 covers it: the ink and the edge in Chromium's card, the ink in WebKit's name with no spaces).
+Nothing for Mark: the card and the button are unchanged (the contact sheet not regenerated).
+
+#### Runs (fred105 at 564cb80, sha1 b753191e; main's page fred/null.html 26db949 second; one at a time; probe105/rv4/kit.sh, logs in rv4/runs/)
+- q105 OK (89 checks, 287 s; was 87: the band, the edge). q104 OK (278, 547 s). q103 OK (262, 867 s). q102 OK (347, 633 s). q101 OK
+  (428, 709 s). q100 OK (388, 538 s). q99 OK (8650, 979 s). q98a OK (253). q98b OK (49). q98c OK (21). q97 OK (128). q91 OK (324).
+  motion OK (27). smoke OK (14). contrast OK (36). layout320 OK. layout390 OK. inventory OK (7). npm test: 1874 tests, 1827 pass,
+  0 fail, 47 todo. Syntax: q105.test.mjs and mut105.mjs node --check (the app unchanged).
+- budgets: host busy, four runs (the gate needs a quiet Mac; the owner's Claude app's renderer at 96% CPU, load 3.6-6.0), every
+  failure a "host busy" line or a self-test that needs a quiet host: in the walk FAIL 9 (budgets-1.log: no screen judged, the reference
+  1.81-3.02 ms a frame next to the screens, quiet at most 1.8; the four self-tests not judged), alone FAIL 3 (budgets-2: 4 of 5
+  screens judged, costliest 2.14 ms of 4; race-share-pr's reference 1.94/1.91), FAIL 3 (budgets-3: 3 judged, costliest 1.67 ms;
+  the one-bird self-test's reference 2.59/1.81, 2.14/1.72, 1.54/1.85 next to it and 2, 1.46 alone: read as "the screen pushed it up"
+  between busy and quiet), FAIL 4 (budgets-4: 1 judged, 1.27 ms; the reference 1.72-3.1). Every other rule passed in all four (at most
+  480 FW nodes, 20 animations running, nothing off screen or hidden, no fwMount call over 50 ms at 6x: slowest 13.3-15.7 ms). The
+  change is the kit's q105 alone (no app change), so budgetsall was not run.
+- mut105 (probe105/w/mut105.log under 564cb80): bandcut FAIL 5; no app code changed, so no other mutant's source moved (82 mutants in
+  all).
