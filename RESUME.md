@@ -324,14 +324,16 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   (sha1 f7f4613b, byte for byte fred104's 7a94e4c page; the pages before it kept as fred/null-2fb6e2e-v127.html,
   fred/null-b55b7a5-v126.html, fred/null-f3d8c1e-v125.html and fred/null-a2d78ab-v124.html), so the 10 run on main from here on, and
   q104's main section needs the rest of item 104 when main has any part of it: the build's decisions 1-13 and 19 of the 22 choices
-  for Mark each have a case or more on main's own page, not every case (three skeptics' fixes, Dec 9: the first added a place 1-3,
+  for Mark each have a case or more on main's own page, not every case (four skeptics' fixes, Dec 9: the first added a place 1-3,
   the computer layout's four crew, the crew switched off, and Reduce Motion and Animate the world off spending the mark; the second
   the rest, among them parking, the two once-marks, the crew's medals and a glum friend, print and forced colours, the run's side,
   the 320/200% fold, the importers and restore, the shortcuts, the backup and the troubleshooting copy; the third made the backup
-  and the copy by value (the same before and after a play and beside another device's, no start or spent time in them), the crew
-  on the holiday dates, and friend 4's straight face grinning at a Sep 26 win; main 38 checks, q104 whole on main's page 278 in
-  548 s). Not on main: choice 16 and choice 15's sync (a signed-in device pair: q104 devices), choices 21 and 22 (nothing of item
-  104's to see), the cheer's frown and brows (Marc's alone, never at a win). The page before the merge, Q104_PREV, default
+  and the copy by value (the same before and after a play and beside another device's, no start or spent time in them whole or as
+  ms), the crew on the holiday dates, and friend 4's straight face grinning at a Sep 26 win; the fourth gave that other device a
+  start of its own (Feb 1, not Jan 1), so the start in any spelling the comparison keeps shows, and reads back each time it sets
+  aside: no start in any spelling, no spent time whole or to the ms; main 38 checks, q104 whole on main's page 278 in 546 s).
+  Not on main: choice 16 and choice 15's sync (a signed-in device pair: q104 devices), choices 21 and 22 (nothing of item 104's to
+  see), the cheer's frown, brows and flat tyre (Marc's alone, never at a win). The page before the merge, Q104_PREV, default
   fred/null-2fb6e2e-v127.html, still none. q104's cache and trigger sections match Q104_PREV, not main, once main has item 104
   (DECISIONS.md Item 104, Merge).
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real

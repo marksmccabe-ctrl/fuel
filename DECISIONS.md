@@ -6069,7 +6069,8 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
       Oct 11, has friend 3, who wears a medal of their own); a win on Oct 5 (Marc among the date's first two): he is not there, the
       next of the five stands in, no flat tyre or frown drawn. [Skeptic 3: the cheer's face never bit on main then (no friend with a
       face of their own to change stood in a sampled crew); since its fix a win on Sep 26 has friend 4's straight face a grin; a frown
-      and brows are Marc's alone, never at a win: Fix (skeptic 3) below.]
+      and brows are Marc's alone, never at a win: Fix (skeptic 3) below.] [Skeptic 4: so is the flat tyre, never reached on main
+      either: Fix (skeptic 4) below.]
     - choice 6 (decisions 7 and 8): on Dec 24 (winter on Plan) and on the race's own date (race-day), the site's fred exactly
       FW.bird({champ:true}) and the rider FW.riderOutfit(the default rider, [], {medal, both arms up}); no Ashley, no scene cut [skeptic
       3: not so then: the Ashley there was the class count, which cannot see FW.ashley, and no scene or crew was looked at on those
@@ -6077,7 +6078,10 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     - choice 7 (decision 12): a backup made after the site played carries nothing of the mark (its key, its start, the spent time);
       the troubleshooting copy is the same as before the play (its times aside). [Skeptic 3: the backup was a word search then (the
       key's name, a start under "since", the spent time), and two backups carrying the mark passed it; since its fix it is by value
-      and before and after: Fix (skeptic 3) below.]
+      and before and after: Fix (skeptic 3) below.] [Skeptic 4: by value then for the start's two spellings only (ISO to the second,
+      ms): every device compared began its mark on Jan 1, so the comparison could not see the start, and a backup carrying it as
+      seconds and a copy carrying its day passed; since its fix the other device's mark begins on Feb 1 and each time set aside is
+      read back: Fix (skeptic 4) below.]
     - choice 8: at 320 x 568 and 200% the site under the fold does not move and keeps its mark until it is scrolled to, then plays.
     - choice 9: kitr2 (old) edited into a win by hand (AG place 2): "#2 of 44 AG 2:28:20", still, still old.
     - choice 10: a 2019 race made and saved after the mark began plays once.
@@ -6145,13 +6149,16 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     AG 3 of 170, slower than every race there, so no PR moves; the date's first two friends 3 and 4): `#3 of 170 AG 5:50:00`, each
     friend their own drawing, cheering, friend 4's straight face a grin, friend 3's own medal off; the page's FW.FRIENDS read to show
     friend 4's own mouth is flat and that FW draws the grin differently. The frown and the brows stay the rule written out, never
-    reached on main: mCrew's comment and the header say so.
+    reached on main: mCrew's comment and the header say so. [Skeptic 4: the flat tyre too, which they left out: Fix (skeptic 4)
+    below.]
     (4, a nit) Comment lines the second fix added in q104.test.mjs ran past 140 characters (the header's 147, the dbgCopy comment's
     153, the decision 9 comment's 147 and a dozen of 141-145). Every comment line in the main section and in the header's main part
     is now 140 or under; the header's lines from before the merge are left as they were.
     The words put right: the q104 header (the backup line, a list of the fix's samples, the frown and brows among what is not on main),
     the first device's check ("names none of it (its key; its start and the race's spent time by value, under any key)"), the holiday
-    check, choices 5, 6 and 7 above (in brackets) and RESUME. Runs (logs, run4.sh, runs4.txt and mkmut4.mjs in probe104/merge/r4/;
+    check, choices 5, 6 and 7 above (in brackets) and RESUME. [Skeptic 4: the header's backup line, that check's words, choice 7
+    and RESUME still said no start of any spelling, which the two spellings and one start could not hold to: Fix (skeptic 4)
+    below.] Runs (logs, run4.sh, runs4.txt and mkmut4.mjs in probe104/merge/r4/;
     probes in r4/probe/): `Q104_ONLY=main node q104.test.mjs NEW NEW` `OK: item 104: Races, the race-site win (38 checks)` (111 s; 36
     before); with ../../fred/null-2fb6e2e-v127.html as main `OK: item 104: Races, the race-site win (3 checks)`;
     `Q104_ONLY=cache,trigger,main node q104.test.mjs NEW NEW` `OK: item 104: Races, the race-site win (53 checks)` (127 s); q104 whole
@@ -6165,3 +6172,53 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     `FAIL 2` and flatsmile (a straight face smiles, FW's plain mouth) `FAIL 1`. The earlier mutants were not run again: the fix adds
     checks and adds to two, takes nothing out and makes nothing easier. Nothing loosened; no app change; main's page not rebuilt (the
     fix is in the kit only).
+  - Fix (skeptic 4, Dec 9): two findings, both real (one a nit), none rejected.
+    (1) The start of the mark was found in two spellings only, though four lines said a backup or the copy holds none of it: the
+    header's backup line ("naming none of the mark (its key, its start, the spent time)"), the first device's check ("its start and
+    the race's spent time by value, under any key"), choice 7 above and RESUME ("no start or spent time in them"). The lines that
+    said "whole or as ms" were true as written. In the by-value sample every device compared began its mark at the same time
+    (FRESH's Jan 1: the device whose mark holds every race old, and the other before and after the play), so the comparison could
+    never see the start, whatever its spelling; only markIn could, and it looked for ISO to the second and ms. Two main pages built
+    from main's (skep104o4/mkmut2.mjs, from sha1 f7f4613b) passed q104 main as main did (`OK (38 checks)`): bksec (the backup
+    carries the start as Unix seconds, siteSec 1767225600) and dbgday (the copy carries its day, siteDay "2026-01-01"). The
+    skeptic's fix taken, the way that makes the check bite: the device whose mark holds every race old now begins its mark on Feb
+    1 (Y0S), not Jan 1, so its backup and copy differ from the other device's if the start is in them in any spelling the
+    comparison keeps (seconds, a day), and markIn looks for its start too; the check also holds that it kept its own start. That
+    alone left the same hole in the spellings the comparison sets aside as times (TT: ISO, ms, the date string): the start as the
+    date string, or as ISO in Pacific time, is made <t> on every device alike and is neither of markIn's two spellings, so pages
+    carrying it would still pass (bkstr and dbgzone below passed 9789cb6's q104, `OK (38 checks)`). So markIn now also reads back
+    each time TT sets aside (ttAt: ISO in any zone, one with no zone as UTC and as Pacific time, ms, the date string by its GMT
+    offset) and finds one at either start's second, or one holding ms at a spent time's ms. A time with no ms is not held to a
+    spent time: the copy made just before kitr7 plays can fall in its second (r5/logs/probe-times.log, on main: its date string
+    15:00:00 Pacific, the play's spent time 22:00:01.089Z). And the first device's search of the copy now reads it as it is
+    (dbgRaw) too: it searched only the copy with its times made <t> (dbgCopy), where no time could be found. TT is built from the
+    same three spellings in the same order (TTR), so what it sets aside is unchanged (checked on main's times and on each mutant's
+    spelling, r5/probe/). On main's page nothing is found and every backup and copy compared is the same. What the words now say:
+    no start in any spelling (one the comparison keeps differs between Jan 1 and Feb 1; one it sets aside is read back to the
+    second); no spent time whole, or read back to the ms; a spent time added in any spelling changes the backup or copy between
+    before and after the play. Not seen: a spent time written to the second only, in place of a time already there (the copy's
+    own date string, say).
+    (2, a nit) mCrew's comment writes the cheer out as "no brows, no flat tyre" but named only the frown and the brows as never
+    reached on main. The flat tyre (flat:false) is not reached either: friend 10, Marc, alone has one (skep104o4/probe/brows.mjs, run
+    again: `[[10,true,"frown",true]]`, r5/logs/probe-brows-skep.log), and he never stands at a win (rwGlum; Oct 5 samples him giving
+    way, so no choice loses its case). mCrew's comment and the header's not-on-main line now name the frown, the brows and the flat
+    tyre.
+    The words put right: the q104 header (the backup line, skeptic 3's by-value line and what is not on main), the two checks' words
+    and comments, mCrew's comment, choices 5 and 7 and Fix (skeptic 3) above (in brackets) and RESUME. Runs (logs, run5.sh, runs5.txt
+    and mkmut5.mjs in probe104/merge/r5/; probes in r5/probe/): `Q104_ONLY=main node q104.test.mjs NEW NEW` `OK: item 104: Races, the
+    race-site win (38 checks)` (110 s; 38 before: the fix adds to two checks, no new one; run again last on the committed file, a
+    comment rewrapped after the first run began: the same); with ../../fred/null-2fb6e2e-v127.html as main `OK: item 104: Races,
+    the race-site win (3 checks)`; `Q104_ONLY=cache,trigger,main node q104.test.mjs NEW NEW` `OK: item 104: Races, the race-site win
+    (53 checks)` (127 s); q104 whole on main's page, as runkit runs it, `OK: item 104: Races, the race-site win (278 checks)` (546 s,
+    under KIT_TIMEOUT's 1500). Mutant main pages
+    (q104 main with each as main), each FAIL: the skeptic's two (skep104o4/mut-*): bksec `FAIL 1` (the other device's backup, siteSec
+    1769904000 against 1767225600) and dbgday `FAIL 1` (its copy, "2026-02-01" against "2026-01-01"); three of the fix's own
+    (r5/mkmut5.mjs, from sha1 f7f4613b), each run against 9789cb6's q104 too (r5/oldkit/q104/q104.test.mjs, `git show 9789cb6:`):
+    bkstr (the backup carries the start as the date string) `FAIL 2` (both checks; 9789cb6's `OK (38 checks)`), dbgzone (the copy
+    carries the start as ISO in Pacific time) `FAIL 2` (9789cb6's `OK (38 checks)`) and bkzone (the backup carries the latest spent
+    time as ISO in Pacific time, to the ms) `FAIL 2` (9789cb6's `FAIL 1`, the before and after only); for bkstr and dbgzone the
+    comparison is blind (every pair the same) and the read-back finds Jan 1 on one device and Feb 1 on the other. The by-value
+    sample's earlier mutants again, since its other device changed: r4's bkold `FAIL 1`, bkms `FAIL 2` and dbgsince `FAIL 2` (1 at
+    r4: the first device's search of the copy as it is now finds its start too), skeptic 3's bkplayed `FAIL 1` and bkstart `FAIL 2`.
+    The other earlier mutants were not run again: the fix adds to two checks, takes nothing out and makes nothing easier. Nothing
+    loosened; no app change; main's page not rebuilt (the fix is in the kit only).
