@@ -108,22 +108,28 @@
 //            with Animate the world off, lands still with its mark spent then, and motion back on later (Reduce Motion off; Animate on,
 //            the page again with the mark kept) leaves it still; (a second skeptic, Dec 9) each friend their own drawing, cheering, with
 //            no medal of their own (friend 3, who wears one, at a restored backup's race) and none Coach Ashley, no scene cut, nothing
-//            under the arch but its figures, each an svg with xmlns, at most 30 loops; a backup (Download a backup) carries nothing of the
-//            mark and the troubleshooting copy is as it was before the play; 1-5 and / switch no tab behind the open detail (1280 px);
-//            a win on Oct 5: Marc (flat tyre, frown) not there, the next of the five standing in; a 2nd in gender and a 1st overall win,
-//            a podium with no time does not; built after the detail opens (no figure when the click returns); a 2019 race made and saved after the
-//            mark plays once, every figure paused while the page is hidden; a race saved before the mark (from Oct 1) old at its first
-//            showing; kitr2 (old) edited into a win by hand: still, old; Dec 24 and the race's own date: no holiday dress (fred exactly
-//            FW.bird({champ:true}), the rider their kit and the medal); 320 px / 200%: under the fold the move and the mark kept until
-//            it is scrolled to; the site played first (over Plan) leaves the graffiti's mark alone and the Races tab then plays the
-//            graffiti, the graffiti first leaves the site's and See race plays the site; Plan's art parked while the site shows, back
-//            on Back; print and forced colours: the arch and the art out, the banner's words shown; the run's side: no graphite, the
-//            crew there; a spreadsheet Replace (source csv), a races file and a backup restored (the graffiti marked too): still; a
-//            race to come in a races file on an empty device: its results typed in later play its site once; no page errors.
+//            under the arch but its figures, each an svg with xmlns, at most 30 loops; a backup (Download a backup) after the play
+//            naming none of the mark (its key, its start, the spent time) and the troubleshooting copy as it was before the play; 1-5
+//            and / switch no tab behind the open detail (1280 px); a win on Oct 5: Marc (flat tyre, frown) not there, the next of the
+//            five standing in; a 2nd in gender and a 1st overall win, a podium with no time does not; built after the detail opens (no
+//            figure when the click returns); a 2019 race made and saved after the mark plays once, every figure paused while the page is
+//            hidden; a race saved before the mark (from Oct 1) old at its first showing; kitr2 (old) edited into a win by hand: still,
+//            old; Dec 24 and the race's own date: no holiday dress (fred exactly FW.bird({champ:true}), the rider their kit and the
+//            medal); 320 px / 200%: under the fold the move and the mark kept until it is scrolled to; the site played first (over
+//            Plan) leaves the graffiti's mark alone and the Races tab then plays the graffiti, the graffiti first leaves the site's and
+//            See race plays the site; Plan's art parked while the site shows, back on Back; print and forced colours: the arch and the
+//            art out, the banner's words shown; the run's side: no graphite, the crew there; a spreadsheet Replace (source csv), a
+//            races file and a backup restored (the graffiti marked too): still; a race to come in a races file on an empty device: its
+//            results typed in later play its site once; (skeptic 3, Dec 9) the mark by value: a backup and the troubleshooting copy
+//            the same before kitr7 plays, after it and after kitr6 lands still, and the same as on a device whose mark holds every race
+//            old (their times aside), none holding the mark's start or a spent time (whole or as ms) under any key; on Dec 24 and the
+//            race's own date each friend their own drawing, cheering (none Coach Ashley), no scene cut, nothing else under the arch; a
+//            win on Sep 26 (friends 3 and 4): friend 4's own straight face a grin, friend 3's own medal off; no page errors.
 //            What main is held to: the build's decisions 1-13 and 19 of the 22 choices for Mark (QUEUE_LOG) each have a case or more
 //            sampled on main's own page, not every case of each. Not on main: choice 16 (the account's data taken at sign-in keeps the
 //            mark) and choice 15's sync (its rule is sampled without sync), which need a signed-in device pair (devices); choices 21
-//            and 22 (item 1's graffiti holes; the medal on a coral kit and under v9's head covering: nothing of item 104's to see). The
+//            and 22 (item 1's graffiti holes; the medal on a coral kit and under v9's head covering: nothing of item 104's to see); the
+//            cheer's frown and brows (Marc's alone, who never stands at a win: the rule written out, never reached on main). The
 //            other cases (the budgets, the measured contrast and paint, the banner's wrap, the hero's words, Ready, Freddy and the
 //            Races page against PREV, the parts on a canvas, every tab parked after a Crunch, the World chosen, the shortcuts after
 //            each panel, a new width, a new app open, sync) are q104's other sections, which runkit runs on each later item's page.
@@ -982,21 +988,31 @@ const mWatch = p => p.evaluate(() => { const W = window.__q104m = { f: [], max: 
   const f = W.f[j] || (W.f[j] = { k: (/rw-([crf])\b/.exec(s.className) || [, '?'])[1], go: 0, run: {} }); if (s.classList.contains('fwm-go')) f.go = 1; s.getAnimations({ subtree: true }).forEach(a => { if (a.playState === 'running') f.run[String(a.animationName).replace('fw-ch-', '')] = 1; }); }); }, 50); });
 const mRead = p => p.evaluate(() => ((window.__q104m || {}).f || []).map(f => f.k + ':' + f.go + ':' + Object.keys(f.run).sort().join('+')));
 const mMax = p => p.evaluate(() => (window.__q104m || {}).max || 0); /* the most FW loops running in the site at once while it moved */
-/* (a second skeptic, Dec 9) each crew figure as drawn: its friend's own drawing, cheering (FW.friend(i, the cheer): decision 2's rule, rwCheer's
-   as built, written out here since main's app code is closed to the test: the first spot both arms up, the second its right up, an own
-   cheering arm kept where the spot leaves it free, a flat mouth or frown a grin, no brows, no flat tyre, no medal of its own), or the gold of
-   a medal on it, or Coach Ashley's drawing (FW.ashley) in its place */
+/* (a second skeptic, Dec 9) each crew figure as drawn: its friend's own drawing, cheering (FW.friend(i, the cheer): decision 2's
+   rule, rwCheer's as built, written out here since main's app code is closed to the test: the first spot both arms up, the second
+   its right up, an own cheering arm kept where the spot leaves it free, a flat mouth or frown a grin, no brows, no flat tyre, no
+   medal of its own), or the gold of a medal on it, or Coach Ashley's drawing (FW.ashley) in its place. (skeptic 3, Dec 9) The face
+   cases: a flat mouth is friend 4's alone (sampled at a Sep 26 win); a frown and brows are Marc's alone (friend 10), who never
+   stands at a win (rwGlum), so those two are the rule written out, never reached on main */
 const mCrew = p => p.evaluate(() => { const ARMS = [['up', 'up'], ['thumb', 'up'], ['thumb', 'thumb'], ['wave', 'up']], CH = ['up', 'thumb', 'horn', 'wave'];
   const cheer = (i, j) => { const o = ((FW.FRIENDS || [])[i] || {}).o || {}, A = ARMS[j] || ARMS[2], arm = (v, d, own) => own && CH.includes(v) ? v : d; return { medal: false, armL: arm(o.armL, A[0], j > 0), armR: arm(o.armR, A[1], j > 1), mouth: o.mouth === 'flat' || o.mouth === 'frown' ? 'grin' : o.mouth, brows: false, flat: false }; };
   const ds = v => v ? [...v.querySelectorAll('*')].map(e => e.tagName + (e.getAttribute('d') || '') + (e.getAttribute('fill') && !/url/.test(e.getAttribute('fill')) ? e.getAttribute('fill') : '')).join('|') : '', el = h => { const t = document.createElement('div'); t.innerHTML = h; return t.firstElementChild; }, ash = ds(el(FW.ashley({})));
   return [...document.querySelectorAll('#rdWin .rw-c')].map((s, j) => { const i = +s.dataset.i, v = s.querySelector('svg'), d = ds(v); return { i, own: !!v && d.length > 100 && d === ds(el(FW.friend(i, cheer(i, j)))), gold: !!v && v.outerHTML.includes('#F2C14E'), ashley: !!v && d === ash }; }); });
 const crewOk = c => c.length > 0 && c.every(f => f.own && !f.gold && !f.ashley);
-/* (a second skeptic, Dec 9) the troubleshooting copy as Copy for troubleshooting hands it to the clipboard (navigator.clipboard stood in for), its times
-   made <t> (as q104 copy) */
-const dbgCopy = p => p.evaluate(() => { window.__q104clip = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => { window.__q104clip = String(t); return Promise.resolve(); } } }); document.getElementById('dbgCopyBtn').click();
-  return String(window.__q104clip || '').replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)?/g, '<t>').replace(/\b1\d{12}\b/g, '<t>').replace(/[A-Z][a-z]{2} [A-Z][a-z]{2} \d\d \d{4} \d\d:\d\d:\d\d GMT[+-]\d{4}( \([^)]*\))?/g, '<t>'); });
+/* (a second skeptic, Dec 9) the troubleshooting copy as Copy for troubleshooting hands it to the clipboard (navigator.clipboard
+   stood in for), its times made <t> (as q104 copy); (skeptic 3, Dec 9) as it is (dbgRaw), and a backup as Download a backup saves
+   it (bkRaw: the file's text, '' if none came) */
+const TT = s => String(s).replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)?/g, '<t>').replace(/\b1\d{12}\b/g, '<t>').replace(/[A-Z][a-z]{2} [A-Z][a-z]{2} \d\d \d{4} \d\d:\d\d:\d\d GMT[+-]\d{4}( \([^)]*\))?/g, '<t>');
+const dbgRaw = p => p.evaluate(() => { window.__q104clip = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => { window.__q104clip = String(t); return Promise.resolve(); } } }); document.getElementById('dbgCopyBtn').click();
+  return String(window.__q104clip || ''); });
+const dbgCopy = async p => TT(await dbgRaw(p));
+const bkRaw = p => Promise.all([p.waitForEvent('download', { timeout: 10000 }), p.evaluate(() => document.getElementById('backupDownload').click())]).then(([d]) => d.path()).then(f => fs.readFileSync(f, 'utf8')).catch(() => '');
 /* (n figures: the first two friends and the rider pump, fred flaps, all bob; the computer layout's third and fourth friends only bob) */
 const mFigsOk = (w, n = 4) => w.length === n && w.every((t, j) => { const [k, go, run] = t.split(':'), L = run.split('+'); return go === '1' && L.includes('bob') && (k === 'f' ? L.includes('flap') : k === 'r' || j < 2 ? L.includes('pump') : true); });
+/* (skeptic 3, Dec 9) the once-mark by value, under any key: its start (FRESH's, Jan 1: to the second, and as ms) and each spent time
+   given (whole, and as ms: a race's own save can fall in the same second), the values found in s */
+const markIn = (s, ...at) => [FRESH['bluebird.raceSite.v1'].since.slice(0, 19), String(Date.parse(FRESH['bluebird.raceSite.v1'].since))]
+  .concat(at.filter(a => typeof a === 'string' && a !== 'old').flatMap(a => [a, String(Date.parse(a))])).filter(v => v && v !== 'NaN' && s.includes(v));
 section('main', async () => {
   for (const [what, pg] of [['main', MAIN], ['main before item 104 (2fb6e2e, PREV)', PREV && fs.existsSync(PREV) ? PREV : null]]) {
     if (!pg) { console.log('  note: no ' + what + ' page given: its check is skipped'); continue; }
@@ -1007,8 +1023,9 @@ section('main', async () => {
          its mark spent then and kept (still the next time and after a reload); no site for a race with no win or one to come; a place
          1-3 with no PR, a site; an imported race still; a race already here when another device's mark began, still there; the computer
          layout's four crew; the crew switched off; Reduce Motion and Animate the world off landing it still, the mark spent; (a second
-         skeptic) a case or more of each other logged decision but choices 16, 21 and 22 and choice 15's sync, as the header lists (main
-         2fb6e2e's page, PREV, still has none of it). The other cases of item 104's rules are q104's other sections, run on each later page */
+         skeptic) a case or more of each other logged decision but choices 16, 21 and 22 and choice 15's sync, as the header lists
+         (main 2fb6e2e's page, PREV, still has none of it). The other cases of item 104's rules are q104's other sections, run on each
+         later page */
       const build = +((/const APP_BUILD='fred-shell-v(\d+)'/.exec(MS) || [])[1] || 0), swf = path.join(path.dirname(pg), 'sw.js'), cache = fs.existsSync(swf) ? (fs.readFileSync(swf, 'utf8').match(/const CACHE = '([^']+)'/) || [])[1] || null : null;
       ok(build >= 128 && cache === 'fred-shell-v' + build, 'main: item 104 merged: the build v128 or later, sw.js CACHE = APP_BUILD (v' + build + ')', { build, cache });
       const o = await open(pg, { athlete: 'A', browser, motion: true, now: NOW, width: 390, height: 844, settings: RSET, storage: Object.assign({}, SEED, FRESH), route: () => null }); const p = o.p; ERRS.push(o.errors); p.on('dialog', d => d.accept());
@@ -1020,9 +1037,9 @@ section('main', async () => {
       const F = g ? g.figs : [], cr = F.filter(f => f.k === 'c');
       ok(s0.kinds === 'ccrf' && s0.drawn === 4 && s0.seen === 4 && cr.length === 2 && cr.every(f => /^\d+$/.test(f.i || '') && f.svg === 'fw-person-svg') && cr[0].i !== cr[1].i && F[2].svg === 'fw-person-svg' && F[2].medal && F[3].svg === 'fw-bird-svg' && F[3].champ && F.every(f => f.foot <= 1.5 && f.h > 50),
         'main: its figures drawn and seen: the crew’s two, the rider with the medal, fred with his champagne, each standing on the art’s foot', { kinds: s0.kinds, drawn: s0.drawn, seen: s0.seen, figs: F });
-      /* (a second skeptic, Dec 9) choice 5: each friend in their own likeness, cheering, their own medal off (the gold is the rider's alone);
-         decision 8: Coach Ashley in no drawing, no scene cut; decision 13: each figure an svg with xmlns; no confetti: nothing under the arch
-         but its figures */
+      /* (a second skeptic, Dec 9) choice 5: each friend in their own likeness, cheering, their own medal off (the gold is the rider's
+         alone); decision 8: Coach Ashley in no drawing, no scene cut; decision 13: each figure an svg with xmlns; no confetti: nothing
+         under the arch but its figures */
       const cw0 = await mCrew(p);
       ok(!!g && cr.length === 2 && crewOk(cw0) && cw0.length === 2 && !!F[2] && F[2].gold && g.ashley === 0 && g.scene === 0 && g.other === 0 && F.length === 4 && F.every(f => f.xmlns === 'http://www.w3.org/2000/svg'),
         'main: each friend their own drawing, cheering, with no medal (the gold only on the rider), none of them Coach Ashley, no scene cut, nothing under the arch but its four figures, each an svg with xmlns', g && { crew: cw0, figs: F.map(f => ({ k: f.k, i: f.i, gold: f.gold, xmlns: f.xmlns })), ashley: g.ashley, scene: g.scene, other: g.other });
@@ -1030,13 +1047,16 @@ section('main', async () => {
       ok(mFigsOk(fg) && typeof at === 'string' && at !== 'old', 'main: a new PR’s site plays once: every figure moves (the friends and the rider pump, fred flaps, all bob), the race’s mark on this device spent then (bluebird.raceSite.v1)', { fg, mark: s1.mark });
       const end = await until(async () => { const s = await MS0(p); return s.go === 0 && s.run === 0 ? true : null; }, 12000, 100); await back(p); const shut = await MS0(p);
       ok(!!end && !shut.open && shut.left === 0, 'main: it settles with nothing left running; Back: no figure of it left in the page', { end, shut: { open: shut.open, left: shut.left } });
-      /* (a second skeptic, Dec 9) choice 7's local only, decision 12: a backup made after the site played (Settings' Download a backup, the
-         file it saves) carries nothing of the mark (its key, its start, the race's spent time); the troubleshooting copy (Copy for
-         troubleshooting, the text it hands the clipboard) is the same as before the site played, its times aside (as q104 copy) */
+      /* (a second skeptic, Dec 9) choice 7's local only, decision 12: a backup made after the site played (Settings' Download a backup,
+         the file it saves) names none of the mark (its key, its start, the race's spent time); the troubleshooting copy (Copy for
+         troubleshooting, the text it hands the clipboard) is the same as before the site played, its times aside (as q104 copy).
+         (skeptic 3, Dec 9) The start and the spent time looked for by value under any key (markIn), not only the start under "since";
+         the backup before and after a play, and beside another device's, is compared further down (a list of the races played here
+         passed the word search) */
       const dl = await Promise.all([p.waitForEvent('download', { timeout: 10000 }), p.evaluate(() => document.getElementById('backupDownload').click())]).then(([d]) => d.path()).catch(() => null);
-      const bkt = dl ? fs.readFileSync(dl, 'utf8') : '', db1 = await dbgCopy(p), has = s => /raceSite/.test(s) || /"since"\s*:\s*"2026-01-01/.test(s) || (!!at && s.includes(at));
+      const bkt = dl ? fs.readFileSync(dl, 'utf8') : '', db1 = await dbgCopy(p), has = s => /raceSite/.test(s) || /"since"\s*:\s*"2026-01-01/.test(s) || (!!at && s.includes(at)) || markIn(s, at).length > 0;
       const cp = { bk: has(bkt), races: /"kitr7"/.test(bkt), dbg: has(db1) || /"done"\s*:\s*\{/.test(db1), same: db0 === db1, sizes: [bkt.length, db0.length, db1.length], diff: db0 === db1 ? null : (k => [db0.slice(Math.max(0, k - 60), k + 80), db1.slice(Math.max(0, k - 60), k + 80)])([...db0].findIndex((c, k) => c !== db1[k])) };
-      ok(typeof at === 'string' && !cp.bk && cp.races && !cp.dbg && cp.same && cp.sizes.every(n => n > 200), 'main: the once-mark stays on the device: a backup made after the site played carries none of it (its key, its start, the race’s spent time), and the troubleshooting copy is as it was before it played (its times aside)', cp);
+      ok(typeof at === 'string' && !cp.bk && cp.races && !cp.dbg && cp.same && cp.sizes.every(n => n > 200), 'main: the once-mark stays on the device: a backup made after the site played names none of it (its key; its start and the race’s spent time by value, under any key), and the troubleshooting copy is as it was before it played (its times aside)', cp);
       const s2 = await mRace(p, 'kitr7'), st2 = await mStill(p); await back(p); await reload(p); await sleep(500); const s3 = await mRace(p, 'kitr7'), st3 = await mStill(p); await back(p);
       ok(st2 && st3 && s2.drawn === 4 && s3.drawn === 4 && !!s3.mark && !!s3.mark.done && s3.mark.done.kitr7 === at, 'main: the once-mark kept on this device: the race again, and after a reload, still (its figures drawn and seen), the mark as it was spent', { st2, st3, at, now: s3.mark && s3.mark.done && s3.mark.done.kitr7 });
       const n1 = await mRace(p, 'kitr1', false); await back(p); const n8 = await mRace(p, 'kitr8', false); await back(p);
@@ -1056,8 +1076,8 @@ section('main', async () => {
       const o2 = await open(pg, { athlete: 'A', browser, motion: true, now: NOW, width: 390, height: 844, settings: RSET, storage: SEED, route: () => null }); ERRS.push(o2.errors);
       await tab(o2.p, 'races'); const d0 = await mRace(o2.p, 'kitr7'), dst = await mStill(o2.p, 3000), d1 = await MS0(o2.p);
       ok(d0.drawn === 4 && dst && !!d1.mark && !!d1.mark.done && d1.mark.done.kitr7 === 'old', 'main: a device whose mark began with the race already on it: the PR’s site there still, marked old (it never plays)', { drawn: d0.drawn, still: dst, mark: d1.mark });
-      /* (a second skeptic, Dec 9) choice 9: there, a race finished before the mark (kitr2, 2023, no win) edited into a win by hand (its detail,
-         Edit, AG place 2, Save, Done): its site "#2 of 44 AG", still, still old */
+      /* (a second skeptic, Dec 9) choice 9: there, a race finished before the mark (kitr2, 2023, no win) edited into a win by hand (its
+         detail, Edit, AG place 2, Save, Done): its site "#2 of 44 AG", still, still old */
       { const q = o2.p; q.on('dialog', d => d.accept()); await back(q); const e0 = await mRace(q, 'kitr2', false);
         await q.click('.rd-modal [data-rd="edit"]'); await until(() => q.evaluate(() => !!document.querySelector('.rf-modal:not(.rd-modal) [data-f="overall.agPlace"]')), 5000); await fill(q, 'overall.agPlace', '2');
         await q.evaluate(() => document.querySelector('.rf-modal:not(.rd-modal) [data-rf="save"]').click()); const ce = await until(() => q.evaluate(() => !!document.querySelector('.rf-cele [data-rf="done"]')), 6000);
@@ -1072,16 +1092,17 @@ section('main', async () => {
       await tab(o3.p, 'races'); const c0 = await mRace(o3.p, 'csvx'), cst = await mStill(o3.p, 3000), c1 = await MS0(o3.p);
       ok(c0.ban === 'PR 4:50:00' && c0.kinds === 'ccrf' && cst, 'main: a race the spreadsheet importer brought in on another device, reaching this one (source csv, saved after this device’s mark began, no mark for it here): its site drawn and seen, still', { ban: c0.ban, kinds: c0.kinds, still: cst, mark: c1.mark && c1.mark.done && c1.mark.done.csvx });
       await o3.close();
-      /* (a skeptic, Dec 9) decision 2's widths and the crew switch: the computer layout (the 760 px dialog: four crew from 560 px), all six
-         drawn, seen, standing on the art's foot under the arch and banner, each moving once; the crew switched off: the rider and fred only */
+      /* (a skeptic, Dec 9) decision 2's widths and the crew switch: the computer layout (the 760 px dialog: four crew from 560 px), all
+         six drawn, seen, standing on the art's foot under the arch and banner, each moving once; the crew switched off: the rider and
+         fred only */
       const mo = (o = {}) => open(pg, Object.assign({ athlete: 'A', browser, motion: true, now: NOW, width: 390, height: 844, route: () => null }, o, { settings: Object.assign({}, RSET, o.settings || {}), storage: o.bare ? (o.storage || {}) : Object.assign({}, SEED, o.storage || FRESH) })).then(x => { ERRS.push(x.errors); x.p.on('dialog', d => d.accept()); return x; });
       { const z = await mo({ width: 1280, height: 800 }), q = z.p; await tab(q, 'races'); await mWatch(q); const w0 = await mRace(q, 'kitr7'), wg = w0.has ? await MGEO(q) : null, wf = wg ? wg.figs : [], wc = wf.filter(f => f.k === 'c');
         const wfg = (await until(async () => { const w = await mRead(q); return mFigsOk(w, 6) ? w : null; }, 8000, 100)) || await mRead(q), wp = wg && wg.place;
         ok(w0.kinds === 'ccccrf' && w0.drawn === 6 && w0.seen === 6 && w0.ban === 'PR 5:03:30' && wc.length === 4 && new Set(wc.map(f => f.i)).size === 4 && wc.every(f => /^\d+$/.test(f.i || '')) && wf.every(f => f.foot <= 1.5 && f.h > 50)
           && !!wp && wp.inHero && wp.last && wp.afterChips && wp.foot <= 1 && wp.left <= 1 && wp.right <= 1 && archOK(wg) && mFigsOk(wfg, 6),
           'main: the computer layout (1280 x 800, the 760 px dialog): kitr7’s site with four crew, the rider and fred, six drawn, seen and standing on the art’s foot, under the arch and banner at the hero’s foot and edges; each moves once', { kinds: w0.kinds, drawn: w0.drawn, seen: w0.seen, ban: w0.ban, crew: wc.map(f => f.i), place: wp, arch: archOK(wg), figs: wfg });
-        /* (a second skeptic, Dec 9) the four crew's own medals off too; decision 2's loops (at most 27 planned: 30 allowed, as q104 motion); no
-           confetti; choice 20: the computer layout's 1-5 and / switch no tab behind the open detail */
+        /* (a second skeptic, Dec 9) the four crew's own medals off too; decision 2's loops (at most 27 planned: 30 allowed, as q104
+           motion); no confetti; choice 20: the computer layout's 1-5 and / switch no tab behind the open detail */
         const wmax = await mMax(q), wcr = await mCrew(q), keys = [];
         for (const k of ['1', '2', '3', '4', '5', '/']) { await q.keyboard.press(k); await sleep(250); const v = await q.evaluate(() => (document.querySelector('.view.active') || {}).id), s = await MS0(q); keys.push({ k, v, open: s.open, drawn: s.drawn }); }
         ok(!!wg && wcr.length === 4 && crewOk(wcr) && wg.ashley === 0 && wg.other === 0 && wmax > 0 && wmax <= 30 && keys.every(r => r.v === 'view-races' && r.open && r.drawn === 6),
@@ -1100,17 +1121,40 @@ section('main', async () => {
         const y = await mo({ storage: { 'bluebird.raceSite.v1': a1.mark || {} } }), u = y.p; await tab(u, 'races'); const a2 = await mRace(u, 'kitr7'), ast2 = await mStill(u, 3000), a3 = await MS0(u);
         ok(a0.drawn === 4 && ast && typeof aat === 'string' && aat !== 'old' && a2.drawn === 4 && ast2 && !!a3.mark && !!a3.mark.done && a3.mark.done.kitr7 === aat, 'main: Animate the world off: a new PR’s site (kitr7) lands still, drawn and seen, the race’s mark spent then; Animate the world back on (the page again, the mark kept): still', { drawn: [a0.drawn, a2.drawn], still: [ast, ast2], at: aat, now: a3.mark && a3.mark.done && a3.mark.done.kitr7 });
         await y.close(); }
-      /* (a second skeptic, Dec 9) the rest of the logged choices and the build's decisions, each sampled on main's own page (its app code is
-         inside one closure, so only its DOM, its storage and the bundle's window.FW are read; item 100's crewOf(crewDay(date)) is worked out
-         here from its rule, 19 friends) */
-      /* choice 1: a 2nd in gender and a 1st overall win too, a podium with no finish time never; choice 5: a glum friend (Marc's flat tyre and
-         frown) gives way to the next of the date's five; decision 10: built after the detail opens (no figure when the row's click returns);
-         choice 10: a race made and saved after this device's mark began plays here once, raced long ago or not (2019); 104.3: nothing of it
-         runs while the page is hidden */
+      /* (skeptic 3, Dec 9) choice 7's local only, decision 12, by value and not by name: a backup (the file Download a backup saves) and
+         the troubleshooting copy (the text it hands the clipboard) made before kitr7 plays, after it plays and after kitr6 lands still
+         (Reduce Motion) are the same, their times aside, and the same as on a device whose mark holds every finished race old; none of
+         them holds the mark's start or a spent time, whole or as ms, under any key (markIn). kitr6's and kitr7's wins are saved first,
+         as their first showing saves them (on that device, still), so the showings here save nothing to compare */
+      { const y0 = await mo({ motion: false, storage: { 'bluebird.raceSite.v1': { since: FRESH['bluebird.raceSite.v1'].since, done: { kitr6: 'old', kitr7: 'old' } } } }), q0 = y0.p;
+        await tab(q0, 'races'); for (const id of ['kitr7', 'kitr6']) { await mRace(q0, id); await back(q0); }
+        const RS = await q0.evaluate(() => JSON.parse(localStorage.getItem('bluebird.races.v1') || '[]')), B0 = await bkRaw(q0), D0 = await dbgRaw(q0), M0 = ((await MS0(q0)).mark || {}).done || {}; await y0.close();
+        const y = await mo({ storage: Object.assign({}, FRESH, { 'bluebird.races.v1': RS }) }), q = y.p; await tab(q, 'races'); const b0 = await bkRaw(q), d0 = await dbgRaw(q); await mRace(q, 'kitr7');
+        const pl = await until(async () => { const s = await MS0(q); return s.go > 0 && s.mark && s.mark.done && typeof s.mark.done.kitr7 === 'string' && s.mark.done.kitr7 !== 'old' ? s : null; }, 6000, 50);
+        await until(async () => { const s = await MS0(q); return s.go === 0 && s.run === 0 ? true : null; }, 12000, 100); await back(q); const b1 = await bkRaw(q), d1 = await dbgRaw(q);
+        await q.emulateMedia({ reducedMotion: 'reduce' }); await sleep(200); const v6 = await mRace(q, 'kitr6'), st6 = await mStill(q, 1500); await back(q);
+        const b2 = await bkRaw(q), d2 = await dbgRaw(q), m2 = ((await MS0(q)).mark || {}).done || {}, at7 = m2.kitr7, at6 = m2.kitr6; await y.close();
+        const df = (a, b) => { a = TT(a); b = TT(b); if (a === b) return null; let i = 0; while (i < a.length && a[i] === b[i]) i++; return [a.slice(Math.max(0, i - 60), i + 80), b.slice(Math.max(0, i - 60), i + 80)]; };
+        const all = { B0, b0, b1, b2, D0, d0, d1, d2 }, found = Object.fromEntries(Object.entries(all).map(([k, t]) => [k, markIn(t, at7, at6)]).filter(([, v]) => v.length));
+        const cmp = { b01: df(b0, b1), b12: df(b1, b2), bOld: df(B0, b2), d01: df(d0, d1), d12: df(d1, d2), dOld: df(D0, d2) }, w7 = (RS.find(r => r && r.id === 'kitr7') || {}).wins;
+        ok(M0.kitr6 === 'old' && M0.kitr7 === 'old' && !!w7 && (w7.generated || []).length > 0 && !!pl && pl.mark.done.kitr7 === at7 && v6.drawn === 4 && st6 && typeof at6 === 'string' && at6 !== 'old'
+          && Object.values(all).every(t => t.length > 200) && /"kitr7"/.test(b1) && Object.values(cmp).every(v => v === null) && !Object.keys(found).length,
+          'main: the once-mark stays on the device, by value: a backup and the troubleshooting copy made before kitr7 plays, after it plays and after kitr6 lands still are the same (their times aside), and the same as on a device whose mark holds every race old; none holds the mark’s start or a spent time (whole or as ms) under any key',
+          { old: [M0.kitr6, M0.kitr7], wins7: !!w7, played: !!pl, at7, at6, still6: [v6.drawn, st6], sizes: Object.fromEntries(Object.entries(all).map(([k, t]) => [k, t.length])), cmp, found }); }
+      /* (a second skeptic, Dec 9) the rest of the logged choices and the build's decisions, each sampled on main's own page (its app code
+         is inside one closure, so only its DOM, its storage and the bundle's window.FW are read; item 100's crewOf(crewDay(date)) is
+         worked out here from its rule, 19 friends) */
+      /* choice 1: a 2nd in gender and a 1st overall win too, a podium with no finish time never; choice 5: a glum friend (Marc's flat
+         tyre and frown) gives way to the next of the date's five; decision 10: built after the detail opens (no figure when the row's
+         click returns); choice 10: a race made and saved after this device's mark began plays here once, raced long ago or not (2019);
+         104.3: nothing of it runs while the page is hidden; (skeptic 3, Dec 9) choice 5's face: a win on Sep 26, the date's first two
+         friends 3 and 4 (friend 4 the one with a straight face of their own, friend 3 a medal of their own): each their own drawing,
+         cheering, friend 4's face a grin */
       { const T = { createdAt: '2026-10-06T18:00:00.000Z', updatedAt: '2026-10-06T18:00:00.000Z' };
         const add = [Object.assign(R70('mg1', '2026-10-05', 19900, { overall: { sec: 19900, agPlace: 1, agFinishers: 170 } }), T), Object.assign(R70('mq1', '2026-09-01', 19000, { overall: { sec: 19000, genderPlace: 2, genderFinishers: 600, agPlace: 7 } }), T),
           Object.assign(R70('mq2', '2026-09-08', 19100, { overall: { sec: 19100, place: 1, finishers: 900 } }), T), Object.assign(R70('mq5', '2026-09-29', 0), { swim: {}, t1: {}, bike: {}, t2: {}, run: {}, overall: { agPlace: 1, agFinishers: 30 }, status: 'done' }, T),
-          Object.assign(R70('m19', '2019-09-15', 20400, { name: 'Old Harbor 70.3', overall: { sec: 20400, agPlace: 2, agFinishers: 170 } }), T)];
+          Object.assign(R70('m19', '2019-09-15', 20400, { name: 'Old Harbor 70.3', overall: { sec: 20400, agPlace: 2, agFinishers: 170 } }), T),
+          Object.assign(R70('mf4', '2026-09-26', 21000, { overall: { sec: 21000, agPlace: 3, agFinishers: 170 } }), T)]; /* (skeptic 3: slower than all, no PR moved) */
         const z = await mo({ motion: false, storage: Object.assign({}, FRESH, { 'bluebird.races.v1': SEED['bluebird.races.v1'].concat(add) }) }), q = z.p; await tab(q, 'races');
         const sync = await q.evaluate(() => { document.querySelector('#raceList [data-race-open="mg1"]').click(); const a = document.querySelector('#rdWin .rw-art'); return { open: !document.querySelector('.rd-modal').hidden, art: a ? a.childElementCount : null }; });
         const g1 = (await until(async () => { const s = await MS0(q); return s.open && s.n > 0 && s.drawn === s.n ? s : null; }, 15000)) || await MS0(q);
@@ -1123,6 +1167,11 @@ section('main', async () => {
           'main: a win on Oct 5 (Marc, flat tyre and frown, among the date’s first two): he is not there, the next of the five stands in, no mishap drawn; the site built after the detail opened (no figure when the row’s click returns)', { sync, kinds: g1.kinds, ban: g1.ban, gl });
         const B = {}; for (const id of ['mq1', 'mq2', 'mq5']) { const s = await mRace(q, id, id !== 'mq5'); B[id] = { ban: s.ban, has: s.has, drawn: s.drawn }; await back(q); }
         ok(J(B) === J({ mq1: { ban: '#2 of 600 gender 5:16:40', has: true, drawn: 4 }, mq2: { ban: '#1 of 900 overall 5:18:20', has: true, drawn: 4 }, mq5: { ban: null, has: false, drawn: 0 } }), 'main: a 2nd in gender and a 1st overall win (#2 of 600 gender, #1 of 900 overall); a podium with no finish time does not', B);
+        const f4 = await mRace(q, 'mf4'), fc = await mCrew(q), fo = await q.evaluate(() => { const F = FW.FRIENDS || [], n = F.length, glum = i => { const o = (F[i] || {}).o || {}; return !!o.flat || o.mouth === 'frown'; };
+          const day = Math.round(Date.UTC(2026, 8, 26) / 864e5), s0 = ((day * 5) % n + n) % n, o4 = (F[4] || {}).o || {};
+          return { want: [0, 1, 2, 3, 4].map(k => (s0 + k) % n).filter(i => !glum(i)).slice(0, 2), mouth: o4.mouth || null, shows: FW.friend(4, { mouth: 'flat' }) !== FW.friend(4, { mouth: 'grin' }) }; }); await back(q);
+        ok(f4.ban === '#3 of 170 AG 5:50:00' && f4.drawn === 4 && fo.want.includes(4) && fo.mouth === 'flat' && fo.shows && J(fc.map(f => f.i)) === J(fo.want) && crewOk(fc),
+          'main: a win on Sep 26 (the date’s first two friends 3 and 4): each their own drawing, cheering, with no medal (friend 3 wears one of their own), friend 4’s own straight face a grin', { ban: f4.ban, drawn: f4.drawn, fo, crew: fc });
         await q.emulateMedia({ reducedMotion: 'no-preference' }); await sleep(300); const o0 = await mRace(q, 'm19'), mv19 = await until(async () => (await MS0(q)).go > 0, 4000, 50);
         await hidePage(q, true); await sleep(300); const hid = await q.evaluate(() => { const sp = [...document.querySelectorAll('#rdWin .rw-s')], b = document.getElementById('rdWin'); return { n: sp.length, off: sp.filter(s => s.classList.contains('mo-off')).length, run: b ? b.getAnimations({ subtree: true }).filter(a => String(a.animationName || '').startsWith('fw-') && a.playState === 'running').length : -1 }; });
         await hidePage(q, false); const o1 = await MS0(q), m19 = o1.mark && o1.mark.done ? o1.mark.done.m19 : null;
@@ -1133,14 +1182,18 @@ section('main', async () => {
       { const z = await mo({ storage: { 'bluebird.raceSite.v1': { since: '2026-10-01T00:00:00.000Z', done: {} } } }), q = z.p; await tab(q, 'races'); const l0 = await mRace(q, 'kitr7'), lst = await mStill(q, 3000), l1 = await MS0(q);
         ok(l0.drawn === 4 && lst && !!l1.mark && !!l1.mark.done && l1.mark.done.kitr7 === 'old', 'main: a race saved before this device’s mark began (kitr7, Jun 7; the mark from Oct 1): its first showing still, marked old', { drawn: l0.drawn, still: lst, mark: l1.mark });
         await z.close(); }
-      /* choice 6: no holiday look on the site (Dec 24's winter look, and item 101's race-day look on the race's own date, both on Plan's fred
-         then): fred exactly FW.bird({champ:true}), the rider exactly their kit and the medal, arms up; no Coach Ashley */
+      /* choice 6: no holiday look on the site (Dec 24's winter look, and item 101's race-day look on the race's own date, both on Plan's
+         fred then): fred exactly FW.bird({champ:true}), the rider exactly their kit and the medal, arms up; no Coach Ashley: (skeptic 3,
+         Dec 9) each friend their own drawing, cheering (mCrew: none FW.ashley's), no scene cut, nothing under the arch but its four
+         figures (the [class*=ashley] count alone cannot see FW.ashley's drawing, an fw-person-svg as every person's) */
       for (const [now, look] of [['2026-12-24T10:00:00-08:00', 'winter'], ['2026-06-07T10:00:00-07:00', 'race-day']]) {
         const z = await mo({ motion: false, now, settings: { holidayLooks: true, holidayCare: true } }), q = z.p; await tab(q, 'races'); const h0 = await mRace(q, 'kitr7');
         const r = await q.evaluate(() => { const b = document.getElementById('rdWin'), el = h => { const t = document.createElement('div'); t.innerHTML = h; return t.firstElementChild; };
           const d = s => s ? [...s.querySelectorAll('*')].map(e => e.tagName + (e.getAttribute('d') || '') + (e.getAttribute('fill') && !/url/.test(e.getAttribute('fill')) ? e.getAttribute('fill') : '')).join('|') : '', sky = document.getElementById('planSky');
           return { look: sky ? sky.dataset.look || null : null, fred: d(b.querySelector('.rw-f svg')) === d(el(FW.bird({ champ: true }))), rider: d(b.querySelector('.rw-r svg')) === d(el(FW.riderOutfit(FW.RIDER_DEFAULT, [], { medal: true, armL: 'up', armR: 'up' }))), plain: d(el(FW.bird({ champ: true }))).length > 100, ashley: document.querySelectorAll('[class*="ashley"]').length }; });
-        ok(h0.drawn === 4 && r.look === look && r.plain && r.fred && r.rider && r.ashley === 0, `main: ${now.slice(0, 10)} (${look} on Plan’s fred, #planSky): no holiday dress on the race site: fred exactly FW.bird({champ:true}), the rider (none built: the bundle’s default) exactly their kit and the medal; no Coach Ashley`, Object.assign({ drawn: h0.drawn }, r));
+        const hc = await mCrew(q), hg = await MGEO(q);
+        ok(h0.drawn === 4 && r.look === look && r.plain && r.fred && r.rider && r.ashley === 0 && hc.length === 2 && crewOk(hc) && !!hg && hg.scene === 0 && hg.other === 0 && hg.figs.length === 4,
+          `main: ${now.slice(0, 10)} (${look} on Plan’s fred, #planSky): no holiday dress on the race site: fred exactly FW.bird({champ:true}), the rider (none built: the bundle’s default) exactly their kit and the medal; no Coach Ashley: each friend their own drawing, cheering, no scene cut, nothing under the arch but its four figures`, Object.assign({ drawn: h0.drawn, crew: hc, scene: hg && hg.scene, other: hg && hg.other }, r));
         await z.close(); }
       /* choice 8: at 320 px / 200% text the site is under the fold: it keeps its move, and its mark, until it is scrolled to */
       { const z = await mo({ width: 320, height: 568, scale: 2 }), q = z.p; await tab(q, 'races'); const f0 = await mRace(q, 'kitr7'); await sleep(1500);
@@ -1162,9 +1215,9 @@ section('main', async () => {
         await y.close(); const k = s => s && s.mark && s.mark.done ? s.mark.done.kitr7 || null : null;
         ok(!!a0 && !('kitr7' in ga) && !!gp && typeof gb.kitr7 === 'string' && !!gp2 && typeof gc.kitr7 === 'string' && !k(m0) && !!a1 && typeof k(m1) === 'string' && k(m1) !== 'old',
           'main: the two once-marks apart: kitr7’s site played first leaves the graffiti’s mark alone, and the Races tab then plays the Last race card’s graffiti once; the graffiti played first leaves the site’s mark alone, and See race then plays the site', { site: !!a0, ga: ga.kitr7 || null, gp: !!gp, gb: gb.kitr7 || null, gp2: !!gp2, gc: gc.kitr7 || null, m0: k(m0), a1: !!a1, m1: k(m1) }); }
-      /* decision 9, choice 19: parking: while the site shows, Plan's art (a view not showing) is emptied, and back as it was on Back; decision 11:
-         print and forced colours: the arch and the art out, the banner's words shown (an edge in forced colours); choice 18: on the run's side
-         the detail wears no graphite and the crew stand there */
+      /* decision 9, choice 19: parking: while the site shows, Plan's art (a view not showing) is emptied, and back as it was on Back;
+         decision 11: print and forced colours: the arch and the art out, the banner's words shown (an edge in forced colours); choice
+         18: on the run's side the detail wears no graphite and the crew stand there */
       { const z = await mo({ motion: false }), q = z.p; await settle(q, 800);
         const plan = () => q.evaluate(() => { const sp = [...document.querySelectorAll('#view-plan .fwm, #view-plan [class*="crew-a"]')]; return { drawn: sp.filter(s => s.querySelector('svg')).length, nodes: document.querySelectorAll('#view-plan .fwm *').length }; });
         const p0 = await plan(), k0 = await mRace(q, 'kitr7'); await sleep(200); const p1 = await plan(); await back(q); await sleep(300); const p2 = await plan();
@@ -1178,9 +1231,9 @@ section('main', async () => {
         const rs = await mRace(q, 'kitr7'), rv = await q.evaluate(() => ({ th: document.documentElement.classList.contains('run-theme'), crew: [...document.querySelectorAll('#rdWin .rw-c')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').length }));
         ok(!!rt && !rv.th && rs.kinds === 'ccrf' && rs.drawn === 4 && rs.seen === 4 && rv.crew === 2, 'main: on the run’s side the race detail wears no graphite and the crew stand in its site', { rt: !!rt, th: rv.th, kinds: rs.kinds, drawn: rs.drawn, seen: rs.seen, crew: rv.crew });
         await z.close(); }
-      /* choices 11 to 13: imported never plays: a spreadsheet Replace (a race to come given its results there: source csv), a races file and a
-         full backup restored here (each marked at the import), their sites still; the restore marks the graffiti too; (choice 5) each friend
-         there their own drawing, cheering, no medal of their own (the backup's race, Oct 11: friend 3, who wears one) */
+      /* choices 11 to 13: imported never plays: a spreadsheet Replace (a race to come given its results there: source csv), a races file
+         and a full backup restored here (each marked at the import), their sites still; the restore marks the graffiti too; (choice 5)
+         each friend there their own drawing, cheering, no medal of their own (the backup's race, Oct 11: friend 3, who wears one) */
       { const z = await mo({ storage: Object.assign({}, FRESH, { 'bluebird.races.v1': SEED['bluebird.races.v1'].concat([TOC]) }) }), q = z.p, T2 = { status: 'done', createdAt: '2026-10-28T20:00:00.000Z', updatedAt: '2026-10-28T20:00:00.000Z' };
         const LS = id => q.evaluate(id => { const r = (JSON.parse(localStorage.getItem('bluebird.races.v1') || '[]') || []).find(r => r && r.id === id), m = JSON.parse(localStorage.getItem('bluebird.raceSite.v1') || '{}') || {}, g = JSON.parse(localStorage.getItem('bluebird.graffitiSeen.v1') || '{}') || {};
           return r ? { status: r.status, source: r.source || null, site: (m.done || {})[id] || null, gf: (g.seen || {})[id] || null } : null; }, id);
@@ -1198,8 +1251,8 @@ section('main', async () => {
         ok(!!dup && !!rp && rp.source === 'csv' && sp.drawn === 4 && sp.still && !!rj && typeof rj.site === 'string' && rj.site !== 'old' && sj.drawn === 4 && sj.still && !!rb && typeof rb.site === 'string' && rb.site !== 'old' && typeof rb.gf === 'string' && sb.drawn === 4 && sb.still && [sp, sj, sb].every(x => x.crew && x.crew.length === 2 && crewOk(x.crew)),
           'main: imported never plays: a spreadsheet Replace (a race to come given its results: source csv), a races file and a full backup restored here (each marked at the import, the restore marking the graffiti too): their sites drawn, still, each friend their own drawing with no medal', { dup: !!dup, rp, sp, rj, sj, rb, sb });
         await z.close(); }
-      /* choice 14: a race to come in a races file brought in on an empty device is not marked: its results typed in later (Add your results: a
-         PR, AG 2 of 40) play its site once (nothing of it on Ready, Freddy), the finished races beside it still */
+      /* choice 14: a race to come in a races file brought in on an empty device is not marked: its results typed in later (Add your
+         results: a PR, AG 2 of 40) play its site once (nothing of it on Ready, Freddy), the finished races beside it still */
       { const list = SEED['bluebird.races.v1'].filter(r => r.id !== 'kitr8').concat([TOC]), z = await mo({ bare: true }), q = z.p; await tab(q, 'races');
         await q.setInputFiles('#raceJsonFile', { name: 'races.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(list)) });
         const n = await until(() => q.evaluate(n => (JSON.parse(localStorage.getItem('bluebird.races.v1') || '[]') || []).length === n, list.length), 8000); await sleep(400);

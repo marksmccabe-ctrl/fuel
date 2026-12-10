@@ -6067,11 +6067,17 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     - choice 5 (decision 2): each friend drawn as FW.friend(i, the cheer) draws them (rwCheer's rule written out in the test), no medal
       of their own and none Coach Ashley (FW.ashley), at 390 and 1280 px and at the three imported sites (the restored backup's race,
       Oct 11, has friend 3, who wears a medal of their own); a win on Oct 5 (Marc among the date's first two): he is not there, the
-      next of the five stands in, no flat tyre or frown drawn.
+      next of the five stands in, no flat tyre or frown drawn. [Skeptic 3: the cheer's face never bit on main then (no friend with a
+      face of their own to change stood in a sampled crew); since its fix a win on Sep 26 has friend 4's straight face a grin; a frown
+      and brows are Marc's alone, never at a win: Fix (skeptic 3) below.]
     - choice 6 (decisions 7 and 8): on Dec 24 (winter on Plan) and on the race's own date (race-day), the site's fred exactly
-      FW.bird({champ:true}) and the rider FW.riderOutfit(the default rider, [], {medal, both arms up}); no Ashley, no scene cut.
+      FW.bird({champ:true}) and the rider FW.riderOutfit(the default rider, [], {medal, both arms up}); no Ashley, no scene cut [skeptic
+      3: not so then: the Ashley there was the class count, which cannot see FW.ashley, and no scene or crew was looked at on those
+      dates; since its fix each friend's drawing, the scene and the arch's contents are checked there too: Fix (skeptic 3) below].
     - choice 7 (decision 12): a backup made after the site played carries nothing of the mark (its key, its start, the spent time);
-      the troubleshooting copy is the same as before the play (its times aside).
+      the troubleshooting copy is the same as before the play (its times aside). [Skeptic 3: the backup was a word search then (the
+      key's name, a start under "since", the spent time), and two backups carrying the mark passed it; since its fix it is by value
+      and before and after: Fix (skeptic 3) below.]
     - choice 8: at 320 x 568 and 200% the site under the fold does not move and keeps its mark until it is scrolled to, then plays.
     - choice 9: kitr2 (old) edited into a win by hand (AG place 2): "#2 of 44 AG 2:28:20", still, still old.
     - choice 10: a 2019 race made and saved after the mark began plays once.
@@ -6114,3 +6120,48 @@ mutant. No app commit: the branch stays at 7a94e4c (cache v128, bundle v9 untouc
     kitr7's crew, none of whom wears one (friends 3 and 14 do: r3/probe/friends.mjs), now at the restored race too (friend 3); and the
     troubleshooting copy searched for the mark's words (dbgmark adds a list of played race ids, none of them), now the copy before and
     after the play compared. Nothing loosened; no app change; main's page not rebuilt (the fix is in the kit only).
+  - Fix (skeptic 3, Dec 9): four findings, all real (two of them nits), none rejected.
+    (1) The backup sample on main was a word search, though the header, its check's words and choice 7 above said a backup made after
+    the play carries nothing of the mark: it looked for the key's name, a start under the key "since" and the spent time, so two
+    main pages built from main's (skep104o3/mkmut.mjs, from sha1 f7f4613b) whose backups carry the mark passed q104 main as main did
+    (`OK (36 checks)`): bkplayed (the backup lists the races played here: sitesPlayed ["kitr7"]) and bkstart (the mark's start under
+    a name of its own: siteFrom). The skeptic's fix is taken, both ways. The first device's search now looks for the start and the
+    spent time by value under any key (markIn: the start to the second and as ms, the spent time whole and as ms, since a race's own
+    save can fall in the same second as it); its old words stay in it. And a new sample by value: on a device whose mark holds kitr6
+    and kitr7 old, their two showings save their wins (still), so later showings save nothing; then, on a device with those races
+    whose mark began Jan 1, a backup (the file Download a backup saves) and the troubleshooting copy (the text it hands the
+    clipboard) made before kitr7 plays, after it plays and after kitr6 lands still under Reduce Motion are the same, their times
+    aside, and the same as the first device's (every finished race old there, so a list of the races marked old differs); none of
+    the eight holds the mark's start or either spent time, whole or as ms. On main's page all eight are the same and nothing is found
+    (r4/probe/backup.mjs first, then the check).
+    (2) The holiday sample said "no Coach Ashley", and choice 6 above "no Ashley, no scene cut", but on Dec 24 and the race's own date
+    the test counted [class*="ashley"] only, which cannot see FW.ashley's drawing (an fw-person-svg, as every person's: Fix (a second
+    skeptic) above found it), and looked at neither the crew nor a scene there; decashley (in December the crew drawn as FW.ashley)
+    passed. Now on both dates each friend's drawing is checked against FW.friend's with the cheer (mCrew: none FW.ashley's), and no
+    scene cut and nothing under the arch but its four figures, as at 390 px on Oct 29; the class count stays.
+    (3, a nit) The cheer's face rule (a straight face or a frown grins, no knitted brows) never bit on main: friend 4 alone has a
+    straight face of their own (r4/probe/friends.mjs, FW.FRIENDS on main's page), and no sampled crew held friend 4; a frown and brows
+    are Marc's alone (friend 10), who never stands at a win (rwGlum). Added to the choice 1 device: a win on Sep 26 (a 70.3 in 5:50:00,
+    AG 3 of 170, slower than every race there, so no PR moves; the date's first two friends 3 and 4): `#3 of 170 AG 5:50:00`, each
+    friend their own drawing, cheering, friend 4's straight face a grin, friend 3's own medal off; the page's FW.FRIENDS read to show
+    friend 4's own mouth is flat and that FW draws the grin differently. The frown and the brows stay the rule written out, never
+    reached on main: mCrew's comment and the header say so.
+    (4, a nit) Comment lines the second fix added in q104.test.mjs ran past 140 characters (the header's 147, the dbgCopy comment's
+    153, the decision 9 comment's 147 and a dozen of 141-145). Every comment line in the main section and in the header's main part
+    is now 140 or under; the header's lines from before the merge are left as they were.
+    The words put right: the q104 header (the backup line, a list of the fix's samples, the frown and brows among what is not on main),
+    the first device's check ("names none of it (its key; its start and the race's spent time by value, under any key)"), the holiday
+    check, choices 5, 6 and 7 above (in brackets) and RESUME. Runs (logs, run4.sh, runs4.txt and mkmut4.mjs in probe104/merge/r4/;
+    probes in r4/probe/): `Q104_ONLY=main node q104.test.mjs NEW NEW` `OK: item 104: Races, the race-site win (38 checks)` (111 s; 36
+    before); with ../../fred/null-2fb6e2e-v127.html as main `OK: item 104: Races, the race-site win (3 checks)`;
+    `Q104_ONLY=cache,trigger,main node q104.test.mjs NEW NEW` `OK: item 104: Races, the race-site win (53 checks)` (127 s); q104 whole
+    on main's page, as runkit runs it, `OK: item 104: Races, the race-site win (278 checks)` (548 s, under KIT_TIMEOUT's 1500).
+    Mutant main pages (q104 main with each as main), each FAIL: the skeptic's four (skep104o3/mut-*): bkplayed `FAIL 1` (the backup
+    before and after the play), bkstart `FAIL 2` (the first device's search and the new sample), decashley `FAIL 1` (Dec 24) and
+    cheerface `FAIL 1` (Sep 26); six of the fix's own (r4/mkmut4.mjs, from sha1 f7f4613b): bkold (the backup lists the races marked
+    old here: the same before and after a play, so only the other device's backup tells it) `FAIL 1`, bkms (the start as ms) `FAIL 2`,
+    dbgsince (the troubleshooting copy carrying the start under a name of its own) `FAIL 1`, holfriend (with Plan's winter or
+    race-day look the crew in their own pose) `FAIL 2`, holcoach (with either look Coach Ashley under the arch in a box of her own)
+    `FAIL 2` and flatsmile (a straight face smiles, FW's plain mouth) `FAIL 1`. The earlier mutants were not run again: the fix adds
+    checks and adds to two, takes nothing out and makes nothing easier. Nothing loosened; no app change; main's page not rebuilt (the
+    fix is in the kit only).
