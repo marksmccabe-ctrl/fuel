@@ -72,20 +72,29 @@ test('wrapping: by words within the width, a word too long broken by characters 
   const r = await page.evaluate(MONO => { const S = window.__sc, m = eval(MONO), w1 = s => (x => m(x, 700, s));
     return { words: S.scLines('a bb ccc dddd eeeee'.split(' '), ' ', w1(20), 60), long: S.scLines(['abcdefghijklmnop'], ' ', w1(20), 50), emoji: S.scLines(['🏁🏁🏁🏁🏁🏁'], ' ', w1(20), 30),
       seg: S.scLines('PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall'.split(' · '), ' · ', w1(20), 250),
-      fits: S.scWrap('one two three', ' ', (x, s) => m(x, 700, s), 140, [40, 20], 3), shrinks: S.scWrap('one two three four five six', ' ', (x, s) => m(x, 700, s), 140, [40, 20], 3),
-      cut: S.scWrap('word '.repeat(40), ' ', (x, s) => m(x, 700, s), 140, [40, 20], 3) }; }, MONO);
+      fits: S.scWrap('one two three', ' ', (x, s) => m(x, 700, s), 140, [[40, 3], [20, 3]]), shrinks: S.scWrap('one two three four five six', ' ', (x, s) => m(x, 700, s), 140, [[40, 3], [20, 3]]),
+      more: S.scWrap('one two three four five six seven eight nine', ' ', (x, s) => m(x, 700, s), 140, [[40, 3], [20, 2], [16, 4]]),
+      cut: S.scWrap('word '.repeat(40), ' ', (x, s) => m(x, 700, s), 140, [[40, 3], [20, 3]]) }; }, MONO);
   assert.deepEqual(r.words, ['a bb', 'ccc', 'dddd', 'eeeee']);
   assert.deepEqual(r.long, ['abcde', 'fghij', 'klmno', 'p']);
   assert.deepEqual(r.emoji, ['🏁🏁🏁', '🏁🏁🏁']);
   assert.deepEqual(r.seg, ['PR · #1 of 170 AG', '#2 of 600 gender', '#3 of 2200 overall'], 'a banner part is never split');
   assert.deepEqual(r.fits, { s: 40, L: ['one two', 'three'] });
   assert.deepEqual(r.shrinks, { s: 20, L: ['one two three', 'four five six'] });
+  assert.deepEqual(r.more, { s: 16, L: ['one two three', 'four five six', 'seven eight nine'] }, 'a size may take more lines than the one before it');
   assert.equal(r.cut.s, 20); assert.equal(r.cut.cut, true); assert.equal(r.cut.L.length, 3); assert.ok(r.cut.L[2].endsWith('…') && r.cut.L.every(l => l.length * 10 <= 140), JSON.stringify(r.cut));
 });
 
-test('the layout: the name in at most three lines inside the card, the banner on one line or its parts over the time, the art under it to the band', async () => {
-  const r = await page.evaluate(MONO => { const S = window.__sc, m = eval(MONO), T = (name, label) => ({ name, label, time: '5:03:30', date: 'Sun, Jun 7, 2026' });
-    return { short: S.scLay(T('Kit Lake', 'PR'), m), long: S.scLay(T('IRONMAN 70.3 Oceanside presented by Kit Lake Health and the Southern California Triathletes of the Pacific Coast', 'PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall'), m), W: S.SC_W }; }, MONO);
+test('the layout: the name inside the card (three lines down to 40 px, then four at 36, five at 32: whole to about 300 letters), above the arch and the banner; the banner on one line or its parts over the time, the art under it to the band', async () => {
+  const LONG = 'IRONMAN 70.3 Oceanside presented by Kit Lake Health and the Southern California Triathletes of the Pacific Coast', LBL = 'PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall';
+  const N = n => { let t = ''; for (let i = 0; t.length < n; i++) t += (t ? ' ' : '') + ['Oceanside', 'Kit', 'Lake', 'Health', 'and', 'the', 'Harbor', 'Pier'][i % 8]; return t.slice(0, n).trim(); };
+  const r = await page.evaluate(([MONO, LONG, LBL, names]) => { const S = window.__sc, m = eval(MONO), T = (name, label) => ({ name, label, time: '5:03:30', date: 'Sun, Jun 7, 2026' });
+    return { short: S.scLay(T('Kit Lake', 'PR'), m), long: S.scLay(T(LONG, LBL), m), n: names.map(t => [t, S.scLay(T(t, LBL), m)]), W: S.SC_W }; }, [MONO, LONG, LBL, [160, 240, 290, 400].map(N)]);
+  /* every name line above the beam and the banner (nothing drawn over it), the art at least 300 px tall; whole to 290 letters here */
+  for (const [t, l] of [['Kit Lake', r.short], [LONG, r.long], ...r.n]) { const bot = 48 + (l.name.L.length - 1) * l.nh + l.name.s;
+    assert.ok(bot <= l.beam && bot <= l.ban.y && l.name.L.every(x => Array.from(x).length * l.name.s / 2 <= 968) && l.G - l.art >= 300, t.length + ': ' + JSON.stringify({ bot, beam: l.beam, ban: l.ban.y, art: l.G - l.art }));
+    if (t.length <= 290) assert.ok(!l.name.cut && l.name.L.join(' ') === t, t.length + ' letters whole: ' + JSON.stringify(l.name)); else assert.ok(l.name.cut && l.name.L.length === 5 && l.name.L[4].endsWith('…'), JSON.stringify(l.name)); }
+  assert.deepEqual(r.n.map(([t, l]) => [l.name.s, l.name.L.length]), [[36, 4], [32, 4], [32, 5], [32, 5]], JSON.stringify(r.n.map(([t]) => t.length)));
   assert.equal(r.W, 1080);
   const s = r.short; assert.equal(s.name.s, 76); assert.deepEqual(s.name.L, ['Kit Lake']); assert.equal(s.ban.one, true); assert.equal(s.G, 1004);
   assert.ok(s.ban.x >= 0 && s.ban.x + s.ban.w <= 1080 && s.ban.y > 48 + 76 && s.art === s.ban.y + s.ban.h + 12 && s.beam > s.ban.y && s.beam + 26 < s.ban.y + s.ban.h, JSON.stringify(s));

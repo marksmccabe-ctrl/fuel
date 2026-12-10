@@ -18942,29 +18942,33 @@ function scLines(U, sep, m, w){ const out=[]; let cur='';
   U.forEach(u=>{ const nx=cur ? cur+sep+u : u; if(m(nx)<=w){ cur=nx; return; } if(cur) out.push(cur); cur=u;
     while(m(cur)>w){ const c=Array.from(cur); if(c.length<2) break; let k=c.length-1; while(k>1 && m(c.slice(0, k).join(''))>w) k--; out.push(c.slice(0, k).join('')); cur=c.slice(k).join(''); } });
   if(cur) out.push(cur); return out; }
-/* t in at most n lines at the first size that fits them (sizes largest first); past the smallest, its first n lines, the last ended by an
-   ellipsis (an endless name shrinks, wraps, then ends in "…": never clipped by the card's edge) */
-function scWrap(t, sep, m, w, sizes, n){ const U=String(t).split(sep===' ' ? /\s+/ : sep).filter(Boolean);
-  for(const s of sizes){ const L=scLines(U, sep, x=>m(x, s), w); if(L.length<=n) return {s, L}; }
-  const s=sizes[sizes.length-1], L=scLines(U, sep, x=>m(x, s), w).slice(0, n), c=Array.from(L[n-1]); while(c.length>1 && m(c.join('').replace(/[\s·]+$/, '')+'…', s)>w) c.pop();
+/* t at the first [size, lines] that holds it (largest first); past the last, its first lines there, the last ended by an ellipsis (a name
+   longer than any real one shrinks, wraps, then ends in "…": never clipped by the card's edge) */
+function scWrap(t, sep, m, w, sizes){ const U=String(t).split(sep===' ' ? /\s+/ : sep).filter(Boolean);
+  for(const [s, n] of sizes){ const L=scLines(U, sep, x=>m(x, s), w); if(L.length<=n) return {s, L}; }
+  const [s, n]=sizes[sizes.length-1], L=scLines(U, sep, x=>m(x, s), w).slice(0, n), c=Array.from(L[n-1]); while(c.length>1 && m(c.join('').replace(/[\s·]+$/, '')+'…', s)>w) c.pop();
   L[n-1]=c.join('').replace(/[\s·]+$/, '')+'…'; return {s, L, cut:true}; }
-/* where everything goes on the 1080 px card (pure; m(text, weight, size) a width): the name at the top (700, 76 px down to 40, three lines),
+/* where everything goes on the 1080 px card (pure; m(text, weight, size) a width): the name at the top (700: 76 px down to 40 in three lines,
+   then 36 in four, 32 in five, the art giving way; whole to about 300 letters),
    the arch under it (posts 4% in, the beam behind the banner's first line), the banner (navy, white words: the label and the time on one
    line, or the label's parts over the time), the art from under the banner to the band (G), the band (navy: the date, "fred") */
-function scLay(T, m){ const W=SC_W, P=SC_PAD, nm=scWrap(T.name, ' ', (x, s)=>m(x, 700, s), W-2*P, [76, 68, 60, 52, 46, 40], 3), nh=Math.round(nm.s*1.16), bw=Math.round(W*.92)-80-48;
+function scLay(T, m){ const W=SC_W, P=SC_PAD, nm=scWrap(T.name, ' ', (x, s)=>m(x, 700, s), W-2*P, [[76, 3], [68, 3], [60, 3], [52, 3], [46, 3], [40, 3], [36, 4], [32, 5]]), nh=Math.round(nm.s*1.16), bw=Math.round(W*.92)-80-48;
   const LB=[44, 40, 36].map(s=>({s, L:scLines(T.label.split(' · '), ' · ', x=>m(x, 600, s), bw)})), lb=LB.find(x=>x.L.length<=4) || LB[2], wl=m(T.label, 600, 44), wt=m(T.time, 700, 68), one=wl+18+wt<=bw;
   const lh=Math.round(lb.s*1.25), th=82, cw=one ? wl+18+wt : Math.max(wt, ...lb.L.map(x=>m(x, 600, lb.s))), A=48+nm.L.length*nh+36, bh=24+(one ? th : lb.L.length*lh+th), G=W-76;
   return {name:nm, nh, ban:{one, lb, lh, th, x:Math.round((W-cw-48)/2), y:A, w:Math.round(cw+48), h:bh}, beam:A+12+Math.round((one ? th : lh)/2)-13, art:A+bh+12, G}; }
-const scImg=svg=>new Promise((ok, no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=()=>no(new Error('card art')); i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); }); /* (data:, not blob: WebKit offline loads a data: image only) */
+const scImg=svg=>new Promise((ok, no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=()=>no(new Error('card art')); i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); }); /* (data:, not blob: the image needs no Blob read; Playwright's
+   WebKit offline emulation fails every Blob read, a blob: image too, though its <a download> of a blob: URL still saves) */
 /* the card as a PNG blob (null: no win or no art), each figure rastered in a task of its own (no long task) */
 async function scMake(r){ const T=scText(r), F=window.FW; if(!T || !F || !F.plain || !F.box) return null;
-  const W=SC_W, P=SC_PAD, cv=document.createElement('canvas'); cv.width=cv.height=W; const g=cv.getContext('2d'); if(!g) return null;
+  const W=SC_W, P=SC_PAD, cv=document.createElement('canvas'); cv.width=cv.height=W; const g=cv.getContext('2d', {willReadFrequently:true}); if(!g) return null; /* (read back per figure: a CPU canvas, no readback warning) */
   const ff=getComputedStyle(document.documentElement).getPropertyValue('--font').trim() || SC_FONT, fo=(w, s)=>w+' '+s+'px '+ff, m=(t, w, s)=>{ g.font=fo(w, s); return g.measureText(t).width; }, L=scLay(T, m), B=L.ban, NV='#1C2440';
   const rr=(x, y, w, h, k)=>{ g.beginPath(); if(g.roundRect) g.roundRect(x, y, w, h, k); else g.rect(x, y, w, h); };
   g.fillStyle='#E6F1F6'; g.fillRect(0, 0, W, W); /* the hero's tint */
   g.textBaseline='top'; g.textAlign='left'; g.fillStyle='#0D0D0D'; L.name.L.forEach((t, j)=>{ g.font=fo(700, L.name.s); g.fillText(t, P, 48+j*L.nh); });
   g.lineWidth=3; g.strokeStyle=NV; [Math.round(W*.04), W-Math.round(W*.04)-18].forEach(x=>{ g.fillStyle='#179BCC'; g.fillRect(x, L.beam, 18, L.G-L.beam); g.strokeRect(x+1.5, L.beam+1.5, 15, L.G-L.beam); }); /* the posts */
-  const bx=Math.round(W*.04)-8, bW=W-2*bx; g.save(); rr(bx, L.beam, bW, 26, 8); g.clip(); for(let x=0; x<bW; x+=20) for(let y=0; y<26; y+=20){ g.fillStyle=((x+y)/20)%2 ? '#fff' : NV; g.fillRect(bx+x, L.beam+y, 20, 20); } g.restore(); rr(bx+1.5, L.beam+1.5, bW-3, 23, 7); g.stroke(); /* the chequered beam */
+  const bx=Math.round(W*.04)-8, bW=W-2*bx; g.save(); rr(bx, L.beam, bW, 26, 8); g.clip(); g.fillStyle=NV; g.fillRect(bx, L.beam, bW, 26); g.fillStyle='#fff';
+  for(let x=0; x<bW-6; x+=20) for(const y of [0, 10]) g.fillRect(bx+3+x+y, L.beam+3+y, 10, 10); g.restore(); rr(bx+1.5, L.beam+1.5, bW-3, 23, 7); g.stroke(); /* the chequered beam: the site's
+   (13 px, a 1.5 px edge, two rows of 5 px squares, white first) at twice its size */
   g.fillStyle=NV; rr(B.x, B.y, B.w, B.h, 16); g.fill(); g.fillStyle='#fff'; g.textAlign='center'; /* the banner: what it won, the time */
   if(B.one){ const a=m(T.label, 600, 44), b=m(T.time, 700, 68), x=W/2-(a+18+b)/2; g.textAlign='left'; g.textBaseline='alphabetic'; g.font=fo(600, 44); g.fillText(T.label, x, B.y+12+66); g.font=fo(700, 68); g.fillText(T.time, x+a+18, B.y+12+66); }
   else { g.font=fo(600, B.lb.s); B.lb.L.forEach((t, j)=>g.fillText(t, W/2, B.y+12+j*B.lh+Math.round((B.lh-B.lb.s)/2))); g.font=fo(700, 68); g.fillText(T.time, W/2, B.y+12+B.lb.L.length*B.lh+7); }
