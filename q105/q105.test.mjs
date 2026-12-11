@@ -26,7 +26,9 @@
 //            of the four reds near any pixel, no saturated red of any shade outside the figures); the beam's pixels a two-row chequer;
 //            long names (91, 159, 284 letters) wrap and shrink inside the card, whole, above the arch and the banner, the longest banner
 //            its parts over the time; a word wider than the line at 76 px (Schwarzwald-Halbmarathon) kept whole, the name shrunk to
-//            hold it, never split mid-word (review round 5); the user's rider (RIDER99) theirs at the rider's box, the default rider else; the same bytes with
+//            hold it, never split mid-word (review round 5); a Japanese or Chinese name (15 to 30 characters, no spaces) 76 px in two or
+//            three lines broken between characters as the detail's h1 breaks it, never shrunk onto one line, a longer name never larger
+//            than a shorter one (review round 6); the user's rider (RIDER99) theirs at the rider's box, the default rider else; the same bytes with
 //            Show the crew off, Reduce Motion off, Animate the world off, on the run's side, on the computer layout, at 320 px / 200%, on
 //            Dec 24 and on the race's own date (no holiday look), at DPR 3 (an iPhone) and the computer layout at DPR 2 (1080 x 1080 at
 //            any pixel ratio); a name with no spaces (2,000 letters, Chromium; 1,000, WebKit) laid out in a few measures a line (1,500
@@ -374,12 +376,15 @@ section('card', async () => {
      never split mid-word at 76 px ("Schwarzwald-Halbmaratho" over a lone "n"); tapped, 68 px one line, 60 px one line, 68 px two lines */
   const HYPH = [['hyph1', '2026-09-26', 'Schwarzwald-Halbmarathon'], ['hyph2', '2026-09-27', 'Sparkassen-Jedermann-Triathlon'], ['hyph3', '2026-09-28', 'Triathlon-Landesmeisterschaft Bayern']];
   const LONG = 'IRONMAN 70.3 Oceanside presented by Kit Lake Health and the Southern California Triathletes', MORE = ' Club with the City of Oceanside Parks and Recreation Department and the Harbor Lifeguards Association of North San Diego County and Friends of the Pier and the Rotary Club of Carlsbad with the Oceanside Chamber of Commerce and Visit Oceanside Tourism Board';
-  const cut = n => { let t = LONG; for (const w of MORE.trim().split(' ')) { if ((t + ' ' + w).length > n) break; t += ' ' + w; } return t; }, NAMES = [['long1', '2026-09-22', LONG], ['long2', '2026-09-23', cut(160)], ['long3', '2026-09-24', cut(290)], ...HYPH];
+  /* (review round 6) Japanese and Chinese names, written with no spaces, break between any two characters: round 5's whole word made each
+     one "word" and shrank it onto one line (46 px, 40, then 32 px for 30 characters, under the band's 34 px date; 32 characters back to 76) */
+  const CJK = [['cjk1', '2026-09-29', '第40回全日本トライアスロン皆生大会'], ['cjk2', '2026-09-30', '2026年第十八届全国铁人三项锦标赛暨亚洲杯赛']], isCJK = t => /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(t);
+  const cut = n => { let t = LONG; for (const w of MORE.trim().split(' ')) { if ((t + ' ' + w).length > n) break; t += ' ' + w; } return t; }, NAMES = [['long1', '2026-09-22', LONG], ['long2', '2026-09-23', cut(160)], ['long3', '2026-09-24', cut(290)], ...HYPH, ...CJK];
   { const y = await openR(), q = y.p, R = {};
     await q.evaluate(N => { const Q = window.__q105, k7 = Q.getRace('kitr7'); N.forEach(([id, date, name], i) => Q.upsertRace(Object.assign(JSON.parse(JSON.stringify(k7)), { id, date, name, run: Object.assign({}, k7.run, { sec: k7.run.sec - 110 - i }), overall: { sec: 18100 - i, place: 3, finishers: 2200, genderPlace: 2, genderFinishers: 600, agPlace: 1, agFinishers: 170 } }))); }, NAMES);
     for (const [id, date, name] of NAMES) { await race(q, id, 4); await deep(q, true); const t = await tap(q); await deep(q, false); const dd = await drawn(q), ban = await q.evaluate(() => document.querySelector('#rdWin .rw-ban').textContent.replace(/\s+/g, ' ').trim());
       const nl = dd.ft.filter(f => f.style === '#0d0d0d'), sizes = [...new Set(nl.map(f => f.font.replace(/^\D*(\d+)px.*$/, '$1')))], s2 = shapes(dd.ops, dd.ft);
-      R[id] = { len: name.length, file: t && t.calls[t.calls.length - 1].name === 'fred-race-' + date + '.png', lines: nl.length, size: sizes, whole: nl.map(f => f.t).join(' ') === name && !nl.some(f => /…/.test(f.t)), inside: dd.ft.every(whole) && !!s2.G && dd.ft.slice(-2).every(f => f.raw[1] >= s2.G),
+      R[id] = { len: name.length, file: t && t.calls[t.calls.length - 1].name === 'fred-race-' + date + '.png', lines: nl.length, size: sizes, whole: nl.map(f => f.t).join(isCJK(name) ? '' : ' ') === name && !nl.some(f => /…/.test(f.t)), inside: dd.ft.every(whole) && !!s2.G && dd.ft.slice(-2).every(f => f.raw[1] >= s2.G),
         clear: dd.ft.every(f => !!f.box && f.cov <= .01 && f.lo <= .02) && nl.every(f => s2.beam != null && f.box[1] + f.box[3] <= s2.beam && !!s2.ban && f.box[1] + f.box[3] <= s2.ban[1]), look: s2.ok, words: dd.ft.slice(nl.length).map(f => f.t), ban, cov: dd.ft.map(f => f.cov), L: nl.map(f => f.t) };
       await back(q); }
     const r1 = R.long1;
@@ -394,6 +399,16 @@ section('card', async () => {
     ok(H.every(r => r.file && r.whole && r.inside && r.clear && r.look) && H[0].lines === 1 && J(H[0].size) === J(['68']) && H[1].lines === 1 && J(H[1].size) === J(['60']) && J(H[2].L) === J(['Triathlon-Landesmeisterschaft', 'Bayern']) && J(H[2].size) === J(['68'])
       && WW.every(w => w.ok) && WW.slice(-3).every(w => w.s === 76),
       'card: a word wider than the line at 76 px keeps whole, the name shrunk to hold it (tapped: Schwarzwald-Halbmarathon one line at 68 px, Sparkassen-Jedermann-Triathlon one at 60, Triathlon-Landesmeisterschaft / Bayern at 68), never split mid-word; every line of twelve names whole words (ordinary ones at 76 px as before)', { H: Object.fromEntries(HYPH.map(([id]) => [id, { size: R[id].size, L: R[id].L, whole: R[id].whole }])), WW: WW.filter(w => !w.ok || w.s !== 76).map(w => [w.t, w.s, w.L]) });
+    /* Japanese and Chinese (no spaces): the page's own scLay, the card's canvas and --font; six real-length names at 76 px in two or three
+       lines, every character there in order; the prefixes of a 45-character name (10 to 45) never larger as they grow, 76 px to 30 */
+    const ZZ = await q.evaluate(N => { const Q = window.__q105, g = document.createElement('canvas').getContext('2d'), ff = getComputedStyle(document.documentElement).getPropertyValue('--font').trim(), m = (t, w, s) => { g.font = w + ' ' + s + 'px ' + ff; return g.measureText(t).width; }, lay = t => Q.scLay({ name: t, label: 'PR', time: '5:03:30', date: 'Sun, Jun 7, 2026' }, m).name;
+      const P = Array.from(N[N.length - 1]), pre = []; for (let k = 10; k <= P.length; k++) { const l = lay(P.slice(0, k).join('')); pre.push([k, l.s, l.L.length]); }
+      return { names: N.slice(0, -1).map(t => { const l = lay(t); return { t, n: Array.from(t).length, s: l.s, L: l.L, ok: !l.cut && l.L.join('') === t }; }), pre }; },
+      ['全日本トライアスロン宮古島大会', '第40回全日本トライアスロン皆生大会', 'アイアンマン70.3セントレア知多半島ジャパン', '2026年第十八届全国铁人三项锦标赛暨亚洲杯赛', '東京湾アクアスロン大会二〇二六年夏季記念スプリント', '東京湾アクアスロン大会二〇二六年夏季記念スプリント女子組優勝', '東京湾アクアスロン大会二〇二六年夏季記念スプリント女子組優勝杯争奪戦実行委員会主催大会第十八回']);
+    const C = CJK.map(([id]) => R[id]);
+    ok(C.every(r => r.file && r.whole && r.inside && r.clear && r.look && r.lines === 2 && J(r.size) === J(['76'])) && ZZ.names.every(z => z.ok && z.s === 76 && z.L.length >= 2 && z.L.length <= 3) && ZZ.pre.length >= 30
+      && ZZ.pre.every(([k, sz], i) => (k > 30 || sz === 76) && (!i || sz <= ZZ.pre[i - 1][1])),
+      'card: a Japanese or Chinese name breaks between characters as Japanese and Chinese do (tapped: 第40回全日本トライアスロン皆生大会 and a Chinese name of 23 characters, each 76 px in two lines, inside the card and clear), never one shrunk line; six names of 15 to 30 characters 76 px in two or three lines, every character in order; a longer name never drawn larger than a shorter one (76 px to 30 characters)', { C: Object.fromEntries(CJK.map(([id]) => [id, { size: R[id].size, L: R[id].L, whole: R[id].whole, lines: R[id].lines }])), names: ZZ.names.filter(z => !z.ok || z.s !== 76 || z.L.length < 2 || z.L.length > 3), pre: ZZ.pre });
     await y.close(); }
   /* a name with no spaces (a pasted URL, a run of letters): broken by characters, the most that fits found by halving, so laying it out is a
      few measures a line, never one per letter (8aa6a8b: 605,902 measures and 2.3 s for 2,000 letters in Chromium, 5.9 s for 1,000 in
