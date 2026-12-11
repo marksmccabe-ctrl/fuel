@@ -6719,3 +6719,47 @@ For Mark: nothing new to decide. The contact sheet regenerated (probe105/looks/m
   parses (the four text/plain prompts aside), sw.js, q105.test.mjs, mut105.mjs and sharecard.test.mjs node --check.
 - mut105 (probe105/w/mut105.log under 3b6c1d7): cjkwhole FAIL 1, midword FAIL 2 (86 mutants in all). No other mutant patches scWrap.
   The fix touches only what the tap draws (scWrap), nothing fwMount, the race site or any screen shows, so budgetsall was not run.
+
+### Review round 7 (Dec 10-11)
+Two findings from the reviewers, each with three skeptics' notes: both reproduced and real, none rejected. App commit c54ee59 on
+q105-share (part 1; cache v129 kept, bundle v9 unchanged), fred105/null.html rebuilt (sha1 64d6d471). Kit commit b6c9949 (q105,
+mut105). Fixer's probes and logs in probe105/rv7fix/ and probe105/rv7/.
+1. **The first Share tap on a Japanese, Korean, Chinese, emoji or very long name was a long task at 6x (real, an app bug present since
+   the build; the skeptics rate it low).** scMake measured and laid the name out in the tap's own task (before its first await); the
+   first measureText of a script the system font lacks, at each new size, has Chromium look up the fallback font (20 ms or more at
+   6x), and a long name walks several sizes. Reproduced on 3b6c1d7 (probe105/rv7fix/tap.mjs, a trusted click on the first card after
+   a reload at 6x, host reference quiet 1.21 / 1.14 ms): Latin kitr7 0 (no task over 50), Japanese 56, Korean 52, Chinese 50
+   characters 68, 98 characters 103, Latin 290 letters 54 ms (logs/cur-1.log). WebKit not affected. Fix: scMake measures the name once
+   at each size the layout may try (SC_NS, the size list now shared with scLay) and the band's date (its locale may be Japanese or
+   Chinese), each in a task of its own, then lays out in one task and draws in the next. The PNG byte for byte the same (SHA-256 of
+   seven names, the 2,000-letter one too, the same before and after in Chromium and WebKit: logs/same.log); share() about 170-260 ms
+   after the click at 6x (was 135-200), far inside the activation. The reviewers' two yields around scLay alone were not enough: the
+   98-character name still 69-84 ms in its one layout task (mutant yieldonly below). Limit: one name so long that a single size's
+   first measure passes 50 ms at 6x cannot be split further; none of the names tried comes near it. Check: q105 budgets, a new check:
+   the first card after a reload, a trusted click at 6x, on a Japanese, Korean, emoji, 50 and 98 character Chinese and 290-letter
+   Latin name: no long task over 50 ms from the click to share(), each read again up to three times on a busy host (the kitr7 card
+   made from evaluate never saw this). Mutants coldmeasure (3b6c1d7's scMake: FAIL 1, ja 57, zh50 70, zh98 95 ms) and yieldonly (FAIL 1,
+   zh98 84 ms).
+2. **q105 never looked for a word in the PNG (real, a q105 gap; the app draws every word with no maxWidth and is right).** The word
+   checks read measureText's box, the pixels before the word (lo), a later paint over it (cov) and the replay of the same calls, so a
+   word that drew nothing (a NaN maxWidth: no race name, or no time) or was squeezed passed all 92 checks. Reproduced with the
+   reviewers' mutants (probe105/rv7-tests/mk.mjs). Fix (the skeptics' exact form, not a percentage): the STUB's fillText hook records
+   how many arguments each word was given, and in deep mode its box (2 px round the ink) after the call against the same word with the
+   same font, colour and alignment and no maxWidth drawn on a scratch canvas holding the same pixels from before: [pixels changed,
+   pixels differing from the scratch], each by more than 8; a word drawn as it is has [many, 0] in both engines. Checks: q105 card, a
+   new check (every word given three arguments and inked exactly so); the same for RIDER99's card and the long, hyphenated and CJK
+   names; the name with no spaces given three arguments (Chromium and WebKit). Mutants noname FAIL 6, notime FAIL 2, squish FAIL 6,
+   clipname (the name drawn inside a clip that leaves it out) FAIL 5. Not done (optional in the notes): ink in sharecard.test.mjs.
+For Mark: nothing new to decide. The card and the button look as before (the same bytes), so the contact sheet was not regenerated.
+
+#### Runs (fred105 at c54ee59, sha1 64d6d471; main's page fred/null.html 26db949 second; one at a time; probe105/rv7/kit.sh, logs in rv7/runs/)
+- q105 OK (94 checks, 312 s; was 92; the first tap at 6x: ja, ko, emoji, zh50, zh98, lat290 all 0, share() 185-229 ms). q104 OK
+  (278, 550 s). q103 OK (262, 871 s). q102 OK (347, 637 s). q101 OK (428, 713 s). q100 OK (388, 538 s). q99 OK (8650, 971 s). q98a OK
+  (253). q98b OK (49). q98c OK (21). q97 OK (128). q91 OK (324). motion OK (27). budgets OK (62 checks, 380 s; host reference
+  1.06-1.58 ms, quiet at most 1.8; load 6.7-6.9). smoke OK (14). contrast OK (36). layout320 OK. layout390 OK. inventory OK (7). npm
+  test: 1876 tests, 1829 pass, 0 fail, 47 todo. Syntax: every inline script of index.html parses (rv7fix/syn.mjs: OK 5), sw.js,
+  q105.test.mjs and mut105.mjs node --check.
+- mut105 (probe105/w/mut105.log under c54ee59): coldmeasure FAIL 1, yieldonly FAIL 1, noname FAIL 6, notime FAIL 2, squish FAIL 6,
+  clipname FAIL 5; the four whose patched text moved or now sits beside the new lines, oneline FAIL 4, longcut FAIL 2 (the size list
+  now SC_NS), red FAIL 11, darkred FAIL 10 (92 mutants in all). The fix touches only the tap's scMake, nothing fwMount, the race site
+  or any screen shows, so budgetsall was not run.
