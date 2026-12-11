@@ -6685,3 +6685,37 @@ For Mark: nothing new to decide. The contact sheet regenerated (probe105/looks/m
   running at rest, nothing off screen or hidden, no fwMount call over 50 ms at 6x: slowest 12.2-14.7 ms). The fix touches only what
   the tap draws (scWrap) and q105, nothing fwMount, the race site or any screen shows, so budgetsall was not run. The gate needs a
   quiet Mac.
+
+### Review round 6 (Dec 10)
+One finding from the reviewers, with three skeptics' notes: reproduced and real, none rejected. App commit 3b6c1d7 on q105-share (part
+1; cache v129 kept, bundle v9 unchanged), fred105/null.html rebuilt (sha1 ffef3071). Kit commit f608a73 (q105, mut105). Fixer's probes
+and logs in probe105/rv6fix/ and probe105/rv6/.
+1. **A Japanese or Chinese name shrunk onto one small line (real, an app bug and a regression from round 5; the skeptics rate it low
+   to medium).** Round 5's scWrap kept every word whole, a word being what lies between spaces, so a Japanese or Chinese name (written
+   with no spaces) was one "word": the name shrank until it fitted one 968 px line. Reproduced with the page's own scLay, the card's
+   canvas and --font (probe105/rv6fix/lay.mjs), Chromium / WebKit: 全日本トライアスロン宮古島大会 (15 characters) 68 / 60 px one line,
+   第40回全日本トライアスロン皆生大会 (18) 52, アイアンマン70.3セントレア知多半島ジャパン (23) 46, a Chinese name of 23 46 / 40, 25
+   characters 40, 30 characters 32 px (under the band's 34 px date), 32 characters back to 76 px in three lines; at 564cb80 every one
+   76 px in two or three lines. Latin names, a Korean name (it has spaces) and a Thai one unaffected. Fix: scWrap's whole-word test
+   leaves out any unit with Han, Hiragana or Katakana (`cjk.test(u) || M(u)<=w`): such a run breaks between characters at the largest
+   size whose lines fit, as before round 5 and as the detail's h1 breaks it; every name above now 76 px in two or three lines in both
+   engines ("第40回 全日本…" with its space 76 px in three). Latin compound words keep round 5's shrink (Schwarzwald-Halbmarathon 68 px
+   one line, Triathlon-Landesmeisterschaft / Bayern 68). Thai left out on purpose: it has no spaces but never breaks between any two
+   letters, so keeping it whole (52 px one line) is the better of the two; Hangul needs nothing. Not done (optional in the notes):
+   Intl.Segmenter word breaks. Checks: tests/engine/sharecard.test.mjs, a new test (a monospace CJK name by characters at 40 px, not
+   whole at 20; a Latin word still whole; six real Japanese and Chinese names at 76 px in two or three lines, every character in order;
+   the prefixes of a 47-character name never larger as they grow, 76 px to 30 characters), fails on aae97a1's scWrap; q105 card, a new
+   check: two names tapped (the Japanese of 18 characters and the Chinese of 23, each 76 px in two lines, inside the card, clear of the
+   arch and the banner), the same six names and prefixes through the page's own scLay; the long names' "whole" joins a CJK name's lines
+   with nothing. Mutant cjkwhole (aae97a1's every() test) FAILs 1 in card; midword's source text follows the new line and still FAILs 2.
+For Mark: nothing new to decide. The contact sheet regenerated (probe105/looks/make.mjs) with one card added, card-cjk.png
+(第40回全日本トライアスロン皆生大会, 76 px in two lines); the other cards are drawn by the same code as before.
+
+#### Runs (fred105 at 3b6c1d7, sha1 ffef3071; main's page fred/null.html 26db949 second; one at a time; probe105/rv6/kit.sh, logs in rv6/runs/)
+- q105 OK (92 checks, 296 s; was 91). q104 OK (278, 548 s). q103 OK (262, 869 s). q102 OK (347, 637 s). q101 OK (428, 712 s). q100 OK
+  (388, 538 s). q99 OK (8650, 976 s). q98a OK (253). q98b OK (49). q98c OK (21). q97 OK (128). q91 OK (324). motion OK (27). budgets
+  OK (62 checks, 301 s; host reference 1.14-1.76 ms, quiet at most 1.8; load 4.1-4.9). smoke OK (14). contrast OK (36). layout320 OK.
+  layout390 OK. inventory OK (7). npm test: 1876 tests, 1829 pass, 0 fail, 47 todo. Syntax: every inline JS script of index.html
+  parses (the four text/plain prompts aside), sw.js, q105.test.mjs, mut105.mjs and sharecard.test.mjs node --check.
+- mut105 (probe105/w/mut105.log under 3b6c1d7): cjkwhole FAIL 1, midword FAIL 2 (86 mutants in all). No other mutant patches scWrap.
+  The fix touches only what the tap draws (scWrap), nothing fwMount, the race site or any screen shows, so budgetsall was not run.
