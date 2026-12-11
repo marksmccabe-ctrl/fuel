@@ -18931,7 +18931,7 @@ rwState(); /* this device's mark begins (a race saved here or on another device 
    download> with a blob: URL, revoked after); a cancelled sheet (AbortError) does nothing, any other refusal downloads it. Made on the tap
    (about 30 ms, 120 at 6x: inside the tap's activation) and kept while the detail shows for the same race and look, so another tap shares
    at once; a tap while one is being made or shared does nothing. Nothing saved, synced, backed up or reported ---------- */
-const SC={busy:false, n:0, k:'', f:null}, SC_W=1080, SC_PAD=56, SC_FONT='-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif';
+const SC={busy:false, n:0, k:'', f:null}, SC_W=1080, SC_PAD=56, SC_NS=[[76, 3], [68, 3], [60, 3], [52, 3], [46, 3], [40, 3], [36, 4], [32, 5]], SC_FONT='-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif';
 /* the file's name: the race's date only (never the rider's name, the race's or anything private) */
 function scName(r){ return /^\d{4}-\d{2}-\d{2}$/.test(r && r.date || '') ? 'fred-race-'+r.date+'.png' : 'fred-race.png'; }
 /* the card's words (pure): the race's name (the app's fallback), the banner's (what it won, the time: rwLabels as #rdWin), the date; null:
@@ -18959,16 +18959,20 @@ function scWrap(t, sep, m, w, sizes){ const U=String(t).split(sep===' ' ? /\s+/ 
    then 36 in four, 32 in five, the art giving way; whole to about 300 letters),
    the arch under it (posts 4% in, the beam behind the banner's first line), the banner (navy, white words: the label and the time on one
    line, or the label's parts over the time), the art from under the banner to the band (G), the band (navy: the date, "fred") */
-function scLay(T, m){ const W=SC_W, P=SC_PAD, nm=scWrap(T.name, ' ', (x, s)=>m(x, 700, s), W-2*P, [[76, 3], [68, 3], [60, 3], [52, 3], [46, 3], [40, 3], [36, 4], [32, 5]]), nh=Math.round(nm.s*1.16), bw=Math.round(W*.92)-80-48;
+function scLay(T, m){ const W=SC_W, P=SC_PAD, nm=scWrap(T.name, ' ', (x, s)=>m(x, 700, s), W-2*P, SC_NS), nh=Math.round(nm.s*1.16), bw=Math.round(W*.92)-80-48;
   const LB=[44, 40, 36].map(s=>({s, L:scLines(T.label.split(' · '), ' · ', x=>m(x, 600, s), bw)})), lb=LB.find(x=>x.L.length<=4) || LB[2], wl=m(T.label, 600, 44), wt=m(T.time, 700, 68), one=wl+18+wt<=bw;
   const lh=Math.round(lb.s*1.25), th=82, cw=one ? wl+18+wt : Math.max(wt, ...lb.L.map(x=>m(x, 600, lb.s))), A=48+nm.L.length*nh+36, bh=24+(one ? th : lb.L.length*lh+th), G=W-76;
   return {name:nm, nh, ban:{one, lb, lh, th, x:Math.round((W-cw-48)/2), y:A, w:Math.round(cw+48), h:bh}, beam:A+12+Math.round((one ? th : lh)/2)-13, art:A+bh+12, G}; }
 const scImg=svg=>new Promise((ok, no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=()=>no(new Error('card art')); i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); }); /* (data:, not blob: the image needs no Blob read; Playwright's
    WebKit offline emulation fails every Blob read, a blob: image too, though its <a download> of a blob: URL still saves) */
-/* the card as a PNG blob (null: no win or no art), each figure rastered in a task of its own (no long task) */
+/* the card as a PNG blob (null: no win or no art); the name's first measures, the layout, the drawing and each figure in tasks of their own (no long task) */
 async function scMake(r){ const T=scText(r), F=window.FW; if(!T || !F || !F.plain || !F.box) return null;
   const W=SC_W, P=SC_PAD, cv=document.createElement('canvas'); cv.width=cv.height=W; const g=cv.getContext('2d', {willReadFrequently:true}); if(!g) return null; /* (read back per figure: a CPU canvas, no readback warning) */
-  const ff=getComputedStyle(document.documentElement).getPropertyValue('--font').trim() || SC_FONT, fo=(w, s)=>w+' '+s+'px '+ff, m=(t, w, s)=>{ g.font=fo(w, s); return g.measureText(t).width; }, L=scLay(T, m), B=L.ban, NV='#1C2440';
+  const ff=getComputedStyle(document.documentElement).getPropertyValue('--font').trim() || SC_FONT, fo=(w, s)=>w+' '+s+'px '+ff, m=(t, w, s)=>{ g.font=fo(w, s); return g.measureText(t).width; }, tick=()=>new Promise(ok=>setTimeout(ok, 0));
+  for(const [s] of SC_NS){ await tick(); m(T.name, 700, s); } await tick(); m(T.date, 600, 34); await tick(); /* each size's first measure of the name (and the date's) in a task of its own,
+   then the layout in one, the drawing in the next: a script the system font lacks (Japanese, Chinese, Korean, Arabic, Thai, emoji) has Chromium look up its fallback font at
+   each new size, 20 ms or more at 6x, and a long name walks several sizes (all in the tap's task: 52-103 ms at 6x; review round 7). The bytes are the same */
+  const L=scLay(T, m), B=L.ban, NV='#1C2440'; await tick();
   const rr=(x, y, w, h, k)=>{ g.beginPath(); if(g.roundRect) g.roundRect(x, y, w, h, k); else g.rect(x, y, w, h); };
   g.fillStyle='#E6F1F6'; g.fillRect(0, 0, W, W); /* the hero's tint */
   g.textBaseline='top'; g.textAlign='left'; g.fillStyle='#0D0D0D'; L.name.L.forEach((t, j)=>{ g.font=fo(700, L.name.s); g.fillText(t, P, 48+j*L.nh); });
