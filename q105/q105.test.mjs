@@ -15,7 +15,8 @@
 //            it won and its time as the banner says them (#rdWin), the date and "fred", each inside the card (its ink, unclamped,
 //            inside the 40 px margins and top to bottom on the card; the date and "fred" wholly on the band; the PNG's outer 4 px only the
 //            tint and the band's navy: nothing cut by the edge), in the app's --font exactly (nothing before the system stack), no other word; each word at 4.5:1 or more against the pixels under it just
-//            before it is drawn, and no later paint over it; the paints are the decided look and nothing else (the tint, the arch:
+//            before it is drawn, and no later paint over it; each on the card as drawn: no maxWidth, its pixels exactly the same word
+//            drawn plain over the same pixels (none missing, squeezed or cut; review round 7); the paints are the decided look and nothing else (the tint, the arch:
 //            fred-blue posts with navy edges, a navy beam with white 10 px squares in two rows; the navy banner and band; every paint and
 //            word in the card's five colours, untransformed, opaque: no confetti, no stray mark); nothing by any other route (every
 //            canvas call and state set, whatever it is, logged: only the card's own calls and states, no strokeText, putImageData,
@@ -71,7 +72,9 @@
 //            in the page before and after it
 //   budgets  the button adds no FW nodes and no running animation (the race detail on main's page and this one, at rest and after a
 //            play, 390 px and the computer layout, the ride's and the run's side); the card at 6x (Chromium): its time (median of 5,
-//            logged), no long task over 50 ms in it (read again on a busy host), no FW insert on the page while it is made
+//            logged), no long task over 50 ms in it (read again on a busy host), no FW insert on the page while it is made; the first
+//            card after a reload tapped at 6x (a trusted click) on a Japanese, Korean, emoji, 50 and 98 character Chinese and 290
+//            letter Latin name: no long task over 50 ms from the click to share() (review round 7)
 //   copy     nothing new saved, synced or reported: every localStorage and sessionStorage key, every IndexedDB database and store (its key
 //            count) and Cache Storage the same before and after a share and a download, the troubleshooting copy and a backup the same
 //            (their times aside), the privacy note exactly main's
@@ -136,10 +139,20 @@ const STUB = mode => {
   const ft = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, x, y) { if (!T1(this.canvas) || S.rp) return ft.apply(this, arguments);
     /* raw: the word's ink as measureText gives it, not clamped to the canvas (box, below, is clamped for the pixel reads: a word cut by
        the card's edge would pass any test on it) */
-    const m = this.measureText(t), rec = { t: String(t), x, y, w: m.width, align: this.textAlign, font: this.font, raw: [x - m.actualBoundingBoxLeft, y - m.actualBoundingBoxAscent, x + m.actualBoundingBoxRight, y + m.actualBoundingBoxDescent].map(v => Math.round(v * 10) / 10) }; S.ft.push(rec); S.snap.push(null); if (!S.deep) return ft.apply(this, arguments);
+    /* na: the arguments it was given (the card's words take three: a fourth, maxWidth, squeezes the word or, NaN, draws nothing; review round 7) */
+    const m = this.measureText(t), rec = { t: String(t), x, y, w: m.width, na: arguments.length, align: this.textAlign, font: this.font, raw: [x - m.actualBoundingBoxLeft, y - m.actualBoundingBoxAscent, x + m.actualBoundingBoxRight, y + m.actualBoundingBoxDescent].map(v => Math.round(v * 10) / 10) }; S.ft.push(rec); S.snap.push(null); if (!S.deep) return ft.apply(this, arguments);
     Object.assign(rec, st(this, 'fill')); const c = rgb(rec.style), b = rec.box = box(this, m, x, y), d = this.getImageData(b[0], b[1], b[2], b[3]).data; let lo = 0, mn = 99;
     if (c) { const lf = lum(c[0], c[1], c[2]); for (let k = 0; k < d.length; k += 4) { const l = lum(d[k], d[k + 1], d[k + 2]), q = (Math.max(l, lf) + .05) / (Math.min(l, lf) + .05); if (q < 4.5) lo++; if (q < mn) mn = q; } }
-    rec.lo = c ? +(lo / (b[2] * b[3])).toFixed(4) : 1; rec.min = +mn.toFixed(2); const r = ft.apply(this, arguments); S.snap[S.snap.length - 1] = this.getImageData(b[0], b[1], b[2], b[3]).data; return r; };
+    rec.lo = c ? +(lo / (b[2] * b[3])).toFixed(4) : 1; rec.min = +mn.toFixed(2);
+    /* ink (review round 7): the word as the call left it in its box (2 px round its ink) against the same word, with the same font, colour
+       and alignment and no maxWidth, drawn on a scratch canvas holding the same pixels from before: [pixels the call changed, pixels
+       differing from the scratch's], each by more than 8. A word drawn whole is [many, 0]; one that drew nothing (a NaN maxWidth, a clip
+       left on, a zero alpha) or was squeezed or cut differs. measureText's box, lo, cov and the replay all pass a word that is not there */
+    const iL = Math.max(0, Math.floor(x - m.actualBoundingBoxLeft) - 2), iT = Math.max(0, Math.floor(y - m.actualBoundingBoxAscent) - 2), iW = Math.max(1, Math.min(1080, Math.ceil(x + m.actualBoundingBoxRight) + 2) - iL), iH = Math.max(1, Math.min(1080, Math.ceil(y + m.actualBoundingBoxDescent) + 2) - iT), e0 = this.getImageData(iL, iT, iW, iH);
+    const r = ft.apply(this, arguments); S.snap[S.snap.length - 1] = this.getImageData(b[0], b[1], b[2], b[3]).data;
+    const e1 = this.getImageData(iL, iT, iW, iH).data, sc = ce.call(document, 'canvas'); sc.width = iW; sc.height = iH; const q = sc.getContext('2d', { willReadFrequently: true }); q.putImageData(e0, 0, 0);
+    q.font = this.font; q.fillStyle = this.fillStyle; q.textAlign = this.textAlign; q.textBaseline = this.textBaseline; ft.call(q, t, x - iL, y - iT); const e2 = q.getImageData(0, 0, iW, iH).data;
+    const df = (a, z) => { let n = 0; for (let k = 0; k < a.length; k += 4) if (Math.max(Math.abs(a[k] - z[k]), Math.abs(a[k + 1] - z[k + 1]), Math.abs(a[k + 2] - z[k + 2])) > 8) n++; return n; }; rec.ink = [df(e0.data, e1), df(e1, e2)]; return r; };
   const di = CanvasRenderingContext2D.prototype.drawImage; CanvasRenderingContext2D.prototype.drawImage = function (img) { if (this.canvas.width === 1080 && this.canvas.height === 1080 && !S.rp) S.di.push({ src: img && img.src || '', a: [].slice.call(arguments, 1) }); return di.apply(this, arguments); };
   /* every call and every state set on a 1080 x 1080 context, whatever it is (S.log: the card's whole drawing, in order, with its own
      arguments: what draws it can be replayed, and a call or state the card never uses is seen); the stub's own calls inside its hooks
@@ -324,6 +337,8 @@ const replayOk = r => !!r && r.n > 100 && !r.odd.length && J(r.lw) === J([3]) &&
 const left = f => f.align === 'center' ? f.x - f.w / 2 : f.align === 'right' ? f.x - f.w : f.x;
 /* a word whole on the card: its advance inside the 40 px margins and its ink (raw, unclamped) inside them too, top to bottom on the card
    (1 px for the ink's rounding); not the anchor or a box clamped to the canvas, which a word cut by the card's edge passes */
+/* a word drawn as it is (review round 7): three arguments (no maxWidth) and its box as the same word drawn plain leaves it (ink: [changed, differing]) */
+const inked = f => f.na === 3 && !!f.ink && f.ink[0] > 0 && f.ink[1] === 0;
 const whole = f => left(f) >= 40 && left(f) + f.w <= 1040 && !!f.raw && f.raw[0] >= 39 && f.raw[2] <= 1041 && f.raw[1] >= 0 && f.raw[3] <= 1080;
 section('card', async () => {
   const x = await openR({ settings: { holidayLooks: true } }), p = x.p; await race(p, 'kitr7', 4);
@@ -344,6 +359,9 @@ section('card', async () => {
      card is seen scaled down: on a 375 px screen its 34 px date is about 12 px) */
   ok(d.ft.length === 5 && d.ft.every(f => !!f.box && f.lo <= .02 && f.cov <= .01), 'card: every word at AA contrast (4.5:1 or more against what lies under it, for all but 2% of its box) and no later paint over it (1% of its box changed at most)',
     d.ft.map(f => ({ t: f.t.slice(0, 24), style: f.style, lo: f.lo, min: f.min, cov: f.cov })));
+  /* (review round 7) each word on the card as drawn: given no maxWidth, and its box after the call exactly the same word drawn plain on the
+     same pixels (a NaN maxWidth drew no race name, and no time, yet passed every check above: they read measureText's box) */
+  ok(d.ft.length === 5 && d.ft.every(inked), 'card: every word is on the card, whole and unsqueezed: drawn with no maxWidth, its pixels exactly the same word drawn plain over the same pixels (none missing, squeezed or cut)', d.ft.map(f => ({ t: f.t.slice(0, 24), na: f.na, ink: f.ink })));
   const sh = shapes(d.ops, d.ft), art = sh.ban ? sh.ban[1] + sh.ban[3] + 12 : null, exp = sh.G && art ? await expBoxes(p, art, sh.G) : null;
   ok(replayOk(rp), 'card: nothing drawn by any other route: every canvas call one the card makes and every state it sets one of its own (no strokeText, putImageData, clearRect, shadow, filter, alpha or composite; its lines 3 px), and its drawing replayed on a fresh canvas is the shared PNG pixel for pixel', rp);
   /* the band's two words (the date, "fred": the last two) each wholly on the navy band, its top (G) to the card's foot */
@@ -368,7 +386,7 @@ section('card', async () => {
   /* the user's own rider */
   { const y = await openR({ settings: { rider: RIDER99 } }), q = y.p; await race(q, 'kitr7', 4); await deep(q, true); const t = await tap(q); await deep(q, false); const w = await figSvg(q, RIDER99), dd = await drawn(q), b = b64(await lastUrl(q)), rq = await replay(q, await lastUrl(q));
     const s2 = shapes(dd.ops, dd.ft), e2 = s2.ban && s2.G ? await expBoxes(q, s2.ban[1] + s2.ban[3] + 12, s2.G, RIDER99) : null;
-    ok(!!t && !b.equals(bytes) && !!dd.di[0] && dd.di[0].svg.replace(/^<svg width="\d+" height="\d+" /, '<svg ') === w.r && w.r.includes('#D94F92') && !!e2 && near(dd.di[0].a, e2.r) && near(dd.di[1].a, e2.f) && replayOk(rq), 'card: Your rider (RIDER99) drawn as built, where the rider stands (its drawing replayed the shared PNG, nothing else drawn); the default rider otherwise', { t: !!t, differs: !b.equals(bytes), a: dd.di.map(g => g.a), e2, rq });
+    ok(!!t && !b.equals(bytes) && !!dd.di[0] && dd.di[0].svg.replace(/^<svg width="\d+" height="\d+" /, '<svg ') === w.r && w.r.includes('#D94F92') && !!e2 && near(dd.di[0].a, e2.r) && near(dd.di[1].a, e2.f) && replayOk(rq) && dd.ft.length === 5 && dd.ft.every(inked), 'card: Your rider (RIDER99) drawn as built, where the rider stands (its drawing replayed the shared PNG, nothing else drawn; its words all there); the default rider otherwise', { t: !!t, differs: !b.equals(bytes), a: dd.di.map(g => g.a), e2, rq, ink: dd.ft.map(f => [f.na, f.ink]) });
     await y.close(); }
   /* long names: each wraps (then shrinks) inside the card, whole, above the arch and the banner, nothing painted over it; the longest banner's
      parts over its time. 91 letters (three lines), 159 (36 px) and 284 (32 px, five lines): no real race name is that long */
@@ -385,7 +403,7 @@ section('card', async () => {
     for (const [id, date, name] of NAMES) { await race(q, id, 4); await deep(q, true); const t = await tap(q); await deep(q, false); const dd = await drawn(q), ban = await q.evaluate(() => document.querySelector('#rdWin .rw-ban').textContent.replace(/\s+/g, ' ').trim());
       const nl = dd.ft.filter(f => f.style === '#0d0d0d'), sizes = [...new Set(nl.map(f => f.font.replace(/^\D*(\d+)px.*$/, '$1')))], s2 = shapes(dd.ops, dd.ft);
       R[id] = { len: name.length, file: t && t.calls[t.calls.length - 1].name === 'fred-race-' + date + '.png', lines: nl.length, size: sizes, whole: nl.map(f => f.t).join(isCJK(name) ? '' : ' ') === name && !nl.some(f => /…/.test(f.t)), inside: dd.ft.every(whole) && !!s2.G && dd.ft.slice(-2).every(f => f.raw[1] >= s2.G),
-        clear: dd.ft.every(f => !!f.box && f.cov <= .01 && f.lo <= .02) && nl.every(f => s2.beam != null && f.box[1] + f.box[3] <= s2.beam && !!s2.ban && f.box[1] + f.box[3] <= s2.ban[1]), look: s2.ok, words: dd.ft.slice(nl.length).map(f => f.t), ban, cov: dd.ft.map(f => f.cov), L: nl.map(f => f.t) };
+        clear: dd.ft.every(f => !!f.box && f.cov <= .01 && f.lo <= .02 && inked(f)) && nl.every(f => s2.beam != null && f.box[1] + f.box[3] <= s2.beam && !!s2.ban && f.box[1] + f.box[3] <= s2.ban[1]), look: s2.ok, words: dd.ft.slice(nl.length).map(f => f.t), ban, cov: dd.ft.map(f => f.cov), L: nl.map(f => f.t) };
       await back(q); }
     const r1 = R.long1;
     ok(Object.values(R).every(r => r.file && r.whole && r.inside && r.clear && r.look) && r1.lines === 3 && R.long2.lines >= 3 && R.long3.lines === 5 && R.long3.len >= 280 && r1.words.length === 5 && r1.words.slice(0, 2).join(' · ') === 'PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall' && r1.words[2] === '5:01:40' && r1.ban === 'PR · #1 of 170 AG · #2 of 600 gender · #3 of 2200 overall 5:01:40',
@@ -416,8 +434,8 @@ section('card', async () => {
      “…”, inside the card; at most 1,500 measures in the tap (518 measured), share() inside the tap's activation, under 2 s after the click */
   { const U = {}; for (const [eng, n] of [['chromium', 2000], ['webkit', 1000]]) { const y = await openR({ wk: eng === 'webkit' }), q = y.p;
       await q.evaluate(n => { const Q = window.__q105, k7 = Q.getRace('kitr7'); Q.upsertRace(Object.assign(JSON.parse(JSON.stringify(k7)), { id: 'unb1', date: '2026-09-25', name: 'K'.repeat(n), run: Object.assign({}, k7.run, { sec: k7.run.sec - 120 }), overall: { sec: 18090, place: 3, finishers: 2200, genderPlace: 2, genderFinishers: 600, agPlace: 1, agFinishers: 170 } })); }, n);
-      await race(q, 'unb1', 4); await q.evaluate(() => { window.__sh.mt = 0; window.__sh.ft.length = 0; }); const t = await tap(q), c = t && t.calls[0], st = await q.evaluate(() => ({ mt: window.__sh.mt, ft: window.__sh.ft.map(f => ({ t: f.t, x: f.x, w: f.w, align: f.align, font: f.font, raw: f.raw })) }));
-      const nl = st.ft.filter(f => /^K+…?$/.test(f.t)); U[eng] = { len: n, calls: t ? t.calls.length : 0, dt: c && c.dt, act: c && c.act, mt: st.mt, lines: nl.length, size: [...new Set(nl.map(f => f.font.replace(/^\D*(\d+)px.*$/, '$1')))], cut: nl.length ? nl[nl.length - 1].t.endsWith('…') : false, inside: st.ft.every(whole), png: c && J(pngWH(b64(await lastUrl(q)))) };
+      await race(q, 'unb1', 4); await q.evaluate(() => { window.__sh.mt = 0; window.__sh.ft.length = 0; }); const t = await tap(q), c = t && t.calls[0], st = await q.evaluate(() => ({ mt: window.__sh.mt, ft: window.__sh.ft.map(f => ({ t: f.t, x: f.x, w: f.w, na: f.na, align: f.align, font: f.font, raw: f.raw })) }));
+      const nl = st.ft.filter(f => /^K+…?$/.test(f.t)); U[eng] = { len: n, calls: t ? t.calls.length : 0, dt: c && c.dt, act: c && c.act, mt: st.mt, lines: nl.length, size: [...new Set(nl.map(f => f.font.replace(/^\D*(\d+)px.*$/, '$1')))], cut: nl.length ? nl[nl.length - 1].t.endsWith('…') : false, inside: st.ft.every(whole) && st.ft.every(f => f.na === 3), png: c && J(pngWH(b64(await lastUrl(q)))) };
       await y.close(); }
     console.log('  note: card: a name with no spaces: ' + Object.entries(U).map(([k, u]) => k + ' ' + u.len + ' letters ' + u.mt + ' measures, share() ' + u.dt + ' ms after the click').join('; '));
     ok(Object.values(U).every(u => u.calls === 1 && u.act === true && u.dt != null && u.dt < 2000 && u.mt > 0 && u.mt <= 1500 && u.lines === 5 && J(u.size) === J(['32']) && u.cut && u.inside && u.png === '[1080,1080]'),
@@ -635,6 +653,23 @@ section('budgets', async () => {
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await x.close(); if (R.long > 50) console.log('  note: budgets: a long task of ' + R.long + ' ms in the card at 6x (read ' + (i + 1) + '): read again'); }
   console.log('  note: budgets: the card at 6x: ' + R.median + ' ms (median of 5: ' + R.ms.join(', ') + '), its longest task ' + R.long + ' ms');
   ok(R.long <= 50 && R.fw === 0 && R.nodes === 0 && R.median < 1000, 'budgets: the card at 6x: no long task over 50 ms, no FW insert on the page while it is made, the page’s drawings unchanged (its time logged)', R);
+  /* (review round 7) the first card after a reload, tapped (a trusted click) at 6x, on names in scripts the system font lacks (Japanese,
+     Korean, emoji, Chinese of 50 and 98 characters) and a Latin one of 290 letters: no long task over 50 ms from the click to share() (each
+     read again, up to three times, on a busy host). The name's first measure at each size has Chromium look up its fallback font, 20 ms or
+     more at 6x: all in the tap's own task (3b6c1d7) it was 52-103 ms; kitr7's Latin name, made from evaluate above, never saw it */
+  const ZH = '2026年第十二届中国厦门国际马拉松暨铁人三项世界杯亚洲锦标赛与全国业余铁人三项联赛总决赛海沧湾站', LAT = 'The Kit Lake Annual International Charity Triathlon and Duathlon Festival presented by the Wisconsin Endurance Sports Federation and Friends of Kit Lake Park';
+  const COLD = [['ja', '第40回全日本トライアスロン皆生大会'], ['ko', '2026 제주 국제 철인3종 경기 대회'], ['emoji', 'Kit Lake 70.3 🏊🚴🏃'], ['zh50', ZH], ['zh98', ZH + ZH], ['lat290', LAT + ' ' + LAT]], CT = {};
+  for (const [k, nm] of COLD) { let v = null; for (let i = 0; i < 3 && !(v && v.ok); i++) {
+      const x = await openR({ storage: { 'bluebird.races.v1': SEED['bluebird.races.v1'].map(q => q.id === 'kitr7' ? Object.assign(JSON.parse(JSON.stringify(q)), { name: nm }) : q) } }), p = x.p; await race(p, 'kitr7', 4);
+      await p.evaluate(() => { document.getElementById('rdShare').scrollIntoView({ block: 'center' }); window.__lt = []; new PerformanceObserver(l => l.getEntries().forEach(e => window.__lt.push([e.startTime, Math.round(e.duration)]))).observe({ type: 'longtask' }); });
+      const cdp = await x.ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 }); await sleep(100); const t0 = await p.evaluate(() => performance.now());
+      await p.click('#rdShare'); const sh = await until(() => p.evaluate(() => { const S = window.__sh, c = S.calls[0]; return c && c.url ? { dt: c.dt, act: c.act, name: c.name, at: S.t0 + c.dt, n: S.calls.length } : null; }), 20000, 50); await sleep(300);
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); const lt = await p.evaluate(([t0, at]) => window.__lt.filter(([s]) => s >= t0 && s <= at).map(e => e[1]), [t0, sh ? sh.at : 1e12]);
+      v = { long: Math.max(0, ...lt), lt, dt: sh && sh.dt, act: sh && sh.act, n: sh && sh.n, file: sh && sh.name, reads: i + 1 }; v.ok = !!sh && v.long <= 50; await x.close();
+      if (!v.ok) console.log('  note: budgets: ' + k + ': a long task of ' + v.long + ' ms in the first tap at 6x (read ' + (i + 1) + '): read again'); }
+    CT[k] = v; }
+  console.log('  note: budgets: the first tap at 6x, its longest task (ms; 0: none over 50) and share() after the click: ' + Object.entries(CT).map(([k, v]) => k + ' ' + v.long + ' / ' + v.dt).join(', '));
+  ok(Object.values(CT).every(v => v.ok && v.act === true && v.n === 1 && v.file === 'fred-race-2026-06-07.png'), 'budgets: the first card after a reload, tapped at 6x, no long task over 50 ms from the click to share() for a Japanese, Korean, emoji, 50 and 98 character Chinese and 290 letter Latin name (its first measures, the layout and the drawing each in a task of their own), shared inside the tap’s activation', CT);
 });
 
 /* ---------------------------------------------------------------- nothing saved, synced or reported */

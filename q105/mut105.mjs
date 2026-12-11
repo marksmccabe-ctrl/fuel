@@ -17,6 +17,7 @@ const KEPT = 'SC.k=k; SC.f=f; }';
 const POSTS = "g.fillStyle='#179BCC'; g.fillRect(x, L.beam, 18, L.G-L.beam); g.strokeRect(x+1.5, L.beam+1.5, 15, L.G-L.beam);";
 const BEAM = "g.save(); rr(bx, L.beam, bW, 26, 8); g.clip(); g.fillStyle=NV; g.fillRect(bx, L.beam, bW, 26); g.fillStyle='#fff';\n  for(let x=0; x<bW-6; x+=20) for(const y of [0, 10]) g.fillRect(bx+3+x+y, L.beam+3+y, 10, 10); g.restore(); rr(bx+1.5, L.beam+1.5, bW-3, 23, 7); g.stroke();";
 const BAND = "g.fillText('fred', W-P, L.G+38); /* the band */";
+const NAME = "L.name.L.forEach((t, j)=>{ g.font=fo(700, L.name.s); g.fillText(t, P, 48+j*L.nh); });";
 const FIG0 = "for(const [t, h, x] of [['r', .92, .38], ['f', .66, .61]]){";
 const M = [
   ['cache', 'cache', s => rep(s, "const APP_BUILD='fred-shell-v129';", "const APP_BUILD='fred-shell-v128';")],
@@ -91,6 +92,13 @@ const M = [
   ['cjkwhole', 'card', s => rep(s, 'if(U.every(u=>cjk.test(u) || M(u)<=w)) return {s, L};', 'if(U.every(u=>M(u)<=w)) return {s, L};')], /* aae97a1: a Japanese or Chinese name one "word" kept whole, shrunk onto one line (32 px for 30 characters, under the band's date) */
   ['detach', 'share', s => rep(s, 'async function scSend(f){ const N=navigator; let can=false; try{ can=!!(N.share && N.canShare && N.canShare({files:[f]})); }catch(e){}\n  if(can){ try{ await N.share({files:[f]});', 'async function scSend(f){ const {share, canShare}=navigator; let can=false; try{ can=!!(share && canShare && canShare({files:[f]})); }catch(e){}\n  if(can){ try{ await share({files:[f]});')], /* share and canShare taken off navigator: refused by every engine, every tap downloads */
   ['detachshare', 'share', s => rep(s, 'if(can){ try{ await N.share({files:[f]});', 'if(can){ try{ const sh=N.share; await sh({files:[f]});')], /* share alone taken off navigator: its refusal downloads */
+  // review round 7 (the reviewers' findings): each passed q105 before it
+  ['coldmeasure', 'budgets', s => rep(rep(s, "tick=()=>new Promise(ok=>setTimeout(ok, 0));\n  for(const [s] of SC_NS){ await tick(); m(T.name, 700, s); } await tick(); m(T.date, 600, 34); await tick();", "tick=()=>new Promise(ok=>setTimeout(ok, 0));"), "const L=scLay(T, m), B=L.ban, NV='#1C2440'; await tick();", "const L=scLay(T, m), B=L.ban, NV='#1C2440';")], /* 3b6c1d7: the name measured and laid out in the tap's own task (52-103 ms at 6x for a Japanese, Korean, Chinese, emoji or long name) */
+  ['yieldonly', 'budgets', s => rep(s, "for(const [s] of SC_NS){ await tick(); m(T.name, 700, s); } await tick(); m(T.date, 600, 34); await tick();", 'await tick();')], /* a yield before the layout and after it, every size's first measure in the layout's one task (a 98 character Chinese name: 71 ms at 6x) */
+  ['noname', 'card', s => rep(s, NAME, "L.name.L.forEach((t, j)=>{ g.font=fo(700, L.name.s); g.fillText(t, P, 48+j*L.nh, W-2*L.P); });")], /* a maxWidth spelt from a property the layout lacks (NaN): no race name drawn */
+  ['notime', 'card', s => rep(s, "g.font=fo(700, 68); g.fillText(T.time, x+a+18, B.y+12+66); }", "g.font=fo(700, 68); g.fillText(T.time, x+a+18, B.y+12+66, B.W-a); }")], /* the same slip on the banner's time (B.W for B.w): "PR" and no time */
+  ['squish', 'card', s => rep(s, NAME, "L.name.L.forEach((t, j)=>{ g.font=fo(700, L.name.s); g.fillText(t, P, 48+j*L.nh, Math.round(m(t, 700, L.name.s)*.6)); });")], /* the name squeezed into 60% of its width */
+  ['clipname', 'card', s => rep(s, NAME, "g.save(); g.beginPath(); g.rect(0, 0, W, 40); g.clip(); L.name.L.forEach((t, j)=>{ g.font=fo(700, L.name.s); g.fillText(t, P, 48+j*L.nh); }); g.restore();")], /* the name drawn inside a clip that leaves it out */
   // the QA's pixel test
   ['shift', 'pixels', s => rep(s, DRAW, 'g.drawImage(img, fx+2, fy, fw, fh);')], /* the figures 2 px off their boxes */
   ['blur', 'pixels', s => rep(s, '`<svg width="${fw}" height="${fh}" `', '`<svg width="${fw>>1}" height="${fh>>1}" `')], /* rastered at half size and stretched */
