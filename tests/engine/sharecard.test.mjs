@@ -99,6 +99,18 @@ test('a word too wide at the largest size: the name shrinks to keep it whole (ne
   function J(v) { return JSON.stringify(v); }
 });
 
+test('a Japanese or Chinese name (no spaces) breaks between characters at 76 px, never kept whole as one word and shrunk onto one line', async () => {
+  const r = await page.evaluate(MONO => { const S = window.__sc, m = eval(MONO), W = (t, z) => S.scWrap(t, ' ', (x, s) => m(x, 700, s), 140, z), g = document.createElement('canvas').getContext('2d'),
+      ff = getComputedStyle(document.documentElement).getPropertyValue('--font').trim(), real = (t, w, s) => { g.font = w + ' ' + s + 'px ' + ff; return g.measureText(t).width; }, lay = t => S.scLay({ name: t, label: 'PR', time: '5:03:30', date: 'Sun, Jun 7, 2026' }, real).name;
+    const names = ['全日本トライアスロン宮古島大会', '第40回全日本トライアスロン皆生大会', 'アイアンマン70.3セントレア知多半島ジャパン', '2026年第十八届全国铁人三项锦标赛暨亚洲杯赛', '東京湾アクアスロン大会二〇二六年夏季記念スプリント', '東京湾アクアスロン大会二〇二六年夏季記念スプリント女子組優勝'];
+    const P = Array.from('東京湾アクアスロン大会二〇二六年夏季記念スプリント女子組優勝杯争奪戦実行委員会主催大会第十八回'), pre = []; for (let k = 10; k <= P.length; k++) pre.push(lay(P.slice(0, k).join('')).s);
+    return { mono: W('東京湾アクアスロン大会二〇', [[40, 3], [20, 3]]), latin: W('abcdefghij kl', [[40, 3], [20, 3]]), real: names.map(t => [t, lay(t)]), pre }; }, MONO);
+  assert.deepEqual(r.mono, { s: 40, L: ['東京湾アクアス', 'ロン大会二〇'] }, 'by characters at 40 px, not kept whole on one line at 20');
+  assert.deepEqual(r.latin, { s: 20, L: ['abcdefghij kl'] }, 'a Latin word still kept whole');
+  for (const [t, l] of r.real) assert.ok(!l.cut && l.s === 76 && l.L.length >= 2 && l.L.length <= 3 && l.L.join('') === t, t + ': ' + JSON.stringify(l));
+  assert.ok(r.pre.slice(0, 21).every(s => s === 76) && r.pre.every((s, i) => !i || s <= r.pre[i - 1]), 'a longer name never larger than a shorter one (76 px to 30 characters): ' + JSON.stringify(r.pre));
+});
+
 test('a name with no spaces (a pasted URL, a run of letters): broken where the most fits, found by halving (a few measures a line, never one per letter), stopping past its lines', async () => {
   const r = await page.evaluate(MONO => { const S = window.__sc, m0 = eval(MONO); let n = 0; const m = (x, w, s) => { n++; return m0(x, w, s); }, K = 'K'.repeat(2000), T = { name: K, label: 'PR', time: '5:03:30', date: 'Sun, Jun 7, 2026' };
     const all = S.scLines([K], ' ', x => m(x, 700, 20), 968), na = n; n = 0; const five = S.scLines([K], ' ', x => m(x, 700, 20), 968, 5), n5 = n; n = 0; const lay = S.scLay(T, m), nl = n;

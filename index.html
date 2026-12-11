@@ -18947,9 +18947,11 @@ function scLines(U, sep, m, w, n=Infinity){ const out=[]; let cur='';
 /* t at the first [size, lines] that holds it with every word whole (largest first: "Schwarzwald-Halbmarathon" one line at 68 px, never
    "…Halbmaratho" over a lone "n" at 76); a word no size holds whole broken by characters at the first size that holds it so; past the
    last, its first lines there, the last ended by an ellipsis (a name longer than any real one shrinks, wraps, then ends in "…": never
-   clipped by the card's edge) */
-function scWrap(t, sep, m, w, sizes){ const U=String(t).split(sep===' ' ? /\s+/ : sep).filter(Boolean); let f=null;
-  for(const [s, n] of sizes){ const M=x=>m(x, s), L=scLines(U, sep, M, w, n); if(L.length>n) continue; if(U.every(u=>M(u)<=w)) return {s, L}; f=f || {s, L}; }
+   clipped by the card's edge). A run with Han, Hiragana or Katakana is no word to keep whole: Japanese and Chinese, written with no
+   spaces, break between any two characters (as the detail's h1 does), so "全日本トライアスロン宮古島大会" is 76 px in two lines, never
+   shrunk onto one line below the band's date. Thai keeps whole: it never breaks between any two letters */
+function scWrap(t, sep, m, w, sizes){ const U=String(t).split(sep===' ' ? /\s+/ : sep).filter(Boolean), cjk=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u; let f=null;
+  for(const [s, n] of sizes){ const M=x=>m(x, s), L=scLines(U, sep, M, w, n); if(L.length>n) continue; if(U.every(u=>cjk.test(u) || M(u)<=w)) return {s, L}; f=f || {s, L}; }
   if(f) return f;
   const [s, n]=sizes[sizes.length-1], L=scLines(U, sep, x=>m(x, s), w, n).slice(0, n), c=Array.from(L[n-1]); while(c.length>1 && m(c.join('').replace(/[\s·]+$/, '')+'…', s)>w) c.pop();
   L[n-1]=c.join('').replace(/[\s·]+$/, '')+'…'; return {s, L, cut:true}; }
