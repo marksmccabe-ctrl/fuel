@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-11T04:11:31Z",
+  "updated_at": "2026-12-12T03:58:16Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-11T04:11:31Z",
+    "checked": "2026-12-12T03:58:16Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-11T04:11:31Z",
+    "checked": "2026-12-12T03:58:16Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-11T04:11:31Z",
+    "checked": "2026-12-12T03:58:16Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-11T04:11:31Z",
+    "checked": "2026-12-12T03:58:16Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-11T04:11:31Z",
+    "checked": "2026-12-12T03:58:16Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-11T04:11:31Z",
+    "checked": "2026-12-12T03:58:16Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-11T04:11:31Z",
+    "checked": "2026-12-12T03:58:16Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-11T04:11:31Z",
+    "checked": "2026-12-12T03:58:16Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 310,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-11T04:11:31Z",
-    "feed": "https://feed.podbean.com/HowTheyTrain/feed.xml",
+    "checked": "2026-12-12T03:58:16Z",
+    "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 362,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-11T04:11:31Z",
+    "checked": "2026-12-12T03:58:16Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 247,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-11T04:11:31Z",
+    "checked": "2026-12-12T03:58:16Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 130,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-11T04:11:31Z",
+   "daily": "2026-12-12T03:58:16Z",
    "results": "2026-12-08T00:14:35Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -86,15 +86,6 @@
   }
  },
  "races": [
-  {
-   "id": "70-3-sharm-el-sheikh-egypt-2026",
-   "series": "70.3",
-   "name": "IRONMAN 70.3 Sharm El-Sheikh, Egypt",
-   "date": "2026-10-16",
-   "confirmed": true,
-   "src": "ironman.com",
-   "official_url": "https://www.ironman.com/races/im703-sharm-el-sheikh"
-  },
   {
    "id": "70-3-north-carolina-2026",
    "series": "70.3",
@@ -811,14 +802,6 @@
    "wt_athlete_id": 41831
   },
   {
-   "id": "gregory-barnaby",
-   "name": "Gregory Barnaby",
-   "links": {},
-   "links_checked": "2026-12-02",
-   "country": "ITA",
-   "sex": "M"
-  },
-  {
    "id": "gustav-iden",
    "name": "Gustav Iden",
    "links": {},
@@ -960,13 +943,6 @@
    "country": "GBR",
    "sex": "F",
    "wt_athlete_id": 86051
-  },
-  {
-   "id": "katrine-christensen",
-   "name": "Katrine Christensen",
-   "links": {},
-   "links_checked": "2026-12-02",
-   "sex": "F"
   },
   {
    "id": "kieran-lindars",
@@ -1207,14 +1183,6 @@
    "sex": "M"
   },
   {
-   "id": "pierre-le-corre",
-   "name": "Pierre Le Corre",
-   "links": {},
-   "links_checked": "2026-12-02",
-   "country": "FRA",
-   "sex": "M"
-  },
-  {
    "id": "ricardo-batista",
    "name": "Ricardo Batista",
    "links": {
@@ -1235,13 +1203,6 @@
    "country": "GER",
    "sex": "M",
    "wt_athlete_id": 127900
-  },
-  {
-   "id": "sam-laidlow",
-   "name": "Sam Laidlow",
-   "links": {},
-   "links_checked": "2026-12-02",
-   "sex": "M"
   },
   {
    "id": "sam-long",
@@ -1357,6 +1318,471 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "runnersworld-be1d107934",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Give These Nike Favorites to Fuel Their 2027 Training Calendar",
+   "url": "https://www.runnersworld.com/gear/a74415839/give-these-nike-favorites-to-fuel-their-2027-training-calendar/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T22:00:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-1a94dfd668",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Your chance to ask Sean Kelly anything about his legendary career, modern cycling, and life behind the mic - AskCN",
+   "url": "https://www.cyclingnews.com/cycling-culture/your-chance-to-ask-sean-kelly-anything-about-his-legendary-career-modern-cycling-and-life-behind-the-mic-askcn/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T20:58:03Z",
+   "pro_ids": [
+    "kat-matthews"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-cbcd75e688",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'It's a dangerous situation' - Red Bull boss calls for budget cap in pro cycling after Picnic PostNL licence refusal",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/its-a-dangerous-situation-red-bull-boss-calls-for-budget-cap-in-pro-cycling-after-picnic-postnl-licence-refusal/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T19:50:22Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-9165385a4b",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "‘It Doesn’t Hurt to Be Kind’: Two Runners Carried a Third Across a Marathon Finish Line—and Helped Him Qualify for Boston",
+   "url": "https://www.runnersworld.com/news/a74663711/marathon-finish-line-help-cim/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T19:50:13Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "runnersworld-9fa6379545",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Experts Share 5 Ways Running in the Cold Benefits Both Your Body and Mind",
+   "url": "https://www.runnersworld.com/training/a74679442/cold-weather-running-benefits/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T19:25:59Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-260bdcedd3",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'Maybe it's better to step a little bit back' Florian Lipowitz to race Giro d'Italia as part of Red Bull's three-leader approach",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/maybe-its-better-to-step-a-little-bit-back-florian-lipowitz-to-take-a-stab-at-the-giro-d-italia-as-part-of-red-bulls-three-leader-approach/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T18:57:32Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-ec93b4b282",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "On’s Cushioned and Capable Cloudmonster 3 Just Dropped Way Below Retail",
+   "url": "https://www.runnersworld.com/gear/a74677403/on-cloudmonster-sale-2026/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T18:49:38Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "triathlete-e488472902",
+   "section": "commentary",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "Julie Derron Wins T100 World Title in Qatar and Takes Home $150,000",
+   "url": "https://www.triathlete.com/culture/news/julie-derron-wins-t100-world-title-in-qatar-2026-triathlon-tour-results/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T18:48:57Z",
+   "kind": "recap",
+   "pro_ids": [
+    "georgia-taylor-brown",
+    "julie-derron"
+   ],
+   "series": [
+    "T100"
+   ],
+   "minutes": 4
+  },
+  {
+   "id": "runnersworld-083d21de4a",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "‘I Shouldn’t Be Here’: This Ultrarunner Didn’t Know His Marathon Pace and Signed Up for CIM on a Whim—Then Ran 2:09",
+   "url": "https://www.runnersworld.com/news/a74666100/david-sinclair-trail-running-cim/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T18:06:18Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "endurancebiz-cbc068516f",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "Triathlon World Tour expands to Poland with three confirmed host cities for 2027",
+   "url": "https://endurance.biz/2026/industry-news/triathlon-world-tour-expands-to-poland-with-three-confirmed-host-cities-for-2027/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T17:57:12Z",
+   "series": [
+    "T100"
+   ],
+   "category": "industry",
+   "sub": "Qualifying",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "runnersworld-4000686267",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Running Boston? Here’s How Coaches Want You to Prioritize Your Training Over the Next Few Months",
+   "url": "https://www.runnersworld.com/training/a74654097/how-to-prepare-for-boston-marathon/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T17:15:22Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false
+  },
+  {
+   "id": "runnersworld-8c6d83458b",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Can Backward Running Actually Make You a Better Runner?",
+   "url": "https://www.runnersworld.com/training/a74676840/amazing-runners-world-show-episode-144/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T16:35:59Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false
+  },
+  {
+   "id": "triathlete-7ae8588ef6",
+   "section": "other",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "The Best Indoor Bike Trainers and Accessories for Triathletes Heading into 2027",
+   "url": "https://www.triathlete.com/gear/bike/the-best-bike-trainers-for-triathletes-and-cyclists/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T15:28:08Z",
+   "category": "gear",
+   "sub": "Bikes",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-6522ddef64",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'The status quo is not an option' – UCI issues roadmap for professional cycling reform over next four years",
+   "url": "https://www.cyclingnews.com/pro-cycling/rules/the-status-quo-is-not-an-option-uci-issues-roadmap-for-professional-cycling-reform-over-next-four-years/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T15:08:33Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "220-4bc812af3c",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Why was Hövding banned? The rise, fall and return of the ‘invisible bike helmet’",
+   "url": "https://www.220triathlon.com/news/the-hovding-invisible-bike-helmet",
+   "date": "2026-12-11",
+   "published": "2026-12-11T14:28:52Z",
+   "category": "gear",
+   "sub": "Wearables",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "runnersworld-f85a38c1fc",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "From the Brooks Ghost 18 to Adidas Adizero Evo SL, These Are the 10 Best Men’s Running Shoes We Recommend",
+   "url": "https://www.runnersworld.com/gear/a26028922/running-shoes-for-men/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T14:21:00Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false
+  },
+  {
+   "id": "220-fb391fcde3",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Stay strong this winter: Here are the only 4 strength and conditioning workouts you need",
+   "url": "https://www.220triathlon.com/training/training-plans/4-strength-and-conditioning-workouts",
+   "date": "2026-12-11",
+   "published": "2026-12-11T14:17:31Z",
+   "category": "training",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "cyclingnews-af746150d0",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "SD Worx-Protime debut colourful new Sportful kit for 2027",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/sd-worx-protime-debut-with-sportful-for-a-refreshed-2027-kit/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T12:51:45Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "cyclingnews-376c14b2ce",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Remco Evenepoel to make Milan-San Remo debut in 2027 as he expands Classics calendar ahead of Tour de France bid",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/remco-evenepoel-to-make-milan-san-remo-debut-in-2027-as-he-expands-classics-calendar-ahead-of-tour-de-france-bid/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T12:42:48Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "slowtwitch-f492573111",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Untouchable: Derron Storms to T100 World Title in Qatar",
+   "url": "https://www.slowtwitch.com/triathlon/untouchable-derron-storms-to-t100-world-title-in-qatar/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T12:35:01Z",
+   "kind": "news",
+   "pro_ids": [
+    "alanis-siffert",
+    "audrey-merle",
+    "bianca-bogen",
+    "georgia-taylor-brown",
+    "imogen-simmonds",
+    "julie-derron",
+    "kate-waugh",
+    "lotte-wilms",
+    "nicole-van-der-kaay",
+    "sara-perez-sala",
+    "taylor-knibb",
+    "taylor-spivey"
+   ],
+   "series": [
+    "70.3",
+    "IRONMAN",
+    "T100"
+   ],
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-da1a940c07",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'All the pressure definitely comes from me' – Oscar Onley on getting back to his best, his relationship with Dave Brailsford, and how Ineos should manage their newest super talent",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/all-the-pressure-definitely-comes-from-me-oscar-onley-on-getting-back-to-his-best-his-relationship-with-dave-brailsford-and-how-ineos-should-manage-their-newest-super-talent/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T12:12:00Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 12
+  },
+  {
+   "id": "runnersworld-9f24c5b92a",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Best Walking Pads and Under-Desk Treadmills According to Our Desk Walking Enthusiast",
+   "url": "https://www.runnersworld.com/health-injuries/g36353450/best-under-desk-treadmill/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T11:48:03Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false
+  },
+  {
+   "id": "cyclingnews-3f1545ef62",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'Renewal discussions have been slowed yet remain ongoing' – AlUla's future in cycling remains up in the air as Jayco GreenEdge appear on UCI 2027 registration list",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/ucis-list-of-confirmed-2027-worldtour-teams-appears-to-confirm-alulas-exit-from-cycling-sponsorship-with-jayco-greenedge/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T11:21:28Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "cyclingnews-0828f7f1f0",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Picnic-PostNL begin legal battle with UCI after 'shock' rejection of WorldTour licences for 2027",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/picnic-postnl-begin-legal-battle-with-uci-after-shock-rejection-of-worldtour-licences-for-2027/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T10:13:59Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "cyclingnews-ee7ec888e1",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "UCI confirms rejection of Picnic-PostNL's WorldTour licences",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/uci-confirms-rejection-of-picnic-postnls-worldtour-licenses/",
+   "date": "2026-12-11",
+   "published": "2026-12-11T08:38:44Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
   {
    "id": "cyclingnews-44368cddcb",
    "section": "other",
@@ -8372,807 +8798,6 @@
     "IRONMAN"
    ],
    "minutes": 44
-  },
-  {
-   "id": "slowtwitch-80ce30fd5c",
-   "section": "commentary",
-   "type": "article",
-   "source": "Slowtwitch",
-   "source_id": "slowtwitch",
-   "title": "The Swim Gear of the Leaders at the 2026 IRONMAN World Championship",
-   "url": "https://www.slowtwitch.com/triathlon/the-swim-gear-of-the-leaders-at-the-2026-ironman-world-championship/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T21:12:37Z",
-   "kind": "recap",
-   "pro_ids": [
-    "hannah-berry",
-    "imogen-simmonds",
-    "julie-derron",
-    "kacper-stepniak",
-    "laura-philipp",
-    "lisa-perterer",
-    "lotte-wilms",
-    "marta-sanchez",
-    "marten-van-riel",
-    "matthew-marquardt",
-    "menno-koolhaas",
-    "pierre-le-corre"
-   ],
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 6
-  },
-  {
-   "id": "runnersworld-7faca794b5",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Adidas Sweeps the 2026 Chicago Marathon: Here Are the Shoes Worn by the Fastest Runners",
-   "url": "https://www.runnersworld.com/gear/a74107540/fastest-shoes-chicago-marathon-2026/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T20:17:19Z",
-   "category": "running",
-   "sub": "Racing",
-   "sports": [
-    "run"
-   ],
-   "tested": false,
-   "minutes": 6
-  },
-  {
-   "id": "runnersworld-81a9b00b22",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "The 5 Best Rain Jackets That’ll Keep You Dry and on Pace",
-   "url": "https://www.runnersworld.com/gear/a20866193/best-running-rain-jackets/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T20:08:00Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false,
-   "minutes": 9,
-   "in_short": "Runner's World tested five rain jackets designed to keep runners dry while maintaining breathability and range of motion during workouts."
-  },
-  {
-   "id": "cyclingnews-c82d34a165",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "GB sprinter Matt Richardson withdrawn from Track Cycling World Championships amid reports of misconduct investigation",
-   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/gb-sprinter-matt-richardson-withdrawn-from-track-cycling-world-championships-amid-reports-of-misconduct-investigation/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T20:01:12Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 7,
-   "in_short": "British Cycling withdrew 27-year-old sprinter Matt Richardson from the Track Cycling World Championships following misconduct investigation reports."
-  },
-  {
-   "id": "runnersworld-5da4947ca5",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "The 8 Best Balance Boards for Better Balance, Stronger Ankles, and More Stable Runs",
-   "url": "https://www.runnersworld.com/gear/a68810374/best-balance-board/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T19:39:25Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false,
-   "minutes": 9,
-   "in_short": "Balance boards can strengthen ankles and improve stability for runners through challenging the core and lower body muscles."
-  },
-  {
-   "id": "runnersworld-242f7b22d8",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "The Complicated Achilles Injury Sidelining Pros and Everyday Runners Alike—and How to Recover From It",
-   "url": "https://www.runnersworld.com/health-injuries/a74094445/haglunds-deformity-insertional-achilles-tendinopathy-runners/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T19:37:29Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false,
-   "minutes": 8,
-   "in_short": "Achilles injuries affecting both elite and recreational runners typically require months of treatment and sometimes surgery, but runners usually recover to pain-free running."
-  },
-  {
-   "id": "runnersworld-4f726dd1f5",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Want to Run Disney in 2027? Here’s What You Need to Know",
-   "url": "https://www.runnersworld.com/races-places/a40528528/what-is-rundisney/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T19:00:00Z",
-   "category": "running",
-   "sub": "Racing",
-   "sports": [
-    "run"
-   ],
-   "tested": false,
-   "minutes": 8,
-   "in_short": "runDisney races at Walt Disney World in Orlando occur throughout the year, with 2027 events scheduled from January through April."
-  },
-  {
-   "id": "runnersworld-e1ba9b1b2a",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Forget Aid Stations: This Denver 50K Fuels Runners Exclusively on Chalupas and Diablo Sauce",
-   "url": "https://www.runnersworld.com/news/a74110245/forget-aid-stations-this-denver-50k-fuels-runners-exclusively-on-chalupas-and-diablo-sauce/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T18:59:58Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "cyclingnews-48790403d5",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Gallery: Big tyres, taped-on tools and lost bidons - All the tech from the toughest UCI Gravel World Championships yet",
-   "url": "https://www.cyclingnews.com/bikes/pro-bikes/gallery-big-tyres-taped-on-tools-and-lost-bidons-all-the-tech-from-the-toughest-uci-gravel-world-championships-yet/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T18:59:52Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 8,
-   "in_short": "The 2026 UCI Gravel World Championships in Nannup, Western Australia featured courses with over 80% gravel and bikes equipped with large tyres and taped-on tools."
-  },
-  {
-   "id": "220-6336c2c054",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "Vincent Luis: Background, career highlights, quotes",
-   "url": "https://www.220triathlon.com/news/athletes/who-is-vincent-luis",
-   "date": "2026-10-12",
-   "published": "2026-10-12T18:37:30Z",
-   "kind": "recap",
-   "pro_ids": [
-    "dorian-coninx",
-    "gustav-iden",
-    "hayden-wilde",
-    "jacob-birtwhistle",
-    "kristian-blummenfelt",
-    "pierre-le-corre",
-    "vasco-vilaca",
-    "vincent-luis"
-   ],
-   "series": [
-    "70.3",
-    "IRONMAN",
-    "WTCS"
-   ],
-   "minutes": 9,
-   "in_short": "Vincent Luis won the World Triathlon Series title twice and the Ironman World Championship, though Olympic gold eluded him throughout his career."
-  },
-  {
-   "id": "triathlete-2fdd720e8e",
-   "section": "commentary",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "The Fastest Shoes at the 2026 Ironman World Championship",
-   "url": "https://www.triathlete.com/gear/run/fastest-shoes-2026-ironman-world-championship/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T18:15:03Z",
-   "kind": "recap",
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 9
-  },
-  {
-   "id": "runnersworld-3fa25228b2",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Too Soon? How to Know When It's Time to Run After Your Marathon",
-   "url": "https://www.runnersworld.com/training/a74094071/amazing-runners-world-show-episode-136-why-running-too-soon-after-a-marathon-can-backfire/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T18:00:00Z",
-   "category": "running",
-   "sub": "Racing",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "cyclingnews-3233315311",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "'The scale of it blows me away' - Lachlan Morton eclipses 160-year-old Pony Express record by more than 19 hours in adventure across eight US states",
-   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/the-scale-of-it-blows-me-away-lachlan-morton-eclipses-160-year-old-pony-express-record-by-more-than-19-hours-in-adventure-across-eight-us-states/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T17:34:05Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 8
-  },
-  {
-   "id": "runnersworld-3337caa8a5",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "At 58, She Is Running Faster Than in Her 30s—Thanks to This Misunderstood Running Technique",
-   "url": "https://www.runnersworld.com/runners-stories/a74094393/underrated-running-training/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T17:31:52Z",
-   "category": "running",
-   "sub": "Racing",
-   "sports": [
-    "run"
-   ],
-   "tested": false,
-   "in_short": "A 58-year-old runner achieved a personal marathon record by adopting a specific running technique."
-  },
-  {
-   "id": "triathlete-e25407fd5c",
-   "section": "commentary",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "The Fastest Pro Bikes at the 2026 Ironman World Championship in Kona",
-   "url": "https://www.triathlete.com/gear/bike/fastest-pro-bikes-2026-ironman-world-championship-kona/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T16:23:16Z",
-   "kind": "recap",
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 9
-  },
-  {
-   "id": "cyclingnews-333790872c",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Geerike Schreurs undergoes surgery after suffering two fractured vertebrae in Gravel World Championships crash",
-   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/geerike-schreurs-undergoes-surgery-after-suffering-two-fractured-vertebrae-in-gravel-world-championships-crash/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T15:40:44Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 7,
-   "in_short": "Geerike Schreurs underwent surgery after fracturing vertebrae in her neck and spine during a Gravel World Championships crash."
-  },
-  {
-   "id": "cyclingnews-65e26c0120",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Perceived pitfalls become positives in Nannup, G.O.A.T. gets another win, and a specialist finally takes rainbow jersey – Five conclusions from the UCI Gravel World Championships 2026",
-   "url": "https://www.cyclingnews.com/pro-cycling/racing/perceived-pitfalls-become-positives-in-nannup-g-o-a-t-gets-another-win-and-a-specialist-finally-takes-rainbow-jersey-five-conclusions-from-the-uci-gravel-world-championships-2026/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T15:32:43Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 9
-  },
-  {
-   "id": "220-b815c2a505",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "Taylor Knibb: Background, career highlights, quotes",
-   "url": "https://www.220triathlon.com/news/athletes/who-is-taylor-knibb",
-   "date": "2026-10-12",
-   "published": "2026-10-12T15:16:42Z",
-   "kind": "recap",
-   "pro_ids": [
-    "cassandre-beaugrand",
-    "emma-lombardi",
-    "georgia-taylor-brown",
-    "julie-derron",
-    "kat-matthews",
-    "laura-philipp",
-    "leonie-periault",
-    "lisa-perterer",
-    "solveig-l-vseth",
-    "taylor-knibb",
-    "taylor-spivey"
-   ],
-   "series": [
-    "70.3",
-    "IRONMAN",
-    "T100",
-    "WTCS"
-   ],
-   "minutes": 9,
-   "in_short": "Taylor Knibb, age 28, recently won the Ironman World Championship and has accumulated multiple world titles across various triathlon distances."
-  },
-  {
-   "id": "cyclingnews-b2ee429a4a",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "It's one of the most expensive bike lights we've ever tested, and it's just hit it's best price of the year – Get a huge 20% off the Exposure Strada SB AKTIV while you can",
-   "url": "https://www.cyclingnews.com/cycling-tech-components/its-one-of-the-most-expensive-bike-lights-weve-ever-tested-and-its-just-hit-its-best-price-of-the-year-get-a-huge-20-percent-off-the-exposure-strada-sb-aktiv-while-you-can/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T15:07:41Z",
-   "category": "cycling",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 2,
-   "in_short": "The Exposure Strada SB AKTIV bike light is currently discounted 20% to £299, its lowest price this year."
-  },
-  {
-   "id": "cyclingnews-7d45003af2",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "It was an Il Lombardia for big statements, from a long overdue safety protest to Paul Seixas riding like a real champion – Sean Kelly's Classics column",
-   "url": "https://www.cyclingnews.com/pro-cycling/it-was-an-il-lombardia-for-big-statements-from-a-long-overdue-safety-protest-to-paul-seixas-riding-like-a-real-champion-sean-kellys-classics-column/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T14:56:44Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike",
-    "swim"
-   ],
-   "tested": false,
-   "minutes": 6,
-   "in_short": "Paul Seixas won Il Lombardia in dominant fashion at age twenty, becoming the race's youngest Monument victor in its history."
-  },
-  {
-   "id": "cyclingnews-62668cd7ff",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Life Time Grand Prix: Cole Paton, Candice Lill claim race wins at Little Sugar MTB while Melisa Rollins climbs into series top 10 as women's runner-up",
-   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/life-time-grand-prix-cole-paton-candice-lill-claim-race-wins-at-little-sugar-mtb-while-melisa-rollins-climbs-into-series-top-10-as-womens-runner-up/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T14:52:58Z",
-   "pro_ids": [
-    "patrick-lange"
-   ],
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 4
-  },
-  {
-   "id": "runnersworld-0ed0971e22",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Our Favorite Stability Shoe Is Nearly 20% Off Right Now",
-   "url": "https://www.runnersworld.com/gear/a74094003/brooks-adrenaline-gts-october-sale-2026/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T13:59:37Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "dcrainmaker-cd9fd0044a",
-   "section": "other",
-   "type": "article",
-   "source": "DC Rainmaker",
-   "source_id": "dcrainmaker",
-   "title": "Fitbit Edge Announced: Everything You Need to Know!",
-   "url": "https://www.dcrainmaker.com/2026/10/fitbit-edge-everything-you-need-to-know-details-comparison-charge6.html",
-   "date": "2026-10-12",
-   "published": "2026-10-12T13:36:33Z",
-   "category": "gear",
-   "sub": "Wearables",
-   "sports": [
-    "tri",
-    "bike",
-    "run",
-    "gravel",
-    "swim"
-   ],
-   "tested": false,
-   "minutes": 12
-  },
-  {
-   "id": "runnersworld-7b9c667c7b",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "5 Hip Flexor Exercises for Stronger Running",
-   "url": "https://www.runnersworld.com/training/a74107741/hip-flexor-strength-running/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T13:34:40Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "220-a82a0e2934",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "Alizée Patiès and Sullivan Middaugh crowned Xterra world champions in New Mexico",
-   "url": "https://www.220triathlon.com/news/alizee-paties-and-sullivan-middaugh-crowned-xterra-world-champions-in-new-mexico",
-   "date": "2026-10-12",
-   "published": "2026-10-12T12:55:26Z",
-   "kind": "news",
-   "pro_ids": [
-    "hayden-wilde"
-   ],
-   "minutes": 7
-  },
-  {
-   "id": "cyclingnews-f5c7a70442",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Tadej Pogačar 'will probably have to shorten his vacation' to prepare for battles with Paul Seixas next season, says Marc Madiot",
-   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/tadej-pogacar-will-probably-have-to-shorten-his-vacation-to-prepare-for-battles-with-paul-seixas-next-season-says-marc-madiot/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T11:49:25Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "cyclingnews-533e6f0dd9",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Brodie Chapman announces pregnancy, transfer to Liv-AlUla-Jayco for 2027",
-   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/brodie-chapman-announces-pregnancy-transfer-to-liv-alula-jayco-for-2027/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T11:06:12Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 3,
-   "in_short": "Brodie Chapman is transferring to Liv-AlUla-Jayco for 2027 and announced her pregnancy, with a baby due next April."
-  },
-  {
-   "id": "cyclingnews-e9453ac20b",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "'It's become a situation where it might be hard for me to get anything for next year' – James Knox fears for his career after Il Lombardia",
-   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/its-become-a-situation-where-it-might-be-hard-for-me-to-get-anything-for-next-year-james-knox-fears-for-his-career-after-il-lombardia/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T10:40:37Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "220-da578fb727",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "Ironman World Championship 2026 gallery: the beauty and brutality of Kona",
-   "url": "https://www.220triathlon.com/news/ironman-world-championship-2026-gallery-the-beauty-and-brutality-of-kona",
-   "date": "2026-10-12",
-   "published": "2026-10-12T10:33:41Z",
-   "kind": "recap",
-   "pro_ids": [
-    "gustav-iden",
-    "julie-derron",
-    "kat-matthews",
-    "kristian-blummenfelt",
-    "laura-philipp",
-    "magnus-ditlev",
-    "matthew-marquardt",
-    "sam-laidlow",
-    "solveig-l-vseth",
-    "taylor-knibb",
-    "vincent-luis"
-   ],
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 7
-  },
-  {
-   "id": "cyclingnews-340d22b2ed",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Giulio Ciccone joins forces with Tom Pidcock at Pinarello-Q36.5 in 2027 after early exit from Lidl-Trek",
-   "url": "https://www.cyclingnews.com/pro-cycling/transfers/giulio-ciccone-joins-forces-with-tom-pidcock-at-pinarello-q36-5-in-2027-after-early-exit-from-lidl-trek/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T10:10:38Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 3,
-   "in_short": "Giulio Ciccone signed a three-year deal with Pinarello-Q36.5 for 2027, joining teammate Tom Pidcock after leaving Lidl-Trek."
-  },
-  {
-   "id": "cyclingnews-856173158d",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "'Profoundly out of place and disrespectful' – Valentina Cavallar forced to undergo doping control in neighbouring room to deceased mother",
-   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/profoundly-out-of-place-and-disrespectful-valentina-cavallar-forced-to-undergo-doping-control-in-neighbouring-room-to-deceased-mother/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T10:04:33Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 8,
-   "in_short": "Austrian cyclist Valentina Cavallar underwent a doping test at home hours after her mother's death in September."
-  },
-  {
-   "id": "cyclingnews-799c9b9ab8",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "A new frontier in rider unity, Pogačar-less unpredictability, and how to honour the rainbow jersey – Reflections from Il Lombardia",
-   "url": "https://www.cyclingnews.com/pro-cycling/racing/a-new-frontier-in-rider-unity-pogacar-less-unpredictability-and-how-to-honour-the-rainbow-jersey-reflections-from-il-lombardia/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T09:49:25Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 9,
-   "in_short": "Paul Seixas won Il Lombardia with a solo attack, while a rider protest highlighted new unity among competitors on safety concerns."
-  },
-  {
-   "id": "220-1d441ed49c",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "New Ironman World Champ Taylor Knibb on her redemption race and what it takes to be the best in the world",
-   "url": "https://www.220triathlon.com/news/taylor-knibb-wins-ironman-world-championships-2026",
-   "date": "2026-10-12",
-   "published": "2026-10-12T09:01:32Z",
-   "kind": "recap",
-   "pro_ids": [
-    "grace-thek",
-    "hannah-berry",
-    "imogen-simmonds",
-    "julie-derron",
-    "kat-matthews",
-    "laura-philipp",
-    "lisa-perterer",
-    "solveig-l-vseth",
-    "taylor-knibb",
-    "vincent-luis"
-   ],
-   "series": [
-    "70.3",
-    "IRONMAN",
-    "T100"
-   ],
-   "minutes": 6,
-   "in_short": "Taylor Knibb won the 2026 Ironman World Championship in Kona, claiming her first full-distance Ironman title after finishing second twice previously."
-  },
-  {
-   "id": "220-c9ab827996",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "Vincent Luis’s ultimate swansong – a historic Ironman World Championship victory",
-   "url": "https://www.220triathlon.com/news/vincent-luis-wins-ironman-world-championships-2026",
-   "date": "2026-10-12",
-   "published": "2026-10-12T08:52:14Z",
-   "kind": "recap",
-   "pro_ids": [
-    "cassandre-beaugrand",
-    "dorian-coninx",
-    "georgia-taylor-brown",
-    "gustav-iden",
-    "kristian-blummenfelt",
-    "magnus-ditlev",
-    "marten-van-riel",
-    "patrick-lange",
-    "pierre-le-corre",
-    "sam-laidlow",
-    "vincent-luis"
-   ],
-   "series": [
-    "70.3",
-    "IRONMAN",
-    "T100"
-   ],
-   "minutes": 6,
-   "in_short": "Vincent Luis won the Ironman World Championship in Hawaii, marking his debut at the event and likely his final race before retirement."
-  },
-  {
-   "id": "220-7116fcbf79",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "I’ve tried dozens of different energy gels – these are by far my top 10 for triathlon training in 2026",
-   "url": "https://www.220triathlon.com/gear/nutrition/energy-gels/best-energy-gels-reviewed",
-   "date": "2026-10-12",
-   "published": "2026-10-12T06:30:56Z",
-   "kind": "news",
-   "pro_ids": [
-    "hannah-berry"
-   ],
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 20
-  },
-  {
-   "id": "protrinews-95948207bd",
-   "section": "commentary",
-   "type": "episode",
-   "source": "Pro Tri News",
-   "source_id": "protrinews",
-   "title": "Episode 299: After the Lava- Champions Show",
-   "url": "https://protrinews.buzzsprout.com/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T04:03:29Z",
-   "kind": "podcast",
-   "pro_ids": [
-    "gustav-iden",
-    "julie-derron",
-    "laura-philipp",
-    "matthew-marquardt",
-    "taylor-knibb",
-    "vincent-luis"
-   ],
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 116
-  },
-  {
-   "id": "slowtwitch-58c0cd0b4d",
-   "section": "commentary",
-   "type": "article",
-   "source": "Slowtwitch",
-   "source_id": "slowtwitch",
-   "title": "Laura Philipp and Gustav Iden Use Kona Performances to Win 2026 IRONMAN Pro Series Titles",
-   "url": "https://www.slowtwitch.com/triathlon/laura-philipp-and-gustav-iden-use-kona-performances-to-win-2026-ironman-pro-series-titles/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T03:18:15Z",
-   "kind": "recap",
-   "pro_ids": [
-    "andrea-salvisberg",
-    "casper-stornes",
-    "grace-thek",
-    "gregory-barnaby",
-    "gustav-iden",
-    "hannah-berry",
-    "jonas-schomburg",
-    "kacper-stepniak",
-    "kat-matthews",
-    "katrine-christensen",
-    "kieran-lindars",
-    "kristian-blummenfelt"
-   ],
-   "series": [
-    "70.3",
-    "IRONMAN"
-   ],
-   "minutes": 9,
-   "in_short": "Philipp and Iden won the 2026 IRONMAN Pro Series titles after strong performances at the Kona World Championship."
-  },
-  {
-   "id": "slowtwitch-063661f51f",
-   "section": "commentary",
-   "type": "article",
-   "source": "Slowtwitch",
-   "source_id": "slowtwitch",
-   "title": "The Island Has Spoken – It Was Taylor’s Turn in Kona.",
-   "url": "https://www.slowtwitch.com/triathlon/the-island-has-spoken-it-was-taylors-turn-in-kona/",
-   "date": "2026-10-12",
-   "published": "2026-10-12T01:34:58Z",
-   "kind": "recap",
-   "pro_ids": [
-    "imogen-simmonds",
-    "julie-derron",
-    "kat-matthews",
-    "laura-philipp",
-    "lisa-perterer",
-    "solveig-l-vseth",
-    "taylor-knibb"
-   ],
-   "series": [
-    "70.3",
-    "IRONMAN"
-   ],
-   "minutes": 9
   }
  ],
  "standings": [
@@ -9695,7 +9320,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-11T04:11:31Z"
+   "links_checked": "2026-12-12T03:58:16Z"
   },
   "T100": {
    "F": {
@@ -9714,7 +9339,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-11T04:11:31Z"
+   "links_checked": "2026-12-12T03:58:16Z"
   },
   "Pro Series": {
    "F": {
