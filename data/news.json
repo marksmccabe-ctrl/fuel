@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-12T03:58:16Z",
+  "updated_at": "2026-12-13T02:35:31Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-12T03:58:16Z",
+    "checked": "2026-12-13T02:35:31Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-12T03:58:16Z",
+    "checked": "2026-12-13T02:35:31Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-12T03:58:16Z",
+    "checked": "2026-12-13T02:35:31Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-12T03:58:16Z",
+    "checked": "2026-12-13T02:35:31Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-12T03:58:16Z",
+    "checked": "2026-12-13T02:35:31Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-12T03:58:16Z",
+    "checked": "2026-12-13T02:35:31Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-12T03:58:16Z",
+    "checked": "2026-12-13T02:35:31Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-12T03:58:16Z",
+    "checked": "2026-12-13T02:35:31Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 310,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-12T03:58:16Z",
+    "checked": "2026-12-13T02:35:31Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 362,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-12T03:58:16Z",
+    "checked": "2026-12-13T02:35:31Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 247,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-12T03:58:16Z",
+    "checked": "2026-12-13T02:35:31Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 130,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-12T03:58:16Z",
+   "daily": "2026-12-13T02:35:31Z",
    "results": "2026-12-08T00:14:35Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -86,33 +86,6 @@
   }
  },
  "races": [
-  {
-   "id": "70-3-north-carolina-2026",
-   "series": "70.3",
-   "name": "IRONMAN 70.3 North Carolina",
-   "date": "2026-10-17",
-   "confirmed": true,
-   "src": "ironman.com",
-   "official_url": "https://www.ironman.com/races/im703-north-carolina"
-  },
-  {
-   "id": "70-3-portugal-cascais-2026",
-   "series": "70.3",
-   "name": "IRONMAN 70.3 Portugal-Cascais",
-   "date": "2026-10-17",
-   "confirmed": true,
-   "src": "ironman.com",
-   "official_url": "https://www.ironman.com/races/im703-cascais"
-  },
-  {
-   "id": "ironman-portugal-cascais-2026",
-   "series": "IRONMAN",
-   "name": "IRONMAN Portugal-Cascais",
-   "date": "2026-10-17",
-   "confirmed": true,
-   "src": "ironman.com",
-   "official_url": "https://www.ironman.com/races/im-cascais"
-  },
   {
    "id": "70-3-porec-2026",
    "series": "70.3",
@@ -1318,6 +1291,222 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-5d29393d7b",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "US Cyclocross National Championships: Eric Brunner solos to back-to-back elite men’s title",
+   "url": "https://www.cyclingnews.com/races/usa-cycling-cyclocross-national-championships-2026/elite-men/results/",
+   "date": "2026-12-12",
+   "published": "2026-12-12T23:23:08Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-2af1a52c7c",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "US Cyclocross National Championships: Pan-Am champion Alyssa Sarkisov dedicates elite women's title to Tofik Bashir",
+   "url": "https://www.cyclingnews.com/races/usa-cycling-cyclocross-national-championships-2026/elite-women/results/",
+   "date": "2026-12-12",
+   "published": "2026-12-12T22:20:12Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "triathlete-37f19acd08",
+   "section": "commentary",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "Hayden Wilde Wins Second T100 World Title in Dominant Fashion in Qatar Final",
+   "url": "https://www.triathlete.com/culture/news/hayden-wilde-wins-2026-qatar-t100-world-tour/",
+   "date": "2026-12-12",
+   "published": "2026-12-12T19:33:52Z",
+   "kind": "recap",
+   "pro_ids": [
+    "hayden-wilde",
+    "kyle-smith"
+   ],
+   "series": [
+    "T100"
+   ],
+   "minutes": 4
+  },
+  {
+   "id": "220-435171a69c",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Period-proof your training: Everything you need to know about period sportswear",
+   "url": "https://www.220triathlon.com/gear/womens-kit/period-sportswear-for-triathletes",
+   "date": "2026-12-12",
+   "published": "2026-12-12T14:28:14Z",
+   "category": "training",
+   "sub": "Science",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "slowtwitch-359a084fe8",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Wilde Dominates Qatar Grand Final and T100 World Title",
+   "url": "https://www.slowtwitch.com/triathlon/wilde-dominates-qatar-grand-final-and-t100-world-title/",
+   "date": "2026-12-12",
+   "published": "2026-12-12T13:28:39Z",
+   "kind": "news",
+   "pro_ids": [
+    "andrea-salvisberg",
+    "gregor-payet",
+    "hayden-wilde",
+    "henry-rappo",
+    "jacob-birtwhistle",
+    "kyle-smith",
+    "lasse-nygaard-priester",
+    "menno-koolhaas",
+    "mika-noodt",
+    "rico-bogen",
+    "samuel-dickinson"
+   ],
+   "series": [
+    "70.3",
+    "T100"
+   ],
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-f59cc7be7d",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'The knockout blow that will be our undoing' - Warren Barguil downbeat on Picnic PostNL status as UCI reject WorldTour license application",
+   "url": "https://www.cyclingnews.com/pro-cycling/the-knockout-blow-that-will-be-our-undoing-warren-barguil-downbeat-on-picnic-postnl-status-as-uci-reject-worldtour-license-application/",
+   "date": "2026-12-12",
+   "published": "2026-12-12T13:26:25Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "runnersworld-4e868b789c",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Time Trials Provide the Perfect Way to Test Your Baseline Fitness—and Improve on It. Here’s How.",
+   "url": "https://www.runnersworld.com/training/a74679567/time-trial-benefits-improvements/",
+   "date": "2026-12-12",
+   "published": "2026-12-12T13:00:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-21f5a3579d",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "USA Cycling Cyclocross National Championships: Garrett Beshore holds off strong field to clinch U23 title",
+   "url": "https://www.cyclingnews.com/races/usa-cycling-cyclocross-national-championships-2026/u23-men/results/",
+   "date": "2026-12-12",
+   "published": "2026-12-12T11:02:02Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-cbdba5cbee",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "USA Cycling Cyclocross National Championships: Kaya Musgrave powers to U23 title",
+   "url": "https://www.cyclingnews.com/races/usa-cycling-cyclocross-national-championships-2026/u23-women/results/",
+   "date": "2026-12-12",
+   "published": "2026-12-12T10:18:55Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-02860be5b1",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'If we would not believe I can try and go for the win we would not have to start' - Remco Evenepoel bullish but realistic ahead of 2027 Tour de France bid",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/if-we-would-not-believe-i-can-try-and-go-for-the-win-we-would-not-have-to-start-remco-evenepoel-bullish-but-realistic-ahead-of-2027-tour-de-france-bid/",
+   "date": "2026-12-12",
+   "published": "2026-12-12T09:21:13Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "220-65f4398eeb",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "How the Brownlees changed triathlon forever",
+   "url": "https://www.220triathlon.com/news/how-the-brownlees-changed-triathlon",
+   "date": "2026-12-12",
+   "published": "2026-12-12T08:05:00Z",
+   "kind": "news",
+   "pro_ids": [
+    "alex-yee",
+    "beth-potter",
+    "tom-richard"
+   ],
+   "series": [
+    "70.3",
+    "IRONMAN",
+    "T100"
+   ],
+   "minutes": 14
+  },
   {
    "id": "runnersworld-be1d107934",
    "section": "other",
@@ -9320,7 +9509,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-12T03:58:16Z"
+   "links_checked": "2026-12-13T02:35:31Z"
   },
   "T100": {
    "F": {
@@ -9339,7 +9528,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-12T03:58:16Z"
+   "links_checked": "2026-12-13T02:35:31Z"
   },
   "Pro Series": {
    "F": {
