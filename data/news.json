@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-13T02:35:31Z",
+  "updated_at": "2026-12-14T02:21:22Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-13T02:35:31Z",
+    "checked": "2026-12-14T02:21:22Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-13T02:35:31Z",
+    "checked": "2026-12-14T02:21:22Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-13T02:35:31Z",
+    "checked": "2026-12-14T02:21:22Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-13T02:35:31Z",
+    "checked": "2026-12-14T02:21:22Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-13T02:35:31Z",
+    "checked": "2026-12-14T02:21:22Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-13T02:35:31Z",
+    "checked": "2026-12-14T02:21:22Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-13T02:35:31Z",
+    "checked": "2026-12-14T02:21:22Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-13T02:35:31Z",
+    "checked": "2026-12-14T02:21:22Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 310,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-13T02:35:31Z",
+    "checked": "2026-12-14T02:21:22Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
-    "items": 362,
+    "items": 363,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-13T02:35:31Z",
+    "checked": "2026-12-14T02:21:22Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 247,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-13T02:35:31Z",
+    "checked": "2026-12-14T02:21:22Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 130,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-13T02:35:31Z",
+   "daily": "2026-12-14T02:21:22Z",
    "results": "2026-12-08T00:14:35Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -86,24 +86,6 @@
   }
  },
  "races": [
-  {
-   "id": "70-3-porec-2026",
-   "series": "70.3",
-   "name": "IRONMAN 70.3 Poreč",
-   "date": "2026-10-18",
-   "confirmed": true,
-   "src": "ironman.com",
-   "official_url": "https://www.ironman.com/races/im703-croatia"
-  },
-  {
-   "id": "ironman-california-2026",
-   "series": "IRONMAN",
-   "name": "IRONMAN California",
-   "date": "2026-10-18",
-   "confirmed": true,
-   "src": "ironman.com",
-   "official_url": "https://www.ironman.com/races/im-california"
-  },
   {
    "id": "wtcs-hudayriyat-island-abu-dhabi-2026",
    "series": "WTCS",
@@ -206,15 +188,6 @@
    "confirmed": true,
    "src": "ironman.com",
    "official_url": "https://www.ironman.com/races/im703-oman"
-  },
-  {
-   "id": "70-3-san-salvador-2027",
-   "series": "70.3",
-   "name": "IRONMAN 70.3 San Salvador",
-   "date": "2027-02-07",
-   "confirmed": true,
-   "src": "ironman.com",
-   "official_url": "https://www.ironman.com/races/im703-san-salvador"
   }
  ],
  "results": [
@@ -1291,6 +1264,290 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "trihour-925abb8608",
+   "section": "commentary",
+   "type": "episode",
+   "source": "The Triathlon Hour",
+   "source_id": "trihour",
+   "title": "Ironman Age Group Coaches vs Influencers War + T100 Grand Final Breakdown",
+   "url": "https://howtheytrain.podbean.com/",
+   "date": "2026-12-14",
+   "published": "2026-12-14T01:00:00Z",
+   "kind": "podcast",
+   "series": [
+    "IRONMAN",
+    "T100"
+   ],
+   "minutes": 119
+  },
+  {
+   "id": "slowtwitch-9486b57d6e",
+   "section": "other",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "I Usually Need Prescription Sunglasses. POVEC’s C1 Didn’t Make Me Miss Them",
+   "url": "https://www.slowtwitch.com/triathlon/i-usually-need-prescription-sunglasses-povecs-c1-didnt-make-me-miss-them/",
+   "date": "2026-12-13",
+   "published": "2026-12-13T22:24:14Z",
+   "category": "gear",
+   "sub": "Swim",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-8e2ee30143",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Knee Replacements Are on the Rise—But Runners May Be Less Likely to Need One",
+   "url": "https://www.runnersworld.com/health-injuries/a74680049/running-knee-health-arthritis-prevention/",
+   "date": "2026-12-13",
+   "published": "2026-12-13T19:34:17Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "cyclingnews-9c0ad2746e",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "‘I didn't expect it’ – Emiel Verstrynge surprises himself with second at Glasgow World Cup in first cyclo-cross race this season",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/i-didnt-expect-it-emiel-verstrynge-surprises-himself-with-second-in-glasgow-in-first-cyclo-cross-race-this-season/",
+   "date": "2026-12-13",
+   "published": "2026-12-13T17:32:49Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-818ac36873",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "‘One continuous wall of noise’ - Cameron Mason emotional as he picks up a first UCI Cyclo-Cross World Cup podium at home on Scottish soil",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/one-continuous-wall-of-noise-cameron-mason-emotional-as-he-picks-up-a-first-uci-cyclo-cross-world-cup-podium-at-home-on-scottish-soil/",
+   "date": "2026-12-13",
+   "published": "2026-12-13T16:52:53Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-bc931c26a4",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "‘I never gave up’ – Lucinda Brand fights back for Glasgow cyclo-cross World Cup podium",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/i-never-gave-up-lucinda-brand-fights-back-for-glasgow-cyclo-cross-world-cup-podium/",
+   "date": "2026-12-13",
+   "published": "2026-12-13T16:35:56Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-a4aba28b7d",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "World Cup Glasgow: Michael Vanthourenhout gives masterful performance in the mud to win his first elite men’s World Cup this season",
+   "url": "https://www.cyclingnews.com/races/uci-cyclo-cross-world-cup-glasgow-2026/men-elite/results/",
+   "date": "2026-12-13",
+   "published": "2026-12-13T15:28:06Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-7c4230becc",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I've never experienced anything quite like it' - Scottish junior Xander Graham, on his way to Visma-Lease a Bike's junior team, wins in Glasgow cyclo-cross World Cup",
+   "url": "https://www.cyclingnews.com/pro-cycling/emerging-talents/ive-never-experienced-anything-quite-like-it-scottish-junior-xander-graham-on-his-way-to-visma-lease-a-bikes-junior-team-wins-in-glasgow-cyclo-cross-world-cup/",
+   "date": "2026-12-13",
+   "published": "2026-12-13T14:32:29Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-e6794b46b4",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "World Cup Glasgow: Sara Casasola powers flawlessly through mud to secure back-to-back wins in elite women's race",
+   "url": "https://www.cyclingnews.com/races/uci-cyclo-cross-world-cup-glasgow-2026/women-elite/results/",
+   "date": "2026-12-13",
+   "published": "2026-12-13T13:44:28Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "runnersworld-a1d0fdc95d",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "2 Common Running Habits to Avoid That Could Wreck Your Maintenance Training",
+   "url": "https://www.runnersworld.com/training/a74667116/maintenance-running-training-mistakes/",
+   "date": "2026-12-13",
+   "published": "2026-12-13T13:00:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-40e82a53c1",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Mathieu van der Poel reveals seven-race cyclo-cross calendar culminating in bid for ninth world title",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/mathieu-van-der-poel-reveals-seven-race-cyclo-cross-calendar-culminating-in-bid-for-ninth-world-title/",
+   "date": "2026-12-13",
+   "published": "2026-12-13T12:48:09Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "cyclingnews-211fd6f391",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "US Cyclocross National Championships: Pan-Am champion Lilliana O'Donnell takes solo victory in women's junior 17–18 title",
+   "url": "https://www.cyclingnews.com/races/usa-cycling-cyclocross-national-championships-2026/junior-women-17-18/results/",
+   "date": "2026-12-13",
+   "published": "2026-12-13T11:57:08Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "cyclingnews-790c9d8281",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "US Cyclocross National Championships: Finnley Sonnemann holds off Matthew Crabbe to win men's junior 17–18 title",
+   "url": "https://www.cyclingnews.com/races/usa-cycling-cyclocross-national-championships-2026/junior-men-17-18/results/",
+   "date": "2026-12-13",
+   "published": "2026-12-13T11:35:44Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "cyclingnews-2b130647ff",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I will see Remco more than my girlfriend' - Maxim Van Gils outlines Classics focus for 2027",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/i-will-see-remco-more-than-my-girlfriend-maxim-van-gils-outlines-classics-focus-for-2027/",
+   "date": "2026-12-13",
+   "published": "2026-12-13T11:32:03Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "220-3a028bb65d",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "How fit do you have to be to do a triathlon?",
+   "url": "https://www.220triathlon.com/training/beginners/how-fit-do-you-have-to-be-to-do-a-triathlon",
+   "date": "2026-12-13",
+   "published": "2026-12-13T08:51:11Z",
+   "kind": "news",
+   "series": [
+    "70.3",
+    "IRONMAN",
+    "T100"
+   ],
+   "minutes": 7
+  },
+  {
+   "id": "220-89f52357da",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "“I would hate for a young girl to think we should hide it” – Emma Pallant-Browne on the power of a viral moment",
+   "url": "https://www.220triathlon.com/blog/viral-triathlon-moments",
+   "date": "2026-12-13",
+   "published": "2026-12-13T08:30:00Z",
+   "kind": "news",
+   "pro_ids": [
+    "georgia-taylor-brown"
+   ],
+   "minutes": 3
+  },
   {
    "id": "cyclingnews-5d29393d7b",
    "section": "other",
@@ -9509,7 +9766,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-13T02:35:31Z"
+   "links_checked": "2026-12-14T02:21:22Z"
   },
   "T100": {
    "F": {
@@ -9528,7 +9785,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-13T02:35:31Z"
+   "links_checked": "2026-12-14T02:21:22Z"
   },
   "Pro Series": {
    "F": {

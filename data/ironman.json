@@ -129,7 +129,7 @@
   ]
  },
  "calendar": {
-  "fetched": "2026-12-13T02:35:31Z",
+  "fetched": "2026-12-14T02:21:22Z",
   "url": "https://www.ironman.com/races",
   "races": [
    {
@@ -161,18 +161,12 @@
     "name": "IRONMAN 70.3 Muscat",
     "date": "2027-02-06",
     "url": "https://www.ironman.com/races/im703-oman"
-   },
-   {
-    "series": "70.3",
-    "name": "IRONMAN 70.3 San Salvador",
-    "date": "2027-02-07",
-    "url": "https://www.ironman.com/races/im703-san-salvador"
    }
   ]
  },
  "attempts": {
   "calendar": {
-   "at": "2026-12-13T02:35:31Z",
+   "at": "2026-12-14T02:21:22Z",
    "ok": true,
    "status": 200
   },
