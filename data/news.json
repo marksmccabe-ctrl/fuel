@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-14T02:21:22Z",
+  "updated_at": "2026-12-15T08:11:08Z",
   "ai": true,
   "wt": true,
   "sources": {
@@ -79,7 +79,7 @@
   },
   "jobs": {
    "daily": "2026-12-14T02:21:22Z",
-   "results": "2026-12-08T00:14:35Z",
+   "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
    "pros": "2026-12-02T08:32:44Z"
@@ -9223,27 +9223,6 @@
     "IRONMAN"
    ],
    "minutes": 48
-  },
-  {
-   "id": "ttl-352dd408c3",
-   "section": "commentary",
-   "type": "episode",
-   "source": "That Triathlon Life",
-   "source_id": "ttl",
-   "title": "What actually happened at Kona: Paula Findlay's full race debrief from swim to finish line.",
-   "url": "https://thattriathlonlife.com/",
-   "date": "2026-10-15",
-   "published": "2026-10-15T07:00:00Z",
-   "kind": "podcast",
-   "pro_ids": [
-    "kat-matthews",
-    "solveig-l-vseth"
-   ],
-   "series": [
-    "70.3",
-    "IRONMAN"
-   ],
-   "minutes": 44
   }
  ],
  "standings": [
