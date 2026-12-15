@@ -129,21 +129,9 @@
   ]
  },
  "calendar": {
-  "fetched": "2026-12-14T02:21:22Z",
+  "fetched": "2026-12-15T08:20:38Z",
   "url": "https://www.ironman.com/races",
   "races": [
-   {
-    "series": "70.3",
-    "name": "IRONMAN 70.3 Bahrain",
-    "date": "2026-12-11",
-    "url": "https://www.ironman.com/races/im703-bahrain"
-   },
-   {
-    "series": "70.3",
-    "name": "IRONMAN 70.3 Florida",
-    "date": "2026-12-13",
-    "url": "https://www.ironman.com/races/im703-florida"
-   },
    {
     "series": "70.3",
     "name": "IRONMAN 70.3 Pucon",
@@ -161,12 +149,24 @@
     "name": "IRONMAN 70.3 Muscat",
     "date": "2027-02-06",
     "url": "https://www.ironman.com/races/im703-oman"
+   },
+   {
+    "series": "70.3",
+    "name": "IRONMAN 70.3 San Salvador",
+    "date": "2027-02-07",
+    "url": "https://www.ironman.com/races/im703-san-salvador"
+   },
+   {
+    "series": "70.3",
+    "name": "IRONMAN 70.3 Amdavad",
+    "date": "2027-02-14",
+    "url": "https://www.ironman.com/races/im703-amdavad"
    }
   ]
  },
  "attempts": {
   "calendar": {
-   "at": "2026-12-14T02:21:22Z",
+   "at": "2026-12-15T08:20:38Z",
    "ok": true,
    "status": 200
   },
