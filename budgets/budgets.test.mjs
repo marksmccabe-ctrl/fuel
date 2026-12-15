@@ -51,9 +51,15 @@
 //               (stillWhile: its document timeline's playback rate 0 through CDP Animation.setPlaybackRate, every animation on it
 //               stopped where it is, then 1 again; Page.setWebLifecycleState frozen does nothing to a shown page in this headless
 //               shell) and its drawings are replayed (a new app open) before every window, the first included. Over the limit, the
-//               screen is read again 20 s later, up to 3 reads (frameHost); still busy, its frame is not judged and the step fails
-//               with "host busy: frame not judged" (rule 'host busy'), never OK or FAIL on those windows. After a screen the host
-//               stayed busy for, the next ones get one read each until one finds it quiet. The reference is read at the start of the
+//               screen is read again 20 s later, up to 3 reads (frameHost); still busy, its frame is not judged (rule 'host busy':
+//               "frame not judged"), never OK or FAIL on those windows. After a screen the host
+//               stayed busy for, the next ones get one read each until one finds it quiet. After the walk the screens, and the
+//               self-tests, left host busy are read again, only those, in up to 8 passes in the same process (readAgain, BUDGET.passes),
+//               each reading started only once the reference reads quiet (a pass waits at most 20 minutes for that in all, quietMs;
+//               no reading starts later than 110 minutes after the step's start, endMs), on the same windows, tries and limits:
+//               every rule is run on the screen again and its failures count; a frame judged is never read again, and no failure
+//               but 'host busy' is ever read again or taken away. A screen still not judged at the end fails the step with its
+//               'host busy' line, as before. The reference is read at the start of the
 //               walk too; the OK line gives its range. A judged window must have been read at 6x (the CPU slowdown the kit gave the
 //               page for it, from RATES: frameCost's rate), or it is a 'frame' failure (not measured at 6x), and must have the screen
 //               moving (an animation running at both ends of it advanced at least half its length) and 30 frames, or it is a 'frame'
@@ -79,7 +85,17 @@
 //   of screens where they ran says), a window kept without the screen moving and no frame failure, a screen or a self-test the host
 //   stayed busy for with no 'host busy' line, fwMount calls (their spots and keys) never read at 6x), each such gap a FAIL line of its own,
 //   so a walk whose failure list was dropped still fails on each failure it found. Each screen's error lists (as opened and at 6x)
-//   are kept in the walk's record too, and the errors check takes them from there as well as from the list handed to it.
+//   are kept in the walk's record too, and the errors check takes them from there as well as from the list handed to it. The passes that
+//   read again what the host stayed busy for are recorded too (S.passes: what each set out to read, the reference before and around each
+//   reading, the state and failures of each) and held to the walk's record (gaps): a screen left busy with neither its 'host busy' line nor
+//   a recorded reading that judged it next to a quiet reference, a pass or a reading with no record, a screen read again that the walk did
+//   not leave busy or that was judged already, a reading started at a busy reference, a failure of the walk or of a pass no longer in the
+//   list: each a FAIL line of its own. The OK line says how many were read again.
+//   Self-tests of the reading again first, on made-up walks with no browser (againDecision, on every page): only the screens left busy are
+//   read again and, judged, pass; a failure on a later reading fails; a failure under any other rule is neither read again nor lost; one busy
+//   to the end, or a host never quiet, keeps its 'host busy' FAIL within the bounds; a self-test left busy is run again; each record of a
+//   pass dropped or false is a gap. And on plan-before, walk() itself next to a busy stand-in that stops after the walk: left busy, read
+//   again in one pass by every rule, and judged (its failure there the step's).
 //   Self-tests on plan-before (so the audit can't pass by measuring nothing), probes mounted through __fwk and then taken out:
 //   BUDGET holds the numbers read out of QUEUE.md's rule (1,200, 30, 4 ms, 6x, 50 ms), that text being main's QUEUE.md line when git
 //   can show it, and the last line names other numbers under other limits; the host limit (REF_MS) just above the highest quiet reading
@@ -116,16 +132,16 @@
 //   stand-in, stopped before the second read, from which the screen gets that much more work), under a frame budget of that added
 //   work (only a window that had it can be over): judged on the second read's windows, one 'frame' failure on that read's reading and
 //   reference, through the report FAIL 1 (the first read's windows under the budget; on a busy host, the second read's reference over
-//   the committed limit, a 'host busy' line instead when the reference alone reads busy too); the walk's frame block (walkFrame, as the walk runs it, with a failure list of
+//   the committed limit, a 'host busy' line instead, run again later); the walk's frame block (walkFrame, as the walk runs it, with a failure list of
 //   its own) with one scene, one bird (2 animations: a light screen, as the weather screens are with 3-7) and two scenes (over 4 ms)
 //   under the committed limits: each measured and judged (not "host busy"), the bird with no failure, the two scenes failed (3
 //   windows, the paused reading) and their list, through the report, ends FAIL 1 with that line, no ok for the frame rule and no OK
 //   title, and each trace, read from the two pages themselves, is reference, (app open, window) 1 to 3 times, reference, with the
 //   screen still through each reference read and moving through each window, every CPU slowdown given to the screen's page the rule's
 //   6x for a window then 1 (on a busy host these give a 'host busy' line instead,
-//   when the reference alone reads busy too; quiet alone, the screen pushed it up: a failure); that fallback (busyOr) on the busy
+//   and are run again after the walk with the screens left busy; never judged, the line stays); that fallback (busyOr) on the busy
 //   stand-in: 3 reads alone, a 'host busy' line and the self-test in the walk's state (a gap without the line), and on a quiet one:
-//   1 read, nothing; a screen whose animations are all
+//   1 read and the same, its line saying quiet alone; a screen whose animations are all
 //   paused: a 'frame' failure, not measured, and the state records it (a gap with no failures); a window read at 5x (the page's CDP
 //   session giving 5 when the kit asks for 6, so RATES says 5): refused, a 'frame' failure, not measured at 6x, the state a gap; a page
 //   opened again for a screen's calls outside the kit's browser (no slowdown from the kit, as walk() never opens one): its calls
@@ -179,10 +195,14 @@ const LEAD_MS = 10; /* the made-up caller's waits before its three fwMount calls
 const SLOW_MS = 80; /* the self-tests' deliberately slow build: ms of wall time building FW.bird again and again before its last string is mounted (well over the 50 ms insert budget at any slowdown: about 0.9 of it is in FW.bird, the rest the loop) */
 const LAY_ROWS = 3000; /* the layout self-test's table: rows whose column follows the spot's drawing (auto layout), so the spot's layout reads several ms */
 const BUSY_SPIN = 1.5; /* the self-tests' busy host stand-in: ms of wall time more work each frame on the reference, fixed (not tied to REF_MS), so it reads about 2.6-3.2 on a quiet host, inside the busy range; it must read at least HOST_BUSY_LOW */
-const BUDGET = { nodes: 1200, anims: 30, frameMs: 4, insMs: 50, rate: 6, win: 2000, tries: 3, refMs: REF_MS, hostTries: 3, waitMs: 20000 };
+const BUDGET = { nodes: 1200, anims: 30, frameMs: 4, insMs: 50, rate: 6, win: 2000, tries: 3, refMs: REF_MS, hostTries: 3, waitMs: 20000, passes: 8, quietMs: 1200000, endMs: 6600000 };
 /* tries: 2 s windows at most on a screen over frameMs, the lowest judged. refMs: the host reference's most on a quiet host (hostref.html's
    main-thread ms a frame at 6x; the frame is judged only next to readings at most this); hostTries: reads of a screen (reference, windows,
-   reference) while the host is busy, waitMs apart; then its frame is not judged */
+   reference) while the host is busy, waitMs apart; then its frame is not judged. No limits on the page but bounds on the reading again
+   (readAgain: only what the walk left host busy): passes, at most; quietMs, the most one pass waits in all for the reference to read quiet
+   (20 minutes: longer than Time Machine's hourly backup on the Mac Studio, about 16); endMs, no reading starts later than this after the step's
+   start (110 minutes: a walk on a busy host took up to 3182 s, 110 screens read again about 2000 s, and a backup or two to wait out;
+   tools/runkit.sh's limit for the step is 600 s more, longer than any one reading) */
 /* QUEUE.md's budgets rule word for word (RULES FOR ALL TEN above item 97; main 8c19078, line 1870). nodes, anims, frameMs, rate and insMs
    in BUDGET are its numbers: a self-test reads them out of this text (ruleNums) and compares, and when git can show main's QUEUE.md its
    budgets line must be this text. The step's last line is written from BUDGET (summary), so it says what was judged */
@@ -494,7 +514,7 @@ async function screenFrame(name, p, running, replay, REF, S, out, L = BUDGET, wa
   const H = await frameHost(() => frameLow(win, L), () => stillWhile(p, () => refCost(REF.p)), L, wait, S.hostBusy);
   const F = H.F, r = { F, H, refs: H.reads.map(x => x.refs.join('/')), own: null };
   const still = H.reads.flatMap(x => x.still).filter(Boolean), most = k => Math.max(0, ...still.map(s => s[k] || 0));
-  S.frames.push(name);
+  S.frames.push(name); S.host[name] = { judged: H.judged, refs: H.reads.map(x => x.refs) };
   if (!H.judged) { S.hostBusy = true; S.busy.push(name);
     out.push({ screen: name, rule: 'host busy', sel: 'the page', detail: 'frame not judged: the host reference read ' + r.refs.join(', ') + ' ms a frame at ' + L.rate + 'x just before / after the screen\'s windows (quiet at most ' + L.refMs + '; the screen held still meanwhile: its animations moved at most ' + most('ms') + ' ms and its main thread ran at most ' + most('task') + ' ms of tasks over a read), ' + H.reads.length + (H.reads.length > 1 ? ' reads ' + L.waitMs / 1000 + ' s apart' : ' read') + '; the screen read ' + H.reads.map(x => x.F.all.join('/')).join(', ') + ' ms there' });
     return r; }
@@ -560,14 +580,16 @@ function traceOk(T) {
   return n > 0 && i === t.length && T.reads.length === 2 * n && T.reads.every(x => x.ms != null && x.wall >= 1500 && x.ms <= 50)
     && T.wins.length >= w && T.wins.slice(0, w).every(x => x.n > 0 && x.ms >= x.wall / 2);
 }
-// a self-test that needs a quiet host was not judged: the reference read alone (the probes taken out), again waitMs later while busy, up
-// to hostTries reads. Busy alone too: the host is busy, a 'host busy' line (the step fails, no verdict) and the self-test in the walk's
-// state (S.selfBusy: the report holds it against the failures, so a dropped line is still a FAIL); quiet alone, the screen pushed the
-// reference up (busyHost false: the self-test fails)
+// a self-test that needs a quiet host was not judged: a 'host busy' line (the step fails, no verdict) and the self-test in the walk's state
+// (S.selfBusy: the report holds it against the failures, so a dropped line is still a FAIL), and it is run again with the screens left busy
+// (readAgain); never judged, the line stays. The reference is read alone too (the probes taken out), again waitMs later while busy, up to
+// hostTries reads, for the line: busy alone, the host is busy; quiet alone (busyHost false), the host went quiet just then or the screen
+// pushed the reference up, which the next run shows: then it is not judged there either, however quiet the host, and ends FAIL
 async function busyOr(name, Q, REF, FAILS, S = ST, L = BUDGET, wait = sleep) {
   const alone = []; for (let k = 0; k < L.hostTries; k++) { if (k) await wait(L.waitMs); alone.push((await refCost(REF.p)).ms); if (hostQuiet(alone.slice(-1), L)) break; }
   const busyHost = !hostQuiet(alone.slice(-1), L);
-  if (busyHost) { S.selfBusy.push(name); FAILS.push({ screen: name, rule: 'host busy', sel: 'the page', detail: 'not judged: the host reference read ' + Q.refs.join(', ') + ' ms a frame at ' + L.rate + 'x next to the screen (held still) and ' + alone.join(', ') + ' alone, ' + L.waitMs / 1000 + ' s apart (quiet at most ' + L.refMs + '): this self-test needs a quiet host' }); }
+  S.selfBusy.push(name);
+  FAILS.push({ screen: name, rule: 'host busy', sel: 'the page', detail: 'not judged: the host reference read ' + Q.refs.join(', ') + ' ms a frame at ' + L.rate + 'x next to the screen (held still) and ' + alone.join(', ') + ' alone' + (busyHost ? '' : ' (quiet alone: the host quiet again, or the screen pushed it up)') + ', ' + L.waitMs / 1000 + ' s apart (quiet at most ' + L.refMs + '): this self-test needs a quiet host' });
   return { busyHost, alone };
 }
 
@@ -585,20 +607,23 @@ const line = f => 'budgets ' + f.screen + ' · ' + f.rule + ' · ' + f.sel + ' �
 // the walk's state (the walk's own is ST; a self-test takes a fresh one): screens reached, broken and unhooked, those with art, fwMount
 // calls; for the frame rule the screens where FW animations ran (ran), those measured (frames), those the host stayed busy for (busy),
 // read again over 4 ms (again) or after a busy reading (waited), the quiet reference readings (refs), whether the host stayed busy on
-// the last screen (hostBusy) and the self-tests it stayed busy for (selfBusy, from busyOr); for the insert rule every screen with fwMount
+// the last screen (hostBusy), each measured screen's reference readings (host: judged, refs [before, after] of each read) and the
+// self-tests it stayed busy for (selfBusy, from busyOr; selfRun: how to run each again); for the reading again (readAgain) the failures found
+// before it that are no 'host busy' ones (kept) and each pass's record (passes); for the insert rule every screen with fwMount
 // calls and its spots (insFrom), the spots opened again at 6x and by which screen (insSeen) and those whose calls were read there
 // (insDone); per screen what the walk saw (by: the most nodes, running, unmounted and off-screen groups as it is and moving, running with
 // the page hidden, the frame judged or its window kept without the screen moving, the slowest call at 6x, and its error lists as opened
 // and at 6x: errs, errs6),
 // so the report can tell a number over its limit that no failure carries; the most of each number with its screen
-const walkState = () => ({ limits: null, wait: null, walked: [], skipped: [], screens: 0, broken: [], art: [], unhooked: [], ins: 0, ran: [], frames: [], again: [], refs: [], busy: [], selfBusy: [], waited: [], hostBusy: false, insSeen: new Map(), insFrom: [], insDone: new Set(), by: {}, max: { nodes: [0, ''], running: [0, ''], ins6: [0, ''], frame: [0, ''] } });
+const walkState = () => ({ limits: null, wait: null, walked: [], skipped: [], screens: 0, broken: [], art: [], unhooked: [], ins: 0, ran: [], frames: [], again: [], refs: [], busy: [], selfBusy: [], waited: [], hostBusy: false, host: {}, kept: [], passes: [], selfRun: new Map(), insSeen: new Map(), insFrom: [], insDone: new Set(), by: {}, max: { nodes: [0, ''], running: [0, ''], ins6: [0, ''], frame: [0, ''] } });
 // what the walk's state says each rule had to report (gaps(S, FAILS, L)[rule]: [screen, what] for each): a number over its limit on a
 // screen with no failure under that rule there, FW animations that ran on a screen the frame rule did not measure (and no frame failure
 // there, or its window kept without the screen moving and no frame failure; the screen with the most FW animations running counts as one
 // where they ran whatever S.ran says), a screen or a self-test the host stayed busy for with no 'host busy' failure, fwMount calls whose
 // spots were never read at 6x (and no 'insert' failure on the screen that opened them again). A walk that hands every failure on has
 // none; one whose failures were all dropped has one for each failure the walk found
-function gaps(S, FAILS, L = BUDGET) {
+// (gaps adds what the reading again must show: below)
+function gapsOf(S, FAILS, L = BUDGET) {
   const has = (rule, n) => FAILS.some(f => f.rule === rule && f.screen === n);
   const over = (k, lim, rule, what) => Object.keys(S.by).filter(n => S.by[n][k] != null && S.by[n][k] > lim && !has(rule, n)).map(n => [n, what(S.by[n][k])]);
   const keys = [...new Set(S.insFrom.map(x => x[1]))].filter(k => !S.insDone.has(k)), from = k => S.insFrom.filter(x => x[1] === k).map(x => x[0]);
@@ -614,12 +639,49 @@ function gaps(S, FAILS, L = BUDGET) {
       .concat(over('frame', L.frameMs, 'frame', v => 'judged at ' + v + ' ms a frame (budget ' + L.frameMs + ' ms) with no frame failure'))
       .concat(over('nomotion', 0, 'frame', v => 'its window was not measured with the screen\'s motion running, with no frame failure'))
       .concat(over('rateOff', 0, 'frame', v => 'its windows were not read at ' + L.rate + 'x, with no frame failure')),
-    'host busy': S.busy.concat(S.selfBusy).filter(n => !has('host busy', n)).map(n => [n, 'the host stayed busy for ' + (S.busy.includes(n) ? 'it' : 'this self-test') + ' with no host busy failure']),
+    'host busy': stillBusy(S, L).filter(n => !has('host busy', n)).map(n => [n, 'the host stayed busy for ' + (S.busy.includes(n) ? 'it' : 'this self-test') + ' with no host busy failure' + (S.passes.length ? ' and no record of a reading again that judged it' : '')]),
     insert: keys.filter(k => !has('insert', S.insSeen.get(k) || from(k)[0])).map(k => [S.insSeen.get(k) || from(k)[0], 'its fwMount calls (' + k + (from(k).length > 1 ? '; the same calls on ' + from(k).slice(1).join(', ') : '') + ') were never read at ' + L.rate + 'x'])
       .concat(over('ins6', L.insMs, 'insert', v => 'a fwMount call took ' + v + ' ms at ' + L.rate + 'x (budget ' + L.insMs + ' ms) with no insert failure'))
       .concat(over('notAt6', 0, 'insert', () => 'opened again for its fwMount calls not at ' + L.rate + 'x, with no insert failure'))
       .concat(over('motion6', 0, 'insert', () => 'opened again for its fwMount calls not as the walk opens a screen (Reduce Motion on or fred world\'s gate shut), with no insert failure')),
   };
+}
+// the reading again (readAgain) in the walk's state: a pass's reading x of one screen or self-test (self) judged it when its own record says
+// so three ways: judged, the reference just before and after its windows quiet (a self-test holds its own readings), and x.S, the state it
+// was read into, not listing it as left busy; a screen must also be one that state measured
+const judgedBy = (x, L) => x.judged && !x.S.busy.includes(x.name) && !x.S.selfBusy.includes(x.name) && (x.self || (hostQuiet(x.refs[x.refs.length - 1] || [], L) && x.S.frames.includes(x.name)));
+const settled = (S, n, L) => S.passes.some(P => P.reads.some(x => x.name === n && judgedBy(x, L)));
+// the screens and self-tests the walk left host busy that no later reading judged
+const stillBusy = (S, L = BUDGET) => [...new Set(S.busy.concat(S.selfBusy))].filter(n => !settled(S, n, L));
+// what was read again: its names (the screens, the self-tests), the readings, the passes
+function readings(S) { const X = S.passes.flatMap(P => P.reads), u = f => [...new Set(X.filter(f).map(x => x.name))]; return { screens: u(x => !x.self), selfs: u(x => x.self), n: X.length, passes: S.passes.length }; }
+const againSaid = S => { const A = readings(S), c = (n, w) => n + ' ' + w + (n === 1 ? '' : 's'); return c(A.screens.length, 'screen') + (A.selfs.length ? ' and ' + c(A.selfs.length, 'self-test') : '') + ' read again' + (A.n ? ' (' + c(A.n, 'reading') + ' in ' + A.passes + ' pass' + (A.passes === 1 ? '' : 'es') + ', the host busy in the walk)' : ''); };
+// every gap: the walk's own (gapsOf) and the reading again's, the passes' records held to the walk's: each reading's own state held to its
+// own failures (gapsOf again), each of those failures still in FAILS; every failure the walk had found before the passes still there (read
+// again, never read away); only what the walk left host busy read again, none of it after a reading that judged it, each reading started
+// at a quiet reference, a screen's by one run of walker; what a pass set out to read all read, unless it ended early and says so; the
+// passes numbered from 1 with none missing, at most L.passes
+function gaps(S, FAILS, L = BUDGET) {
+  const G = gapsOf(S, FAILS, L), add = (rule, n, w) => (G[rule] || (G[rule] = [])).push([n, w]), left = S.busy.concat(S.selfBusy), done = new Set();
+  for (const f of S.kept) if (!FAILS.includes(f)) add(f.rule, f.screen, 'failed before the screens left busy were read again ("' + f.detail.slice(0, 80) + '"), and that failure is gone');
+  S.passes.forEach((P, i) => {
+    const hb = (n, w) => add('host busy', n, w + ' (pass ' + P.n + ' of the reading again)');
+    if (P.n !== i + 1) hb(P.todo[0] || 'the walk', 'pass ' + (i + 1) + ' has no record');
+    if (P.n > L.passes) hb(P.todo[0] || 'the walk', 'read again in more than ' + L.passes + ' passes');
+    if (!P.ended) for (const n of P.todo) if (!P.reads.some(x => x.name === n)) hb(n, 'to be read again, with no record of the reading');
+    for (const x of P.reads) {
+      const at = ' (read again, pass ' + P.n + ')', g = gapsOf(x.S, x.fails, L);
+      for (const r of Object.keys(g)) for (const [n, w] of g[r]) add(r, n, w + at);
+      for (const f of x.fails) if (f.rule !== 'host busy' && !FAILS.includes(f)) add(f.rule, f.screen, 'failed when it was read again ("' + f.detail.slice(0, 80) + '"), and that failure is gone' + at);
+      if (!left.includes(x.name)) hb(x.name, 'read again though the walk did not leave it host busy');
+      if (done.has(x.name)) hb(x.name, 'read again after a reading that judged it');
+      if (!hostQuiet(x.gate.slice(-1), L)) hb(x.name, 'read again with the host reference at ' + (x.gate.slice(-1)[0] == null ? 'no reading' : x.gate.slice(-1)[0] + ' ms') + ' before it (quiet at most ' + L.refMs + ')');
+      if (!x.self && x.S.screens !== 1) hb(x.name, 'walker ran ' + x.S.screens + ' times for its reading');
+      if (x.judged && !judgedBy(x, L)) hb(x.name, 'recorded as judged, with the reference at ' + (x.refs[x.refs.length - 1] || []).join('/') + ' ms or its own state listing it as not judged');
+      if (judgedBy(x, L)) done.add(x.name);
+    }
+  });
+  return G;
 }
 // the insert re-open's key for a screen's fwMount calls (I: __fwIns): each call's spot and fwMount key ([the key]; a call with none:
 // the drawing's nodes, or emptied), sorted, once each. A screen whose calls have the same key as one already opened again is not opened
@@ -638,6 +700,7 @@ function insJudge(name, I, A0ins, out, L = BUDGET) {
 // walk's state (ST); log: where a note goes; L: the limits judged. The frame rule gets no ok when the host was busy on every screen it
 // would judge (nothing was judged by it)
 function report(C, FAILS, S, ERRS, log = console.log, L = BUDGET) {
+  const still = stillBusy(S, L), busyN = S.frames.filter(n => still.includes(n)).length, PR = S.passes.flatMap(P => P.reads.map(x => [x, ' (read again, pass ' + P.n + ')']));
   const rules = [
     ['motion', 'every screen opened with Reduce Motion off and fred world\'s gate open (html.fw-anim)'],
     ['nodes', 'at most ' + L.nodes + ' FW nodes on every screen (most: ' + S.max.nodes[0] + (S.max.nodes[1] ? ' on ' + S.max.nodes[1] : '') + ')'],
@@ -645,31 +708,75 @@ function report(C, FAILS, S, ERRS, log = console.log, L = BUDGET) {
     ['not mounted', 'every piece of fred world art is in a spot fwMount knows'],
     ['off screen', 'nothing running off screen'],
     ['background', 'nothing running with the page hidden'],
-    ['frame', 'at most ' + L.frameMs + ' ms main thread a frame at ' + L.rate + 'x where FW animations run, the whole screen (' + (S.frames.length ? (S.frames.length - S.busy.length) + ' screens judged' + (S.busy.length ? ' of ' + S.frames.length + ' (the others not judged, the host busy: below)' : '') + ', costliest ' + S.max.frame[0] + ' ms on ' + S.max.frame[1] + (S.again.length ? '; over ' + L.frameMs + ' ms on a first window, the lowest of up to ' + L.tries + ' kept: ' + S.again.join(', ') : '') : 'no screen had any running') + ')'],
-    ['host busy', 'every frame judged next to a quiet host (the host reference at most ' + L.refMs + ' ms a frame at ' + L.rate + 'x just before and just after its windows, the screen held still while it is read' + (S.refs.length ? ': ' + r2(Math.min(...S.refs)) + '-' + r2(Math.max(...S.refs)) + ' ms' : '') + (S.waited.length ? '; read again after a busy reading: ' + S.waited.join(', ') : '') + ')'],
+    ['frame', 'at most ' + L.frameMs + ' ms main thread a frame at ' + L.rate + 'x where FW animations run, the whole screen (' + (S.frames.length ? (S.frames.length - busyN) + ' screens judged' + (busyN ? ' of ' + S.frames.length + ' (the others not judged, the host busy: below)' : '') + ', costliest ' + S.max.frame[0] + ' ms on ' + S.max.frame[1] + (S.again.length ? '; over ' + L.frameMs + ' ms on a first window, the lowest of up to ' + L.tries + ' kept: ' + S.again.join(', ') : '') : 'no screen had any running') + ')'],
+    ['host busy', 'every frame judged next to a quiet host (the host reference at most ' + L.refMs + ' ms a frame at ' + L.rate + 'x just before and just after its windows, the screen held still while it is read' + (S.refs.length ? ': ' + r2(Math.min(...S.refs)) + '-' + r2(Math.max(...S.refs)) + ' ms' : '') + (S.waited.length ? '; read again after a busy reading: ' + S.waited.join(', ') : '') + (PR.length ? '; left busy by the walk, then ' + againSaid(S) : '') + ')'],
     ['insert', 'no fwMount call over ' + L.insMs + ' ms at ' + L.rate + 'x (' + (S.ins ? S.ins + ' calls, slowest ' + S.max.ins6[0] + ' ms at ' + L.rate + 'x on ' + S.max.ins6[1] : 'no screen made any') + ')'],
   ];
   const seen = new Set(), G = gaps(S, FAILS, L);
   for (const [rule, ok] of rules) {
     const F = FAILS.filter(f => f.rule === rule).filter(f => { const k = line(f).replace(/ \((as the screen is|moving after a new app open)\)$/, ''); if (seen.has(k)) return false; seen.add(k); return true; }), g = G[rule] || [];
-    if (rule === 'frame' && !F.length && !g.length && S.frames.length && S.frames.length === S.busy.length) { log('  frame: no screen judged (the host busy on all ' + S.frames.length + ': below)'); continue; } /* no ok for a rule nothing was judged by */
+    if (rule === 'frame' && !F.length && !g.length && S.frames.length && S.frames.length === busyN) { log('  frame: no screen judged (the host busy on all ' + S.frames.length + ': below)'); continue; } /* no ok for a rule nothing was judged by */
     if (!F.length && !g.length) C.ok(true, ok);
     else { for (const f of F) C.ok(false, line(f)); for (const [n, w] of g) C.ok(false, line({ screen: n, rule, sel: 'the walk', detail: w })); }
   }
   const unknown = FAILS.filter(f => !rules.some(([r]) => r === f.rule));
   C.ok(!unknown.length, 'every failure is reported under its rule', unknown.map(line).slice(0, 4));
-  C.ok(!S.unhooked.length, 'every screen is the hooked copy (window.__fwk there)', S.unhooked);
-  C.ok(S.screens > 0 && !S.broken.length, 'every screen reached (' + S.screens + ')', S.broken);
-  /* the error lists handed on (ERRS) and those in the walk's record of each screen (S.by: errs as opened, errs6 at L.rate x) not among them */
-  const kept = Object.keys(S.by).flatMap(n => [[n, S.by[n].errs], [n + ' (at ' + L.rate + 'x)', S.by[n].errs6]]).filter(([, e]) => e && !ERRS.some(([, x]) => x === e));
+  const unhooked = S.unhooked.concat(PR.flatMap(([x, at]) => x.S.unhooked.map(n => n + at))), broken = S.broken.concat(PR.flatMap(([x, at]) => x.S.broken.map(n => n + at)));
+  C.ok(!unhooked.length, 'every screen is the hooked copy (window.__fwk there)', unhooked);
+  C.ok(S.screens > 0 && !broken.length, 'every screen reached (' + S.screens + ')', broken);
+  /* the error lists handed on (ERRS) and those in the walk's record of each screen (S.by: errs as opened, errs6 at L.rate x), and of each reading again, not among them */
+  const kept = [[S, '']].concat(PR.map(([x, at]) => [x.S, at])).flatMap(([Z, at]) => Object.keys(Z.by).flatMap(n => [[n + at, Z.by[n].errs], [n + ' (at ' + L.rate + 'x)' + at, Z.by[n].errs6]])).filter(([, e]) => e && !ERRS.some(([, x]) => x === e));
   const errs = ERRS.concat(kept).filter(([, e]) => e && e.length).map(([n, e]) => n + ': ' + e.slice(0, 2).join(' | '));
   C.ok(!errs.length, 'no page errors or console errors', errs.slice(0, 8));
+}
+
+// the reading again: what the walk left host busy (S.busy, S.selfBusy: not judged, no verdict), and only that, read again in the same
+// process, so a Mac busy now and then costs those screens' time and not the whole walk's. Up to L.passes passes; in each, every screen still
+// not judged, one at a time, each only once the host reference reads quiet (at most L.refMs; over it, read again L.waitMs later, the pass
+// waiting at most L.quietMs in all, then it ends), and none started later than L.endMs after the step's start. A reading is the walk's own
+// work on the screen (screen(name, S, FAILS, ERRS): run() and walker, every rule; a self-test's: S.selfRun's) into a state and a failure
+// list of its own, kept in the pass's record: its failures are added to FAILS and count, whatever the walk read there; the screen's 'host
+// busy' failure is taken away only when the record shows the frame judged between two quiet references (settled), and a judged screen is
+// never read again. No other failure is taken away, nor its screen read again for it. Still busy at the end: its 'host busy' failure
+// stays, with the readings added. ref: a reading of the host reference, {ms}; now: ms since the step's start
+async function readAgain(S, FAILS, ERRS, L, { ref, screen, wait, now, log = console.log }) {
+  S.kept = FAILS.filter(f => f.rule !== 'host busy');
+  let over = false;
+  for (let n = 1; n <= L.passes && !over; n++) {
+    const todo = stillBusy(S, L); if (!todo.length) break;
+    const P = { n, todo, gate: [], waited: 0, reads: [], ended: '' }; S.passes.push(P);
+    log('-- pass ' + n + ' of at most ' + L.passes + ': ' + todo.length + ' left host busy, read again, each once the host reference reads at most ' + L.refMs + ' ms: ' + todo.join(', '));
+    for (const name of todo) {
+      const gate = [];
+      for (;;) {
+        if (now() >= L.endMs) { over = true; P.ended = 'no reading starts later than ' + L.endMs / 1000 + ' s after the step\'s start'; break; }
+        const r = (await ref()).ms; gate.push(r); P.gate.push(r);
+        if (hostQuiet([r], L)) break;
+        if (P.waited + L.waitMs > L.quietMs) { P.ended = 'the host reference not quiet in ' + P.waited / 1000 + ' s of waits'; break; }
+        await wait(L.waitMs); P.waited += L.waitMs;
+      }
+      if (P.ended) break;
+      const self = S.selfBusy.includes(name), x = { name, self, gate, judged: false, refs: [], S: walkState(), fails: [] }, E = []; P.reads.push(x);
+      if (self) { const run1 = S.selfRun.get(name), q = run1 ? await run1(x.S, x.fails, E) : null; if (q) { x.judged = q.judged; x.refs = [q.refs]; } }
+      else { await screen(name, x.S, x.fails, E); const h = x.S.host[name]; if (h) { x.judged = h.judged; x.refs = h.refs; } }
+      for (const [m, e] of E) ERRS.push([m + ' (read again, pass ' + n + ')', e]);
+      FAILS.push(...x.fails.filter(f => f.rule !== 'host busy'));
+      for (const k of Object.keys(S.max)) if (x.S.max[k][0] > S.max[k][0]) S.max[k] = x.S.max[k];
+      S.refs.push(...x.S.refs); S.again.push(...x.S.again);
+      const ok = settled(S, name, L);
+      if (ok) for (let i = FAILS.length - 1; i >= 0; i--) if (FAILS[i].rule === 'host busy' && FAILS[i].screen === name) FAILS.splice(i, 1);
+      log('  again ' + name + ' (pass ' + n + '): ' + (ok ? 'judged' : 'host busy again, not judged') + ', the host reference ' + gate.join(', ') + ' before, ' + (x.refs.map(r => r.join('/')).join(', ') || 'none') + ' ms around its windows' + (x.fails.some(f => f.rule !== 'host busy') ? '; failures: ' + x.fails.filter(f => f.rule !== 'host busy').map(f => f.rule).join(', ') : ''));
+    }
+    log('   pass ' + n + ': ' + P.reads.length + ' read, ' + (todo.length - stillBusy(S, L).length) + ' judged, ' + P.waited / 1000 + ' s waited' + (P.ended ? '; ended: ' + P.ended : ''));
+  }
+  for (const n of stillBusy(S, L)) { const X = S.passes.flatMap(P => P.reads.filter(x => x.name === n)), f = FAILS.find(f => f.rule === 'host busy' && f.screen === n); if (f && S.passes.length) f.detail += '; read again ' + X.length + ' times in ' + S.passes.length + ' passes, still busy (' + (X.map(x => x.refs.map(r => r.join('/')).join(', ')).join(' | ') || 'the reference never quiet before it') + ')'; }
 }
 
 async function main() {
   if (!ARG || !fs.existsSync(ARG)) { console.log('usage: node budgets.test.mjs <null.html> [screen-name regex]' + (ARG ? '   (no such page: ' + ARG + ')' : '')); process.exitCode = 2; return; }
   const PAGE = path.resolve(ARG), SRC = fs.readFileSync(PAGE, 'utf8'), P = fwParts(SRC);
   const C = checker(), FAILS = [], ERRS = [];
+  if (SELF) await againDecision(C); /* (the reading again, on made-up walks: no browser) */
   if (SELF) partsDecision(C); /* (before the decision itself: a decision that lets a page with some of the parts through fails here, on that page too) */
   if (P.none) { C.done('no fred world in this page (before item 97): nothing to budget'); return; }
   if (!P.all) { C.ok(false, 'fred world in part: the page has ' + ['the bundle\'s tag (<script id="fwJs">)', 'window.FW', 'function fwMount('].filter((x, i) => [P.tag, P.fw, P.mount][i]).join(' and ') + ' but not ' + ['the bundle\'s tag (<script id="fwJs">)', 'window.FW', 'function fwMount('].filter((x, i) => ![P.tag, P.fw, P.mount][i]).join(' or '), P); C.done('fred world budgets'); return; }
@@ -724,12 +831,86 @@ function partsDecision(C) {
     C.ok(PG.every(x => x.ok), 'self-test: main\'s decision on fred world\'s parts, the step run on made-up pages: ' + PG.map(x => x.n + ' "' + x.last.slice(0, 40) + '" exit ' + x.code + (x.ok ? '' : ' (NOT as it should)')).join('; '), PG);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
+// the report on a walk (made up, or a self-test's own list and state), through the real checker under the limits L with the error lists E:
+// its lines, the last the checker's
+const rep = (fails, S, L = BUDGET, E = []) => { const out = [], cl = console.log, ec = process.exitCode; console.log = (...a) => out.push(a.join(' '));
+  try { const C2 = checker(); report(C2, fails, S, E, x => out.push(x), L); C2.done('TITLE'); } finally { console.log = cl; process.exitCode = ec; } return out; };
+const last = o => o[o.length - 1];
+// the reading again (readAgain), self-tested on made-up walks before any browser, through the real report: a walk of screens a, b, c whose
+// host stayed busy for those in busy, its failures fails, then readAgain with a made-up host reference (refs: its readings in order, the
+// last one repeated), clock (a reading 2 s, a screen 20 s, the waits as asked) and screens: plan[name] gives each later reading's outcome
+// in order, 'ok', 'busy', 'frame' (5.2 ms) or 'nodes' (1,300), the last repeated, put into the state and list as walker and screenFrame do
+async function madeAgain({ busy = ['a'], fails = [], plan = {}, refs = [1.2], L = BUDGET, by = {}, self = {} }) {
+  const f1 = (n, rule, detail) => ({ screen: n, rule, sel: 'the page', detail }), S = Object.assign(walkState(), { screens: 3, art: ['a', 'b', 'c'], ran: ['a', 'b', 'c'], frames: ['a', 'b', 'c'], refs: [1.3], max: { nodes: [10, 'a'], running: [3, 'a'], ins6: [0, ''], frame: [1.5, 'b'] } });
+  for (const n of ['a', 'b', 'c']) { S.by[n] = Object.assign({ errs: [], nodes: 10, running: 3 }, by[n]); if (!busy.includes(n) && S.by[n].frame == null) S.by[n].frame = 1.5; }
+  const FAILS = fails.map(([n, rule]) => f1(n, rule, 'made up, in the walk')), ERRS = [], read = [], k = {}, log = []; let t = 3000e3, i = 0, waits = 0;
+  const one = (n, seq) => seq[Math.min(k[n] = k[n] == null ? 0 : k[n] + 1, seq.length - 1)];
+  for (const n of busy) { (self[n] ? S.selfBusy : S.busy).push(n); FAILS.push(f1(n, 'host busy', 'frame not judged: made up')); }
+  for (const n of Object.keys(self)) S.selfRun.set(n, async (S2, F2) => { read.push(n); t += 20e3; const ok = one(n, self[n]) === 'ok'; if (!ok) { S2.selfBusy.push(n); F2.push(f1(n, 'host busy', 'not judged: made up')); } return { judged: ok, refs: ok ? [1.2, 1.3] : [1.2, 2.6] }; });
+  await readAgain(S, FAILS, ERRS, L, { log: x => log.push(x), now: () => t, wait: async ms => { t += ms; waits += ms; }, ref: async () => { t += 2e3; return { ms: refs[Math.min(i++, refs.length - 1)] }; },
+    screen: async (n, S2, F2, E2) => { const o = one(n, plan[n] || ['ok']); read.push(n); t += 20e3; S2.screens++; S2.art.push(n); S2.ran.push(n); S2.frames.push(n);
+      const b = S2.by[n] = { errs: [], nodes: o === 'nodes' ? 1300 : 10, running: 3 }; E2.push([n, b.errs]); if (o === 'nodes') F2.push(f1(n, 'nodes', '1300 FW nodes, made up'));
+      S2.host[n] = { judged: o !== 'busy', refs: [o === 'busy' ? [1.2, 2.6] : [1.2, 1.3]] };
+      if (o === 'busy') { S2.busy.push(n); F2.push(f1(n, 'host busy', 'frame not judged: made up')); return; }
+      S2.refs.push(1.2, 1.3); b.frame = o === 'frame' ? 5.2 : 1.4; S2.max.frame = [b.frame, n]; if (o === 'frame') F2.push(f1(n, 'frame', '5.2 ms main thread a frame, made up')); } });
+  return { S, FAILS, ERRS, read: read.join(' '), waits, t, log, out: rep(FAILS, S, L, ERRS), L };
+}
+async function againDecision(C) {
+  const FL = x => x.out.filter(l => l.startsWith('  FAIL ')), only = (x, n, rule) => FL(x).length === 1 && FL(x)[0].startsWith('  FAIL budgets ' + n + ' · ' + rule + ' · the page · ') && last(x.out) === 'FAIL 1', okd = x => /^OK: TITLE/.test(last(x.out)) && !FL(x).length;
+  const said = x => 'read ' + (x.read || 'nothing') + ', "' + last(x.out).slice(0, 9) + '"' + (FL(x).length ? ' with ' + FL(x).map(l => l.split(' · ').slice(0, 3).join(' · ').slice(15)).join('; ') : '');
+  // a busy screen read again and judged: only that one, OK, the last line and the report's host busy line say so; none left busy: no pass
+  const a1 = await madeAgain({ busy: ['a', 'c'], plan: { c: ['busy', 'ok'] } }), a0 = await madeAgain({ busy: [] });
+  C.ok(okd(a1) && a1.read === 'a c c' && a1.S.passes.length === 2 && a1.S.passes[1].todo.join() === 'c' && a1.out.some(l => /^ {2}ok at most 4 ms main thread a frame/.test(l) && l.includes('(3 screens judged, ')) && a1.out.some(l => l.startsWith('  ok every frame judged next to a quiet host') && l.includes('2 screens read again (3 readings in 2 passes'))
+    && summary(Object.assign(a1.S, { limits: BUDGET })).includes('; 2 screens read again (3 readings in 2 passes, the host busy in the walk)') && okd(a0) && !a0.S.passes.length && summary(a0.S).includes('; 0 screens read again'),
+    'self-test: the screens left host busy are read again, only those, on made-up walks of a, b and c: a and c left busy, c busy once more: ' + said(a1) + ' (the last line: "' + againSaid(a1.S) + '"); none left busy: ' + said(a0), { a1: a1.out, a0: a0.out });
+  // a reading again runs every rule and its failures count: over the frame budget on the second pass; over the nodes budget when judged
+  const a2 = await madeAgain({ plan: { a: ['busy', 'frame', 'ok'] } }), a3 = await madeAgain({ plan: { a: ['nodes', 'ok'] } });
+  C.ok(only(a2, 'a', 'frame') && a2.read === 'a a' && a2.S.max.frame[0] === 5.2 && only(a3, 'a', 'nodes') && a3.read === 'a', 'self-test: a screen read again and over the frame budget on the second pass: ' + said(a2) + '; over the nodes budget: ' + said(a3) + ' (a judged screen is not read again)', { a2: a2.out, a3: a3.out });
+  // a real failure is never read again nor read away: b's frame failure (its later reading would pass), and one under each other rule; a
+  // busy screen that failed another rule in the walk keeps that failure though its later reading is clean
+  const rules = ['motion', 'nodes', 'running', 'not mounted', 'off screen', 'background', 'frame', 'insert'], a4 = []; for (const x of rules) a4.push(await madeAgain({ fails: [['b', x]] }));
+  const a5 = await madeAgain({ fails: [['a', 'insert']] }), a6 = await madeAgain({ busy: [], fails: [['b', 'frame']] });
+  C.ok(a4.every((x, i) => x.read === 'a' && only(x, 'b', rules[i])) && a5.read === 'a' && only(a5, 'a', 'insert') && !a6.read && only(a6, 'b', 'frame'),
+    'self-test: a real failure is not read again: b failed (' + rules.join(', ') + ') with a left busy: ' + [...new Set(a4.map(x => x.read))].join(' / ') + ' read, "' + [...new Set(a4.map(x => last(x.out)))].join(' / ') + '" with b\'s failure; a left busy with an insert failure of its own: ' + said(a5) + '; nothing left busy: ' + said(a6), a4.concat(a5, a6).map(x => FL(x)));
+  // busy to the end: every pass used, its host busy failure kept, with the readings; a host that never reads quiet: nothing read, at most
+  // quietMs of waits a pass, no reading after endMs; a host quiet only after a while: read once it is
+  const a7 = await madeAgain({ plan: { a: ['busy'] } }), a8 = await madeAgain({ refs: [2.5] }), a9 = await madeAgain({ refs: [2.5, 1.81, 1.8] }), w8 = Math.max(...a8.S.passes.map(P => P.waited)), a10 = await madeAgain({ busy: ['a', 'b', 'c'], L: Object.assign({}, BUDGET, { endMs: 3000e3 + 30e3 }) });
+  C.ok(only(a7, 'a', 'host busy') && a7.S.passes.length === BUDGET.passes && /read again 8 times in 8 passes, still busy/.test(FL(a7)[0]) && only(a8, 'a', 'host busy') && !a8.read && w8 > 0 && w8 <= BUDGET.quietMs && a8.t <= BUDGET.endMs + BUDGET.waitMs + 4e3
+    && okd(a9) && a9.waits === 2 * BUDGET.waitMs && a9.S.passes[0].gate.join() === '2.5,1.81,1.8' && a10.read === 'a b' && only(a10, 'c', 'host busy'),
+    'self-test: a screen busy to the end keeps its host busy failure: ' + said(a7).slice(0, 60) + ' over ' + a7.S.passes.length + ' passes; a host that never reads quiet: ' + said(a8) + ', at most ' + w8 / 1000 + ' s of waits a pass, the last at ' + Math.round(a8.t / 1000) + ' s; the reference at ' + a9.S.passes[0].gate.join(', ') + ': ' + said(a9) + ' after ' + a9.waits / 1000 + ' s; the step\'s time over after two: ' + said(a10), { a7: FL(a7), a8: FL(a8), a9: FL(a9), a10: FL(a10) });
+  // a self-test left host busy is run again as a screen is: judged, its line is gone; never judged (or no way to run it again), it stays
+  const s1 = await madeAgain({ busy: ['self-test z'], self: { 'self-test z': ['busy', 'ok'] } }), s2 = await madeAgain({ busy: ['self-test z'], self: { 'self-test z': ['busy'] } });
+  C.ok(okd(s1) && s1.read === 'self-test z self-test z' && againSaid(s1.S).startsWith('0 screens and 1 self-test read again') && only(s2, 'self-test z', 'host busy'), 'self-test: a self-test left host busy is run again: busy then judged, "' + last(s1.out).slice(0, 9) + '"; busy to the end, "' + last(s2.out) + '" with its host busy line', { s1: s1.out, s2: s2.out });
+  // the report holds the passes' records to the walk's: each record dropped or false is a gap, a line of its own and no OK title
+  const D = { busy: ['a'], plan: { a: ['busy', 'ok'] } }, dropF = (x, f) => { const i = x.FAILS.findIndex(f); x.FAILS.splice(i, 1); };
+  const holds = [
+    ['every pass dropped', D, x => { x.S.passes = []; }, 'a', 'host busy'],
+    ['pass 1 of 2 dropped', D, x => { x.S.passes.shift(); }, 'a', 'host busy'],
+    ['the judging pass dropped', D, x => { x.S.passes.pop(); }, 'a', 'host busy'],
+    ['a reading dropped', D, x => { x.S.passes[0].reads = []; }, 'a', 'host busy'],
+    ['its reference busy', D, x => { x.S.passes[1].reads[0].refs = [[1.2, 1.9]]; }, 'a', 'host busy'],
+    ['its own state says busy', D, x => { const y = x.S.passes[1].reads[0]; y.S.busy.push('a'); y.fails.push({ screen: 'a', rule: 'host busy', sel: 'the page', detail: 'made up' }); }, 'a', 'host busy'],
+    ['started at a busy reference', D, x => { x.S.passes[1].reads[0].gate = [1.9]; }, 'a', 'host busy'],
+    ['a screen the walk judged, read again', D, x => { const y = x.S.passes[1].reads[0]; x.S.passes[1].reads.push(Object.assign({}, y, { name: 'b', S: Object.assign({}, y.S, { frames: ['b'] }) })); }, 'b', 'host busy'],
+    ['read again once judged', D, x => { const y = x.S.passes[1].reads[0]; x.S.passes[1].reads.push(Object.assign({}, y)); }, 'a', 'host busy'],
+    ['walker run twice for one reading', D, x => { x.S.passes[1].reads[0].S.screens = 2; }, 'a', 'host busy'],
+    ['more passes than the limit', Object.assign({ L: Object.assign({}, BUDGET, { passes: 2 }) }, D), x => { x.L = Object.assign({}, x.L, { passes: 1 }); }, 'a', 'host busy'],
+    ['a frame failure of a pass dropped from the list', { plan: { a: ['frame'] } }, x => dropF(x, f => f.rule === 'frame'), 'a', 'frame'],
+    ['and from the pass\'s own', { plan: { a: ['frame'] } }, x => { dropF(x, f => f.rule === 'frame'); x.S.passes[0].reads[0].fails = []; }, 'a', 'frame'],
+    ['a failure of the walk gone after the passes', { fails: [['b', 'insert']] }, x => dropF(x, f => f.rule === 'insert'), 'b', 'insert'],
+  ]; const hr = [];
+  for (const [w, o, f, n, rule] of holds) { const x = await madeAgain(o), was = last(x.out); f(x); x.out = rep(x.FAILS, x.S, x.L, x.ERRS); hr.push({ w, ok: /^FAIL \d+$/.test(last(x.out)) && FL(x).some(l => l.startsWith('  FAIL budgets ' + n + ' · ' + rule + ' · the walk · ')) && FL(x).every(l => l.includes(' · the walk · ')), was: was.slice(0, 9), fl: FL(x).map(l => l.slice(0, 220)) }); }
+  // an error on a page read again, in the pass's record and not handed on, fails the errors check
+  const ee = await madeAgain(D); ee.S.passes[1].reads[0].S.by.a.errs = ['made up error']; const eo = rep(ee.FAILS, ee.S, BUDGET, []);
+  hr.push({ w: 'an error of a page read again not handed on', ok: last(eo) === 'FAIL 1' && eo.some(l => l.startsWith('  FAIL no page errors or console errors') && l.includes('a (read again, pass 2): made up error')), fl: eo.slice(-2) });
+  C.ok(hr.every(x => x.ok), 'self-test: the report holds the passes\' records to the walk\'s: ' + hr.map(x => (x.ok ? '' : 'NOT ') + x.w).join('; ') + ': each ends FAIL with a line of its own', hr.filter(x => !x.ok));
+}
 // the step's last line (after the checker's OK), written from the limits the walk judged by (S.limits, which main holds to BUDGET) and the
 // walk's state, so it names the numbers it judged by
 const thousands = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 function summary(S) {
   const L = S.limits || BUDGET, rr = S.refs.filter(x => x != null), host = rr.length ? ' (host reference ' + r2(Math.min(...rr)) + '-' + r2(Math.max(...rr)) + ' ms, quiet at most ' + L.refMs + ')' : '';
-  return 'fred world budgets: ' + S.screens + ' screens' + (S.art.length ? ' (' + S.art.length + ' with fred world art)' : ' (none with fred world art yet: all zeros)') + ', at most ' + thousands(L.nodes) + ' FW nodes and ' + L.anims + ' running FW animations, nothing running off screen or hidden, ' + L.frameMs + ' ms a frame' + host + ' and ' + L.insMs + ' ms an insert at ' + L.rate + 'x' + (SELF ? '; self-tests on ' + SELF_SCREEN : '');
+  return 'fred world budgets: ' + S.screens + ' screens' + (S.art.length ? ' (' + S.art.length + ' with fred world art)' : ' (none with fred world art yet: all zeros)') + ', at most ' + thousands(L.nodes) + ' FW nodes and ' + L.anims + ' running FW animations, nothing running off screen or hidden, ' + L.frameMs + ' ms a frame' + host + ' and ' + L.insMs + ' ms an insert at ' + L.rate + 'x' + '; ' + againSaid(S) + (SELF ? '; self-tests on ' + SELF_SCREEN : '');
 }
 
 /* ================================================================ self-tests and the drawings' numbers, on one screen */
@@ -964,23 +1145,18 @@ async function selfTest(B, HOOKED, C, ERRS, REF, FAILS) {
     finally { await spin(REF.p, 0); }
     // a self-test not judged falls back on the reference read alone (busyOr): next to the busy stand-in, 3 reads (the waits not slept),
     // a 'host busy' line and the self-test in the walk's state (held against no failures, a host busy gap: the line dropped, the gap
-    // still fails the step); the host quiet (a limit no reading reaches), 1 read and nothing
+    // still fails the step); the host quiet (a limit no reading reaches), 1 read and the same, its line saying quiet alone
     const B0 = await busyOr('self-test quiet alone', { refs: [] }, REF, OB0, SB0, Object.assign({}, BUDGET, { refMs: 1e9 }), nowait);
     const gB = gaps(SB, [], BUDGET)['host busy'], gB2 = gaps(SB, OB, BUDGET)['host busy'];
     C.ok(!!B1 && B1.busyHost && B1.alone.length === BUDGET.hostTries && OB.length === 1 && OB[0].rule === 'host busy' && OB[0].screen === 'self-test busy alone' && SB.selfBusy.join() === 'self-test busy alone'
-      && gB.length === 1 && gB[0][0] === 'self-test busy alone' && !gB2.length && !B0.busyHost && B0.alone.length === 1 && !OB0.length && !SB0.selfBusy.length,
-      'self-test: a self-test not judged, its fallback (busyOr: the reference read alone) next to the busy host stand-in reads ' + (B1 ? B1.alone.join(', ') : '?') + ' ms over ' + (B1 ? B1.alone.length : 0) + ' reads: ' + (OB.length === 1 ? 'a host busy line' : OB.length + ' lines') + ' and the self-test in the walk\'s state (' + SB.selfBusy.join(', ') + '; held against no failures, ' + (gB.length ? 'a host busy gap' : 'no gap') + '); the host quiet, ' + B0.alone.length + ' read and ' + (OB0.length || SB0.selfBusy.length ? 'a line' : 'nothing'), { B1, OB, selfBusy: SB.selfBusy, gB, gB2, B0, OB0 });
+      && !/quiet alone/.test(OB[0].detail) && gB.length === 1 && gB[0][0] === 'self-test busy alone' && !gB2.length && !B0.busyHost && B0.alone.length === 1 && OB0.length === 1 && OB0[0].rule === 'host busy' && /quiet alone/.test(OB0[0].detail) && SB0.selfBusy.join() === 'self-test quiet alone',
+      'self-test: a self-test not judged, its fallback (busyOr: the reference read alone) next to the busy host stand-in reads ' + (B1 ? B1.alone.join(', ') : '?') + ' ms over ' + (B1 ? B1.alone.length : 0) + ' reads: ' + (OB.length === 1 ? 'a host busy line' : OB.length + ' lines') + ' and the self-test in the walk\'s state (' + SB.selfBusy.join(', ') + '; held against no failures, ' + (gB.length ? 'a host busy gap' : 'no gap') + '); the host quiet, ' + B0.alone.length + ' read and ' + (OB0.length && SB0.selfBusy.length ? 'the same, its line saying quiet alone' : 'no line'), { B1, OB, selfBusy: SB.selfBusy, gB, gB2, B0, OB0 });
     const sr = Q1 && Q2 ? Q1.H.reads.concat(Q2.H.reads).flatMap(x => x.refs) : [];
     const busyOk = BUDGET.refMs < HOST_BUSY_LOW && sr.length === 2 * (BUDGET.hostTries + 1) && sr.every(r => r != null && r >= HOST_BUSY_LOW)
       && O1.length === 1 && O1[0].rule === 'host busy' && Q1.H.reads.length === BUDGET.hostTries && O2.length === 1 && O2[0].rule === 'host busy' && Q2.H.reads.length === 1 && S0.busy.length === 2 && !S0.refs.length && S0.hostBusy;
     Q3 = await screenFrame('self-test quiet again', p, fGo ? fGo.running : 0, true, REF, S0, O3, Object.assign({}, BUDGET, { refMs: 1e9, frameMs: 1e9 }), nowait);
     const againOk = Q3.H.judged && Q3.H.reads.length === 1 && !O3.length && !S0.hostBusy && S0.refs.length === 2;
     C.ok(!!fGo && busyOk && againOk, 'self-test: the walk\'s frame on one screen with the scene moving, next to a busy host stand-in (' + BUSY_SPIN + ' ms more work a frame on the reference, fixed): the reference reads ' + sr.join(', ') + ' ms (at least the lowest busy reading on record, ' + HOST_BUSY_LOW + ', and the committed limit ' + BUDGET.refMs + ' under it), and it is ' + (Q1 && !Q1.H.judged ? 'not judged ("host busy")' : 'judged') + ' after ' + (Q1 && Q1.H.reads.length) + ' reads; the next screen gets ' + (Q2 && Q2.H.reads.length) + '; the host quiet again, the next screen gets ' + Q3.H.reads.length + ' read, ' + (Q3.H.judged ? 'judged' : 'not judged') + ', and the host is ' + (S0.hostBusy ? 'still' : 'no longer') + ' busy', { O1, O2, O3, S0, sr, reads1: Q1 && Q1.H.reads.length, reads2: Q2 && Q2.H.reads.length });
-    // the report on a walk (made up, or a self-test's own list and state), through the real checker under the limits L with the error
-    // lists E: its lines, the last the checker's
-    const rep = (fails, S, L = BUDGET, E = []) => { const out = [], cl = console.log, ec = process.exitCode; console.log = (...a) => out.push(a.join(' '));
-      try { const C2 = checker(); report(C2, fails, S, E, x => out.push(x), L); C2.done('TITLE'); } finally { console.log = cl; process.exitCode = ec; } return out; };
-    const last = o => o[o.length - 1];
     // a walk whose every failure the report must give: 'FAIL n' (n its failures), each failure's line, no ok for the frame rule and no OK title
     const repFails = (out, fails) => fails.length > 0 && last(out) === 'FAIL ' + fails.length && fails.every(f => out.includes('  FAIL ' + line(f))) && !out.some(x => /^ {2}ok at most [\d.]+ ms main thread a frame/.test(x)) && !out.some(x => /^OK:/.test(x));
     // the walk's frame block (walkFrame, as the walk runs it) under the committed limits on a quiet host: one scene moving, one bird (2
@@ -991,8 +1167,14 @@ async function selfTest(B, HOOKED, C, ERRS, REF, FAILS) {
     // never "host busy", and their list through the report ends 'FAIL 1' with that line, no ok for the frame rule and no OK title; the
     // trace reference, (app open, window) 1 to 3 times, reference, the screen still through each reference read and moving through each
     // window. On a busy host (not judged and the reference alone busy too) a 'host busy' line instead (the report the same with that
-    // line); quiet alone, the screen pushed the reference up: a failure
-    const traced = async (name, ids, mountNew, L, k = 'scene') => { /* the drawings (DRAWINGS' k) in spots ids (mounted here when mountNew), taken out after */
+    // line), and it is run again with the screens left busy
+    // The self-tests that need a quiet host (QT, each by its name; quietTest): run here on this page into the walk's state and list (ST,
+    // FAILS); left host busy, each is run again after the walk (ST.selfRun, readAgain) on the self-test screen opened anew, whole, its line
+    // through the checker again (again true: its drawing is mounted there, not on the page already)
+    const QT = {}, quietTest = async name => { await QT[name](p, ST, FAILS, false);
+      if (ST.selfBusy.includes(name)) ST.selfRun.set(name, async (S2, F2, E2) => { const y = await openScreen(HOOKED, s, { browser: B, motion: true }); E2.push([name, y.errors]);
+        try { if (y.fail) { S2.broken.push(name + ': ' + y.fail); return null; } return await QT[name](y.p, S2, F2, true); } finally { await y.close(); } }); };
+    const traced = async (p, name, ids, mountNew, L, SQ, FQ, k = 'scene') => { /* the drawings (DRAWINGS' k) in spots ids (mounted here when mountNew), taken out after */
       const d = DRAWINGS.find(x => x.k === k);
       if (mountNew) for (const id of ids) { await probe(p, id, d.cls, d.css); await mountJs(p, id, k, 'kit:' + id); }
       const A0 = await audit(p);
@@ -1003,15 +1185,18 @@ async function selfTest(B, HOOKED, C, ERRS, REF, FAILS) {
       try { Q = await walkFrame(name, p, A0, go || await audit(p), REF, S, O, info, L); } finally { T = await done(); await unmount(p, ids); }
       /* every CPU slowdown the kit gave the screen's page through it: the rule's rate for each window, then 1 */
       const kq = RATES.get(p).slice(k0), rOk = kq.length >= 2 && kq.length % 2 === 0 && kq.every((r, i) => r === (i % 2 ? 1 : RULE.rate));
-      const measured = !!Q && S.frames.includes(name) && info.frame === Q.F.ms, tOk = !!go && !!Q && traceOk(T) && rOk, b = Q && !Q.H.judged ? await busyOr(name, Q, REF, FAILS) : null;
+      const measured = !!Q && S.frames.includes(name) && info.frame === Q.F.ms, tOk = !!go && !!Q && traceOk(T) && rOk, b = Q && !Q.H.judged ? await busyOr(name, Q, REF, FQ, SQ) : null;
       S.screens = 1; S.art.push(name);
       const said = Q ? T.order + '; the screen moved ' + T.reads.map(x => x.ms + ' ms in ' + x.wall).join(', ') + ' through the reference reads, ' + T.wins.map(x => x.ms + ' in ' + x.wall).join(', ') + ' through the windows; the CPU slowdowns given to its page ' + kq.join(', ') + (rOk ? '' : ' (not the rule\'s ' + RULE.rate + ' then 1)') : 'none';
-      const how = !Q ? 'not measured (walkFrame gave no reading)' : Q.H.judged ? 'judged, the reference ' + Q.refs.join(', ') + ' ms next to it (at most ' + L.refMs + '; the screen ' + Q.F.all.join(', ') + ' ms)' : 'not judged, the reference ' + Q.refs.join(', ') + ' next to it and ' + b.alone.join(', ') + ' alone: ' + (b.busyHost ? 'the host busy (a host busy line)' : 'the screen pushed it up');
-      return { Q, O, S, T, tOk, b, measured, rep: rep(O, S, L), running: go ? go.running : 0, said, how };
+      const how = !Q ? 'not measured (walkFrame gave no reading)' : Q.H.judged ? 'judged, the reference ' + Q.refs.join(', ') + ' ms next to it (at most ' + L.refMs + '; the screen ' + Q.F.all.join(', ') + ' ms)' : 'not judged, the reference ' + Q.refs.join(', ') + ' next to it and ' + b.alone.join(', ') + ' alone: the host busy' + (b.busyHost ? '' : ' (or the screen pushed it up)') + ', a host busy line, run again later';
+      return { Q, O, S, T, tOk, b, measured, rep: rep(O, S, L), running: go ? go.running : 0, said, how, got: { judged: !!Q && Q.H.judged, refs: Q ? Q.H.refs : [] } };
     };
-    const one = await traced('self-test one scene', ['fwkF'], false, BUDGET);
-    const oneOk = one.measured && (one.Q.H.judged ? !one.O.some(f => f.rule === 'host busy') : one.b.busyHost);
+    QT['self-test one scene'] = async (p, SQ, FQ, again) => {
+    const one = await traced(p, 'self-test one scene', ['fwkF'], again, BUDGET, SQ, FQ);
+    const oneOk = one.measured && (one.Q.H.judged ? !one.O.some(f => f.rule === 'host busy') : !!one.b);
     C.ok(one.tOk && oneOk, 'self-test: the walk\'s frame on one screen with one scene moving (' + one.running + ' running) under the committed limits: ' + one.how + '; its trace ' + one.said, { O: one.O, T: one.T, refs: one.Q && one.Q.refs });
+    return one.got; };
+    await quietTest('self-test one scene');
     // the host busy on a screen's first read only: a heavier stand-in on the reference (SPIN4 ms more work a frame) stopped in the wait
     // before the second read, and the screen (a scene of its own) given SPIN4 ms more work a frame from then on, so only the second read's
     // windows can read over SPIN4 (the scene alone reads about 2 at 6x, 5.6-7 next to a busy host); a host limit between the two (the
@@ -1020,7 +1205,8 @@ async function selfTest(B, HOOKED, C, ERRS, REF, FAILS) {
     // one 'frame' failure on that read's reading next to that read's reference, which the report gives ('FAIL 1' with its line), while
     // the first read's windows are under the budget (judging them would pass the screen). It needs a quiet host after the stand-in: with
     // the second read's reference over the committed limit (the host busy, so neither read was next to a quiet host) and the case not
-    // met, the reference is read alone (busyOr): busy too, a 'host busy' line (the step fails, no verdict); quiet alone, a failure
+    // met, a 'host busy' line (busyOr: no verdict), and it is run again later
+    QT['self-test busy then quiet'] = async (p, SQ, FQ) => {
     await probe(p, 'fwkL', 'fw-scene fw-phone', 'width:360px'); await mountJs(p, 'fwkL', 'scene', 'kit:l');
     const lGo = await until(async () => { const x = spotOf(await audit(p), 'fwkL'); return x && x.go && x.running ? x : null; }, 3000);
     const SPIN4 = 7, FRAME4 = SPIN4, L4 = Object.assign({}, BUDGET, { refMs: 6, frameMs: FRAME4 }), S4 = walkState(), O4 = []; let Q4 = null, w4 = 0;
@@ -1032,14 +1218,22 @@ async function selfTest(B, HOOKED, C, ERRS, REF, FAILS) {
     const ok4 = r4.length === 2 && w4 === 1 && r4[0].refs.some(r => r > L4.refMs) && Q4.H.judged && Q4.F === r4[1].F && Q4.F.ms > SPIN4 && r4[0].F.all.every(x => x < FRAME4) && Q4.H.refs.join(' ') === r4[1].refs.join(' ') && Q4.H.refs.every(r => r <= L4.refMs)
       && O4.length === 1 && O4[0].rule === 'frame' && O4[0].detail.startsWith(Q4.F.ms + ' ms main thread a frame') && O4[0].detail.includes('the host reference ' + Q4.H.refs.join('/') + ' ms (quiet)') && repFails(rep4, O4)
       && S4.max.frame[0] === Q4.F.ms && S4.refs.join(' ') === Q4.H.refs.join(' ') && S4.waited.length === 1 && /\(2 reads\)$/.test(S4.waited[0]);
-    const quiet4 = r4.length === 2 && r4[1].refs.every(r => r != null && r <= BUDGET.refMs), b4 = !ok4 && !quiet4 ? await busyOr('self-test busy then quiet', { refs: r4.length ? r4[r4.length - 1].refs : [] }, REF, FAILS) : null;
-    C.ok(!!lGo && (ok4 || !!(b4 && b4.busyHost)),
-      'self-test: the walk\'s frame on one screen, the host busy on its first read only (the reference, then the windows: ' + r4s + ' ms), a ' + FRAME4 + ' ms budget: ' + (ok4 || !b4 ? 'judged on the second read, ' + Q4.F.ms + ' ms (only that read\'s windows had the screen\'s ' + SPIN4 + ' ms more work a frame), next to that read\'s reference ' + Q4.H.refs.join('/') + ', ' + (O4.length === 1 && O4[0].rule === 'frame' ? 'a frame failure on that reading' : O4.length + ' failures') + ' ("' + last(rep4) + '" through the report; the first read\'s windows ' + (r4.length && r4[0].F.all.every(x => x < FRAME4) ? 'under' : 'not under') + ' the budget), and ' + (S4.waited.length ? 'listed as read again' : 'not listed as read again') : 'the second read\'s reference over ' + BUDGET.refMs + ' (the host busy) and ' + b4.alone.join(', ') + ' alone: ' + (b4.busyHost ? 'the host busy (a host busy line)' : 'quiet alone')), { reads: r4.map(x => ({ refs: x.refs, F: x.F.all })), F: Q4.F.ms, refs: Q4.H.refs, O4, waited: S4.waited, rep: rep4, alone: b4 && b4.alone });
-    const bird = await traced('self-test one bird', ['fwkK'], true, BUDGET, 'bird');
-    C.ok(bird.tOk && bird.measured && (bird.Q.H.judged ? !bird.O.length : bird.b.busyHost), 'self-test: the walk\'s frame on one screen with one bird moving (' + bird.running + ' running: a light screen, as the weather screens are with 3-7) under the committed limits: ' + bird.how + (bird.O.length ? '; failures: ' + bird.O.map(f => f.rule + ' ' + f.detail.slice(0, 80)).join(' | ') : ', no failure') + '; its trace ' + bird.said, { O: bird.O, T: bird.T, refs: bird.Q && bird.Q.refs });
-    const two = await traced('self-test two scenes', ['fwkG', 'fwkH'], true, BUDGET);
-    const twoOk = two.measured && (two.Q.H.judged ? two.O.length === 1 && two.O[0].rule === 'frame' && two.Q.F.ms > BUDGET.frameMs && two.Q.F.all.length === BUDGET.tries && two.Q.own != null && two.Q.own < two.Q.F.ms : two.b.busyHost);
+    const quiet4 = r4.length === 2 && r4[1].refs.every(r => r != null && r <= BUDGET.refMs), b4 = !ok4 && !quiet4 ? await busyOr('self-test busy then quiet', { refs: r4.length ? r4[r4.length - 1].refs : [] }, REF, FQ, SQ) : null;
+    C.ok(!!lGo && (ok4 || !!b4),
+      'self-test: the walk\'s frame on one screen, the host busy on its first read only (the reference, then the windows: ' + r4s + ' ms), a ' + FRAME4 + ' ms budget: ' + (ok4 || !b4 ? 'judged on the second read, ' + Q4.F.ms + ' ms (only that read\'s windows had the screen\'s ' + SPIN4 + ' ms more work a frame), next to that read\'s reference ' + Q4.H.refs.join('/') + ', ' + (O4.length === 1 && O4[0].rule === 'frame' ? 'a frame failure on that reading' : O4.length + ' failures') + ' ("' + last(rep4) + '" through the report; the first read\'s windows ' + (r4.length && r4[0].F.all.every(x => x < FRAME4) ? 'under' : 'not under') + ' the budget), and ' + (S4.waited.length ? 'listed as read again' : 'not listed as read again') : 'the second read\'s reference over ' + BUDGET.refMs + ' (the host busy) and ' + b4.alone.join(', ') + ' alone: the host busy, a host busy line, run again later'), { reads: r4.map(x => ({ refs: x.refs, F: x.F.all })), F: Q4.F.ms, refs: Q4.H.refs, O4, waited: S4.waited, rep: rep4, alone: b4 && b4.alone });
+    return { judged: !b4, refs: Q4.H.refs }; };
+    await quietTest('self-test busy then quiet');
+    QT['self-test one bird'] = async (p, SQ, FQ) => {
+    const bird = await traced(p, 'self-test one bird', ['fwkK'], true, BUDGET, SQ, FQ, 'bird');
+    C.ok(bird.tOk && bird.measured && (bird.Q.H.judged ? !bird.O.length : !!bird.b), 'self-test: the walk\'s frame on one screen with one bird moving (' + bird.running + ' running: a light screen, as the weather screens are with 3-7) under the committed limits: ' + bird.how + (bird.O.length ? '; failures: ' + bird.O.map(f => f.rule + ' ' + f.detail.slice(0, 80)).join(' | ') : ', no failure') + '; its trace ' + bird.said, { O: bird.O, T: bird.T, refs: bird.Q && bird.Q.refs });
+    return bird.got; };
+    await quietTest('self-test one bird');
+    QT['self-test two scenes'] = async (p, SQ, FQ) => {
+    const two = await traced(p, 'self-test two scenes', ['fwkG', 'fwkH'], true, BUDGET, SQ, FQ);
+    const twoOk = two.measured && (two.Q.H.judged ? two.O.length === 1 && two.O[0].rule === 'frame' && two.Q.F.ms > BUDGET.frameMs && two.Q.F.all.length === BUDGET.tries && two.Q.own != null && two.Q.own < two.Q.F.ms : !!two.b);
     C.ok(two.tOk && twoOk && repFails(two.rep, two.O), 'self-test: the walk\'s frame on one screen with two scenes moving (' + two.running + ' running) under the committed limits: ' + (two.Q && two.Q.H.judged ? 'judged, the reference ' + two.Q.refs.join(', ') + ' ms next to it, a frame failure (' + two.Q.F.all.join(', ') + ' ms; ' + two.Q.own + ' paused), not "host busy"' : two.how) + '; its failures through the report: "' + last(two.rep) + '" with ' + (two.O.length === 1 ? 'its ' + two.O[0].rule + ' line' : two.O.length + ' lines') + ', no ok for the frame rule, no OK title; its trace ' + two.said, { O: two.O, T: two.T, refs: two.Q && two.Q.refs, rep: two.rep });
+    return two.got; };
+    await quietTest('self-test two scenes');
     // a screen whose animations are all paused (the bundle's .fw-paused on a scene): its window has no motion, so it is not measured (a
     // 'frame' failure), whatever it reads, and the walk's state records that window (held against no failures, a frame gap: dropped, the
     // failure would still show)
@@ -1078,14 +1272,15 @@ async function selfTest(B, HOOKED, C, ERRS, REF, FAILS) {
     // was measured, its calls, keyed by spot and fwMount key, read on a page opened at the rule's 6x with Reduce Motion off and the gate
     // open, its error lists as opened and at 6x kept and handed on), held against no failures, gives a gap under each of those rules. The
     // insert judged is the page opened again: the build's call as opened (1x) under the 50 ms, the one judged over it, more than 2.5x the
-    // 1x reading, and the failure's reading
+    // 1x reading, and the failure's reading. Its limits allow no pass (passes 0): left host busy, the whole self-test is run again later
+    QT['self-test walk'] = async (p, SQ, FQ) => {
     const per = await p.evaluate(() => { const F = window.FW, T = []; for (let r = 0; r < 5; r++) { const t = performance.now(); for (let i = 0; i < 200; i++) F.bird({}); T.push((performance.now() - t) / 200); } return T.sort((a, b) => a - b)[2]; });
-    const nW1 = Math.max(1, Math.round(BUILD_1X / per));
-    const LW = Object.assign({}, BUDGET, { nodes: 1, anims: 1, frameMs: 0.01 }), nW = s.name, SW = walkState(), OW = [], EW = [], outW = [];
+    const nW1 = QT.builds = QT.builds || Math.max(1, Math.round(BUILD_1X / per)); /* (run again later: the first run's number; a page opened anew, its code not yet compiled, reads a build 3-5 times slower, so too few) */
+    const LW = Object.assign({}, BUDGET, { nodes: 1, anims: 1, frameMs: 0.01, passes: 0 }), nW = s.name, SW = walkState(), OW = [], EW = [], outW = [];
     const cw = console.log, ew = process.exitCode; CTX_INIT = { fn: PROBE_INIT, arg: nW1 }; console.log = (...a) => outW.push(a.join(' '));
     try { const CW = checker(); await walk(B, HOOKED, CW, OW, EW, REF, SW, x => x.name === nW, LW, nowait); CW.done('TITLE'); }
     finally { console.log = cw; process.exitCode = ew; CTX_INIT = null; for (const [n, e] of EW) ERRS.push([n + ' (walk self-test)', e]); }
-    const busyW = SW.busy.includes(nW), bW = busyW ? await busyOr('self-test walk', { refs: [] }, REF, FAILS) : null;
+    const busyW = SW.busy.includes(nW), bW = busyW ? await busyOr('self-test walk', { refs: SW.host[nW].refs.map(x => x.join('/')) }, REF, FQ, SQ) : null;
     /* (an errors line, were the page to log any, is the errors check's: the walk's own failures are the other FAIL lines) */
     const aW = outW.filter(x => x.startsWith('  FAIL ')), fW = aW.filter(x => !x.startsWith('  FAIL no page errors or console errors')), mine = new Set(OW.map(f => '  FAIL ' + line(f)));
     const want = ['nodes', 'running', 'not mounted', 'off screen', 'background', busyW ? 'host busy' : 'frame', 'insert'];
@@ -1096,10 +1291,25 @@ async function selfTest(B, HOOKED, C, ERRS, REF, FAILS) {
     const recOk = byW.reduce === 0 && byW.shut === 0 && SW.ran.includes(nW) && SW.frames.includes(nW) && SW.insFrom.length === 1 && /#fwkW \[kit:w\]/.test(SW.insFrom[0][1]) && SW.insDone.size === 1 && byW.rate6 === RULE.rate && byW.reduce6 === 0 && byW.shut6 === 0 && insOk
       && SW.screens === 1 && SW.art.includes(nW) && !!byW.errs6 && EW.some(([n, e]) => n === nW && e === byW.errs) && EW.some(([n, e]) => n === nW + ' (at ' + LW.rate + 'x)' && e === byW.errs6);
     const headW = outW.includes('-- every screen (Reduce Motion off)') && !OW.some(f => f.rule === 'motion');
-    C.ok(!lack.length && !blind.length && recOk && headW && !!insW && fW.length > 0 && fW.every(x => mine.has(x)) && last(outW) === 'FAIL ' + aW.length && !outW.some(x => /^OK:/.test(x)) && (!busyW || bW.busyHost),
+    C.ok(!lack.length && !blind.length && recOk && headW && !!insW && fW.length > 0 && fW.every(x => mine.has(x)) && last(outW) === 'FAIL ' + aW.length && !outW.some(x => /^OK:/.test(x)) && (!busyW || !!bW),
       'self-test: the walk itself (walk()) on ' + nW + ' with probes put in by an init script, under limits of 1 node, 1 animation, 0.01 ms a frame and the committed ' + BUDGET.insMs + ' ms an insert: ' + (lack.length ? 'no failure or no line for ' + lack.join(', ') : 'a failure and its line in its own report for each of ' + want.join(', ')) + (insW ? ' (the slow build, ' + nW1 + ' FW.bird builds: ' + insW.detail.slice(0, 120) + ')' : ' (no insert failure for the slow build at 6x)') + '; the build\'s call ' + byW.ins1 + ' ms as opened (1x), ' + byW.ins6 + ' ms judged on the page opened again (' + (insOk ? 'under the budget, then over it, more than 2.5x' : 'NOT under the budget at 1x and over it, more than 2.5x, at 6x with one insert failure') + ')' + '; its report "' + last(outW) + '" with ' + (fW.every(x => mine.has(x)) ? 'the walk\'s own failures only' : 'lines that are not the walk\'s failures: ' + fW.filter(x => !mine.has(x)).map(x => x.slice(2, 120)).join(' | '))
-      + '; ' + (headW ? 'opened with Reduce Motion off (its header says so, no motion failure)' : 'its header or a motion failure says Reduce Motion was on') + '; its record of the screen ' + (recOk ? '(Reduce Motion off, the gate open, FW ran there, measured, its calls ' + (SW.insFrom[0] || [])[1] + ' read on a page opened at ' + byW.rate6 + 'x with Reduce Motion off and the gate open, ' + byW.ins6 + ' ms, its error lists kept and handed on)' : 'incomplete (Reduce Motion ' + byW.reduce + ', gate shut ' + byW.shut + ', opened again at ' + byW.rate6 + 'x, there Reduce Motion ' + byW.reduce6 + ' and gate shut ' + byW.shut6 + ')') + (blind.length ? ', with no failures, shows no gap under ' + blind.join(', ') : ', with no failures, shows a gap under each rule') + (busyW ? ' (the host busy: ' + (bW.busyHost ? 'busy alone too' : 'the screen pushed the reference up') + ')' : ''),
+      + '; ' + (headW ? 'opened with Reduce Motion off (its header says so, no motion failure)' : 'its header or a motion failure says Reduce Motion was on') + '; its record of the screen ' + (recOk ? '(Reduce Motion off, the gate open, FW ran there, measured, its calls ' + (SW.insFrom[0] || [])[1] + ' read on a page opened at ' + byW.rate6 + 'x with Reduce Motion off and the gate open, ' + byW.ins6 + ' ms, its error lists kept and handed on)' : 'incomplete (Reduce Motion ' + byW.reduce + ', gate shut ' + byW.shut + ', opened again at ' + byW.rate6 + 'x, there Reduce Motion ' + byW.reduce6 + ' and gate shut ' + byW.shut6 + ')') + (blind.length ? ', with no failures, shows no gap under ' + blind.join(', ') : ', with no failures, shows a gap under each rule') + (busyW ? ' (the host busy: ' + (bW.busyHost ? 'busy alone too' : 'quiet alone') + ', run again later)' : ''),
       { OW: OW.map(line), outW: outW.slice(-30), SW: { ran: SW.ran, frames: SW.frames, busy: SW.busy, insFrom: SW.insFrom, insDone: [...SW.insDone], by: SW.by } });
+    return { judged: !busyW, refs: ((SW.host[nW] || {}).refs || [[]]).slice(-1)[0] }; };
+    await quietTest('self-test walk');
+    // the walk itself with the host busy through it and quiet after (walk() as main runs it, its passes too): on the self-test screen, next
+    // to a busy stand-in on the reference (SPIN4 ms more work a frame: over 7, the limit here 6, any host without it at most 4.45) that the
+    // wait before the pass's second look at the reference stops. Left busy by the walk, then read again in one pass, through walker whole
+    // (the running and insert rules with it: its calls read again on a page opened at 6x), and judged there: under a frame budget of 0.01
+    // ms its one failure is that reading's, 'FAIL 1', no host busy line
+    const SPINP = 7, LP = Object.assign({}, BUDGET, { refMs: 6, frameMs: 0.01, insMs: 1e9, passes: 2 }), SP = walkState(), OP = [], EP = [], outP = []; let wP = 0;
+    const cp = console.log, ep = process.exitCode; await spin(REF.p, SPINP); console.log = (...a) => outP.push(a.join(' '));
+    try { const CP = checker(); await walk(B, HOOKED, CP, OP, EP, REF, SP, x => x.name === s.name, LP, async () => { wP++; if (SP.walked.length) await spin(REF.p, 0); }); CP.done('TITLE'); }
+    finally { console.log = cp; process.exitCode = ep; await spin(REF.p, 0); for (const [n, e] of EP) ERRS.push([n + ' (self-test, read again)', e]); }
+    const xP = SP.passes.length === 1 && SP.passes[0].reads.length === 1 ? SP.passes[0].reads[0] : null, bP = xP ? xP.S.by[s.name] || {} : {}, gP = xP ? xP.gate : [];
+    C.ok(!!xP && SP.busy.join() === s.name && !SP.host[s.name].judged && xP.judged && gP.length === 2 && gP[0] > LP.refMs && gP[1] <= LP.refMs && OP.length === 1 && OP[0].rule === 'frame' && parseFloat(OP[0].detail) === bP.frame && last(outP) === 'FAIL 1'
+      && bP.reduce === 0 && bP.shut === 0 && bP.nodes > 0 && bP.hidden === 0 && bP.rate6 === RULE.rate && bP.ins6 > 0 && xP.S.insDone.size === 1 && EP.some(([n, e]) => n === s.name + ' (read again, pass 1)' && e === bP.errs),
+      'self-test: the walk itself, the host busy through it and quiet after: ' + s.name + ' left host busy (the reference ' + ((SP.host[s.name] || {}).refs || []).map(r => r.join('/')).join(', ') + ' ms, the limit here ' + LP.refMs + '), then read again in ' + SP.passes.length + ' pass once the reference read ' + gP.join(', then ') + ', every rule again (' + bP.nodes + ' FW nodes, its calls at ' + bP.rate6 + 'x ' + bP.ins6 + ' ms), and judged: ' + (OP.length ? OP.map(f => f.rule + ' "' + f.detail.slice(0, 60) + '"').join(', ') : 'no failure') + ', "' + last(outP) + '"', { OP: OP.map(line), outP: outP.slice(-25), wP });
     // a screen opened with Reduce Motion on (walker on a page of its own, opened as walk() never does): a 'motion' failure and its line
     // through the report, and the walk's record of it (Reduce Motion on), held against no failures, a motion gap
     const sM = Object.assign({}, s, { name: 'self-test Reduce Motion' }), SM = walkState(), OM = [], EM = [];
@@ -1309,7 +1519,7 @@ const ST = walkState();
 // the walk: every screen of the shared list (run(), the options it is given: the page, the kit's browser, Reduce Motion off; only: the
 // screens picked, null for all) through walker into the state S and the list FAILS under the limits L, waiting with wait, then the report
 // (report) of what it found to the checker C. No defaults: main names its own (ST, every screen or BUDGETS' screen-name regex, BUDGET,
-// sleep) and holds the walk to them after (heldWalk); the walk self-test passes a state, list, checker, screen, limits and wait of its
+// sleep) and holds the walk to them after (heldWalk); the screens and self-tests left host busy are read again before the report (readAgain); the walk self-test passes a state, list, checker, screen, limits and wait of its
 // own. The header names the Reduce Motion it was run with (run()'s own option). Into S: the limits judged (limits: the last line is
 // written from them), the wait, the screens walked (walked: run()'s list) and skipped for their needs (skipped: run()'s lines)
 async function walk(B, HOOKED, C, FAILS, ERRS, REF, S, only, L, wait) {
@@ -1326,6 +1536,9 @@ async function walk(B, HOOKED, C, FAILS, ERRS, REF, S, only, L, wait) {
   console.log = (...a) => { const m = /^ {2}(.+?): skipped \(needs .*\)$/.exec(String(a[0])); if (m) S.skipped.push(m[1]); cl(...a); }; /* (run()'s line for a screen skipped for its needs) */
   try { R = await run(walker(B, HOOKED, REF, S, FAILS, ERRS, L), RO); } finally { console.log = cl; }
   S.walked = R.map(x => x.name);
+  /* what the host stayed busy for, read again (only that): a screen by run() and walker again, with a state and lists of its own */
+  await readAgain(S, FAILS, ERRS, L, { ref: () => refCost(REF.p), wait, now: () => Date.now() - T0,
+    screen: (n, S2, F2, E2) => run(walker(B, HOOKED, REF, S2, F2, E2, L), Object.assign({}, RO, { only: x => x.name === n })) });
   report(C, FAILS, S, ERRS, console.log, L);
   if (!S.art.length) console.log('  no screen has fred world art yet: 0 FW nodes, 0 FW animations and 0 fwMount calls on all ' + S.screens + ' screens, so the budgets have nothing to judge until a later item puts art on a screen');
   else console.log('  ' + S.art.length + ' of ' + S.screens + ' screens have fred world art or fwMount calls: ' + S.art.slice(0, 12).join(', ') + (S.art.length > 12 ? ' and ' + (S.art.length - 12) + ' more' : ''));

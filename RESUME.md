@@ -60,8 +60,23 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   Env: `KIT_ITEMS="91 93"` / `all` / `none` overrides the item choice. Leave it unset for an item's proof run, so the tests of every
   item merged before it run on its page too (item 95's first kit run had KIT_ITEMS=95 and left q91, the only test of its point 3,
   out). q93 gets `KIT_MAIN` (default <scratchpad>/fred/null.html) as its main page. `QNN_REPO` defaults to the checkout.
-  `KIT_TIMEOUT` defaults to 1500 s per step; budgets has its own, `KIT_TIMEOUT_BUDGETS` (default 2700 s: its walk of 194 screens takes
-  about 1400 s on a quiet Mac, and busy host readings add waits; item 102's kit step).
+  `KIT_TIMEOUT` defaults to 1500 s per step; budgets has its own, `KIT_TIMEOUT_BUDGETS` (default 7200 s: its walk of 225 screens takes
+  about 1800 s on a quiet Mac and up to 3200 on a busy one, and its reading again, below, starts nothing later than 6600 s).
+- budgets on a Mac busy now and then (item 105's kit step, Dec 15): the walk reads every screen once, as before; the screens and
+  self-tests it leaves `host busy: frame not judged`, and only those, are read again in the same process (readAgain in budgets.test.mjs),
+  in up to 8 passes, each reading started only once the host reference itself reads at most 1.8 ms (a pass waits up to 20 minutes for
+  that, longer than Time Machine's hourly backup; nothing starts later than 110 minutes in). No limit, window, try or rule changed: a
+  frame is judged only between two quiet references, a later reading runs every rule on the screen and its failures count, a judged
+  screen is not read again, and any other failure (frame, insert, nodes, running, background, errors ...) is never read again nor taken
+  away. One still busy at the end keeps its host busy FAIL. The report holds the passes' records to the walk's (a dropped or false record
+  is a FAIL line of its own) and the OK line says how many were read again (`; 0 screens read again` on a quiet Mac). In the log, `-- pass
+  N of at most 8` and `  again <screen> (pass N): judged ...` lines follow the walk. Budgets still wants the Mac mostly quiet for the walk (a
+  busy walk leaves more to read again), but no longer 50 quiet minutes in a row. An insert is judged whatever the host reference reads
+  beside it, as before, and never read away: journal-world-sun (main's World) reads 37-44 ms at 6x most times, but 52.3 once (Dec 11, the
+  reference 1.21/1.36 by its frame) and 50.5 once (Dec 15, 2.1/3.22), each the run's one `insert` FAIL. First whole run with the passes
+  (fred105/null.html, Dec 15, Spotify's renderer at 100-140% CPU and a Time Machine backup in the middle): 70 of 225 screens left busy, all 70
+  judged in pass 2 with no failure, 5623 s; `FAIL 1`, that 50.5 ms insert in the walk (41.3 when the screen was read again). Mutants of
+  this part: kit105/budmut/mut.py (not in the repo).
 - For main, use a main checkout: /home/user/fuel is on claude/lucid-thompson-dc7gqa (main + 91–93 unreviewed, v118), and its
   local `main` branch is stale (item 89). Setup: `git clone -q --no-checkout /home/user/fuel <scratchpad>/wt-main && git -C
   <scratchpad>/wt-main checkout -q --detach $(git -C /home/user/fuel rev-parse origin/main) && ln -sfn /home/user/fuel/node_modules
@@ -72,7 +87,7 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   (`kit2/logs/runkit-<date-time>-<pid>/<step>.log`, gitignored). Next comes one line per step, `name: <final line> (<n> s)`, and then
   `kit: OK: ...` or `kit: FAIL n of m steps`. Exit status 0 means every step passed. A step passes only when it exits 0 and its last
   line starts with `OK:`. To read it, `grep -E 'FAIL|Error'` the output. `FAIL n` means checks failed: see the `  FAIL ...` lines in
-  that step's log (budgets' `host busy ... frame not judged` lines mean the machine was busy while that screen's frame was read, with the screen held still: no verdict on its frame, neither OK nor FAIL; run budgets again when the machine is quiet). `FAIL (exit n) ...Error...` means the step crashed. `FAIL timeout` means it ran over the step limit. A line with
+  that step's log (budgets' `host busy ... frame not judged` lines mean the machine was busy every time that screen's frame was read, the passes after the walk too, with the screen held still: no verdict on its frame, neither OK nor FAIL; run budgets again when the machine is quieter). `FAIL (exit n) ...Error...` means the step crashed. `FAIL timeout` means it ran over the step limit. A line with
   nothing after `name:` or one that is missing means the run was cut off: open the log folder.
 - Proof on main (page fred/null.html, checkout wt-main at 0abc05b): answer 1752 pass, 0 fail. smoke 14 checks. contrast 80 screens,
   186 checks. layout OK at every width. inventory nothing removed. motion 88 screens, 54 checks. q91–q93 skipped. `kit: OK: 9 steps
