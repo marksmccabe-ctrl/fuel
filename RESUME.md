@@ -68,12 +68,13 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   that, longer than Time Machine's hourly backup; nothing starts later than 110 minutes in). No limit, window, try or rule changed: a
   frame is judged only between two quiet references, a later reading runs every rule on the screen and its failures count, a judged
   screen is not read again, and any other failure (frame, insert, nodes, running, background, errors ...) is never read again nor taken
-  away. One still busy at the end keeps its host busy FAIL. The report holds the passes' records to the walk's (a dropped or false record
+  away. One self-test rule did change: the five self-tests that need a quiet host, not judged but with the reference quiet alone right
+  after, used to fail at once ("the screen pushed it up"); now they count as host busy and run again in the passes (never judged: still FAIL). One still busy at the end keeps its host busy FAIL. The report holds the passes' records to the walk's (a dropped or false record
   is a FAIL line of its own) and the OK line says how many were read again (`; 0 screens read again` on a quiet Mac). In the log, `-- pass
   N of at most 8` and `  again <screen> (pass N): judged ...` lines follow the walk. Budgets still wants the Mac mostly quiet for the walk (a
   busy walk leaves more to read again), but no longer 50 quiet minutes in a row. An insert is judged whatever the host reference reads
   beside it, as before, and never read away: journal-world-sun (main's World) reads 37-44 ms at 6x most times, but 52.3 once (Dec 11, the
-  reference 1.21/1.36 by its frame) and 50.5 once (Dec 15, 2.1/3.22), each the run's one `insert` FAIL. First whole run with the passes
+  reference 1.21/1.36 by its frame) and 50.5 once (Dec 15, 2.1/3.22), each the run's one `insert` FAIL, and 50.3 once alone (Dec 11). First whole run with the passes
   (fred105/null.html, Dec 15, Spotify's renderer at 100-140% CPU and a Time Machine backup in the middle): 70 of 225 screens left busy, all 70
   judged in pass 2 with no failure, 5623 s; `FAIL 1`, that 50.5 ms insert in the walk (41.3 when the screen was read again). Mutants of
   this part: kit105/budmut/mut.py (not in the repo).

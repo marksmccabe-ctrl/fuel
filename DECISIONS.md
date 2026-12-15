@@ -6823,3 +6823,111 @@ For Mark: nothing new to decide. The card and the button look as before (the sam
   clipname FAIL 5; the four whose patched text moved or now sits beside the new lines, oneline FAIL 4, longcut FAIL 2 (the size list
   now SC_NS), red FAIL 11, darkred FAIL 10 (92 mutants in all). The fix touches only the tap's scMake, nothing fwMount, the race site
   or any screen shows, so budgetsall was not run.
+
+
+### Kit step
+
+- Kit step (Mac Studio, Dec 11 and Dec 15; app c54ee59 unchanged, cache v129, bundle v9; fred105/null.html rebuilt with mknull.sh, sha1
+  64d6d471, round 7's page byte for byte; main's page fred/null.html 26db949, sha1 f7f4613b; kit 6a091da at the start; probes and logs in
+  kit105/: shoot.mjs (opens each Share screen, shoots it and reads the race, the site, the banner and the button), shots/, waitline.sh and
+  waitfor.sh (wait for runkit's next line), budgets-loop.sh, budgets-loop2.sh and budgets-loop3.sh (budgets alone once the Mac is quiet: by
+  the busiest process, then by budgets' own host reference), budgets-again.sh (budgets alone once, as runkit runs it), hostref.mjs (a
+  reading of hostref.html in a browser of its own: it reads about 1-1.5 ms higher than budgets' own reading, so not used as the gate),
+  runs/). The kit and the worktree were clean when the step began (wt-q105 holds only its untracked node_modules link). The app closed on
+  Dec 11 at 17:35 in the middle of the step; it was taken up again on Dec 15 from these notes. No app change, no exemption; one kit change,
+  budgets (d819649: it reads again what the host was busy for, and its step limit; below).
+  - Screens: the five shot again on the final page (kit105/shots/, runs/shoot-fred105.log), each shows what its name says, the Share image
+    button under the whole site, seen (the hit test at its middle lands on it) and inside the screen, in the still pose (kitr6 and kitr7
+    played already, RW_DONE2): race-share-pr (kitr7, "PR 5:03:30", the site 356 x 213 at y 304, the button 164 x 44 at y 533), -place
+    (kitr6, "#3 of 30 AG 1:11:10", the same boxes), -run (html.sport-run; the detail has no graphite: the same picture), -320-200 (kitr6 at
+    320 x 568 / 200%, the banner on two lines, the site 286 x 241 at y 250, the button 271 x 62 at y 506, its foot the screen's) and
+    desktop-race-share (the 760 px dialog, six figures, the site 710 x 244 at y 321, the button 164 x 44 at y 580). Each needs 'css:.sc-btn'
+    (run() skips by needs since item 91, printing "<name>: skipped (needs <selector>)"); on main's page all five print `skipped (needs
+    css:.sc-btn)` (runs/shoot-main.log). No screen added: the button has no busy look (a tap while a card is made does nothing and shows
+    nothing), the failed make's toast is main's toast, a tap on a race that no longer wins draws main's race-detail again (no site, no
+    button), and the card is never put in the page (q105 holds each of these). The two race-detail layout entries known on main (the Wins
+    tick boxes at 100%, the top bar at 320 px / 200%) cover the Share screens as before.
+  - The kit note on mut104 and the older sets: nothing in the kit runs a mutant set (runkit.sh runs none, tools/kit-item.js and
+    review-item.js none); the scripts that run mut104 (probe105/r1/runs.sh, probe105/kit105/runs.sh and probe105/rv3-rv7/kit.sh) give it its
+    own page through its MUT_SRC default (fred104/null.html), and mut103, mut102, mut101, mut100 and mut99 default to their own pages too.
+    With MUT_SRC=fred105/null.html, DRY=1 builds 100 of mut104's 101 (runs/mut104-dry-fred105.txt): cache's patch (APP_BUILD v128) finds its
+    text 0 times there, as it should on item 105's v129 page. Left as they are (a set run on a later page wants its patches re-aimed first;
+    DRY=1 names any that no longer finds its text).
+  - Run 1 (KIT_ITEMS unset, KIT_MAIN default; runs/runkit-1.txt, logs kit2/logs/runkit-20261211-003046-66344, 00:30-05:03): `kit: FAIL 1 of
+    24 steps (0 item tests skipped, 16382 s)`, every step OK but budgets, `FAIL timeout after 2700 s` at journal-world-320-200 (204 of 225
+    screens walked; 15 of the 94 screens it read frames on stayed host busy, 40 read again; no failure of any other rule in what it wrote,
+    the slowest insert 45.6 ms at 6x): answer 1829 pass, 0 fail; smoke 14 checks; contrast 225 screens (476 checks, 4 known on main); layout
+    207 screens (591 opened) at 320/375/430 and 225 (645) at 390, no new failures; inventory nothing removed (7 checks); motion 233 screens
+    (56 checks); q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 347 (one kpaint note: 2 of
+    74 takeover cases read 3 times), q103 262, q104 278, q105 94 (312 s). No net note in any log.
+  - budgets alone (runkit's step command, its 2700 s; runs/budgets-alone-2700-1.log): the same, a timeout at 2702 s, 17 screens short
+    (journal-world-sheet the last): the reference over 1.8 ms next to 30 of the 97 screens it read frames on, 52 reads again, each a 20 s
+    wait and its windows more. Its readings: a median of 1.42 ms and a 90th percentile of 1.93 (item 104's alone run: 1.27 and 1.51, 3
+    screens read again). A walk of 220 took 1748-1789 s at item 104; 225 on a quiet host about 1800.
+  - The step's limit first (Dec 11): KIT_TIMEOUT_BUDGETS 2700 -> 3600 s, so that a walk on a host busy now and then ends on its own lines
+    (7200 s since Dec 15, below).
+  - budgets alone with 3600 s (runs/budgets-alone-a1.log, -a2.log): FAIL 29 (3104 s), every line host busy (Spotify's renderer at 77-95%
+    CPU), and FAIL 8 (3182 s): 6 host busy screens (race-share-place, -run and desktop-race-share among them, their references 1.76-2.92),
+    the walk self-test's host-busy reading ("the screen pushed the reference up"), and one insert, journal-world-sun 52.3 ms at 6x (budget
+    50). That screen is item 103's World on main's code (item 105 changes nothing of it). Read alone three times more
+    (runs/budgets-jwsun-1..3.log): 50.3, 40 and 43.7 ms. First taken as the busy host pushing it over; not shown: the 52.3 reading's own
+    frame had a QUIET reference (1.21/1.36 ms just before; the insert is read some seconds after). See "The insert rule" below.
+  - Run 2 with the 3600 s limit (runs/runkit-2.txt, logs kit2/logs/runkit-20261211-094506-7375, 09:45-14:23): `kit: FAIL 1 of 24 steps (0
+    item tests skipped, 16678 s)`, every step OK with run 1's counts but budgets, `FAIL 25 (2992 s)`: the whole walk inside the new limit,
+    every failure host busy (24 screens and the one-scene frame self-test; Time Machine and the Claude app's renderers busy), no failure
+    under any other rule (at most 797 FW nodes and 30 running, slowest insert 48.2 ms at 6x of 4121 calls, journal-world-snow; the Share
+    screens 314-480 nodes, 0.89-2.39 ms a frame, at most 2.2 ms an insert at 1x).
+  - Step times against KIT_TIMEOUT's 1500 s: motion 1261 and 1259 s, layout-390 1095 and 1092 s (layout 1008-1011 s at the other widths):
+    under about 1400, no new limit.
+  - The kit step was cut off here on Dec 11 at 17:35: no budgets OK on this page yet.
+  - Kit change (budgets reads again what the host was busy for; Dec 15, d819649; kit2/budgets/budgets.test.mjs, tools/runkit.sh, RESUME.md's
+    Kit section; no app change, no exemption): a walk wanted about 50 quiet minutes in a row, since one screen left "host busy: frame not
+    judged" failed the run and the next run began from nothing. Now, after the walk, the screens and self-tests left host busy, and only
+    those, are read again in the same process (readAgain), in up to 8 passes; each reading starts only once the host reference itself reads
+    at most 1.8 ms, a pass waits at most 20 minutes for that (Time Machine's hourly backup takes about 16), and nothing starts later than
+    110 minutes after the start.
+    - What did not change: 1,200 nodes, 30 animations, 4 ms a frame at 6x, 50 ms an insert at 6x, the reference at most 1.8 ms, 2 s windows,
+      3 windows, 3 reads 20 s apart (BUDGET's old numbers, still held to QUEUE.md's line and by heldWalk). A frame is judged only between
+      two quiet references. Only a 'host busy' result is read again: any other failure stays in the list, and the report holds each failure
+      found before the passes to still be there. A later reading is run() and walker again, every rule, into a state and list of its own
+      (its fwMount calls opened again at 6x too, though another screen had read the same calls), and its failures count. A judged screen is
+      not read again. One still busy at the end keeps its host busy FAIL, with every reading's reference in the line.
+    - The report (gaps) holds the passes' records to the walk's: a screen left busy with neither its FAIL nor a recorded reading that judged
+      it, a pass or reading with no record, a reading started at or judged next to a busy reference, a screen read again that was not left
+      busy or was judged already, a failure of the walk or of a pass gone from the list, an error of a page read again not handed on: each a
+      FAIL line. The OK line says how many were read again.
+    - One self-test rule changed, not a limit: the five self-tests that need a quiet host (one scene, busy then quiet, one bird, two scenes,
+      the walk itself), not judged next to the reference but with the reference quiet alone right after, used to fail at once ("the screen
+      pushed it up"; run 2's one-scene line: 1.73/2.3, 1.7/2.09, 2.19/1.61 next to it, 1.7 alone, the host coming and going). That reading
+      gives no verdict either, so it is now a host busy line, and the self-test is run again whole on a page opened anew. If the screen does
+      push the reference up it is never judged and still ends FAIL; the trace check in the same self-test (the screen still through each
+      reference read) is judged on every run, busy or not.
+    - runkit.sh: KIT_TIMEOUT_BUDGETS 2700 -> 7200 s (3600 on Dec 11, uncommitted): a busy walk took up to 3182 s, then about 20 s a screen
+      read again plus the waits, nothing starting after 6600 s; 600 s more than that covers any one reading. A quiet Mac uses none of it.
+    - Self-tests: 6 on made-up walks before any browser, on every page (againDecision), and walk() itself next to a busy stand-in on the
+      reference that stops after the walk (left busy, read again in one pass, every rule, judged, its frame failure there the step's): 62
+      checks -> 69 on a quiet Mac, one more for each self-test run again.
+    - Mutants (kit105/budmut/mut.py, runs in budmut/runs/): 29 on made-up walks (fast.txt; gap-busy and gap-own-state again after a fix of
+      the mutant and of the test) and 3 in the browser (browser.txt: the walk makes no passes; a pass judges by a looser frame limit; a pass
+      skips the insert rule): every one FAILs. First writing: gap-own-state passed (the report's other check caught the same record), so
+      that case now has the pass's own line too.
+    - On a busy Mac (a Zoom call, a Chrome tab at 50-80% CPU): two screens (plan-before, journal-world-sun) and four self-tests left busy,
+      all judged in 3 passes (budmut/runs/dev2.log, 1760 s), that run FAIL 3 on a fault of the new code since fixed (the walk self-test run
+      again calibrated its slow build on a page not warmed up; it now keeps the first run's number); then every self-test that needs a quiet
+      host made busy on its first run (variant first-run-busy): OK (77 checks), 8 readings in 3 passes, 1154 s.
+    - budgets alone, whole, once, on this page with the change (kit105/budgets-again.sh, runkit's step command and its 7200 s;
+      runs/budgets-again-1.log, Dec 15 13:19-14:53): `FAIL 1` (5623 s), not OK. Host busy: none left. The walk left 70 of the 113 screens it
+      reads frames on host busy (Spotify's renderer at 100-140% CPU, a backup); pass 1 waited its 1200 s with the reference at 1.92-3.58 and
+      read nothing; pass 2 waited 680 s more and read all 70, each judged, no failure, the references 1.05-1.8 ms, the costliest frame 2.33
+      ms (journal-world-snow). The one failure is an insert of the walk: journal-world-sun, div#jWorld, 50.5 ms at 6x (budget 50; the build
+      1.2, the call with its spot's layout 49.3; 6.1 ms at 1x; 754 nodes), the reference 2.1/3.22 by that screen's frame. Read again in pass
+      2 (1.34/1.46) the same insert took 41.3 ms; the walk's failure stands all the same, as asked. Next slowest: journal-world-winter 49.7.
+    - The insert rule, read as it stands and left alone: an insert has no host reference. A fwMount call over 50 ms at 6x is judged and
+      fails whatever the reference reads beside it, in the walk and in a pass, and is never read again to be taken away. journal-world-sun
+      (main's World on main's code) in the six whole walks of this page up to here: 37.9, 39.6, 37.6, 52.3, 40.9 and 50.5 ms in that order
+      (the last, read again in pass 2 of the same run, 41.3); alone 50.3, 40 and 43.7; 39 at item 104. So it goes over in some walks (2 of
+      6), on a quiet reference as on a busy one. For Mark or main's open list: item 103's World mount reads 38-41 ms most times and crosses
+      the 50 ms now and then; making it lighter is an item of its own.
+    - A skeptic read the change (skep105prep/): sound. On a made-up busy host the good page ended OK with two screens read again, and the
+      same page with 6 ms more a frame, left busy by the walk, was judged in pass 1 and ended FAIL 2. Two small gaps in the self-tests, not
+      in the code: none covers the report dropping a pass's 'broken' or 'unhooked' record (the code reports both).
