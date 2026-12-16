@@ -78,9 +78,19 @@
 //   copy     nothing new saved, synced or reported: every localStorage and sessionStorage key, every IndexedDB database and store (its key
 //            count) and Cache Storage the same before and after a share and a download, the troubleshooting copy and a backup the same
 //            (their times aside), the privacy note exactly main's
-//   main     (with [main null.html]) main 26db949 (and any main before item 105): no Share button on a win's detail (kitr7), no
-//            share card in its code; main with any part of item 105 (the .sc-btn rule, #rdShare, scMake) must have the button on kitr7's
-//            detail sharing a 1080 px PNG named for the race's date, none on kitr1's
+//   main     main before item 105, and the page before the merge (Q105_PREV, default ../../fred/null-26db949-v128.html: main 26db949's,
+//            v128): no Share button on a win's detail (kitr7), no share card in its code. (the merge, Dec 16 2026: main 832de64, v129)
+//            main with any one of these parts of item 105 (the .sc-btn rule, #rdShare, scMake) is held to these cases, read from main's
+//            own page (no hook, navigator.share and canShare stood in for; Chromium, 390 x 844, Reduce Motion): the build v129 or later
+//            (APP_BUILD = sw.js CACHE beside it); one Share button, seen, on kitr7's detail (a PR), none on kitr1's (no win); a tap on
+//            it shares one File alone: image/png, fred-race-2026-06-07.png, 1080 x 1080, the race's name drawn on it whole (the
+//            canvas's calls replayed are the PNG); canShare false, a tap downloads that PNG under that name and shares nothing;
+//            localStorage, sessionStorage, IndexedDB (key counts) and Cache Storage the same before and after both. Not sampled on
+//            main: every other race (a place 1-3, an imported win, a race to come), the button's place, size and looks, the rest of the
+//            card (its other words, its arch, banner and figures), a cancel, a refusal, a second tap, a failed make, the backup and the
+//            troubleshooting copy, offline, motion, the budgets, WebKit, the run's side, the computer layout and large text: the
+//            sections above hold those, on the page given to them. Once main has item 105, cache, button, budgets and copy match the
+//            page before the merge (PREV), not main: main's own page would be the page matched against itself
 // Q105_ONLY=section,section runs some sections.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -99,6 +109,11 @@ const SRC = fs.readFileSync(PAGE, 'utf8');
 /* item 105 in a page: any one of its parts */
 const has105 = s => s.includes('.sc-btn') || s.includes('id="rdShare"') || /\n(async )?function scMake\(/.test(s);
 const HAS = has105(SRC) && /\nasync function scMake\(/.test(SRC);
+/* main's page before the merge (26db949, v128): the main section, and the page the other sections match once main has item 105 (REF: main's
+   own would be the page matched against itself) */
+const PREV = process.env.Q105_PREV === undefined ? path.resolve(HERE, '../../fred/null-26db949-v128.html') : process.env.Q105_PREV;
+const REF = fs.existsSync(MAIN) && has105(fs.readFileSync(MAIN, 'utf8')) ? PREV : MAIN;
+const refGone = name => { if (REF && fs.existsSync(REF)) { if (REF !== MAIN) console.log('  note: ' + name + ': main has item 105, so the page matched here is the one before the merge (' + REF + ')'); return false; } ok(false, name + ': no page to match (main ' + MAIN + '; the page before item 105, Q105_PREV, ' + PREV + ')'); return true; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function until(fn, ms = 15000, step = 100) { const t = Date.now(); let v; while (Date.now() - t < ms) { try { v = await fn(); } catch (e) { v = null; } if (v) return v; await sleep(step); } return v; }
 const J = v => JSON.stringify(v);
@@ -227,6 +242,14 @@ const shown = p => p.evaluate(() => { const re = /(data:image\/(png|jpeg|webp)|b
 const newShown = (a, b) => b.filter(v => !a.includes(v));
 /* the page's <a download> links (the download's is gone at once) */
 const links = p => p.evaluate(() => document.querySelectorAll('a[download]').length);
+/* what the page keeps on the device: localStorage, sessionStorage, IndexedDB (every database, each store's key count) and Cache Storage (the
+   app keeps a journal and Strava there; a card kept would show) */
+const stored = p => p.evaluate(async () => { const ls = {};
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); ls[k] = localStorage.getItem(k); } for (let i = 0; i < sessionStorage.length; i++) { const k = sessionStorage.key(i); ls['session:' + k] = sessionStorage.getItem(k); }
+  const idb = {}; for (const db of indexedDB.databases ? await indexedDB.databases() : []) idb[db.name] = await new Promise(ok => { const q = indexedDB.open(db.name); q.onerror = () => ok('?'); q.onsuccess = async () => { const D = q.result, o = {};
+    for (const n of D.objectStoreNames) o[n] = await new Promise(k => { const r = D.transaction(n).objectStore(n).count(); r.onsuccess = () => k(r.result); r.onerror = () => k(-1); }); D.close(); ok(o); }; });
+  let cs = null; try { cs = typeof caches === 'undefined' ? null : (await caches.keys()).sort(); } catch (e) { cs = 'n/a'; }
+  return { ls, idb, cs }; });
 const overlaps = (a, b) => !!(a && b) && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
 
 const sections = [];
@@ -236,12 +259,14 @@ const section = (name, fn) => sections.push([name, fn]);
 section('cache', async () => {
   const sw = fs.readFileSync(path.join(path.dirname(PAGE), 'sw.js'), 'utf8'), cache = (/const CACHE = '([^']+)'/.exec(sw) || [])[1], build = (/const APP_BUILD='([^']+)'/.exec(SRC) || [])[1], v = s => +((/v(\d+)$/.exec(s || '') || [])[1] || 0);
   ok(cache && cache === build && v(build) >= 129, 'cache: sw.js CACHE = APP_BUILD, v129 or later (' + build + ')', { cache, build });
-  const blk = s => [(/<style id="fwCss">[\s\S]*?<\/style>/.exec(s) || [''])[0], (/<script id="fwJs">[\s\S]*?<\/script>/.exec(s) || [''])[0]], m = fs.readFileSync(MAIN, 'utf8'), a = blk(SRC), b = blk(m);
+  if (refGone('cache')) return;
+  const blk = s => [(/<style id="fwCss">[\s\S]*?<\/style>/.exec(s) || [''])[0], (/<script id="fwJs">[\s\S]*?<\/script>/.exec(s) || [''])[0]], m = fs.readFileSync(REF, 'utf8'), a = blk(SRC), b = blk(m);
   ok(a[0].length > 1000 && a[1].length > 1000 && a[0] === b[0] && a[1] === b[1] && /fred world v9 start/.test(a[1]), 'cache: the fred world bundle, both blocks, byte for byte main’s (v9 unchanged)', { css: a[0] === b[0], js: a[1] === b[1] });
 });
 
 /* ---------------------------------------------------------------- the button: which races, where */
 section('button', async () => {
+  if (refGone('button')) return;
   { const x = await openR(), p = x.p;
     /* more races, saved now: a win the spreadsheet importer brought in (source csv), a podium with no finish time */
     await p.evaluate(() => { const Q = window.__q105, k7 = Q.getRace('kitr7'); Q.upsertRace(Object.assign(JSON.parse(JSON.stringify(k7)), { id: 'csv1', date: '2026-09-20', name: 'Harvest 70.3', source: 'csv', wins: null, overall: Object.assign({}, k7.overall, { agPlace: 2, agFinishers: 90 }) }));
@@ -253,7 +278,7 @@ section('button', async () => {
   /* its place, size and look at each width and text size, the ride's and the run's side; the site laid out as on main's page */
   const LOOKS = [['390', 390, 844, 1], ['390-150', 390, 844, 1.5], ['320-200', 320, 568, 2], ['430-200', 430, 932, 2], ['run', 390, 844, 1, 'run'], ['1280', 1280, 800, 1]];
   for (const [name, w, h, scale, sp] of LOOKS) {
-    const G = []; for (const f of [HOOKED, MAIN]) { const x = await openR({ file: f, width: w, height: h, scale }), p = x.p; if (sp) await sport(p, sp); await race(p, 'kitr7', w >= 1100 ? 6 : 4); await settle(p, 200);
+    const G = []; for (const f of [HOOKED, REF]) { const x = await openR({ file: f, width: w, height: h, scale }), p = x.p; if (sp) await sport(p, sp); await race(p, 'kitr7', w >= 1100 ? 6 : 4); await settle(p, 200);
       const g = await geo(p), top = await p.evaluate(() => { const s = document.querySelector('.rd-modal .rd-shell'); s.scrollTop = 0; return 0; }); await sleep(100);
       g.atTop = await p.evaluate(() => { const w = document.getElementById('rdWin'), h = document.querySelector('.rd-modal .rd-hero'), R = e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(v => Math.round(v * 10) / 10); }; return { site: R(w), hero: R(h) }; });
       g.text0 = await p.evaluate(() => { const b = document.querySelector('.rd-modal .rd-body').cloneNode(true); b.querySelectorAll('#rdShare').forEach(e => e.remove()); /* (the button only: anything else in its row is words the detail gained) */ return b.innerText.replace(/\s+/g, ' ').trim(); });
@@ -640,9 +665,10 @@ section('motion', async () => {
 
 /* ---------------------------------------------------------------- budgets */
 section('budgets', async () => {
+  if (refGone('budgets')) return;
   const look = async (f, o) => { const x = await openR(Object.assign({ file: f }, o)), p = x.p; if (o.sp) await sport(p, o.sp); await race(p, 'kitr7', o.width >= 1100 ? 6 : 4); if (o.motion) await sleep(11500); else await sleep(400);
     const r = await p.evaluate(() => ({ nodes: document.querySelectorAll('.fwm *').length, run: document.getAnimations().filter(a => String(a.animationName || '').startsWith('fw-') && a.playState === 'running').length })); await x.close(); return r; };
-  const B = {}; for (const [k, o] of [['390', {}], ['390 run', { sp: 'run' }], ['1280', { width: 1280, height: 800 }], ['390 played', { motion: true }], ['1280 played', { motion: true, width: 1280, height: 800 }]]) B[k] = { mine: await look(HOOKED, o), main: await look(MAIN, o) };
+  const B = {}; for (const [k, o] of [['390', {}], ['390 run', { sp: 'run' }], ['1280', { width: 1280, height: 800 }], ['390 played', { motion: true }], ['1280 played', { motion: true, width: 1280, height: 800 }]]) B[k] = { mine: await look(HOOKED, o), main: await look(REF, o) };
   ok(Object.values(B).every(v => v.mine.nodes === v.main.nodes && v.mine.nodes > 0 && v.mine.run === v.main.run && v.mine.run === 0), 'budgets: the button adds no FW nodes and no running animation (the race detail as on main’s page: 390 px, the run’s side, the computer layout, at rest and after a play)', B);
   /* the card at 6x: its time, its longest task, no FW insert while it is made */
   let R = null; for (let i = 0; i < 3 && !(R && R.long <= 50); i++) {
@@ -674,37 +700,45 @@ section('budgets', async () => {
 
 /* ---------------------------------------------------------------- nothing saved, synced or reported */
 section('copy', async () => {
+  if (refGone('copy')) return;
   const x = await openR(), p = x.p; await race(p, 'kitr7', 4); await sleep(300); await back(p); await race(p, 'kitr7', 4); await sleep(300);
-  const snap = () => p.evaluate(async () => { const Q = window.__q105, T = v => String(v).replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)?/g, '<t>').replace(/\b1\d{12}\b/g, '<t>').replace(/[A-Z][a-z]{2} [A-Z][a-z]{2} \d\d \d{4} \d\d:\d\d:\d\d GMT[+-]\d{4}( \([^)]*\))?/g, '<t>'), d = Q.dbgDump(), ls = {};
-    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); ls[k] = localStorage.getItem(k); } for (let i = 0; i < sessionStorage.length; i++) { const k = sessionStorage.key(i); ls['session:' + k] = sessionStorage.getItem(k); }
-    /* IndexedDB (every database, each store's key count) and Cache Storage: the app keeps a journal and Strava there; a card kept would show */
-    const idb = {}; for (const db of indexedDB.databases ? await indexedDB.databases() : []) idb[db.name] = await new Promise(ok => { const q = indexedDB.open(db.name); q.onerror = () => ok('?'); q.onsuccess = async () => { const D = q.result, o = {};
-      for (const n of D.objectStoreNames) o[n] = await new Promise(k => { const r = D.transaction(n).objectStore(n).count(); r.onsuccess = () => k(r.result); r.onerror = () => k(-1); }); D.close(); ok(o); }; });
-    let cs = null; try { cs = typeof caches === 'undefined' ? null : (await caches.keys()).sort(); } catch (e) { cs = 'n/a'; }
-    return { ls, idb, cs, dbg: T(typeof d === 'string' ? d : JSON.stringify(d)), bk: T(JSON.stringify(Q.backupData())) }; });
+  const snap = async () => Object.assign(await stored(p), await p.evaluate(() => { const Q = window.__q105, T = v => String(v).replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)?/g, '<t>').replace(/\b1\d{12}\b/g, '<t>').replace(/[A-Z][a-z]{2} [A-Z][a-z]{2} \d\d \d{4} \d\d:\d\d:\d\d GMT[+-]\d{4}( \([^)]*\))?/g, '<t>'), d = Q.dbgDump();
+    return { dbg: T(typeof d === 'string' ? d : JSON.stringify(d)), bk: T(JSON.stringify(Q.backupData())) }; }));
   const a = await snap(); await tap(p); await sleep(300); const b = await snap(); await p.evaluate(() => { window.__sh.mode = 'cannot'; }); await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); await sleep(500); const c = await snap(), lk = await links(p);
   const keys = [a, b, c].map(s => Object.keys(s.ls).sort().join(','));
   ok(J(a.ls) === J(b.ls) && J(b.ls) === J(c.ls) && J(a.idb) === J(b.idb) && J(b.idb) === J(c.idb) && J(a.cs) === J(b.cs) && J(b.cs) === J(c.cs) && Object.keys(a.idb).length > 0 && a.dbg === b.dbg && b.dbg === c.dbg && a.bk === b.bk && b.bk === c.bk && lk === 0, 'copy: nothing new saved, synced or reported: every localStorage and sessionStorage key the same before and after a share and a download, every IndexedDB database and store (its key count) and Cache Storage the same, the troubleshooting copy and a backup the same (their times aside); the download’s <a download> not left in the page', { lk, keys, idb: [a.idb, b.idb, c.idb], cs: [a.cs, c.cs], ls: J(a.ls) === J(c.ls), dbg: a.dbg === c.dbg, bk: a.bk === c.bk });
   await x.close();
   const priv = async f => { const y = await open(f, { athlete: 'A', browser, motion: false, now: NOW, settings: RSET, storage: SEED, route: () => null }); const h = await y.p.evaluate(() => document.getElementById('privacyBody').innerHTML); await y.close(); return h; };
-  const pm = await priv(PAGE), pr = await priv(MAIN); ok(pm === pr && pm.length > 500, 'copy: the privacy note exactly main’s (the card leaves the device only by the rider’s own share or download)', { same: pm === pr });
+  const pm = await priv(PAGE), pr = await priv(REF); ok(pm === pr && pm.length > 500, 'copy: the privacy note exactly main’s (the card leaves the device only by the rider’s own share or download)', { same: pm === pr });
 });
 
 /* ---------------------------------------------------------------- main */
 section('main', async () => {
-  if (!fs.existsSync(MAIN)) { ok(false, 'main: no main page (' + MAIN + ')'); return; }
-  const m = fs.readFileSync(MAIN, 'utf8'), with105 = has105(m), sw = path.join(path.dirname(MAIN), 'sw.js'), build = (/const APP_BUILD='([^']+)'/.exec(m) || [])[1];
-  const x = await open(MAIN, { athlete: 'A', browser, motion: false, now: NOW, settings: RSET, storage: Object.assign({}, SEED, FRESH), route: () => null }), p = x.p; await x.ctx.addInitScript(STUB, 'ok'); await reload(p); await sleep(400); ERRS.push(x.errors);
-  await race(p, 'kitr7', 4); const r7 = await p.evaluate(() => ({ btn: !!document.getElementById('rdShare'), row: document.querySelectorAll('.rd-modal .sc-row').length, site: !!document.getElementById('rdWin') }));
-  if (!with105) {
-    ok(r7.site && !r7.btn && !r7.row && !/\nasync function scMake\(/.test(m), 'main: main’s page (' + build + ') has no Share button: kitr7’s detail (a PR, its race site there) has none, its code no share card', r7);
-    await x.close(); return; }
-  /* main with any part of item 105 must have the rest */
-  const t = r7.btn ? await tap(p) : null, b = t ? b64(await lastUrl(p)) : null; await back(p); await race(p, 'kitr1'); const r1 = await p.evaluate(() => !!document.getElementById('rdShare'));
-  const cache = fs.existsSync(sw) ? (/const CACHE = '([^']+)'/.exec(fs.readFileSync(sw, 'utf8')) || [])[1] : null;
-  ok(r7.btn && r7.site && !!t && t.calls.length === 1 && t.calls[0].name === 'fred-race-2026-06-07.png' && J(pngWH(b)) === J([1080, 1080]) && !r1 && cache === build && +((/v(\d+)$/.exec(build || '') || [])[1] || 0) >= 129,
-    'main: main with item 105 (' + build + '): kitr7’s detail has the Share button, sharing a 1080 px PNG named for the race’s date; kitr1’s has none', { r7, calls: t && t.calls.length, r1, build, cache });
-  await x.close();
+  for (const [what, pg] of [['main', MAIN], ['main before item 105 (26db949, PREV)', PREV]]) {
+    if (!pg || !fs.existsSync(pg)) { ok(false, 'main: ' + what + ': its page is not there (' + pg + ')'); continue; }
+    const m = fs.readFileSync(pg, 'utf8'), build = (/const APP_BUILD='([^']+)'/.exec(m) || [])[1];
+    const x = await open(pg, { athlete: 'A', browser, motion: false, now: NOW, settings: RSET, storage: Object.assign({}, SEED, FRESH), route: () => null }), p = x.p; await x.ctx.addInitScript(STUB, 'ok'); await reload(p); await sleep(400); ERRS.push(x.errors); p.on('console', m => { if (m.type() === 'warning') WARNS.push('main: ' + m.text()); });
+    const has = () => p.evaluate(() => ({ btn: document.querySelectorAll('.rd-modal #rdShare').length, row: document.querySelectorAll('.rd-modal .sc-row').length, site: !!document.getElementById('rdWin') }));
+    await race(p, 'kitr7', 4); const r7 = await has();
+    if (what !== 'main' || !has105(m)) {
+      ok(r7.site && !r7.btn && !r7.row && !has105(m), 'main: ' + what + ' (' + build + '): no Share button on kitr7’s detail (a PR, its race site there), no share card in its code', r7);
+      await x.close(); continue; }
+    /* main with a part of item 105: the cases the header names, on main's own page */
+    const sw = path.join(path.dirname(pg), 'sw.js'), cache = fs.existsSync(sw) ? (/const CACHE = '([^']+)'/.exec(fs.readFileSync(sw, 'utf8')) || [])[1] : null;
+    ok(cache === build && +((/v(\d+)$/.exec(build || '') || [])[1] || 0) >= 129, 'main: item 105 merged: the build v129 or later, sw.js CACHE = APP_BUILD (' + build + ')', { build, cache });
+    const g = await geo(p); await back(p); await race(p, 'kitr1'); const r1 = await has(); await back(p);
+    ok(r7.site && r7.btn === 1 && g.tag === 'BUTTON' && g.text === 'Share image' && g.seen && !r1.site && !r1.btn && !r1.row, 'main: one Share button (“Share image”), seen, on a winning race’s detail (kitr7, a PR); none on a race with no win (kitr1)', { r7, g: { tag: g.tag, text: g.text, seen: g.seen, btn: g.btn }, r1 });
+    if (!r7.btn) { ok(false, 'main: no button on kitr7’s detail, so no tap to read'); await x.close(); continue; }
+    /* a tap shares the file alone; then, canShare false, a tap downloads it; nothing saved by either */
+    await race(p, 'kitr7', 4); let dls = 0; p.on('download', () => dls++); const s0 = await stored(p);
+    await deep(p, true); const t = await tap(p); await deep(p, false); const c = t && t.calls[0], u = await lastUrl(p), png = b64(u), rp = u ? await replay(p, u) : null, ft = (await drawn(p)).ft, nm = ft.filter(f => f.t === 'IRONMAN 70.3 Kit Lake');
+    ok(!!c && t.calls.length === 1 && dls === 0 && J(c.keys) === J(['files']) && c.n === 1 && c.file && c.type === 'image/png' && c.name === 'fred-race-2026-06-07.png' && J(pngWH(png)) === J([1080, 1080]), 'main: a tap shares one File alone (no title, no text): fred-race-2026-06-07.png, image/png, 1080 x 1080', { calls: t && t.calls, dls, wh: pngWH(png) });
+    ok(nm.length === 1 && whole(nm[0]) && inked(nm[0]) && nm[0].cov <= .01 && replayOk(rp), 'main: the race’s name (IRONMAN 70.3 Kit Lake) drawn on that PNG, whole (the canvas’s calls replayed are the PNG)', { words: ft.map(f => f.t), name: nm.map(f => ({ raw: f.raw, na: f.na, ink: f.ink, cov: f.cov })), rp });
+    await p.evaluate(() => { window.__sh.mode = 'cannot'; }); const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#rdShare')]); await sleep(500); const n = (await SH(p)).calls.length, fb = dl ? fs.readFileSync(await dl.path()) : null;
+    ok(!!dl && dls === 1 && n === 1 && dl.suggestedFilename() === 'fred-race-2026-06-07.png' && png.length > 0 && fb.equals(png), 'main: canShare false: a tap downloads that PNG as fred-race-2026-06-07.png (the shared bytes) and shares nothing', { dls, shares: n, name: dl && dl.suggestedFilename(), len: [fb && fb.length, png.length] });
+    const s1 = await stored(p);
+    ok(Object.keys(s0.ls).length > 0 && Object.keys(s0.idb).length > 0 && J(s0) === J(s1), 'main: nothing saved by the share or the download: localStorage, sessionStorage, IndexedDB (each store’s key count) and Cache Storage as before them', { keys: [Object.keys(s0.ls).sort().join(','), Object.keys(s1.ls).sort().join(',')], idb: [s0.idb, s1.idb], cs: [s0.cs, s1.cs] });
+    await x.close(); }
 });
 
 for (const [name, fn] of sections) {
