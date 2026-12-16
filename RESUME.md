@@ -63,21 +63,23 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   `KIT_TIMEOUT` defaults to 1500 s per step; budgets has its own, `KIT_TIMEOUT_BUDGETS` (default 7200 s: its walk of 225 screens takes
   about 1800 s on a quiet Mac and up to 3200 on a busy one, and its reading again, below, starts nothing later than 6600 s).
 - budgets on a Mac busy now and then (item 105's kit step, Dec 15): the walk reads every screen once, as before; the screens and
-  self-tests it leaves `host busy: frame not judged`, and only those, are read again in the same process (readAgain in budgets.test.mjs),
-  in up to 8 passes, each reading started only once the host reference itself reads at most 1.8 ms (a pass waits up to 20 minutes for
-  that, longer than Time Machine's hourly backup; nothing starts later than 110 minutes in). No limit, window, try or rule changed: a
-  frame is judged only between two quiet references, a later reading runs every rule on the screen and its failures count, a judged
-  screen is not read again, and any other failure (frame, insert, nodes, running, background, errors ...) is never read again nor taken
-  away. One self-test rule did change: the five self-tests that need a quiet host, not judged but with the reference quiet alone right
-  after, used to fail at once ("the screen pushed it up"); now they count as host busy and run again in the passes (never judged: still FAIL). One still busy at the end keeps its host busy FAIL. The report holds the passes' records to the walk's (a dropped or false record
-  is a FAIL line of its own) and the OK line says how many were read again (`; 0 screens read again` on a quiet Mac). In the log, `-- pass
-  N of at most 8` and `  again <screen> (pass N): judged ...` lines follow the walk. Budgets still wants the Mac mostly quiet for the walk (a
-  busy walk leaves more to read again), but no longer 50 quiet minutes in a row. An insert is judged whatever the host reference reads
-  beside it, as before, and never read away: journal-world-sun (main's World) reads 37-44 ms at 6x most times, but 52.3 once (Dec 11, the
-  reference 1.21/1.36 by its frame) and 50.5 once (Dec 15, 2.1/3.22), each the run's one `insert` FAIL, and 50.3 once alone (Dec 11). First whole run with the passes
-  (fred105/null.html, Dec 15, Spotify's renderer at 100-140% CPU and a Time Machine backup in the middle): 70 of 225 screens left busy, all 70
-  judged in pass 2 with no failure, 5623 s; `FAIL 1`, that 50.5 ms insert in the walk (41.3 when the screen was read again). Mutants of
-  this part: kit105/budmut/mut.py (not in the repo).
+  self-tests it leaves `host busy: frame not judged`, and only those, are read again in the same process (readAgain in
+  budgets.test.mjs), in up to 8 passes, each reading started only once the host reference itself reads at most 1.8 ms (a pass waits up
+  to 20 minutes for that, longer than Time Machine's hourly backup; nothing starts later than 110 minutes in). No limit, window, try
+  or rule changed: a frame is judged only between two quiet references, a later reading runs every rule on the screen and its failures
+  count, a judged screen is not read again, and any other failure (frame, insert, nodes, running, background, errors ...) is never
+  read again nor taken away. One self-test rule did change: the five self-tests that need a quiet host, not judged but with the
+  reference quiet alone right after, used to fail at once ("the screen pushed it up"); now they count as host busy and run again in
+  the passes (never judged: still FAIL). One still busy at the end keeps its host busy FAIL. The report holds the passes' records to
+  the walk's (a dropped or false record is a FAIL line of its own) and the OK line says how many were read again (`; 0 screens read
+  again` on a quiet Mac). In the log, `-- pass N of at most 8` and `  again <screen> (pass N): judged ...` lines follow the walk.
+  Budgets still wants the Mac mostly quiet for the walk (a busy walk leaves more to read again), but no longer 50 quiet minutes in a
+  row. An insert is judged whatever the host reference reads beside it, as before, and never read away: journal-world-sun (main's
+  World) reads 37-44 ms at 6x most times, but 52.3 once (Dec 11, the reference 1.21/1.36 by its frame) and 50.5 once (Dec 15,
+  2.1/3.22), each the run's one `insert` FAIL, and 50.3 once alone (Dec 11). First whole run with the passes (fred105/null.html, Dec
+  15, Spotify's renderer at 100-140% CPU and a Time Machine backup in the middle): 70 of 225 screens left busy, all 70 judged in pass
+  2 with no failure, 5623 s; `FAIL 1`, that 50.5 ms insert in the walk (41.3 when the screen was read again). Mutants of this part:
+  kit105/budmut/mut.py (not in the repo).
 - For main, use a main checkout: /home/user/fuel is on claude/lucid-thompson-dc7gqa (main + 91–93 unreviewed, v118), and its
   local `main` branch is stale (item 89). Setup: `git clone -q --no-checkout /home/user/fuel <scratchpad>/wt-main && git -C
   <scratchpad>/wt-main checkout -q --detach $(git -C /home/user/fuel rev-parse origin/main) && ln -sfn /home/user/fuel/node_modules
@@ -358,6 +360,24 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   the month or time of day alone; which moment, between the page's clock read before and after, a text's own time names; the
   backup's file name (not read). The page before the merge, Q104_PREV, default fred/null-2fb6e2e-v127.html, still none. q104's
   cache and trigger sections match Q104_PREV, not main, once main has item 104 (DECISIONS.md Item 104, Merge).
+- Item 105 brings 5 screens (needs 'css:.sc-btn', the Share image button's rule; over the races seed, kitr6 and kitr7 played already
+  on this device, so each site is still): race-share-pr (kitr7), race-share-place (kitr6), race-share-run (the run's side: the detail
+  has no graphite, the same picture), race-share-320-200 and desktop-race-share (the 760 px dialog), each the button under the whole
+  race site (the build; none added in the kit step: the button has no busy look, the failed make shows main's toast, the card is never
+  put in the page). New test q105/q105.test.mjs (about 5 min; q105/mut105.mjs, 92 mutants). mut104 and the older sets run only on
+  their own item's page (their MUT_SRC default); on item 105's page one of mut104's 101 patches (cache, APP_BUILD v128) no longer
+  finds its text, and nothing in the kit runs them there. Kit step change: budgets reads its busy screens again by itself and has a
+  7200 s limit (d819649; above). Proof on q105-share (c54ee59, v129, fred105 sha1 64d6d471), KIT_ITEMS unset, KIT_MAIN default
+  (fred/null.html = main 26db949, v128), kit b22efd5, Mac Studio, the fourth whole run (Dec 15-16, logs runkit-20261215-212022-87443):
+  `kit: OK: 24 steps passed, 0 item tests skipped (15713 s)`; answer 1829 pass, contrast 225 screens, layout 207 (591 opened) at
+  320/375/430 and 225 (645) at 390, inventory nothing removed, motion 233 (56 checks), budgets 225 (69 checks, 7 screens read again in
+  1 pass; host reference 1-1.78 ms, costliest frame 3.69 ms, slowest insert 47.7 ms at 6x on item 103's journal-world-fog, 2047 s),
+  q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 347, q103 262, q104 278, q105 94.
+  The three runs before it had every step OK but budgets (a timeout at 2700 s, `FAIL 25` and `FAIL 117`, all host busy: the last sat
+  next to Spotify's renderer, Spotlight's indexer and a backup for its whole 110 minutes, which the passes cannot help). No app change
+  and no exemption in the kit step. On main's page the 5 print `skipped (needs css:.sc-btn)`. Step times: motion 1260 s and layout-390
+  1079 s of KIT_TIMEOUT's 1500. journal-world-sun's insert (main's World) went over 50 ms in 2 of 9 whole walks: a kit run can fail on
+  it whatever the item (DECISIONS.md Item 105, Kit step).
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with

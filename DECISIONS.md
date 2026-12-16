@@ -6945,3 +6945,21 @@ For Mark: nothing new to decide. The card and the button look as before (the sam
     ... (70 checks)` (2045 s). All 113 screens judged in the walk, the costliest 2.48 ms (journal-world-winter), the slowest insert 39.4 ms
     at 6x (journal-world-winter; journal-world-sun 37); the Share screens 314-480 nodes, 0.65-1.12 ms a frame. With it every step of run 3
     is OK on the same page and kit, in two runs; one run with every line OK was wanted, so run 4:
+  - Run 4, the clean run (Dec 15 21:20 to Dec 16 01:42, KIT_ITEMS unset, KIT_MAIN default, kit b22efd5: d819649 and notes only; output
+    kit105/runs/runkit-4.txt, logs kit2/logs/runkit-20261215-212022-87443): every line OK, `kit: OK: 24 steps passed, 0 item tests skipped
+    (15713 s)`. answer 1829 pass, 0 fail; smoke 14 checks; contrast 225 screens (476 checks, 4 known on main); layout 207 screens (591
+    opened) at 320/375/430 and 225 (645) at 390, no new failures (1020, 1005, 1079, 1002 s); inventory nothing removed (7 checks); motion
+    233 screens (56 checks, 1260 s); budgets `OK: fred world budgets: 225 screens ... (host reference 1-1.78 ms, quiet at most 1.8) ...; 7
+    screens read again (7 readings in 1 pass, the host busy in the walk); ... (69 checks)` (2047 s); q91 324, q92 285, q93 209, q95 43, q96
+    101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 347, q103 262, q104 278, q105 94 (309 s). In budgets the passes did what they
+    were made for: a Time Machine backup came in the middle of the World's screens, seven of them were left busy, and pass 1 judged all seven
+    (the reference 1.07-1.43 ms). Most nodes 797 and most running 30 (journal-world-winter), costliest frame 3.69 ms of 4
+    (journal-world-winter-320-200), slowest insert 47.7 ms of 50 at 6x of 4121 calls (journal-world-fog; journal-world-sun 38.1); the Share
+    screens 0.6-1.19 ms a frame. All of these peaks are item 103's World, main's. The app (c54ee59), the page (64d6d471) and the kit's code
+    unchanged after the run.
+  - The World's insert over the nine whole walks of this page: journal-world-sun 37.9, 39.6, 37.6, 52.3, 40.9, 50.5, 42.5, 37 and 38.1 ms. Two
+    of nine over the rule, so a later item's kit run can fail on it too, on a quiet Mac as well; read the line before taking it for that
+    item's (open, above: a lighter mount is an item of its own).
+  - Result: item 105's kit step is done. No app change, no exemption, no screen added; the kit change is budgets (d819649). Next: the log
+    and the merge. Open for Mark or later, unchanged: his phone steps for the real share sheets (Build), main's syncRender not redrawing an
+    open race detail, a hyphenated word no size holds whole, Asks 1-4 for the design chat.
