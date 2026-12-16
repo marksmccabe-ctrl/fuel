@@ -1,7 +1,7 @@
 // item 106's mutants: each a copy of the item's site with one change, in <BASE>/mut106-<name>/ (site/: index.html, sw.js, the manifest, the
 // icons, the fonts, scripts/icons; null.html and sw.js beside it); q106 runs the sections that guard it (Q106_ONLY, Q106_SITE) and must end
 // FAIL. An icon mutant edits make-icons.mjs and draws its files with it; a 'clone' one is a git clone of the checkout, read as a checkout
-// (Q106_REPO, no Q106_SITE), for what only git can say. node mut106.mjs [name,name]  -> <BASE>/w/mut106.log (one line per
+// (Q106_REPO, no Q106_SITE), for what only git can say; with 'oldpage' the page given is the checkout's own, built before the change. node mut106.mjs [name,name]  -> <BASE>/w/mut106.log (one line per
 // mutant; the last line counts them). MUT_REPO (default wt-q106) and MUT_BASE (default probe106) override the paths. DRY=1 only builds them.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,6 +48,14 @@ const M = [
   ['nopkg', 'files', rep('package.json', ' tests/engine/icons.test.mjs', '')], /* npm test no longer runs the deploy's guard */
   ['softpkg', 'files', rep('package.json', 'tests/engine/icons.test.mjs"', 'tests/engine/icons.test.mjs || true"')],
   ['partial', 'files', d => { mk(PM, PM.replace('.74', '.66'))(d); gitc(d, 'commit', '-qm', 'half of it', '--', 'icon-maskable-512.png'); gitc(d, 'checkout', '--', MK); fs.copyFileSync(path.join(REPO, 'icon-maskable-512.png'), path.join(d, 'icon-maskable-512.png')); }, 'clone'], /* the right icon on disk, another one committed */
+  ['oldsw', 'files', all(SW("  if (isShell && url.pathname.startsWith('/strava/')) return;", '  '), d => gitc(d, 'commit', '-qam', 'a later edit')), 'clone', 'oldpage'], /* swstrava, committed after the page was built */
+  ['oldindex', 'files', all(H('<title>fred</title>', '<title>Fred</title>'), d => gitc(d, 'commit', '-qam', 'a later edit')), 'clone', 'oldpage'],
+  ['unsaved', 'files', H('<title>fred</title>', '<title>Fred</title>'), 'clone', 'oldpage'], /* index.html changed and not committed */
+  ['stray', 'files', d => { fs.copyFileSync(path.join(d, 'icon-512.png'), path.join(d, 'icon-old-try.png')); gitc(d, 'add', 'icon-old-try.png'); gitc(d, 'commit', '-qm', 'git add -A after a try'); }, 'clone'], /* published, linked from nowhere */
+  ['outside', 'files', d => { fs.appendFileSync(path.join(d, 'settings/index.html'), '<!-- -->\n'); gitc(d, 'commit', '-qam', 'another page'); }, 'clone'],
+  ['undone', 'files', d => { gitc(d, 'checkout', '832de64', '--', 'README.md'); gitc(d, 'commit', '-qam', 'README as it was'); }, 'clone'],
+  ['mydata', 'files', d => { fs.appendFileSync(path.join(d, 'data/news.json'), '\n'); gitc(d, 'commit', '-qam', 'the news, by hand'); }, 'clone'], /* data/ is the news jobs' alone */
+  ['straymerge', 'files', d => { fs.writeFileSync(path.join(d, 'x.txt'), 'x\n'); gitc(d, 'add', 'x.txt'); gitc(d, 'commit', '-qm', 'q106: x'); const t = gitc(d, 'rev-parse', 'HEAD').toString().trim(); gitc(d, 'checkout', '-q', '832de64'); gitc(d, 'merge', '-q', '--no-ff', '-m', 'Merge item 106: The new app icon', t); }, 'clone'], /* the same once merged */
   ['dropped', 'files', SW("'./assets/fonts/permanent-marker-latin-400-normal.woff2', ", '')],
   // fred
   ['small', 'fred', mk(P512, P512.replace('.86', '.84'))],
@@ -100,18 +108,18 @@ const M = [
   // the screens and main
   ['screen', 'screens', H('<style id="fwCss">', '<style>nav.tabs{opacity:.9!important}</style>\n<style id="fwCss">')],
   ['onmain', 'main', H('<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">\n', ''), 'main'] /* a main page with half of it */
-].map(([n, o, ...f]) => [n, o, f.filter(x => typeof x === 'function'), f.includes('main'), f.includes('clone')]);
+].map(([n, o, ...f]) => [n, o, f.filter(x => typeof x === 'function'), f.includes('main'), f.includes('clone'), f.includes('oldpage')]);
 
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut106.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 let ran = 0, bad = []; const say = l => { fs.appendFileSync(out, l + '\n'); console.log(l); };
-for (const [name, only, fns, asMain, asClone] of M) {
+for (const [name, only, fns, asMain, asClone, oldPage] of M) {
   if (pick.length && !pick.includes(name)) continue; ran++;
   const dir = path.join(BASE, 'mut106-' + name), d = path.join(dir, 'site'); fs.rmSync(dir, { recursive: true, force: true });
   if (asClone) { fs.mkdirSync(dir, { recursive: true }); execFileSync('git', ['clone', '-q', '--shared', REPO, d], { stdio: 'pipe' }); }
   else for (const f of FILES) { fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true }); fs.copyFileSync(path.join(REPO, f), path.join(d, f)); }
   fs.symlinkSync(fs.realpathSync(path.join(REPO, 'node_modules')), path.join(d, 'node_modules'));
   try { for (const f of fns) f(d); } catch (e) { bad.push(name); say(name + ': BUILD ' + String(e.message).split('\n')[0] + (e.stderr ? ' ' + String(e.stderr).slice(0, 300) : '')); continue; }
-  const page = path.join(dir, 'null.html'); fs.writeFileSync(page, fs.readFileSync(path.join(d, 'index.html'), 'utf8').replace(/const FIREBASE_CONFIG = \{[\s\S]*?\n\};/, 'const FIREBASE_CONFIG = null;')); fs.copyFileSync(path.join(d, 'sw.js'), path.join(dir, 'sw.js'));
+  const page = path.join(dir, 'null.html'), from = oldPage ? REPO : d; fs.writeFileSync(page, fs.readFileSync(path.join(from, 'index.html'), 'utf8').replace(/const FIREBASE_CONFIG = \{[\s\S]*?\n\};/, 'const FIREBASE_CONFIG = null;')); fs.copyFileSync(path.join(from, 'sw.js'), path.join(dir, 'sw.js'));
   if (process.env.DRY) { console.log(name, 'built'); continue; }
   const args = asMain ? [path.join(path.dirname(MAIN), '../fred106/null.html'), page] : [page, MAIN], env = Object.assign({}, process.env, { Q106_ONLY: only, Q106_REPO: asClone ? d : REPO }, asMain || asClone ? {} : { Q106_SITE: d }); if (asMain || asClone) delete env.Q106_SITE;
   let log = ''; try { log = execFileSync('perl', ['../tools/timeout.pl', '600', process.execPath, 'q106.test.mjs', ...args], { cwd: KIT, env, encoding: 'utf8', maxBuffer: 64e6 }); } catch (e) { log = (e.stdout || '') + (e.stderr || ''); }

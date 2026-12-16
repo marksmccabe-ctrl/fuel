@@ -9,8 +9,11 @@
 //   files    106.1, 106.2: each PNG's name, size and kind (8-bit RGB: no alpha channel, no see-through colour, not interlaced), its
 //            outermost pixels all #179BCC (opaque to the corners: no rounded corner); the page's links and the manifest's icons, whole; sw.js
 //            SHELL has every one of them and the site has every file SHELL names; npm test still runs the deploy's guard: package.json's
-//            "test" is one `node --test` naming every test in tests/engine and tests/reference, icons.test.mjs among them; and the icons,
-//            the manifest, sw.js, the script, package.json and icons.test.mjs on disk are the ones in git's last commit (not with Q106_SITE)
+//            "test" is one `node --test` naming every test in tests/engine and tests/reference, icons.test.mjs among them; and, not with
+//            Q106_SITE: the icons, the manifest, index.html, sw.js, the script, package.json and icons.test.mjs on disk are the ones in git's
+//            last commit (12), the page given and the sw.js beside it are made from that commit (so after a commit run tools/mknull.sh
+//            again), and item 106 changes its own 13 files and no other: from 832de64 to the last commit, or once it is merged from its
+//            merge's first parent to the merge (the queue's two notes may be with them, and data/ where only main's news jobs wrote it)
 //   fred     106.1: in each of the four, against FW.bird() drawn live from the page given (its own bundle, by FW.plain into an <img>): the
 //            width of his box (86%, maskable 74%) and its nudge (6% and 4% of the box's height), worked out from his ink's four sides in the
 //            pixels, each side within a pixel; whole (the ink clear of every edge, every pixel the live drawing's); bare of any look:
@@ -67,6 +70,8 @@ const linksOf = s => [...s.split('</head>')[0].matchAll(/<link\b[^>]*>/g)].map(m
 const FRED = [['icon-512.png', 512, .86, .06], ['icon-192.png', 192, .86, .06], ['apple-touch-icon.png', 180, .86, .06], ['icon-maskable-512.png', 512, .74, .04]], WORD = [['favicon-32.png', 32], ['favicon-16.png', 16]];
 const LINKS = [{ rel: 'manifest', href: 'manifest.webmanifest' }, { rel: 'icon', type: 'image/png', sizes: '32x32', href: 'favicon-32.png' }, { rel: 'icon', type: 'image/png', sizes: '16x16', href: 'favicon-16.png' }, { rel: 'apple-touch-icon', sizes: '180x180', href: 'apple-touch-icon.png' }];
 const ICONS = [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }];
+/* every file item 106 changes (nothing else in the app does) */
+const MINE = ['README.md', ...[...FRED, ...WORD].map(f => f[0]), 'index.html', 'manifest.webmanifest', 'package.json', 'scripts/icons/make-icons.mjs', 'sw.js', 'tests/engine/icons.test.mjs'];
 const site = f => path.join(SITE, f), BLUE = [23, 155, 204];
 const HAS = linksOf(SRC).some(l => l.rel === 'icon') && /icon-maskable-512/.test(SW);
 
@@ -121,8 +126,17 @@ section('files', async () => {
   /* the deploy's only guard is icons.test.mjs, and npm test runs what one line of package.json names: no test left out, and the line nothing but the run (no "|| true") */
   const line = JSON.parse(fs.readFileSync(site('package.json'), 'utf8')).scripts.test || '', tests = git('ls-files', 'tests/engine/*.test.mjs', 'tests/reference/*.test.mjs').toString().trim().split('\n'), left = tests.filter(f => !line.split(' ').includes(f));
   ok(/^node --test( --test-(concurrency|reporter)=\w+)*( tests\/[\w/-]+\.test\.mjs)+$/.test(line) && tests.includes('tests/engine/icons.test.mjs') && !left.length, `files: npm test runs the deploy's guard: package.json's "test" names icons.test.mjs and every other test of tests/engine and tests/reference (${tests.length})`, { left, line: line.slice(0, 120) });
-  if (process.env.Q106_SITE) console.log('  note: files: Q106_SITE is not the checkout: not compared with git\'s last commit');
-  else { const mine = [...need.map(f => f.slice(2)), 'manifest.webmanifest', 'sw.js', 'scripts/icons/make-icons.mjs', 'package.json', 'tests/engine/icons.test.mjs'], off = mine.filter(f => { try { return !git('show', 'HEAD:' + f).equals(fs.readFileSync(site(f))); } catch (e) { return true; } }); ok(!off.length, `files: the files read here are the ones in git's last commit, which is what is deployed (${mine.length})`, { 'not as committed': off }); }
+  if (process.env.Q106_SITE) { console.log('  note: files: Q106_SITE is not the checkout: not compared with git\'s last commit'); return; }
+  const mine = MINE.filter(f => f !== 'README.md'), off = mine.filter(f => { try { return !git('show', 'HEAD:' + f).equals(fs.readFileSync(site(f))); } catch (e) { return true; } }); ok(!off.length, `files: the files read here are the ones in git's last commit, which is what is deployed (${mine.length})`, { 'not as committed': off });
+  /* the page given is a built copy: an edit committed after mknull.sh ran is not in it, and section cache would read the old one */
+  const head = { 'null.html': SRC === nofb(git('show', 'HEAD:index.html').toString('utf8')), 'sw.js': SW === git('show', 'HEAD:sw.js').toString('utf8') }, oldp = Object.keys(head).filter(f => !head[f]);
+  ok(!oldp.length, 'files: the page given and the sw.js beside it are made from that commit', { 'not the last commit\'s': oldp, so: 'run tools/mknull.sh on the checkout again' });
+  /* nothing else in the app changes: the list of files. A merge on main is read against its first parent */
+  const m = (git('log', '--format=%h %s', 'HEAD').toString().split('\n').find(l => /^\w+ Merge item 106\b/.test(l)) || '').split(' ')[0];
+  if (!m && vn(build(SRC)) > 130) { console.log('  note: files: the page is a later item\'s and item 106\'s merge is not in this checkout: the files it changed not read'); return; }
+  const [from, to] = m ? [m + '^1', m] : [PREV, 'HEAD'], news = f => /^data\//.test(f) && git('log', '--no-merges', '--format=%s', from + '..' + to, '--', f).toString().trim().split('\n').every(l => /^news: .*\[skip ci\]$/.test(l));
+  const got = git('diff', '--name-only', '--no-renames', from, to).toString().split('\n').filter(Boolean), more = got.filter(f => !MINE.includes(f) && !['QUEUE.md', 'QUEUE_LOG.md'].includes(f) && !news(f)), less = MINE.filter(f => !got.includes(f));
+  ok(!more.length && !less.length, `files: item 106 changes its own ${MINE.length} files and no other (${from}..${to})`, { 'not its own': more.slice(0, 8), 'not changed': less });
 });
 
 section('fred', async () => {

@@ -7152,11 +7152,11 @@ None of these four was checked on a device.
 5. The browser tab shows the white "fred" on blue, in a light and a dark window.
 
 #### The kit (kit_base 2a44e11)
-- New q106/q106.test.mjs (65 checks, 75 since build check round 1; about 37 s): cache, files, fred (against FW.bird() drawn live from the page's own bundle: the box
+- New q106/q106.test.mjs (65 checks, 75 since build check round 1, 77 since round 2; about 37 s): cache, files, fred (against FW.bird() drawn live from the page's own bundle: the box
   and the nudge from his ink's four sides, whole, every pixel), mask, word, script, serve (Chromium and WebKit over http: links, CSP, the
   manifest as Chromium reads it, the install, the site gone and every SHELL file still answering, v129 to v130, and a site with one
   SHELL file missing, where nothing installs), screens (the Plan, the Journal, the Races list pixel for pixel main's), main (832de64 has
-  none of it; read from git). Q106_SITE gives it another folder of files. q106/mut106.mjs: 58 mutants (71 since round 1), each a copy of the site with one
+  none of it; read from git). Q106_SITE gives it another folder of files. q106/mut106.mjs: 58 mutants (71 since round 1, 79 since round 2), each a copy of the site with one
   change, the icon ones drawn again by an edited make-icons.mjs.
 - No new kit screen: no screen changed.
 - q105 offline served a fixed list of files, so the new SHELL installed nothing there: it now serves whatever SHELL names. q102 icon
@@ -7200,7 +7200,7 @@ scripts/icons/make-icons.mjs, so fred106/null.html is the same page (sha1 a09b99
    git's last commit: commit it"; with --out, or outside a git checkout, it says "as drawn (git not asked)". q106 files wants the six icons, the
    manifest, sw.js, the script, package.json and icons.test.mjs on disk to be the last commit's (not with Q106_SITE), and q106 script tries
    --check on a throwaway clone with the wrong icon committed (mutants partial, a clone, and checkgit). So q106 fails on a checkout with
-   one of those eleven files changed and not committed: commit first.
+   one of those files changed and not committed (eleven here; twelve since round 2, with index.html): commit first.
 
 Runs (Mac Studio, Dec 16, wt-q106 at 5a6758b, the page as above, main fred/null.html 832de64; one at a time; logs probe106/fix1/runs/): npm
 test 1834 pass, 0 fail; q106 `OK: item 106: The new app icon (75 checks)`; make-icons.mjs --check `6 files, all as committed`; mut106 `71
@@ -7209,3 +7209,31 @@ a clean clone as the checkout, the control for partial, q106 files,script `OK (2
 errors (14 checks)`; q105 cache,offline `OK (10 checks)`; q102 cache,icon `OK (7 checks)`. q97 and the inventory were not run again: the
 page is byte for byte the one they passed on. The contact sheet was made again and looked at (android.png, safe-zone.png and index.html
 changed).
+
+### Build check round 2
+Two findings, both from the tests checker, on 5a6758b. Both reproduced first and both real; none rejected. Both were gaps in q106. The
+branch itself was right: its page is the one mknull.sh builds (sha1 a09b99e0) and it changes the 13 files it should. Nothing in the app
+changed (no app commit this round, cache v130), no icon either, so the contact sheet stands.
+1. **The page q106 is given was never held to the commit (real).** q106 reads null.html and the sw.js beside it, which mknull.sh
+   builds from the checkout. With the Strava line taken out of sw.js, and the page's title changed, in a commit made after that build, q106
+   passed whole, and so did npm test. q106 files now also wants the page and its sw.js to be what git's last commit makes ("run
+   tools/mknull.sh on the checkout again"), and index.html joined the files on disk that must be the last commit's (twelve now). So after
+   a commit: mknull.sh, then q106. runkit.sh still does not compare the two itself; q106 does it there for every checkout that has item
+   106 (mutants oldsw, oldindex, unsaved).
+2. **Nothing read which files the item changes (real).** A stray icon at the root, one in assets/, and a line added to settings/ and
+   to the worker passed q106 and npm test, and the deploy would have published the two pictures. q106 files now wants
+   `git diff --name-only` from 832de64 to the last commit to be item 106's 13 files, no more and no fewer; once main has the item, from
+   its merge's first parent to the merge. QUEUE.md and QUEUE_LOG.md may be with them (the log entry comes at the end), and a file in data/
+   only if none but main's news jobs wrote it (mutants stray, outside, undone, mydata, straymerge). What it does not read: a commit on
+   main after the merge, and the words inside README.md.
+
+Not run with Q106_SITE (a folder of files, no commit to ask). Tried on five right histories, throwaway clones, q106 cache,files, all OK:
+item 106 merged onto a main with a newer news commit, with the queue's notes; the same with another news commit after it; the same
+with a later item (v131) after it; the branch with main merged into it; and a later item's branch without the merge, where the list is not read and a
+note says so (probe106/fix2/controls.sh). npm test does not make these two checks: it runs in the deploy, where there is no built page
+and the history is not fetched whole.
+
+Runs (Mac Studio, Dec 16, wt-q106 at 5a6758b, main fred/null.html 832de64; one at a time; logs probe106/fix2/runs/): npm test 1834 pass,
+0 fail; q106 `OK: item 106: The new app icon (77 checks)`; make-icons.mjs --check `6 files, all as committed`; mut106 `79 of 79 FAIL, as
+they must`; smoke `OK: kit2 smoke: every tab opens, no errors (14 checks)`; q105 cache,offline `OK (10 checks)`; q102 cache,icon `OK (7
+checks)`. q97, the inventory and the rest of the kit were not run: the page is byte for byte the last round's.
