@@ -7001,13 +7001,14 @@ For Mark: nothing new to decide. The card and the button look as before (the sam
     no Share button on kitr7's detail and no share card in their code; main with any one of three parts of item 105 (the .sc-btn rule,
     #rdShare, scMake) is held to these cases, read from main's own page (no hook; navigator.share and canShare stood in for; Chromium,
     390 x 844, Reduce Motion), one check each: the build v129 or later (sw.js CACHE = APP_BUILD); one Share button, seen, on kitr7's
-    detail (a PR), none on kitr1's (no win); a tap on it shares one File alone (no title, no text), fred-race-2026-06-07.png, image/png,
+    detail (a PR), none on kitr1's (no win) [a skeptic: a see-through button passed as seen, and one without the id was not counted;
+    both put right, Fix (a skeptic) below]; a tap on it shares one File alone (no title, no text), fred-race-2026-06-07.png, image/png,
     1080 x 1080; the race's name drawn on that PNG whole (the canvas's calls replayed are the PNG); with canShare false a tap downloads
     that PNG under that name and shares nothing; localStorage, sessionStorage, IndexedDB (each store's key count) and Cache Storage the
     same before and after both. Not sampled on main, and so not claimed: every other race (a place 1-3, an imported win, a race to come),
     the button's place, size and looks, the rest of the card (its other words, its arch, banner and figures), a cancel, a refusal, a
     second tap, a failed make, the backup and the troubleshooting copy, offline, motion, the budgets, WebKit, the run's side, the
-    computer layout and large text. q105's other sections hold those on the page given to them, which runkit does on each later item's
+    computer layout and large text. q105's other sections hold those (not the button's colours) on the page given to them, which runkit does on each later item's
     page. Console warnings on main's page are now read too (the last line said there were none without reading them there).
   - A kit fix with it, as at item 104: q105's cache, button, budgets and copy matched main's page (the bundle's two blocks, the hero and
     the site laid out, the detail's words, the FW nodes and animations, the privacy note), so with main now item 105 button would fail
@@ -7046,3 +7047,23 @@ For Mark: nothing new to decide. The card and the button look as before (the sam
   - The log's fact-check: one slip of these notes put right in place above, in brackets (Kit step, and in RESUME.md's and HANDOFF.md's
     lines on it): the nine walks of this page that read journal-world-sun were not all whole; two were cut off later by the 2700 s limit
     (run 1 and budgets alone right after it). Two of the nine went over 50 ms, as said.
+  - Fix (a skeptic, Dec 16): one finding, real, with a second gap of the same check beside it; neither rejected. A kit fix only: no app
+    change, main's page not rebuilt, and main itself passes as before.
+    (1) "Seen" was the hit test at the button's middle alone, and that lands on a see-through button too: main's page with the button's
+    row at opacity 0 (the skeptic's ghost, an empty gap under the site) passed q105 main `OK (9 checks)` and, as the page, q105 button
+    `OK (35 checks)`. The gap was in the button section before the merge. Now seen also needs the button not hidden, and neither it nor
+    any box round it see-through (the opacities multiplied, over .99), filtered, clipped or masked: q104's rule for a figure. Both
+    sections read it. The words say no more than that: the header and the button check's name say "nothing over its middle" (one point is
+    tested, not the whole button), and the header that its colours are not read (runkit's contrast step walks the 5 Share screens).
+    (2) "One Share button" and "none" counted #rdShare only, so a second Share button without the id on kitr7 (twobtnnoid) and one
+    without it on every other finished race, kitr1 too (everynoid), passed main. Now a Share button is counted by its id, by
+    data-rd=share or by the words "Share image", on main and on each of the button section's ten races, where it must be exactly one
+    or none.
+    Runs (as above; logs, runs.txt, run2.sh and all.sh in probe105/merge/r2/): `Q105_ONLY=main node q105.test.mjs NEW NEW` `OK: item
+    105: Races, the share card (9 checks)`; with ../../fred/null-26db949-v128.html as main `OK: item 105: Races, the share card (4
+    checks)`; all of q105, NEW NEW, `OK: item 105: Races, the share card (100 checks)` (315 s). The checks are the same in number, each
+    of the two stronger. Mutant main pages (mkmut.mjs, five more): ghost, ghostfilter (opacity(0) as a filter on the button), ghostmask
+    (its row masked away), twobtnnoid and everynoid, each `FAIL 1`, on this check; the 17 above and NEW as the page before the merge
+    run again, each the same FAIL count as above. mut105 has two more for the button section (94 in all), run as the page with the new
+    main: ghost `FAIL 6` (each of the six looks) and everynoid `FAIL 1`; five older ones on the two checks run again: alldone, nocsv and
+    wide `FAIL 1`, small `FAIL 4`, label `FAIL 7`. The other 87 not run again here.

@@ -364,7 +364,7 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   on this device, so each site is still): race-share-pr (kitr7), race-share-place (kitr6), race-share-run (the run's side: the detail
   has no graphite, the same picture), race-share-320-200 and desktop-race-share (the 760 px dialog), each the button under the whole
   race site (the build; none added in the kit step: the button has no busy look, the failed make shows main's toast, the card is never
-  put in the page). New test q105/q105.test.mjs (about 5 min; q105/mut105.mjs, 92 mutants). mut104 and the older sets run only on
+  put in the page). New test q105/q105.test.mjs (about 5 min; q105/mut105.mjs, 94 mutants). mut104 and the older sets run only on
   their own item's page (their MUT_SRC default); on item 105's page one of mut104's 101 patches (cache, APP_BUILD v128) no longer
   finds its text, and nothing in the kit runs them there. Kit step change: budgets reads its busy screens again by itself and has a
   7200 s limit (d819649; above). Proof on q105-share (c54ee59, v129, fred105 sha1 64d6d471), KIT_ITEMS unset, KIT_MAIN default
@@ -383,8 +383,9 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   so the 5 run on main from here on. q105's main section holds main with item 105 to a few cases: the build, one Share button on a
   PR's detail (kitr7) and none on a race with no win (kitr1), a tap sharing one 1080 px PNG alone with the race's name on it, or
   downloading it, and nothing saved; its header names what it does not sample on main. The page before the merge, Q105_PREV,
-  default fred/null-26db949-v128.html, still none. q105's cache, button, budgets and copy sections match Q105_PREV, not main, once
-  main has item 105 (DECISIONS.md Item 105, Merge).
+  default fred/null-26db949-v128.html, still none. Since a skeptic (Dec 16) a see-through button is not seen, and a Share button is
+  counted by its id, its data-rd=share or its words, on main and in the button section. q105's cache, button, budgets and copy
+  sections match Q105_PREV, not main, once main has item 105 (DECISIONS.md Item 105, Merge).
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with
