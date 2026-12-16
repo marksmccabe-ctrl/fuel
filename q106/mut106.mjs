@@ -1,15 +1,17 @@
 // item 106's mutants: each a copy of the item's site with one change, in <BASE>/mut106-<name>/ (site/: index.html, sw.js, the manifest, the
 // icons, the fonts, scripts/icons; null.html and sw.js beside it); q106 runs the sections that guard it (Q106_ONLY, Q106_SITE) and must end
-// FAIL. An icon mutant edits make-icons.mjs and draws its files with it. node mut106.mjs [name,name]  -> <BASE>/w/mut106.log (one line per
+// FAIL. An icon mutant edits make-icons.mjs and draws its files with it; a 'clone' one is a git clone of the checkout, read as a checkout
+// (Q106_REPO, no Q106_SITE), for what only git can say. node mut106.mjs [name,name]  -> <BASE>/w/mut106.log (one line per
 // mutant; the last line counts them). MUT_REPO (default wt-q106) and MUT_BASE (default probe106) override the paths. DRY=1 only builds them.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 const REPO = process.env.MUT_REPO || '/Users/markmccabe/code/fuel-work/wt-q106', BASE = process.env.MUT_BASE || '/Users/markmccabe/code/fuel-work/probe106';
 const KIT = path.dirname(new URL(import.meta.url).pathname), MAIN = process.env.MUT_MAIN || '/Users/markmccabe/code/fuel-work/fred/null.html';
-const FILES = ['index.html', 'sw.js', 'manifest.webmanifest', 'icon-512.png', 'icon-192.png', 'apple-touch-icon.png', 'icon-maskable-512.png', 'favicon-32.png', 'favicon-16.png', 'scripts/icons/make-icons.mjs', 'assets/fonts/permanent-marker-latin-400-normal.woff2', 'assets/fonts/caveat-brush-latin-400-normal.woff2'];
+const FILES = ['package.json', 'index.html', 'sw.js', 'manifest.webmanifest', 'icon-512.png', 'icon-192.png', 'apple-touch-icon.png', 'icon-maskable-512.png', 'favicon-32.png', 'favicon-16.png', 'scripts/icons/make-icons.mjs', 'assets/fonts/permanent-marker-latin-400-normal.woff2', 'assets/fonts/caveat-brush-latin-400-normal.woff2'];
 const rep = (f, a, b) => d => { const p = path.join(d, f), s = fs.readFileSync(p, 'utf8'), n = s.split(a).length - 1; if (n !== 1) throw new Error('mutant: ' + JSON.stringify(a.slice(0, 80)) + ' found ' + n + ' times in ' + f); fs.writeFileSync(p, s.replace(a, () => b)); };
 const all = (...fs_) => d => fs_.forEach(f => f(d));
+const gitc = (d, ...a) => execFileSync('git', ['-C', d, '-c', 'user.name=mut106', '-c', 'user.email=mut106@example.invalid', '-c', 'commit.gpgsign=false', ...a], { stdio: 'pipe' });
 const draw = d => execFileSync(process.execPath, [path.join(d, 'scripts/icons/make-icons.mjs')], { stdio: 'pipe' });
 const MK = 'scripts/icons/make-icons.mjs', mk = (a, b) => all(rep(MK, a, b), draw);
 const H = (a, b) => rep('index.html', a, b), SW = (a, b) => rep('sw.js', a, b), MF = (a, b) => rep('manifest.webmanifest', a, b);
@@ -24,6 +26,11 @@ const M = [
   ['nobump', 'cache', all(H("const APP_BUILD='fred-shell-v130';", "const APP_BUILD='fred-shell-v129';"), SW("const CACHE = 'fred-shell-v130';", "const CACHE = 'fred-shell-v129';"))], /* the same cache: no phone would update */
   ['bundle', 'cache', H('--fw-bird:#88D2D9;', '--fw-bird:#88D2DA;')], /* the bundle edited by hand */
   ['extra', 'cache', H('<title>fred</title>', '<title>Fred</title>')], /* something else in the page changed */
+  ['moved', 'cache', H('<meta name="color-scheme" content="light">\n<link rel="manifest" href="manifest.webmanifest">', '<link rel="manifest" href="manifest.webmanifest">\n<meta name="color-scheme" content="light">')], /* every line there, two in another order */
+  ['swstrava', 'cache', SW("  if (isShell && url.pathname.startsWith('/strava/')) return;", '  ')], /* Strava's one-time code kept in the cache */
+  ['swnever', 'cache', SW('  if (NEVER.test(url.hostname)) return;', '  ')],
+  ['swother', 'cache', SW("const r = await fetch(e.request, { cache: 'no-cache' });", 'const r = await fetch(e.request);')],
+  ['swreload', 'cache', SW('c.addAll(SHELL)', "c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))")], /* the change DECISIONS leaves for an item of its own */
   // the files, the links, the manifest, SHELL
   ['alpha', 'files', mk("ihdr.set([8, 2, 0, 0, 0], 8);", "ihdr.set([8, 2, 0, 0, 0], 8); if (n === 180) { const R = []; for (let y = 0; y < n; y++) { const r = Buffer.alloc(n * 4 + 1); for (let x = 0; x < n; x++) { rgb.copy(r, 1 + x * 4, (y * n + x) * 3, (y * n + x) * 3 + 3); r[4 + x * 4] = 255; } R.push(r); } ihdr[9] = 6; return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(Buffer.concat(R))), chunk('IEND', Buffer.alloc(0))]); }")], /* an alpha channel, every pixel opaque */
   ['trns', 'files', withChunk('icon-192.png', 'tRNS', Buffer.from([0, 23, 0, 155, 0, 204]))], /* fred blue made see-through */
@@ -38,6 +45,9 @@ const M = [
   ['theme', 'files', MF('"theme_color": "#F2F2F7"', '"theme_color": "#179BCC"')],
   ['noshell', 'files', SW("'./apple-touch-icon.png', ", '')],
   ['typo', 'files', SW("'./favicon-16.png'", "'./favicon-16.PNG.png'")], /* a file that is not there: nothing would install */
+  ['nopkg', 'files', rep('package.json', ' tests/engine/icons.test.mjs', '')], /* npm test no longer runs the deploy's guard */
+  ['softpkg', 'files', rep('package.json', 'tests/engine/icons.test.mjs"', 'tests/engine/icons.test.mjs || true"')],
+  ['partial', 'files', d => { mk(PM, PM.replace('.74', '.66'))(d); gitc(d, 'commit', '-qm', 'half of it', '--', 'icon-maskable-512.png'); gitc(d, 'checkout', '--', MK); fs.copyFileSync(path.join(REPO, 'icon-maskable-512.png'), path.join(d, 'icon-maskable-512.png')); }, 'clone'], /* the right icon on disk, another one committed */
   ['dropped', 'files', SW("'./assets/fonts/permanent-marker-latin-400-normal.woff2', ", '')],
   // fred
   ['small', 'fred', mk(P512, P512.replace('.86', '.84'))],
@@ -57,6 +67,7 @@ const M = [
   ['dated', 'fred', H('<script id="fwJs">', "<script>document.addEventListener('DOMContentLoaded', () => { const b = FW.bird; FW.bird = o => b(Object.assign({}, o, new Date().getMonth() === 11 ? { wear: ['scarf'] } : {})); });</script>\n<script id=\"fwJs\">")], /* a drawing that follows the date */
   // the masks
   ['maskout', 'mask', mk(PM, PM.replace('.74', '.9'))], /* fred past the safe circle */
+  ['maskchrome', 'mask', mk(PM, PM.replace('.74', '.75'))], /* more of his shadow cut by the circle Chrome on Android shows */
   ['masklow', 'mask', mk(PM, PM.replace('.04', '.16'))],
   ['maskfull', 'mask', mk(PM, PM.replace('.74', '1.1'))],
   ['touchcut', 'mask', mk("{ file: 'apple-touch-icon.png', size: 180, width: .86, down: .06 }", "{ file: 'apple-touch-icon.png', size: 180, width: 1, down: .08 }")], /* his shadow under an iPhone's corner */
@@ -74,6 +85,10 @@ const M = [
   ['stale', 'script', d => { fs.copyFileSync(path.join(d, 'apple-touch-icon.png'), path.join(d, 'x.png')); rep(MK, "{ file: 'apple-touch-icon.png', size: 180, width: .86", "{ file: 'apple-touch-icon.png', size: 180, width: .88")(d); fs.rmSync(path.join(d, 'x.png')); }], /* the script changed, the files not made again */
   ['stamp', 'script', mk("chunk('IEND'", "chunk('tEXt', Buffer.from('Comment\\0' + process.hrtime.bigint())), chunk('IEND'")], /* other bytes each time */
   ['checkok', 'script', rep(MK, 'process.exit(bad ? 1 : 0);', 'process.exit(0);')],
+  ['checkpix', 'script', rep(MK, "n ? `${n} of ${b.length} colour values differ, by ${max} at most` : ''", "''")], /* only the size compared */
+  ['checkloose', 'script', rep(MK, 'if (d) n++;', 'if (d > 8) n++;')],
+  ['checkbytes', 'script', rep(MK, "by ${max} at most` : ''", "by ${max} at most` : 'other bytes'")], /* the same pixels packed otherwise taken for a change */
+  ['checkgit', 'script', rep(MK, "const head = GIT && old ? git('show', 'HEAD:' + file) : old", 'const head = old')], /* git not asked, and "as committed" said all the same */
   ['copy', 'script', rep(MK, '/* ---- write, or compare', "const OLD_FRED = '<svg viewBox=\"0 0 200 200\"></svg>';\n/* ---- write, or compare")],
   // served
   ['csp', 'serve', H("img-src 'self' data: blob:", "img-src https://fuel.bluebirdmultisport.com data: blob:")],
@@ -85,19 +100,20 @@ const M = [
   // the screens and main
   ['screen', 'screens', H('<style id="fwCss">', '<style>nav.tabs{opacity:.9!important}</style>\n<style id="fwCss">')],
   ['onmain', 'main', H('<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">\n', ''), 'main'] /* a main page with half of it */
-].map(([n, o, ...f]) => [n, o, f.filter(x => typeof x === 'function'), f.includes('main')]);
+].map(([n, o, ...f]) => [n, o, f.filter(x => typeof x === 'function'), f.includes('main'), f.includes('clone')]);
 
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut106.log'); fs.mkdirSync(path.dirname(out), { recursive: true });
 let ran = 0, bad = []; const say = l => { fs.appendFileSync(out, l + '\n'); console.log(l); };
-for (const [name, only, fns, asMain] of M) {
+for (const [name, only, fns, asMain, asClone] of M) {
   if (pick.length && !pick.includes(name)) continue; ran++;
   const dir = path.join(BASE, 'mut106-' + name), d = path.join(dir, 'site'); fs.rmSync(dir, { recursive: true, force: true });
-  for (const f of FILES) { fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true }); fs.copyFileSync(path.join(REPO, f), path.join(d, f)); }
-  fs.writeFileSync(path.join(d, 'package.json'), '{"type":"module"}'); fs.symlinkSync(fs.realpathSync(path.join(REPO, 'node_modules')), path.join(d, 'node_modules'));
+  if (asClone) { fs.mkdirSync(dir, { recursive: true }); execFileSync('git', ['clone', '-q', '--shared', REPO, d], { stdio: 'pipe' }); }
+  else for (const f of FILES) { fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true }); fs.copyFileSync(path.join(REPO, f), path.join(d, f)); }
+  fs.symlinkSync(fs.realpathSync(path.join(REPO, 'node_modules')), path.join(d, 'node_modules'));
   try { for (const f of fns) f(d); } catch (e) { bad.push(name); say(name + ': BUILD ' + String(e.message).split('\n')[0] + (e.stderr ? ' ' + String(e.stderr).slice(0, 300) : '')); continue; }
   const page = path.join(dir, 'null.html'); fs.writeFileSync(page, fs.readFileSync(path.join(d, 'index.html'), 'utf8').replace(/const FIREBASE_CONFIG = \{[\s\S]*?\n\};/, 'const FIREBASE_CONFIG = null;')); fs.copyFileSync(path.join(d, 'sw.js'), path.join(dir, 'sw.js'));
   if (process.env.DRY) { console.log(name, 'built'); continue; }
-  const args = asMain ? [path.join(path.dirname(MAIN), '../fred106/null.html'), page] : [page, MAIN], env = Object.assign({}, process.env, { Q106_ONLY: only, Q106_REPO: REPO }, asMain ? {} : { Q106_SITE: d });
+  const args = asMain ? [path.join(path.dirname(MAIN), '../fred106/null.html'), page] : [page, MAIN], env = Object.assign({}, process.env, { Q106_ONLY: only, Q106_REPO: asClone ? d : REPO }, asMain || asClone ? {} : { Q106_SITE: d }); if (asMain || asClone) delete env.Q106_SITE;
   let log = ''; try { log = execFileSync('perl', ['../tools/timeout.pl', '600', process.execPath, 'q106.test.mjs', ...args], { cwd: KIT, env, encoding: 'utf8', maxBuffer: 64e6 }); } catch (e) { log = (e.stdout || '') + (e.stderr || ''); }
   fs.writeFileSync(path.join(dir, 'q106.log'), log);
   const last = log.trim().split('\n').pop(), fails = log.split('\n').filter(l => /^\s+FAIL /.test(l)).map(l => l.trim().slice(0, 170)); if (!/^FAIL \d+$/.test(last)) bad.push(name);

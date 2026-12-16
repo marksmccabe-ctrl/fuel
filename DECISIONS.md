@@ -7101,18 +7101,23 @@ For Mark: nothing new to decide. The card and the button look as before (the sam
 4. **The PNGs are packed by the script**, not by Chromium: 8-bit RGB with only IHDR, IDAT and IEND, so no alpha channel can slip in
    and no date or tool name is in the file. 512 px: 31 KB (16 before); all six 79 KB.
 5. **"any" written out on icon-192** (it had no purpose, which means the same).
-6. **--check compares pixels**, says "byte for byte" or "pixel for pixel (packed otherwise)", and exits 1 for a file that differs or is
-   missing. It is not in npm test: CI runs on Linux, whose font for the word and whose curve edges can differ from this Mac's. Make
-   the icons on a Mac (the script's head says so).
+6. **--check compares pixels**, says "byte for byte" or "pixel for pixel (packed otherwise)", and exits 1 for a file that differs, is
+   missing, or is right on disk but not the one in git's last commit (the last since build check round 1). It is not in npm test:
+   CI runs on Linux, whose font for the word and whose curve edges can differ from this Mac's. Make the icons on a Mac (the script's head says so).
 
 #### For Mark: one thing to choose (the safe circle)
 - On the maskable icon at 74%, down 4%, all of fred is inside the safe circle (80% of the tile across): his furthest point is at 72.5%.
   What lies outside is the left end of his ground shadow, nothing else: 817 of the 262,144 pixels (x 115-189, y 424-450), its tip at
-  89.2%. Nothing is cut by a circle, a squircle or a rounded square as wide as the tile. So it shows only where a launcher cuts as
-  close as the safe circle itself, and in DevTools' "Show only the minimum safe area" view.
-- Built to the spec's numbers. To have the shadow inside too: **66%** (the most that fits at 4% is 66.4%), or keep 74% and leave the
-  shadow out of this one file (all inside at once; fred alone would fit up to 81%). The picture of the three: safe-zone.png in the contact
-  sheet. A change is one number in make-icons.mjs, a run of it, and q106's two numbers.
+  89.2%. It shows cut in DevTools' "Show only the minimum safe area" view and where a launcher cuts that close.
+- Chrome on Android does not show the whole tile (build check round 1; this note said a launcher cuts nothing). Chromium's own code
+  (WebappsIconUtils.java) puts the file at 82.5 dp of an adaptive icon's 108, and a launcher shows 72 of those: the file's middle 87.3%.
+  There a round launcher trims the faint left tip of the shadow (74 px by q106's count, x 115-135, y 431-444); a squircle or a rounded
+  square cuts nothing; all of fred is whole in each. It also makes him look about 15% bigger than in the file. Read in the
+  code, not seen on a phone; what Google's server does to the icon of an installed app (a WebAPK) was not seen.
+- Built to the spec's numbers. To keep the whole shadow on a round launcher: **72%** (its tip at 86.9%). To keep it inside the safe
+  circle too: **66%** (the most that fits at 4% is 66.4%), or 74% with the shadow left out of this one file (all inside at once; fred
+  alone would fit up to 81%). The picture of the four: safe-zone.png in the contact sheet. A change is one number in make-icons.mjs, a run
+  of it, and q106's numbers (its width, and what the circles cut).
 
 #### What to expect on phones (the spec's point 3, for the log)
 - A new install gets fred.
@@ -7125,9 +7130,12 @@ None of these four was checked on a device.
 #### Left (main's way too, not changed)
 - sw.js installs SHELL with cache.addAll, which takes a file the browser fetched in the last ten minutes from the browser's own cache
   (the site says max-age=600, checked on the live one). Seen in Chromium on the kit's server: a phone that updates from v129 within ten
-  minutes of fetching its files has the new cache v130 with v129's index.html, manifest, icon-192 and icon-512 in it, until it asks
-  for each again (index.html at the next open). The four new files are always the new ones, and after ten minutes everything is. No
-  screen shows the icons, so nobody sees it; offline in that gap the app opens as v129. The way out is one word in sw.js's install
+  minutes of fetching its files installs v130 with v129's index.html, manifest, icon-192 and icon-512 in its cache. The app then
+  reloads itself, which puts a fresh "./" in the cache, so it opens as v130, offline too (put right in build check round 1: this
+  said v129). What stays old is the copy of /index.html by that name, which the worker also answers with, offline, for an address it does
+  not know: v129's until the next cache version or until somebody opens /index.html (four more opens of the app did not change it). The
+  manifest and the two icons stay v129's until the browser asks for each. The four new files are always the new ones. No screen shows
+  the icons, so nobody sees it. The way out is one word in sw.js's install
   (each request with cache:'reload'), a change to how every update installs, so an item of its own.
 - settings/, strava/callback/ and __/auth/ are pages of their own and name no icon; as on main.
 
@@ -7137,17 +7145,18 @@ None of these four was checked on a device.
    tile. Look again on a dark wallpaper, and with the home screen's Dark and Tinted looks if you use them (not checked here).
 2. The iPhone that already has it: after the update it still shows the word. To change it: sync or download a backup (above), remove the app, add it as in 1.
 3. Android, Chrome, a fresh install: menu, Install app (or Add to Home screen). On the home screen and in the app list fred is whole in
-   the launcher's shape; if the launcher lets you change the shape, try circle and square.
+   the launcher's shape (a round one may trim the faint left tip of his shadow); if the launcher lets you change the shape, try circle
+   and square.
 4. Chrome on the computer: the site open, DevTools, Application, Manifest: three icons, no warning about them. Tick "Show only the
    minimum safe area for maskable icons": fred whole in the circle, the left end of his shadow cut (above).
 5. The browser tab shows the white "fred" on blue, in a light and a dark window.
 
 #### The kit (kit_base 2a44e11)
-- New q106/q106.test.mjs (65 checks, about 35 s): cache, files, fred (against FW.bird() drawn live from the page's own bundle: the box
+- New q106/q106.test.mjs (65 checks, 75 since build check round 1; about 37 s): cache, files, fred (against FW.bird() drawn live from the page's own bundle: the box
   and the nudge from his ink's four sides, whole, every pixel), mask, word, script, serve (Chromium and WebKit over http: links, CSP, the
   manifest as Chromium reads it, the install, the site gone and every SHELL file still answering, v129 to v130, and a site with one
   SHELL file missing, where nothing installs), screens (the Plan, the Journal, the Races list pixel for pixel main's), main (832de64 has
-  none of it; read from git). Q106_SITE gives it another folder of files. q106/mut106.mjs: 58 mutants, each a copy of the site with one
+  none of it; read from git). Q106_SITE gives it another folder of files. q106/mut106.mjs: 58 mutants (71 since round 1), each a copy of the site with one
   change, the icon ones drawn again by an edited make-icons.mjs.
 - No new kit screen: no screen changed.
 - q105 offline served a fixed list of files, so the new SHELL installed nothing there: it now serves whatever SHELL names. q102 icon
@@ -7164,3 +7173,39 @@ None of these four was checked on a device.
   checks)`, q102 icon `OK (5 checks)`.
 - Not run here: the whole kit (contrast, layout, motion, budgets and the other item tests): the kit step's. Every PNG looked at at full
   size and at home-screen and tab size; no phone, and no DevTools window, was used.
+
+### Build check round 1
+Three checkers (look, install, tests) on fef655b, six findings. All six reproduced first and all real; none rejected. Four were gaps in
+the checks and two were wrong words. No icon changed, nor the page, sw.js or the cache (v130): the app commit is 5a6758b, one file,
+scripts/icons/make-icons.mjs, so fred106/null.html is the same page (sha1 a09b99e0).
+1. **Android's picture (real).** android.png cut its shapes from the whole file, and Chrome shows the file's middle 87.3% (above). Run
+   again: a circle there cuts 82 px by the checker's count, only the shadow's left tip, and fred is whole. The sheet's shapes are now drawn that
+   way, its caption says the tip is trimmed, safe-zone.png shows both circles and has 72% beside 66% and no shadow, and the note above is put
+   right. The icon stays at the spec's 74% and 4%. q106 mask also looks through Chrome's window: a circle, where all of fred is whole
+   and no more than the tip may go, a squircle and a rounded square, which cut nothing (mutant maskchrome, 75%: 153 px).
+2. **The ten-minute gap (real, words only).** Run again in Chromium with the app's own registration: "./" is v130 after the update and the
+   app opens offline as v130; only /index.html by name, and an unknown address, open as v129. "Left" above is put right. sw.js is
+   main's here and stays so; cache:'reload' in the install is still an item of its own.
+3. **Nothing held npm test to running the guard (real).** package.json's "test" line is one line each item edits by hand; with
+   icons.test.mjs out of it, npm test and q106 both passed. q106 files now reads the line: one `node --test` and nothing after it, naming
+   every test in git under tests/engine and tests/reference (13) (mutants nopkg, softpkg).
+4. **--check was never given a changed pixel (real).** q106 script now gives it one colour value changed by 1, another drawing of the
+   right size, a wrong size, a missing file (exit 1, each named in its own line) and the same pixels packed otherwise (exit 0) (mutants checkpix, checkloose,
+   checkbytes). The script was right.
+5. **sw.js's other lines were not held to main's (real).** q106 cache now puts item 106's lines of sw.js back (CACHE, the note, SHELL's
+   four icons) and wants 832de64's file byte for byte; once the page is a later item's it reads sw.js at item 106's merge. The page is held the
+   same way, so a line moved is seen too (mutants swstrava, swnever, swother, swreload, moved).
+6. **"As committed" was said of the files on disk (real).** An icon redrawn and left out of the commit passed everything here, and the
+   deploy would have published the other one. make-icons.mjs --check now also asks git: exit 1, "it matches here, but is not the one in
+   git's last commit: commit it"; with --out, or outside a git checkout, it says "as drawn (git not asked)". q106 files wants the six icons, the
+   manifest, sw.js, the script, package.json and icons.test.mjs on disk to be the last commit's (not with Q106_SITE), and q106 script tries
+   --check on a throwaway clone with the wrong icon committed (mutants partial, a clone, and checkgit). So q106 fails on a checkout with
+   one of those eleven files changed and not committed: commit first.
+
+Runs (Mac Studio, Dec 16, wt-q106 at 5a6758b, the page as above, main fred/null.html 832de64; one at a time; logs probe106/fix1/runs/): npm
+test 1834 pass, 0 fail; q106 `OK: item 106: The new app icon (75 checks)`; make-icons.mjs --check `6 files, all as committed`; mut106 `71
+of 71 FAIL, as they must` (maskchrome then moved from 76% to 75% and run again alone, so that only the new circle check sees it: FAIL 1);
+a clean clone as the checkout, the control for partial, q106 files,script `OK (20 checks)`; smoke `OK: kit2 smoke: every tab opens, no
+errors (14 checks)`; q105 cache,offline `OK (10 checks)`; q102 cache,icon `OK (7 checks)`. q97 and the inventory were not run again: the
+page is byte for byte the one they passed on. The contact sheet was made again and looked at (android.png, safe-zone.png and index.html
+changed).

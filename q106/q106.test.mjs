@@ -3,23 +3,30 @@
 // the files come from the site, Q106_SITE (default the checkout, Q106_REPO): manifest.webmanifest, the icons, the fonts,
 // scripts/icons/make-icons.mjs. "Before" is main before item 106 (Q106_PREV, 832de64, v129), read from the checkout's git.
 //   cache    sw.js CACHE = APP_BUILD = fred-shell-v130 or later; the fred world bundle (both blocks) byte for byte before's (a later
-//            bundle: a note, and section fred then holds the icons to it); nothing else in the page changed: item 106's lines of index.html
-//            are the icon links and APP_BUILD (the page itself while it is v130; after that git's index.html at the merge)
+//            bundle: a note, and section fred then holds the icons to it); nothing else in the page or in sw.js changed: item 106's lines of
+//            index.html are the icon links and APP_BUILD, its lines of sw.js are CACHE, SHELL's icons and the note over them, and with them
+//            put back each file is before's byte for byte (the page itself while it is v130; after that git's files at the merge)
 //   files    106.1, 106.2: each PNG's name, size and kind (8-bit RGB: no alpha channel, no see-through colour, not interlaced), its
 //            outermost pixels all #179BCC (opaque to the corners: no rounded corner); the page's links and the manifest's icons, whole; sw.js
-//            SHELL has every one of them and the site has every file SHELL names
+//            SHELL has every one of them and the site has every file SHELL names; npm test still runs the deploy's guard: package.json's
+//            "test" is one `node --test` naming every test in tests/engine and tests/reference, icons.test.mjs among them; and the icons,
+//            the manifest, sw.js, the script, package.json and icons.test.mjs on disk are the ones in git's last commit (not with Q106_SITE)
 //   fred     106.1: in each of the four, against FW.bird() drawn live from the page given (its own bundle, by FW.plain into an <img>): the
 //            width of his box (86%, maskable 74%) and its nudge (6% and 4% of the box's height), worked out from his ink's four sides in the
 //            pixels, each side within a pixel; whole (the ink clear of every edge, every pixel the live drawing's); bare of any look:
 //            FW.bird() is the same drawing on a plain day, on Christmas, Halloween and in Kitty's season; the brand guide's tile
 //            (svg{width:86%;transform:translateY(6%)} centred) drawn by the browser is icon-192
 //   mask     106.1, QA: the maskable icon in the circle of 80% diameter (DevTools' safe area): all of fred inside, and what lies outside
-//            it is the left end of his ground shadow and nothing else, whole in the full circle; the 180 px icon under an iPhone's
-//            corners, and the maskable one under a circle, a squircle and a rounded square, lose nothing of either
+//            it is the left end of his ground shadow and nothing else, whole in the full circle; the maskable one as Chrome on Android
+//            shows it (Chromium's WebappsIconUtils.java: the tile at 82.5 of an adaptive icon's 108 dp, of which a launcher shows 72, so its
+//            middle 87.3%): all of fred under a circle, a squircle and a rounded square, the circle trimming only the shadow's left tip;
+//            under the three shapes as wide as the tile it loses nothing, nor does the 180 px icon under an iPhone's corners
 //   word     106.1: favicon-32 and -16: white on #179BCC and the shades between, nothing else; the word wide enough to read (at least 13/16
 //            of the tile), upright in its middle, its letters as before's icon draws them (each matched with that letter of
 //            icon-512.png at 832de64, better than with any other letter of it), f, r, e and d apart at 32 px, the stems of f, r and d whole at 16
-//   script   make-icons.mjs twice writes the site's own bytes; --check says so, and says no (exit 1) for a changed pixel and a missing file
+//   script   make-icons.mjs twice writes the site's own bytes; --check says so, says yes to the same pixels packed otherwise, and says no
+//            (exit 1) for one colour value changed by 1, another drawing of the right size, a wrong size, a missing file, and a file that is
+//            right on disk but not in git's last commit
 //            (on this Mac: another machine's font and processor can differ; skipped with a note off a Mac)
 //   serve    106.2, over http (Chromium and WebKit): each link and manifest icon loads with the right type and its size under the page's CSP,
 //            which stops an image from another host (the check's own control); Chromium reads the manifest with no error; sw.js installs the
@@ -37,6 +44,7 @@ import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { crc32, deflateSync, inflateSync } from 'node:zlib';
 import { chromium, webkit } from 'playwright';
 import { checker, open } from '../lib/open.mjs';
 import { openScreen, screens } from '../lib/screens.mjs';
@@ -86,10 +94,16 @@ section('cache', async () => {
   const blk = s => [/<style id="fwCss">[\s\S]*?<\/style>/, /<script id="fwJs">[\s\S]*?<\/script>/].map(r => (r.exec(s) || [''])[0]), A = blk(SRC), B = blk(WAS), v = s => +((/fred world v(\d+) start/.exec(s) || [])[1] || 0);
   if (v(A[0]) > v(B[0])) console.log('  note: cache: a later bundle (v' + v(A[0]) + '): its art is section fred\'s to compare');
   else ok(A[0].length > 1000 && A[1].length > 1000 && A[0] === B[0] && A[1] === B[1], 'cache: the fred world bundle byte for byte before\'s (v' + v(A[0]) + ', both blocks)', { css: A[0] === B[0], js: A[1] === B[1] });
-  let now = SRC, what = 'the page'; if (vn(b) > 130) { const m = git('log', '--format=%h %s', 'HEAD').toString().split('\n').find(l => /^\w+ Merge item 106\b/.test(l)); if (m) { now = nofb(git('show', m.split(' ')[0] + ':index.html').toString('utf8')); what = 'index.html at ' + m.split(' ')[0]; } else what = null; }
-  if (!what) { console.log('  note: cache: the page is a later item\'s and item 106\'s merge is not in this checkout: its lines not read'); return; }
+  let now = SRC, nsw = SW, what = 'the page'; if (vn(b) > 130) { const m = git('log', '--format=%h %s', 'HEAD').toString().split('\n').find(l => /^\w+ Merge item 106\b/.test(l)); if (m) { now = nofb(git('show', m.split(' ')[0] + ':index.html').toString('utf8')); nsw = git('show', m.split(' ')[0] + ':sw.js').toString('utf8'); what = 'index.html at ' + m.split(' ')[0]; } else what = null; }
+  if (!what) { console.log('  note: cache: the page is a later item\'s and item 106\'s merge is not in this checkout: its lines, and sw.js\'s, not read'); return; }
   const a = WAS.split('\n'), z = now.split('\n'), as = new Set(a), zs = new Set(z), gone = a.filter(l => !zs.has(l)), came = z.filter(l => !as.has(l));
   ok(z.length === a.length + 2 && gone.length === 2 && gone[0] === '<link rel="apple-touch-icon" href="icon-192.png">' && /^const APP_BUILD='fred-shell-v129'; /.test(gone[1]) && came.length === 4 && came.slice(0, 3).every(l => /^<link rel="(icon|apple-touch-icon)" [^<>]*>$/.test(l)) && /^const APP_BUILD='fred-shell-v130'; \/\/ = sw\.js CACHE \(the kit checks\)$/.test(came[3]), 'cache: item 106\'s lines of ' + what + ': the three icon links and APP_BUILD, nothing else', { gone: gone.map(l => l.slice(0, 80)).slice(0, 4), came: came.map(l => l.slice(0, 80)).slice(0, 6), lines: [a.length, z.length] });
+  /* with item 106's lines put back each file is before's: no line moved, and nothing else of sw.js touched (who is never answered, /strava/) */
+  const first = (x, y) => { const X = x.split('\n'), Y = y.split('\n'), i = X.findIndex((l, k) => l !== Y[k]); return x === y ? null : { line: i + 1, now: (X[i] || '').slice(0, 160), before: (Y[i] || '').slice(0, 160) }; };
+  const page0 = now.replace(/(<link rel="icon" [^<>]*>\n){2}<link rel="apple-touch-icon" [^<>]*>\n/, '<link rel="apple-touch-icon" href="icon-192.png">\n').replace("const APP_BUILD='fred-shell-v130';", "const APP_BUILD='fred-shell-v129';");
+  ok(page0 === WAS, 'cache: with those lines put back ' + what + ' is before\'s, byte for byte', first(page0, WAS));
+  const sw0 = nsw.replace("const CACHE = 'fred-shell-v130';", "const CACHE = 'fred-shell-v129';").replace(/\/\/ the icons \(item 106\)[^\n]*\n/, '').replace("  './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png', './favicon-16.png',\n", ''), swWas = before('sw.js').toString('utf8');
+  ok(sw0 === swWas && nsw !== swWas, 'cache: sw.js: item 106 changed CACHE, SHELL\'s four icons and the note over them, and nothing else of it', first(sw0, swWas));
 });
 
 section('files', async () => {
@@ -104,6 +118,11 @@ section('files', async () => {
   ok(J(M.icons) === J(ICONS) && J(rest(M)) === J(rest(W)), 'files: the manifest: icon-192 and icon-512 "any", icon-maskable-512 "maskable", its own entry; every other field as before', M);
   const S = shellOf(SW), need = [...FRED, ...WORD].map(f => './' + f[0]);
   ok(need.every(f => S.includes(f)) && shellOf(before('sw.js').toString('utf8')).every(f => S.includes(f)) && new Set(S).size === S.length && S.every(f => f === './' || fs.existsSync(site(f))), 'files: sw.js SHELL has all six icons and everything it had, each file there (' + S.length + ')', { missing: need.filter(f => !S.includes(f)), absent: S.filter(f => f !== './' && !fs.existsSync(site(f))) });
+  /* the deploy's only guard is icons.test.mjs, and npm test runs what one line of package.json names: no test left out, and the line nothing but the run (no "|| true") */
+  const line = JSON.parse(fs.readFileSync(site('package.json'), 'utf8')).scripts.test || '', tests = git('ls-files', 'tests/engine/*.test.mjs', 'tests/reference/*.test.mjs').toString().trim().split('\n'), left = tests.filter(f => !line.split(' ').includes(f));
+  ok(/^node --test( --test-(concurrency|reporter)=\w+)*( tests\/[\w/-]+\.test\.mjs)+$/.test(line) && tests.includes('tests/engine/icons.test.mjs') && !left.length, `files: npm test runs the deploy's guard: package.json's "test" names icons.test.mjs and every other test of tests/engine and tests/reference (${tests.length})`, { left, line: line.slice(0, 120) });
+  if (process.env.Q106_SITE) console.log('  note: files: Q106_SITE is not the checkout: not compared with git\'s last commit');
+  else { const mine = [...need.map(f => f.slice(2)), 'manifest.webmanifest', 'sw.js', 'scripts/icons/make-icons.mjs', 'package.json', 'tests/engine/icons.test.mjs'], off = mine.filter(f => { try { return !git('show', 'HEAD:' + f).equals(fs.readFileSync(site(f))); } catch (e) { return true; } }); ok(!off.length, `files: the files read here are the ones in git's last commit, which is what is deployed (${mine.length})`, { 'not as committed': off }); }
 });
 
 section('fred', async () => {
@@ -135,6 +154,10 @@ section('mask', async () => {
   ok(safe.fred === 0 && rf <= .4 && rf > .3, `mask: all of fred inside the maskable icon's safe circle (80% across): his furthest point ${pct(rf * 2)} across`, { safe, rf });
   ok(safe.shadow > 0 && safe.shadow / (512 * 512) < .006 && safe.box[2] < 512 * .4 && safe.box[1] > 512 * .8, `mask: outside that circle only the left end of his ground shadow (${safe.shadow} px of 262144, x ${safe.box && safe.box[0]}-${safe.box && safe.box[2]}, y ${safe.box && safe.box[1]}-${safe.box && safe.box[3]}; its tip ${pct(rs * 2)} across; logged for Mark)`, safe);
   for (const [k, f] of [['a circle', circle(.5)], ['a squircle', squircle], ['a rounded square', rounded(.2)]]) { const c = cut(m, f); ok(c.fred === 0 && c.shadow === 0, 'mask: under ' + k + ' the whole tile wide, the maskable icon loses nothing of fred or his shadow', c); }
+  /* Chrome on Android pads the tile so its safe circle (80%) is the adaptive icon's (66 of 108 dp): 82.5 dp, of which a launcher shows 72 */
+  const V = 72 / (108 * (66 / 108) / .8), seen = f => (x, y) => f(x / V, y / V) && Math.max(Math.abs(x), Math.abs(y)) <= V / 2, ro = cut(m, seen(circle(.5)));
+  ok(ro.fred === 0 && ro.shadow > 0 && ro.shadow <= 120 && ro.box[2] <= 140 && ro.box[1] > 420, `mask: as Chrome on Android shows it (the tile's middle ${pct(V)}), a circle keeps all of fred and trims only the left tip of his ground shadow (${ro.shadow} px, x ${ro.box && ro.box[0]}-${ro.box && ro.box[2]}, y ${ro.box && ro.box[1]}-${ro.box && ro.box[3]}; logged for Mark)`, ro);
+  for (const [k, f] of [['a squircle', squircle], ['a rounded square', rounded(.2)]]) { const c = cut(m, seen(f)); ok(c.fred === 0 && c.shadow === 0, 'mask: as Chrome on Android shows it, ' + k + ' cuts nothing of fred or his shadow', c); }
   const a = await pixels(fs.readFileSync(site('apple-touch-icon.png'))); for (const r of [.2237, .25]) { const c = cut(a, rounded(r)); ok(c.fred === 0 && c.shadow === 0, `mask: apple-touch-icon under rounded corners of ${pct(r)} (an iPhone's are about 22%) loses nothing`, c); }
 });
 
@@ -170,9 +193,21 @@ section('script', async () => {
   const a = run('--out', d1), b = run('--out', d2), same = (x, y) => names.filter(f => !fs.existsSync(path.join(x, f)) || !fs.existsSync(path.join(y, f)) || !fs.readFileSync(path.join(x, f)).equals(fs.readFileSync(path.join(y, f))));
   ok(a.e === 0 && b.e === 0 && !same(d1, d2).length && J(fs.readdirSync(d1).sort()) === J(names.slice().sort()), 'script: make-icons.mjs writes the six files, the same bytes twice', { a: a.o.slice(-2), differ: same(d1, d2) });
   ok(!same(d1, SITE).length, 'script: those are the site\'s own files, byte for byte', same(d1, SITE));
-  const c = run('--check'); ok(c.e === 0 && /all as committed/.test(c.o[c.o.length - 1]), 'script: --check says they are as committed, and exits 0', c);
-  fs.copyFileSync(path.join(d1, 'icon-192.png'), path.join(d2, 'icon-512.png')); fs.copyFileSync(path.join(d1, 'favicon-16.png'), path.join(d2, 'keep.png')); fs.rmSync(path.join(d2, 'favicon-16.png'));
-  const n = run('--check', '--out', d2); ok(n.e === 1 && n.o.some(l => /icon-512\.png DIFFERS/.test(l)) && n.o.some(l => /favicon-16\.png DIFFERS: missing/.test(l)) && !fs.existsSync(path.join(d2, 'favicon-16.png')), 'script: --check exits 1 for a wrong file and a missing one, and writes nothing', n);
+  const own = !process.env.Q106_SITE, c = run('--check'); ok(c.e === 0 && (own ? /all as committed$/ : /all as drawn \(git not asked\)$/).test(c.o[c.o.length - 1]), 'script: --check says they are as ' + (own ? 'committed' : 'drawn') + ', and exits 0', c);
+  /* the PNG packed again (its rows as they were, less tightly); by: added to its very last colour value, which no other value is worked out from */
+  const again = (b, by) => { const idat = []; for (let k = 8; k < b.length; k += b.readUInt32BE(k) + 12) if (b.toString('latin1', k + 4, k + 8) === 'IDAT') idat.push(b.subarray(k + 8, k + 8 + b.readUInt32BE(k))); const raw = inflateSync(Buffer.concat(idat)); raw[raw.length - 1] = (raw[raw.length - 1] + by) & 255;
+    const chunk = (t, d) => { const o = Buffer.alloc(d.length + 12); o.writeUInt32BE(d.length, 0); o.write(t, 4, 'latin1'); d.copy(o, 8); o.writeUInt32BE(crc32(o.subarray(4, d.length + 8)), d.length + 8); return o; }; return Buffer.concat([b.subarray(0, 33), chunk('IDAT', deflateSync(raw, { level: 1 })), chunk('IEND', Buffer.alloc(0))]); };
+  const put = (f, b) => fs.writeFileSync(path.join(d2, f), b), drawn = f => fs.readFileSync(path.join(d1, f)), says = (r, f, re) => r.o.some(l => l.includes(' ' + f + ' ') && re.test(l)), others = (r, ...fs_) => names.filter(f => !fs_.includes(f)).every(f => says(r, f, / matches, byte for byte$/));
+  put('icon-192.png', again(drawn('icon-192.png'), 0)); const pk = run('--check', '--out', d2); ok(!fs.readFileSync(path.join(d2, 'icon-192.png')).equals(drawn('icon-192.png')) && pk.e === 0 && says(pk, 'icon-192.png', / matches, pixel for pixel \(packed otherwise\)$/) && others(pk, 'icon-192.png'), 'script: --check takes the same pixels packed otherwise, and exits 0', pk);
+  put('icon-192.png', again(drawn('icon-192.png'), 1)); const px1 = run('--check', '--out', d2); ok(px1.e === 1 && says(px1, 'icon-192.png', / DIFFERS: 1 of 110592 colour values differ, by 1 at most$/) && others(px1, 'icon-192.png'), 'script: --check exits 1 for one colour value changed by 1', px1);
+  put('icon-192.png', drawn('icon-192.png')); put('icon-512.png', drawn('icon-maskable-512.png')); put('apple-touch-icon.png', drawn('icon-192.png')); fs.rmSync(path.join(d2, 'favicon-16.png'));
+  const n = run('--check', '--out', d2); ok(n.e === 1 && says(n, 'icon-512.png', / DIFFERS: \d+ of 786432 colour values differ/) && says(n, 'apple-touch-icon.png', / DIFFERS: another size$/) && says(n, 'favicon-16.png', / DIFFERS: missing$/) && others(n, 'icon-512.png', 'apple-touch-icon.png', 'favicon-16.png') && !fs.existsSync(path.join(d2, 'favicon-16.png')), 'script: --check exits 1 for another drawing of the right size, a wrong size and a missing file, and writes nothing', n);
+  /* a redrawn icon left out of a commit: right on disk, the wrong one in git (a throwaway clone, the site's own script in it) */
+  const cl = path.join(TMP, 'clone'), cg = (...a) => execFileSync('git', ['-C', cl, '-c', 'user.name=q106', '-c', 'user.email=q106@example.invalid', '-c', 'commit.gpgsign=false', ...a], { stdio: ['ignore', 'pipe', 'pipe'] }); execFileSync('git', ['clone', '-q', '--shared', REPO, cl], { stdio: 'ignore' });
+  fs.symlinkSync(fs.realpathSync(path.join(REPO, 'node_modules')), path.join(cl, 'node_modules')); for (const f of ['scripts/icons/make-icons.mjs', 'index.html', ...names]) fs.copyFileSync(site(f), path.join(cl, f));
+  const chk = () => { const r = spawnSync(process.execPath, [path.join(cl, 'scripts/icons/make-icons.mjs'), '--check'], { encoding: 'utf8', cwd: TMP, timeout: 120000 }); return { e: r.status, o: (r.stdout + r.stderr).trim().split('\n') }; };
+  cg('commit', '-qam', 'the site', '--allow-empty'); const good = chk(); fs.copyFileSync(path.join(d1, 'icon-512.png'), path.join(cl, 'icon-maskable-512.png')); cg('commit', '-qam', 'another maskable icon'); fs.copyFileSync(path.join(d1, 'icon-maskable-512.png'), path.join(cl, 'icon-maskable-512.png')); const miss = chk();
+  ok(good.e === 0 && /all as committed$/.test(good.o[good.o.length - 1]) && miss.e === 1 && says(miss, 'icon-maskable-512.png', / DIFFERS: it matches here, but is not the one in git's last commit/) && others(miss, 'icon-maskable-512.png') && /, 1 not as committed$/.test(miss.o[miss.o.length - 1]), 'script: --check exits 1 for an icon that is right on disk and another one in git\'s last commit', { good: good.o.slice(-1), miss });
   const src = fs.readFileSync(s, 'utf8'); ok(!/M100 46C148|#88D2D9|<path|<svg/.test(src) && /fwJs/.test(src) && /FW\.bird\(/.test(src), 'script: it holds no copy of the art: fred is the page\'s FW.bird()');
 });
 
