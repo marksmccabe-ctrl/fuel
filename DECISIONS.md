@@ -7289,3 +7289,32 @@ Not run again: q97, the inventory, q105 and q102 (the page is byte for byte the 
 
 ### Review round 5
 Dry: the three checkers (look, install, tests) found nothing on 5a6758b (Dec 16), so the review ends here, head 5a6758b, cache v130, page sha1 a09b99e0; the tests checker's own runs: q106 `OK (79 checks)`, mut106 `82 of 82 FAIL, as they must` (probe106/check5-tests/).
+
+### Kit step
+Dec 16, Mac Studio. The whole kit passed on its first run. No app change (head 5a6758b, cache v130), no kit code change, no screen added, no
+exemption, no step limit changed. The kit and the worktree were clean when the step began (wt-q106 holds only its untracked
+node_modules link); fred106/null.html built again with mknull.sh, sha1 a09b99e0, the reviewed page byte for byte. Scripts and logs in kit106/
+(whole.sh, waitfor.sh, runs/).
+- **Screens: none, as the build said.** `git diff 832de64 HEAD` is the 13 files; in index.html only the icon `<link>` lines and APP_BUILD change,
+  and the page built from it differs from main's (fred/null.html) in those lines alone. Nothing else in the page names an icon file. So
+  lib/screens.mjs is untouched and its 225 screens all ran here (no `skipped (needs ...)` line). The skip itself, in run() since item 91,
+  tried on main before item 105 (fred/null-26db949-v128.html): `race-share-pr: skipped (needs css:.sc-btn)`, contrast OK on the rest.
+- **The run** (07:36-12:22, KIT_ITEMS and KIT_MAIN unset, main fred/null.html 832de64; output kit106/runs/runkit-1.txt, logs
+  kit2/logs/runkit-20261216-073655-31459): `kit: OK: 25 steps passed, 0 item tests skipped (17127 s)`. answer 1834 pass, 0 fail; smoke 14
+  checks; contrast 225 screens (476 checks, 4 known on main); layout 207 screens (591 opened) at 320/375/430 and 225 (645) at 390, no new
+  failures, the known ones item 105's count at each width (1012, 1021, 1099, 1015 s); inventory nothing removed (7 checks); motion 233
+  screens (56 checks, 1243 s); budgets below; q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428,
+  q102 347 (two kpaint notes, each read 3 times, no network drop in either), q103 262, q104 278, q105 100 (94 in its own kit step: its
+  main section reads main with item 105 now), q106 79 (37 s). Each of the 25 logs ends on its own OK line and none has a FAIL line.
+- **budgets**: `OK: fred world budgets: 225 screens ... (host reference 1.01-1.7 ms, quiet at most 1.8) ...; 81 screens and 4 self-tests
+  read again (85 readings in 1 pass, the host busy in the walk); ... (73 checks)` (3414 s; 2047 s at item 105). Spotify's renderer ran at
+  100-140% CPU for most of the walk and went quiet by itself before the pass, which then judged all 85. Most nodes 797 and most running 30
+  (journal-world-winter), costliest frame 1.99 ms of 4 (journal-world-run), slowest of 4121 inserts 39.3 ms of 50 at 6x
+  (journal-world-sun, the World's known one: under the limit this time, so no reading alone was needed).
+- Step times against the 1500 s limit: the longest are motion 1243 s and layout-390 1099 s, under about 1400: no new limit.
+- The same after the run: the app head, the page (built once more, byte for byte) and the kit's code. While it ran only this file changed (9b174cc,
+  the round 5 line; no step reads it), and q91's own two backup files, which its test writes. So this run is the clean end-to-end run too; no
+  second one was needed.
+- mut106 not run here: the review's last round ran all 82 on this page and head (82 of 82 FAIL), and no check changed since.
+- Open, for Mark or later, unchanged: the maskable icon's shadow tip (74% as the spec says; 72%, 66% or no shadow are the other choices), his phone steps
+  (Build), sw.js's cache.addAll taking files up to ten minutes old (main's way too). Next: the log and the merge.

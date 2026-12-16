@@ -391,7 +391,13 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   make-icons.mjs twice and --check (on a Mac), package.json's "test" line naming every engine test, item 106's own files on disk, and the page given with
   the sw.js beside it, against the checkout's last commit (so commit first, then mknull.sh), the 13 files it changes and no other, the site over http in Chromium and WebKit with its service worker and the v129 to v130
   update, three screens against 832de64's page (built from git). q105's offline section serves every file SHELL names from its checkout
-  (give it Q105_REPO when the page is another branch's; runkit does).
+  (give it Q105_REPO when the page is another branch's; runkit does). Proof on q106-icon (5a6758b, v130, fred106 sha1 a09b99e0),
+  KIT_ITEMS unset, KIT_MAIN default (fred/null.html = main 832de64, v129), kit 29aff96, Mac Studio, the first whole run (Dec 16, logs
+  runkit-20261216-073655-31459): `kit: OK: 25 steps passed, 0 item tests skipped (17127 s)`; answer 1834 pass, contrast 225 screens,
+  layout 207 (591 opened) at 320/375/430 and 225 (645) at 390, inventory nothing removed, motion 233 (56 checks), budgets 225 (73
+  checks; 81 screens and 4 self-tests read again in 1 pass, Spotify busy through most of the walk; costliest frame 1.99 ms, slowest insert 39.3
+  ms at 6x on journal-world-sun, 3414 s), q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428,
+  q102 347, q103 262, q104 278, q105 100, q106 79. No app or kit change and no exemption in the kit step (DECISIONS.md Item 106, Kit step).
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with
