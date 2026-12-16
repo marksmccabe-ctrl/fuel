@@ -5,9 +5,11 @@
 // the /__/ auth helper are never intercepted.
 // Strava: the fred-api Worker (another host) is never intercepted, and neither is /strava/callback/.
 // News: data/news.json is stale-while-revalidate (the last copy shows offline).
-const CACHE = 'fred-shell-v129';
+const CACHE = 'fred-shell-v130';
 // the two marker fonts (Races graffiti, Ready Freddy title) are precached so they work offline from the first visit
+// the icons (item 106) too: every file here must be in the repo (one missing file fails the whole install; tests/engine/icons.test.mjs checks)
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+  './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png', './favicon-16.png',
   './assets/fonts/permanent-marker-latin-400-normal.woff2', './assets/fonts/caveat-brush-latin-400-normal.woff2'];
 // hosts the worker must never answer for (Firestore, Firebase Storage, Firebase Auth, Google sign-in)
 const NEVER = /(^|\.)(firestore|firebasestorage|identitytoolkit|securetoken|firebaseinstallations|oauth2|www)\.googleapis\.com$|(^|\.)firebaseapp\.com$|(^|\.)firebaseio\.com$|^(apis|accounts)\.google\.com$/;
