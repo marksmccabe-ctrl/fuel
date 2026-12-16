@@ -20,7 +20,8 @@
 //            FW.bird() is the same drawing on a plain day, on Christmas, Halloween and in Kitty's season; the brand guide's tile
 //            (svg{width:86%;transform:translateY(6%)} centred) drawn by the browser is icon-192
 //   mask     106.1, QA: the maskable icon in the circle of 80% diameter (DevTools' safe area): all of fred inside, and what lies outside
-//            it is the left end of his ground shadow and nothing else, whole in the full circle; the maskable one as Chrome on Android
+//            it is the left end of his ground shadow and nothing else, whole in the full circle; icon-192 and icon-512 in that circle, since
+//            DevTools' tick box cuts every icon to it: his feet and the tip of his tail go, as the phone step says; the maskable one as Chrome on Android
 //            shows it (Chromium's WebappsIconUtils.java: the tile at 82.5 of an adaptive icon's 108 dp, of which a launcher shows 72, so its
 //            middle 87.3%): all of fred under a circle, a squircle and a rounded square, the circle trimming only the shadow's left tip;
 //            under the three shapes as wide as the tile it loses nothing, nor does the 180 px icon under an iPhone's corners
@@ -40,7 +41,7 @@
 //   main     832de64 has none of it: one icon link (icon-192), no maskable entry, SHELL with the two old icons, those two RGBA word tiles with
 //            nothing of fred, no make-icons.mjs; and main's own page, the second argument: none of the new links before the merge; once it
 //            has them, the page's links, v130 or later
-// Not here: a real iPhone, Android phone or DevTools window (the QA: DECISIONS.md), what a phone shows until it fetches the icon again.
+// Not here: a real iPhone, Android phone or DevTools window (the QA: DECISIONS.md; DevTools looked at by hand in review round 3), what a phone shows until it fetches the icon again.
 // Q106_ONLY=section,section runs some sections.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -167,6 +168,13 @@ section('mask', async () => {
   const m = await pixels(fs.readFileSync(site('icon-maskable-512.png'))), safe = cut(m, circle(.4)), rf = reach(m, FREDS), rs = reach(m, ALL);
   ok(safe.fred === 0 && rf <= .4 && rf > .3, `mask: all of fred inside the maskable icon's safe circle (80% across): his furthest point ${pct(rf * 2)} across`, { safe, rf });
   ok(safe.shadow > 0 && safe.shadow / (512 * 512) < .006 && safe.box[2] < 512 * .4 && safe.box[1] > 512 * .8, `mask: outside that circle only the left end of his ground shadow (${safe.shadow} px of 262144, x ${safe.box && safe.box[0]}-${safe.box && safe.box[2]}, y ${safe.box && safe.box[1]}-${safe.box && safe.box[3]}; its tip ${pct(rs * 2)} across; logged for Mark)`, safe);
+  /* DevTools' tick box cuts every icon to that circle, whatever its purpose: what Mark's phone step 4 tells him to expect of the other two */
+  for (const f of ['icon-192.png', 'icon-512.png']) {
+    const p = await pixels(fs.readFileSync(site(f))), n = p.w, feet = new Set(), t = { out: 0, feet: 0, feetOut: 0, tail: 0, other: 0 };
+    for (let i = Math.ceil(.8 * n) * n; i < n * n; i++) if (far(p, i, [246, 178, 62]) < 24) feet.add(i);
+    for (let i = 0; i < n * n; i++) { if (far(p, i) <= FREDS || circle(.4)((i % n + .5) / n - .5, ((i / n | 0) + .5) / n - .5)) continue; t.out++; if (feet.has(i)) t.feetOut++; else if (i % n > .8 * n) t.tail++; else if (![-n - 1, -n, -n + 1, -1, 1, n - 1, n, n + 1].some(q => feet.has(i + q))) t.other++; } t.feet = feet.size;
+    ok(t.feet > 0 && t.feetOut / t.feet > .75 && t.tail > 0 && t.other === 0, `mask: ${f}, which is not the maskable one, loses his feet and the tip of his tail in that circle, and nothing else of him (${t.feetOut} of his feet's ${t.feet} px, ${t.tail} px of his tail): DevTools' tick box cuts it too, as DECISIONS.md's phone step 4 says`, t);
+  }
   for (const [k, f] of [['a circle', circle(.5)], ['a squircle', squircle], ['a rounded square', rounded(.2)]]) { const c = cut(m, f); ok(c.fred === 0 && c.shadow === 0, 'mask: under ' + k + ' the whole tile wide, the maskable icon loses nothing of fred or his shadow', c); }
   /* Chrome on Android pads the tile so its safe circle (80%) is the adaptive icon's (66 of 108 dp): 82.5 dp, of which a launcher shows 72 */
   const V = 72 / (108 * (66 / 108) / .8), seen = f => (x, y) => f(x / V, y / V) && Math.max(Math.abs(x), Math.abs(y)) <= V / 2, ro = cut(m, seen(circle(.5)));

@@ -40,6 +40,7 @@ const M = [
   ['nolink', 'files', H('<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">', '')],
   ['nosizes', 'files', H('<link rel="apple-touch-icon" sizes="180x180"', '<link rel="apple-touch-icon"')],
   ['oldtouch', 'files', H('href="apple-touch-icon.png"', 'href="icon-192.png"')],
+  ['order', 'files', d => { const p = path.join(d, 'manifest.webmanifest'), m = JSON.parse(fs.readFileSync(p, 'utf8')); m.icons.splice(1, 0, m.icons.pop()); fs.writeFileSync(p, JSON.stringify(m)); }], /* DevTools shows them in this order: the maskable one no longer the right-hand 512 */
   ['anymask', 'files', MF('"purpose": "maskable"', '"purpose": "any maskable"')], /* the small fred on every desktop too */
   ['nomask', 'files', MF(',\n    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }', '')],
   ['theme', 'files', MF('"theme_color": "#F2F2F7"', '"theme_color": "#179BCC"')],
@@ -78,6 +79,8 @@ const M = [
   ['maskchrome', 'mask', mk(PM, PM.replace('.74', '.75'))], /* more of his shadow cut by the circle Chrome on Android shows */
   ['masklow', 'mask', mk(PM, PM.replace('.04', '.16'))],
   ['maskfull', 'mask', mk(PM, PM.replace('.74', '1.1'))],
+  ['anysafe', 'mask', mk(P512, P512.replace('.86', '.74').replace('.06', '.04'))], /* icon-512 small enough for the circle too: the phone step's words wrong */
+  ['any192', 'mask', mk("{ file: 'icon-192.png', size: 192, width: .86, down: .06 }", "{ file: 'icon-192.png', size: 192, width: 1, down: .06 }")], /* his bill and wings cut there as well */
   ['touchcut', 'mask', mk("{ file: 'apple-touch-icon.png', size: 180, width: .86, down: .06 }", "{ file: 'apple-touch-icon.png', size: 180, width: 1, down: .08 }")], /* his shadow under an iPhone's corner */
   // the word
   ['birdtab', 'word', mk("for (const { file, size, width, down } of FRED) {", "for (const { file, size, width, down } of [...FRED, { file: 'favicon-32.png', size: 32, width: .86, down: .06 }, { file: 'favicon-16.png', size: 16, width: .86, down: .06 }]) {"), all(rep(MK, 'for (const { file, size, left, right, base } of WORD) {', 'for (const { file, size, left, right, base } of []) {'), draw)],
