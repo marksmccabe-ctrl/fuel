@@ -6966,3 +6966,16 @@ For Mark: nothing new to decide. The card and the button look as before (the sam
   - mut105, the whole set once on the final page (Dec 16 02:07-03:38, MUTS unset, kit 460f820, page head c54ee59, sha1 64d6d471): all 92
     patches apply (DRY=1) and all 92 FAIL (5425 s), each on the check that guards it; no mutant and no check changed (noxmlns ends on the
     card section's replay throwing "The source image cannot be decoded", its own bug). Log kit105/mut/mut105.log, each mutant's in logs/.
+
+### Kit step: clean run
+
+- No new run needed (checked Dec 16, 03:39): run 4 above is the clean end-to-end run of the final page and the final kit. It ran Dec 15
+  21:20 to Dec 16 01:42 with KIT_ITEMS unset; logs kit2/logs/runkit-20261215-212022-87443, output kit105/runs/runkit-4.txt. Its last line:
+  `kit: OK: 24 steps passed, 0 item tests skipped (15713 s)`; each of the 24 logs ends on its own OK line, and none has a FAIL line.
+- The same then and now: the app head (c54ee59, no file of the checkout newer than the run) and the page (sha1 64d6d471, built again with
+  mknull.sh before this check).
+- The kit: run 4 started on b22efd5. From there to d9b0151 (fd4044a, 460f820, d9b0151) only DECISIONS.md, HANDOFF.md and RESUME.md changed,
+  and no step reads them. Outside git, the only newer files in the kit (logs aside) are q91/photos/q91-backup.json and q91-backup2.json,
+  which q91's own test writes as it runs. mut105 ran after it and changed no kit file but its line in this one.
+- For the merge: origin/main (554ceaf) is 9 commits ahead of the 26db949 this branch was cut from, all the news job's, touching only
+  data/news.json and data/ironman.json. Run 4 did not run with that data.
