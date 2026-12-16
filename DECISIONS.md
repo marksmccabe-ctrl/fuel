@@ -6931,3 +6931,17 @@ For Mark: nothing new to decide. The card and the button look as before (the sam
     - A skeptic read the change (skep105prep/): sound. On a made-up busy host the good page ended OK with two screens read again, and the
       same page with 6 ms more a frame, left busy by the walk, was judged in pass 1 and ended FAIL 2. Two small gaps in the self-tests, not
       in the code: none covers the report dropping a pass's 'broken' or 'unhooked' record (the code reports both).
+  - Run 3 (Dec 15, 15:08-20:45, KIT_ITEMS unset, KIT_MAIN default, kit d819649; runs/runkit-3.txt, logs
+    kit2/logs/runkit-20261215-150829-2821): `kit: FAIL 1 of 24 steps (0 item tests skipped, 20231 s)`, every step OK with runs 1 and 2's
+    counts (answer 1829 pass; layout 207 screens, 591 opened, at 320/375/430 and 225, 645, at 390; motion 233; q102's one kpaint note, 2 of
+    74 cases read 3 times) but budgets, `FAIL 117 (6601 s)`: every line host busy, no failure under any other rule (slowest insert 47 ms at
+    6x of 4121 calls, journal-world-snow; journal-world-sun 42.5). The walk judged none of its 113 screens (the reference 1.78-3.14 ms, a
+    median of 2.04), and none of the passes got a quiet reading to start on before the 6600 s were up (1200, 1200, 1200 and 360 s waited):
+    Spotify's renderer at 100-240% CPU all along, with Spotlight's indexer at about 97% and Time Machine's backup beside it. So the passes do
+    not help on a Mac that stays busy for two hours: no verdict, as it should be.
+  - budgets alone right after (kit105/budgets-again.sh 2, runkit's step command and its 7200 s; runs/budgets-again-2.log, 20:46-21:20;
+    Spotify's renderer idle from about 20:55, the owner's doing or its own, not this step's): `OK: fred world budgets: 225 screens ... (host
+    reference 1.03-1.67 ms, quiet at most 1.8) ...; 0 screens and 1 self-test read again (1 reading in 1 pass, the host busy in the walk);
+    ... (70 checks)` (2045 s). All 113 screens judged in the walk, the costliest 2.48 ms (journal-world-winter), the slowest insert 39.4 ms
+    at 6x (journal-world-winter; journal-world-sun 37); the Share screens 314-480 nodes, 0.65-1.12 ms a frame. With it every step of run 3
+    is OK on the same page and kit, in two runs; one run with every line OK was wanted, so run 4:
