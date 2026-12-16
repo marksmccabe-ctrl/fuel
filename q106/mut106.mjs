@@ -40,7 +40,7 @@ const M = [
   ['nolink', 'files', H('<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">', '')],
   ['nosizes', 'files', H('<link rel="apple-touch-icon" sizes="180x180"', '<link rel="apple-touch-icon"')],
   ['oldtouch', 'files', H('href="apple-touch-icon.png"', 'href="icon-192.png"')],
-  ['order', 'files', d => { const p = path.join(d, 'manifest.webmanifest'), m = JSON.parse(fs.readFileSync(p, 'utf8')); m.icons.splice(1, 0, m.icons.pop()); fs.writeFileSync(p, JSON.stringify(m)); }], /* DevTools shows them in this order: the maskable one no longer the right-hand 512 */
+  ['order', 'files', d => { const p = path.join(d, 'manifest.webmanifest'), m = JSON.parse(fs.readFileSync(p, 'utf8')); m.icons.splice(1, 0, m.icons.pop()); fs.writeFileSync(p, JSON.stringify(m)); }], /* DevTools shows them in this order: the maskable one no longer the last of the three */
   ['anymask', 'files', MF('"purpose": "maskable"', '"purpose": "any maskable"')], /* the small fred on every desktop too */
   ['nomask', 'files', MF(',\n    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }', '')],
   ['theme', 'files', MF('"theme_color": "#F2F2F7"', '"theme_color": "#179BCC"')],

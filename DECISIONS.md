@@ -7147,12 +7147,13 @@ None of these four was checked on a device.
 3. Android, Chrome, a fresh install: menu, Install app (or Add to Home screen). On the home screen and in the app list fred is whole in
    the launcher's shape (a round one may trim the faint left tip of his shadow); if the launcher lets you change the shape, try circle
    and square.
-4. Chrome on the computer: the site open, DevTools, Application, Manifest. Under Icons, two rows: 192, and 512 with two pictures side by
-   side. Tick "Show only the minimum safe area for maskable icons": Chrome cuts all three to the circle and does not say which is the
-   maskable one. It is the right-hand 512, so look at that one: fred whole in the circle, feet and tail too, the left end of his shadow
-   cut (above). The other two lose his feet and the tip of his tail there; that is expected, they are not made for that circle. Under
-   "Errors and warnings" two lines about missing screenshots ("Richer PWA Install UI won't be available"): main has the same two, and
-   none is about the icons.
+4. Chrome on the computer: the site open, DevTools, Application, Manifest. Scroll down to Icons: 192, then two 512s, side by side in a wide
+   DevTools, one above the other in a narrow one (docked at the side, as it opens). Tick "Show only the minimum safe area for maskable
+   icons": Chrome cuts all three to the circle and does not say which is the maskable one. It is the last of the three, the one with the
+   smaller fred: the right-hand 512, or the bottom one. If you see only one 512, make DevTools wider. Look at that last one: fred whole
+   in the circle, feet and tail too, the left end of his shadow cut (above). The other two lose his feet and the tip of his tail there;
+   that is expected, they are not made for that circle. Under "Errors and warnings" two lines about missing screenshots ("Richer PWA
+   install UI won't be available"): main has the same two, and none is about the icons.
 5. The browser tab shows the white "fred" on blue, in a light and a dark window.
 
 #### The kit (kit_base 2a44e11)
@@ -7176,7 +7177,7 @@ None of these four was checked on a device.
   cache,icon `OK: item 102: KOM Kitty season (7 checks)`. The two changed sections on item 105's own page too: q105 offline `OK (8
   checks)`, q102 icon `OK (5 checks)`.
 - Not run here: the whole kit (contrast, layout, motion, budgets and the other item tests): the kit step's. Every PNG looked at at full
-  size and at home-screen and tab size; no phone, and no DevTools window, was used (DevTools since: review round 3).
+  size and at home-screen and tab size; no phone, and no DevTools window, was used (DevTools since: review rounds 3 and 4).
 
 ### Build check round 1
 Three checkers (look, install, tests) on fef655b, six findings. All six reproduced first and all real; none rejected. Four were gaps in
@@ -7248,16 +7249,40 @@ changed (no app commit this round, cache v130), and no icon.
 1. **Phone step 4 did not say what DevTools shows (real).** It promised "fred whole in the circle" and "no warning". DevTools' own front end
    (the one in Chromium 141) was opened on the branch's files and on main's, in an incognito window and in an ordinary one
    (probe106/fix3/scr/dt2.mjs and dt3.mjs; pictures dt-new-safe.png, dt-new-plain.png and main's, dt-old-*.png). The tick box cuts every icon
-   listed to the 80% circle, whatever its purpose, and does not name the maskable one, which is the right-hand 512. fred is whole in that
-   one. In icon-192 and icon-512 his feet go (62 of 72 px, 440 of 520) and the tip of his tail. The two lines about screenshots are
+   listed to the 80% circle, whatever its purpose, and does not name the maskable one, which is the last of the three (this said the
+   right-hand 512, true only where the two 512s sit side by side: review round 4). fred is whole in that one. In icon-192 and icon-512 his feet go (62 of 72 px, 440 of 520) and the tip of his tail. The two lines about screenshots are
    main's too. The icons are right: those two are "any" and are not made for the circle. Step 4 above now says all this; take its
    words for the log's QA entry. The contact sheet's line about DevTools says it too (its words only; no picture was made again).
    - No test can read whether a note is right, so q106 holds what the step stands on. New, in mask: icon-192 and icon-512 in that circle lose
      his feet and the tip of his tail, and nothing else of him (mutants anysafe, any192). The order of the manifest's icons, which puts
-     the maskable one on the right, files already held; mutant order now proves it. DevTools itself is not driven by q106: its
+     the maskable one last, files already held; mutant order now proves it. DevTools itself is not driven by q106: its
      panel changes with Chrome, so a later Chrome can lay the icons out otherwise.
 
 Runs (Mac Studio, Dec 16, wt-q106 at 5a6758b, page sha1 a09b99e0, main fred/null.html 832de64; one at a time; logs probe106/fix3/runs/): npm
 test 1834 pass, 0 fail; q106 `OK: item 106: The new app icon (79 checks)`; make-icons.mjs --check `6 files, all as committed`; mut106 `82
 of 82 FAIL, as they must` (three new); smoke `OK: kit2 smoke: every tab opens, no errors (14 checks)`.
+Not run again: q97, the inventory, q105 and q102 (the page is byte for byte the last round's and nothing they read changed), and the rest of the kit.
+
+### Review round 4
+Two findings, from the install and the tests checkers, on 5a6758b. Both reproduced first and both real; none rejected. Both were words in
+the notes: nothing in the app changed (no app commit this round, cache v130), and no icon.
+1. **Phone step 4 named the maskable icon by its side (real).** "The right-hand 512" was read in Chromium 141 in a wide window only. The
+   Chrome on this Mac (159.0.8154.59, run as a separate headless process with a throwaway profile; probe106/fix4/scr/dt159x.mjs and
+   dock.mjs, pictures dt159-555.png and dock-chrome.png) puts the two 512s side by side with DevTools 780 px wide or more, and one above
+   the other at 770 px or less. Docked at the side DevTools opens about 555 px wide, so there nothing is on the right: the maskable one
+   is the bottom picture, and the first 512 is one the tick box cuts. Chromium 141 at that width keeps them side by side with the
+   maskable one past the window's right edge. Their order is the same everywhere looked at: icon-192, icon-512, the maskable one. Step 4
+   above, round 3's note and the contact sheet's line now say the last of the three, the one with the smaller fred, and where it sits in a
+   wide and in a narrow DevTools. Take step 4's words for the log's QA entry. The rest of the step holds in Chrome 159: the box
+   cuts all three, and the two lines are about screenshots.
+   - No new check: no test can read a note's words, and what the new words stand on was held already. The manifest's order, the maskable one
+     last, is q106 files (mutant order; the check's line now says why the order matters); the smaller fred is q106 fred (74%
+     against 86%); what the circle cuts is q106 mask (mutants anysafe, any192). DevTools itself is still not driven by q106.
+   - The contact sheet: one line of index.html and of the script that makes it (probe106/looks/make.mjs). Made again into a scratch
+     folder, the page and every picture came out byte for byte the sheet's.
+2. **HANDOFF.md's q106-icon row still ended "not yet reviewed" (real).** True at the build, never changed after. It now names the rounds done.
+
+Runs (Mac Studio, Dec 16, wt-q106 at 5a6758b, page sha1 a09b99e0, main fred/null.html 832de64; one at a time; logs probe106/fix4/runs/): npm
+test 1834 pass, 0 fail; q106 `OK: item 106: The new app icon (79 checks)`; make-icons.mjs --check `6 files, all as committed`; mut106 `82
+of 82 FAIL, as they must` (none new); smoke `OK: kit2 smoke: every tab opens, no errors (14 checks)`.
 Not run again: q97, the inventory, q105 and q102 (the page is byte for byte the last round's and nothing they read changed), and the rest of the kit.

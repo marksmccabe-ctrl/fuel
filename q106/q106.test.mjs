@@ -41,7 +41,7 @@
 //   main     832de64 has none of it: one icon link (icon-192), no maskable entry, SHELL with the two old icons, those two RGBA word tiles with
 //            nothing of fred, no make-icons.mjs; and main's own page, the second argument: none of the new links before the merge; once it
 //            has them, the page's links, v130 or later
-// Not here: a real iPhone, Android phone or DevTools window (the QA: DECISIONS.md; DevTools looked at by hand in review round 3), what a phone shows until it fetches the icon again.
+// Not here: a real iPhone, Android phone or DevTools window (the QA: DECISIONS.md; DevTools looked at by hand in review rounds 3 and 4), what a phone shows until it fetches the icon again.
 // Q106_ONLY=section,section runs some sections.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -121,7 +121,7 @@ section('files', async () => {
   }
   ok(J(linksOf(SRC)) === J(LINKS), 'files: the page links the manifest, favicon-32, favicon-16 (rel=icon, type, sizes) and the 180 px apple-touch-icon, nothing else', linksOf(SRC));
   const M = JSON.parse(fs.readFileSync(site('manifest.webmanifest'), 'utf8')), W = JSON.parse(before('manifest.webmanifest').toString('utf8')), rest = m => { const { icons, ...r } = m; return r; };
-  ok(J(M.icons) === J(ICONS) && J(rest(M)) === J(rest(W)), 'files: the manifest: icon-192 and icon-512 "any", icon-maskable-512 "maskable", its own entry; every other field as before', M);
+  ok(J(M.icons) === J(ICONS) && J(rest(M)) === J(rest(W)), 'files: the manifest: icon-192 and icon-512 "any", icon-maskable-512 "maskable", its own entry, in that order (DevTools lists them so, and does not name the maskable one: the last of the three, as DECISIONS.md\'s phone step 4 says); every other field as before', M);
   const S = shellOf(SW), need = [...FRED, ...WORD].map(f => './' + f[0]);
   ok(need.every(f => S.includes(f)) && shellOf(before('sw.js').toString('utf8')).every(f => S.includes(f)) && new Set(S).size === S.length && S.every(f => f === './' || fs.existsSync(site(f))), 'files: sw.js SHELL has all six icons and everything it had, each file there (' + S.length + ')', { missing: need.filter(f => !S.includes(f)), absent: S.filter(f => f !== './' && !fs.existsSync(site(f))) });
   /* the deploy's only guard is icons.test.mjs, and npm test runs what one line of package.json names: no test left out, and the line nothing but the run (no "|| true") */
