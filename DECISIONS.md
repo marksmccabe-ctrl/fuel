@@ -6963,3 +6963,6 @@ For Mark: nothing new to decide. The card and the button look as before (the sam
   - Result: item 105's kit step is done. No app change, no exemption, no screen added; the kit change is budgets (d819649). Next: the log
     and the merge. Open for Mark or later, unchanged: his phone steps for the real share sheets (Build), main's syncRender not redrawing an
     open race detail, a hyphenated word no size holds whole, Asks 1-4 for the design chat.
+  - mut105, the whole set once on the final page (Dec 16 02:07-03:38, MUTS unset, kit 460f820, page head c54ee59, sha1 64d6d471): all 92
+    patches apply (DRY=1) and all 92 FAIL (5425 s), each on the check that guards it; no mutant and no check changed (noxmlns ends on the
+    card section's replay throwing "The source image cannot be decoded", its own bug). Log kit105/mut/mut105.log, each mutant's in logs/.
