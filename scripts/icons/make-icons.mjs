@@ -1,5 +1,6 @@
 // node scripts/icons/make-icons.mjs            writes the six icon files at the repo's root
-// node scripts/icons/make-icons.mjs --check    writes nothing: says whether the committed files are what this draws (exit 1 if not)
+// node scripts/icons/make-icons.mjs --check    writes nothing: says whether the committed files are what this draws (exit 1 if not): the
+//                                              files here are read, and git is asked whether its last commit has those very files
 // node scripts/icons/make-icons.mjs --out DIR  writes them into DIR instead
 // Item 106: the app icon. Run it from any folder, after `npm ci` and `npx playwright install chromium` (the tests' Playwright). Run it
 // again only when fred's drawing changes (a new fred world bundle, see scripts/fw-inline.mjs) or a size below does, then look at each PNG.
@@ -22,6 +23,7 @@
 // a Mac; another system has another face, so make the favicons on a Mac), curves can differ by a shade at their edges from one processor to
 // another, and zlib can pack the same pixels into other bytes. --check compares pixels, and says how far off they are.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { deflateSync } from 'node:zlib';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -101,18 +103,23 @@ for (const { file, size, left, right, base } of WORD) {
   files.set(file, png(Buffer.from(b64, 'base64'), size));
 }
 
-/* ---- write, or compare with what is there ---- */
+/* ---- write, or compare with what is there (and, at the repo's root, what is there with git's last commit: a redrawn file left out of
+   a commit is right here and wrong on the site) ---- */
+const git = (...a) => { try { return execFileSync('git', ['-C', ROOT, ...a], { maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return null; } };
+const GIT = CHECK && resolve(OUT) === resolve(ROOT) && String(git('rev-parse', '--show-prefix')) === '\n'; /* (the repo's own root, not a folder in some other repo) */
 let bad = 0;
 if (!CHECK) mkdirSync(OUT, { recursive: true });
 for (const [file, buf] of files) {
   const at = join(OUT, file), old = existsSync(at) ? readFileSync(at) : null, same = !!old && old.equals(buf);
   if (!CHECK) { writeFileSync(at, buf); console.log(`make-icons: ${file} ${buf.length} bytes${same ? ', as it was' : old ? ', changed' : ', new'}`); continue; }
-  if (same) { console.log(`make-icons: ${file} matches, byte for byte`); continue; }
+  const head = GIT && old ? git('show', 'HEAD:' + file) : old, left = !old || (head && head.equals(old)) ? '' : head ? 'is not the one in git\'s last commit: commit it' : 'is not in git\'s last commit: commit it';
+  if (same) { if (left) bad++; console.log(`make-icons: ${file} ${left ? 'DIFFERS: it matches here, but ' + left : 'matches, byte for byte'}`); continue; }
   let how = 'missing';
   if (old) { try { const a = await px(old.toString('base64')), b = await px(buf.toString('base64')); let n = 0, max = 0; for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = Math.abs((a[i] ?? 999) - (b[i] ?? 999)); if (d) n++; max = Math.max(max, d); }
     how = a.length !== b.length ? 'another size' : n ? `${n} of ${b.length} colour values differ, by ${max} at most` : ''; } catch (e) { how = e.message.split('\n')[0]; } }
+  if (!how && left) how = 'it matches here, but ' + left;
   if (how) { bad++; console.log(`make-icons: ${file} DIFFERS: ${how}`); } else console.log(`make-icons: ${file} matches, pixel for pixel (packed otherwise)`);
 }
 await browser.close();
-console.log(`make-icons: fred world v${brand.v}, ${files.size} files${CHECK ? (bad ? `, ${bad} not as committed` : ', all as committed') : ' in ' + OUT}`);
+console.log(`make-icons: fred world v${brand.v}, ${files.size} files${CHECK ? (bad ? `, ${bad} not as ${GIT ? 'committed' : 'drawn'}` : GIT ? ', all as committed' : ', all as drawn (git not asked)') : ' in ' + OUT}`);
 process.exit(bad ? 1 : 0);
