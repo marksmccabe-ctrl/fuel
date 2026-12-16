@@ -7286,3 +7286,6 @@ Runs (Mac Studio, Dec 16, wt-q106 at 5a6758b, page sha1 a09b99e0, main fred/null
 test 1834 pass, 0 fail; q106 `OK: item 106: The new app icon (79 checks)`; make-icons.mjs --check `6 files, all as committed`; mut106 `82
 of 82 FAIL, as they must` (none new); smoke `OK: kit2 smoke: every tab opens, no errors (14 checks)`.
 Not run again: q97, the inventory, q105 and q102 (the page is byte for byte the last round's and nothing they read changed), and the rest of the kit.
+
+### Review round 5
+Dry: the three checkers (look, install, tests) found nothing on 5a6758b (Dec 16), so the review ends here, head 5a6758b, cache v130, page sha1 a09b99e0; the tests checker's own runs: q106 `OK (79 checks)`, mut106 `82 of 82 FAIL, as they must` (probe106/check5-tests/).
