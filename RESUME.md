@@ -376,8 +376,15 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   The three runs before it had every step OK but budgets (a timeout at 2700 s, `FAIL 25` and `FAIL 117`, all host busy: the last sat
   next to Spotify's renderer, Spotlight's indexer and a backup for its whole 110 minutes, which the passes cannot help). No app change
   and no exemption in the kit step. On main's page the 5 print `skipped (needs css:.sc-btn)`. Step times: motion 1260 s and layout-390
-  1079 s of KIT_TIMEOUT's 1500. journal-world-sun's insert (main's World) went over 50 ms in 2 of 9 whole walks: a kit run can fail on
-  it whatever the item (DECISIONS.md Item 105, Kit step).
+  1079 s of KIT_TIMEOUT's 1500. journal-world-sun's insert (main's World) went over 50 ms in 2 of 9 whole walks [the log's
+  fact-check: 2 of the 9 walks that read it, two of the nine cut off later by the 2700 s limit]: a kit run can fail on it whatever
+  the item (DECISIONS.md Item 105, Kit step). Merged Dec 16 (main 832de64, v129): fred/null.html is now main with item 105 (sha1
+  64d6d471, byte for byte fred105's c54ee59 page; the page before it kept as fred/null-26db949-v128.html, beside the older ones),
+  so the 5 run on main from here on. q105's main section holds main with item 105 to a few cases: the build, one Share button on a
+  PR's detail (kitr7) and none on a race with no win (kitr1), a tap sharing one 1080 px PNG alone with the race's name on it, or
+  downloading it, and nothing saved; its header names what it does not sample on main. The page before the merge, Q105_PREV,
+  default fred/null-26db949-v128.html, still none. q105's cache, button, budgets and copy sections match Q105_PREV, not main, once
+  main has item 105 (DECISIONS.md Item 105, Merge).
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with

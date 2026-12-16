@@ -6924,10 +6924,11 @@ For Mark: nothing new to decide. The card and the button look as before (the sam
       2 (1.34/1.46) the same insert took 41.3 ms; the walk's failure stands all the same, as asked. Next slowest: journal-world-winter 49.7.
     - The insert rule, read as it stands and left alone: an insert has no host reference. A fwMount call over 50 ms at 6x is judged and
       fails whatever the reference reads beside it, in the walk and in a pass, and is never read again to be taken away. journal-world-sun
-      (main's World on main's code) in the six whole walks of this page up to here: 37.9, 39.6, 37.6, 52.3, 40.9 and 50.5 ms in that order
-      (the last, read again in pass 2 of the same run, 41.3); alone 50.3, 40 and 43.7; 39 at item 104. So it goes over in some walks (2 of
-      6), on a quiet reference as on a busy one. For Mark or main's open list: item 103's World mount reads 38-41 ms most times and crosses
-      the 50 ms now and then; making it lighter is an item of its own.
+      (main's World on main's code) in the six whole walks of this page up to here [the log's fact-check, Dec 16: not all whole: six walks
+      read it, the first two (run 1 and budgets alone after it) cut off later by the 2700 s limit]: 37.9, 39.6, 37.6, 52.3, 40.9 and 50.5
+      ms in that order (the last, read again in pass 2 of the same run, 41.3); alone 50.3, 40 and 43.7; 39 at item 104. So it goes over in
+      some walks (2 of 6), on a quiet reference as on a busy one. For Mark or main's open list: item 103's World mount reads 38-41 ms most
+      times and crosses the 50 ms now and then; making it lighter is an item of its own.
     - A skeptic read the change (skep105prep/): sound. On a made-up busy host the good page ended OK with two screens read again, and the
       same page with 6 ms more a frame, left busy by the walk, was judged in pass 1 and ended FAIL 2. Two small gaps in the self-tests, not
       in the code: none covers the report dropping a pass's 'broken' or 'unhooked' record (the code reports both).
@@ -6957,7 +6958,8 @@ For Mark: nothing new to decide. The card and the button look as before (the sam
     (journal-world-winter-320-200), slowest insert 47.7 ms of 50 at 6x of 4121 calls (journal-world-fog; journal-world-sun 38.1); the Share
     screens 0.6-1.19 ms a frame. All of these peaks are item 103's World, main's. The app (c54ee59), the page (64d6d471) and the kit's code
     unchanged after the run.
-  - The World's insert over the nine whole walks of this page: journal-world-sun 37.9, 39.6, 37.6, 52.3, 40.9, 50.5, 42.5, 37 and 38.1 ms. Two
+  - The World's insert over the nine whole walks of this page [the log's fact-check, Dec 16: nine walks read it, seven of them whole: the
+    first two were cut off later by the 2700 s limit]: journal-world-sun 37.9, 39.6, 37.6, 52.3, 40.9, 50.5, 42.5, 37 and 38.1 ms. Two
     of nine over the rule, so a later item's kit run can fail on it too, on a quiet Mac as well; read the line before taking it for that
     item's (open, above: a lighter mount is an item of its own).
   - Result: item 105's kit step is done. No app change, no exemption, no screen added; the kit change is budgets (d819649). Next: the log
@@ -6979,3 +6981,68 @@ For Mark: nothing new to decide. The card and the button look as before (the sam
   which q91's own test writes as it runs. mut105 ran after it and changed no kit file but its line in this one.
 - For the merge: origin/main (554ceaf) is 9 commits ahead of the 26db949 this branch was cut from, all the news job's, touching only
   data/news.json and data/ironman.json. Run 4 did not run with that data.
+- Merge (Dec 16): Mark's standing sign-off (Dec 3, 2026: "you always have my sign off") covers the card's look and the button as the
+  contact sheet shows them and every choice logged for him (the 19 under "Choices for Mark"), all in QUEUE_LOG; no one else's sign-off
+  was asked for item 105 (no friend is drawn on the card). The log written on q105-share (de05d12: QUEUE.md and QUEUE_LOG.md only), then
+  merged (main 832de64, v129, onto main 554ceaf: 26db949 and nine news commits, data/ only): the merge differs from de05d12 only by
+  main's data/ (news and ironman), and index.html, sw.js and tests/ are c54ee59's (the kit step's page: `git diff --stat c54ee59 832de64
+  -- index.html sw.js tests/` is empty). On the merged tree: npm test 1829 pass, 0 fail (1876 tests, 47 todo); the page built from it
+  sha1 64d6d471, the kit step's byte for byte; smoke OK (14 checks); `Q105_ONLY=cache,button,card` OK (54 checks). Pushed to origin/main
+  Dec 16. The live sw.js read fred-shell-v128 until 03:58:05 EST and fred-shell-v129 at 03:58:30, the live index.html main's byte for
+  byte; both read once more at 04:07 EST, each main's own (sw.js sha1 3a6a44ca, index.html 2dfc2618). Both CI runs of 832de64 (news-ci
+  and answer-sheet) succeeded.
+  - fred/null.html is now main with item 105 (832de64, v129, sha1 64d6d471, sw.js 3a6a44ca: fred105/null.html and its sw.js byte for
+    byte, the kit step's page; built with mknull.sh from main's own index.html and sw.js, taken with `git show 832de64:` into a scratch
+    folder; the page before it kept as fred/null-26db949-v128.html (sha1 f7f4613b, a copy), beside fred/null-2fb6e2e-v127.html and the
+    older ones), so item 105's 5 screens (race-share-pr, -place, -run, -320-200 and desktop-race-share, each needing css:.sc-btn,
+    `skipped` on main until now) run on main from here on. Smoke and the 5 screens' audits not run again here: the page's bytes are the
+    ones the kit step ran them on (its clean run, every line OK).
+  - q105's main section taught: main before item 105 and the page before the merge (Q105_PREV, default fred/null-26db949-v128.html) have
+    no Share button on kitr7's detail and no share card in their code; main with any one of three parts of item 105 (the .sc-btn rule,
+    #rdShare, scMake) is held to these cases, read from main's own page (no hook; navigator.share and canShare stood in for; Chromium,
+    390 x 844, Reduce Motion), one check each: the build v129 or later (sw.js CACHE = APP_BUILD); one Share button, seen, on kitr7's
+    detail (a PR), none on kitr1's (no win); a tap on it shares one File alone (no title, no text), fred-race-2026-06-07.png, image/png,
+    1080 x 1080; the race's name drawn on that PNG whole (the canvas's calls replayed are the PNG); with canShare false a tap downloads
+    that PNG under that name and shares nothing; localStorage, sessionStorage, IndexedDB (each store's key count) and Cache Storage the
+    same before and after both. Not sampled on main, and so not claimed: every other race (a place 1-3, an imported win, a race to come),
+    the button's place, size and looks, the rest of the card (its other words, its arch, banner and figures), a cancel, a refusal, a
+    second tap, a failed make, the backup and the troubleshooting copy, offline, motion, the budgets, WebKit, the run's side, the
+    computer layout and large text. q105's other sections hold those on the page given to them, which runkit does on each later item's
+    page. Console warnings on main's page are now read too (the last line said there were none without reading them there).
+  - A kit fix with it, as at item 104: q105's cache, button, budgets and copy matched main's page (the bundle's two blocks, the hero and
+    the site laid out, the detail's words, the FW nodes and animations, the privacy note), so with main now item 105 button would fail
+    (main has a button) and the other three would match item 105 against itself; they now match Q105_PREV once main has item 105 (the
+    page they matched in the kit step, 26db949's; each says so in a note line; a missing Q105_PREV fails, it is not skipped). copy's
+    reading of the storage is now a helper of its own (stored), the same reading, used by main too. Nothing loosened; no app change.
+  - Runs (Mac Studio, from kit2/qNN, FRED_REPO and every QNN_REPO wt-q105: de05d12, the same tests/, index.html and sw.js as 832de64; NEW
+    is ../../fred/null.html; logs, runs.txt and run.sh in probe105/merge/): `Q105_ONLY=main node q105.test.mjs NEW NEW` `OK: item 105:
+    Races, the share card (9 checks)`; with ../../fred/null-26db949-v128.html as main `OK: item 105: Races, the share card (4 checks)`;
+    `Q105_ONLY=cache,button,budgets,copy,main node q105.test.mjs NEW NEW` `OK: item 105: Races, the share card (49 checks)` (cache,
+    button, budgets and copy on 26db949's page); all of q105, `node q105.test.mjs NEW NEW`, `OK: item 105: Races, the share card (100
+    checks)` (318 s; 94 in the kit step, main's one check now seven).
+  - Mutant main pages (probe105/merge/mkmut.mjs; q105 main with each as main), 17, every one FAILs: nobutton (the card's code and CSS
+    there, no button on any race) `FAIL 2`, everyrace (the button on every finished race, kitr1 too) `FAIL 1`, hidden (the button there,
+    not seen) `FAIL 2`, deadtap (the tap does nothing) `FAIL 3`, nomake (no card made) `FAIL 3`, noname (no race name on the card) `FAIL
+    1`, namecover (the name painted over) `FAIL 1`, oblong (1080 x 1350) `FAIL 2`, jpeg `FAIL 3`, withtext (a text with the file) `FAIL
+    1`, filename (not named for the date) `FAIL 2`, noshare (always the download) `FAIL 3`, nodownload (canShare false: nothing) `FAIL
+    1`, saved (a key of its own in localStorage) `FAIL 1`, build128 (APP_BUILD and CACHE v128) `FAIL 1`, oldsw (main's page beside v128's
+    sw.js) `FAIL 1`, cssonly (26db949's page with only the button's CSS added) `FAIL 3`. With NEW handed on as the page before the merge
+    (Q105_PREV) main `FAIL 1`. Twelve of mut105's mutants that guard the four sections above, run again with the new main (item 105's
+    page, probe105/merge/m105): cache, bundle, label, explain, inhero, pulse, fwrow, idb, keepac, saved, dbg and privacy, each FAILs; the
+    other 80 not run again.
+  - The other kit tests that read main's page, on NEW as page and main: q97 main `OK: item 97: fred world, the bundle, motion plumbing
+    and switch (1 checks)`, q98 main `OK: item 98: Weather card, fred in the living sky (1 checks)`, q99 main `OK: item 99: Your rider,
+    and the rider on the Closet card (1 checks)` (the three skip: main has their items), q100 main `OK: item 100: Front page, the sky
+    card and the crew (2 checks)`, q101 main `OK: item 101: Holidays and the birthday look (3 checks)`, q102 main `OK: item 102: KOM
+    Kitty season (5 checks)`, q103 cache,sync,main `OK: item 103: Journal header, the World (19 checks)`, q104 main `OK: item 104: Races,
+    the race-site win (38 checks)`, q104 cache,trigger `OK: item 104: Races, the race-site win (16 checks)`; the other sections that read
+    main: q97 still,restyle `OK: item 97: fred world, the bundle, motion plumbing and switch (10 checks)`, q98 media `OK: item 98:
+    Weather card, fred in the living sky (7 checks)`, q100 land `OK: item 100: Front page, the sky card and the crew (6 checks)`, q93
+    `OK: q93 Ride ticket: tap the number, spin the wheel (209 checks)`, q95 `OK: q95 Two small bugs: sign-in with sync off, the 1 L
+    bottle label id (43 checks)`, q96 fields,late `OK: q96 Sync: one device can't undo another's settings, and late uploads aren't missed
+    (30 checks)`. The list is item 104's (a grep for fred/null, KIT_MAIN, _PREV and a [main null.html] second argument) and q105: q93,
+    q95-q105 and runkit.sh; the mut100-mut105 sets, which hand fred/null.html on as main, run on their own item's page only (none whole
+    here).
+  - The log's fact-check: one slip of these notes put right in place above, in brackets (Kit step, and in RESUME.md's and HANDOFF.md's
+    lines on it): the nine walks of this page that read journal-world-sun were not all whole; two were cut off later by the 2700 s limit
+    (run 1 and budgets alone right after it). Two of the nine went over 50 ms, as said.
