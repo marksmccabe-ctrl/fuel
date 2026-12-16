@@ -31,6 +31,8 @@ const M = [
   ['inhero', 'button', s => rep(rep(s, "rwHTML(r)}</section>`;", "scHTML(r)+rwHTML(r)}</section>`;"), 'if(!up) h+=scHTML(r)+`<section', 'if(!up) h+=`<section')], /* in the hero, over the site: the site moved down */
   ['label', 'button', s => rep(s, 'aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>Share image</button>', 'aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>Share your win as an image</button>')],
   ['explain', 'button', s => rep(s, 'Share image</button></div>`', 'Share image</button><p class="sc-x">Makes a picture of your win to send.</p></div>`')], /* an explanation line: titles only */
+  ['ghost', 'button', s => rep(s, ROW, ROW.replace('}', ';opacity:0}'))], /* the button there, see-through: an empty gap under the site (the hit test still lands on it) */
+  ['everynoid', 'button', s => rep(s, "Share image</button></div>` : ''; }", "Share image</button></div>` : '<div class=\"btnrow\"><button type=\"button\" class=\"btn quiet\" data-rd=\"share\">Share image</button></div>'; }")], /* a Share button with no id on every other finished race */
   ['print', 'button', s => rep(s, '@media print{ .sc-row{display:none!important} }', '')],
   ['fcedge', 'button', s => rep(s, '@media (forced-colors:active){ .sc-btn.btn{border:1px solid ButtonText} }', '@media (forced-colors:active){ .sc-btn.btn{border:0} }')],
   // the card

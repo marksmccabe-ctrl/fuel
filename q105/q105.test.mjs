@@ -1,13 +1,14 @@
 // node q105.test.mjs <null.html> [main null.html]   (cd into this folder first) -- item 105: Races, the share card.
 // Every numbered point, QA line and decision (QUEUE.md item 105; DECISIONS.md "Item 105", Build):
 //   cache    sw.js CACHE = APP_BUILD = fred-shell-v129 or later; the fred world bundle (both blocks) byte for byte main's (v9 unchanged)
-//   button   105.1, where: a Share button (#rdShare, "Share image", a real button) on the race detail of every race whose race site
-//            shows (rwWin: kitr3, kitr5, kitr7 a PR, kitr6 a place 1-3; a win the spreadsheet importer brought in, source csv: sharing
-//            is the rider's own act), none for a race with neither (kitr1, kitr2, kitr4), a race to come (kitr8) or a podium with no
-//            finish time; always with the site (#rdWin) and never without it; its place: right after the hero (the site the hero's
+//   button   105.1, where: one Share button (#rdShare, "Share image", a real button; counted by its id, data-rd=share or its words) on the
+//            race detail of every race whose race site shows (rwWin: kitr3, kitr5, kitr7 a PR, kitr6 a place 1-3; a win the spreadsheet
+//            importer brought in, source csv: sharing is the rider's own act), none for a race with neither (kitr1, kitr2, kitr4), a race
+//            to come (kitr8) or a podium with no finish time; always with the site (#rdWin) and never without it; its place: right after the hero (the site the hero's
 //            last part), before the Wins card, never over the arch, the banner or the figures; item 104's site keeps its place and
 //            size (the hero and #rdWin laid out exactly as on main's page); a 44 px target, inside the screen and seen (nothing over
-//            it) at 390 px (100% and 150%), 320 px / 200%, 430 px / 200%, the run's side and the computer layout's 760 px dialog, its
+//            its middle, not hidden, and neither it nor any box round it see-through, filtered, clipped or masked; its colours are not
+//            read) at 390 px (100% and 150%), 320 px / 200%, 430 px / 200%, the run's side and the computer layout's 760 px dialog, its
 //            icon 1.25 x the button's font size (20 px at 100%, 40 at 200%: decision 1); titles only (the detail says what main's says plus the button's label); print hides it; forced colours keep it a
 //            button with an edge
 //   card     105.1, the card (Chromium): a tap shares one File, image/png, fred-race-2026-06-07.png (the race's date only), a 1080 x
@@ -82,14 +83,14 @@
 //            v128): no Share button on a win's detail (kitr7), no share card in its code. (the merge, Dec 16 2026: main 832de64, v129)
 //            main with any one of these parts of item 105 (the .sc-btn rule, #rdShare, scMake) is held to these cases, read from main's
 //            own page (no hook, navigator.share and canShare stood in for; Chromium, 390 x 844, Reduce Motion): the build v129 or later
-//            (APP_BUILD = sw.js CACHE beside it); one Share button, seen, on kitr7's detail (a PR), none on kitr1's (no win); a tap on
-//            it shares one File alone: image/png, fred-race-2026-06-07.png, 1080 x 1080, the race's name drawn on it whole (the
-//            canvas's calls replayed are the PNG); canShare false, a tap downloads that PNG under that name and shares nothing;
-//            localStorage, sessionStorage, IndexedDB (key counts) and Cache Storage the same before and after both. Not sampled on
+//            (APP_BUILD = sw.js CACHE beside it); one Share button, counted and seen as in button, on kitr7's detail (a PR), none on
+//            kitr1's (no win); a tap on it shares one File alone: image/png, fred-race-2026-06-07.png, 1080 x 1080, the race's name drawn
+//            on it whole (the canvas's calls replayed are the PNG); canShare false, a tap downloads that PNG under that name and shares
+//            nothing; localStorage, sessionStorage, IndexedDB (key counts) and Cache Storage the same before and after both. Not sampled on
 //            main: every other race (a place 1-3, an imported win, a race to come), the button's place, size and looks, the rest of the
 //            card (its other words, its arch, banner and figures), a cancel, a refusal, a second tap, a failed make, the backup and the
 //            troubleshooting copy, offline, motion, the budgets, WebKit, the run's side, the computer layout and large text: the
-//            sections above hold those, on the page given to them. Once main has item 105, cache, button, budgets and copy match the
+//            sections above hold those (not the button's colours), on the page given to them. Once main has item 105, cache, button, budgets and copy match the
 //            page before the merge (PREV), not main: main's own page would be the page matched against itself
 // Q105_ONLY=section,section runs some sections.
 import fs from 'node:fs';
@@ -226,11 +227,16 @@ const tap = async (p, n = 1) => { const c0 = (await SH(p)).calls.length; await p
 const b64 = u => Buffer.from(String(u).split(',')[1] || '', 'base64');
 /* a PNG's size from its header */
 const pngWH = b => b.length > 24 && b.slice(1, 4).toString() === 'PNG' ? [b.readUInt32BE(16), b.readUInt32BE(20)] : null;
-/* the race's detail's button and site, laid out */
+/* the Share buttons on the open race's detail, by any of the three: the id, what a tap does (data-rd=share) or the words */
+const shares = p => p.evaluate(() => [...document.querySelectorAll('.rd-modal #rdShare, .rd-modal [data-rd="share"], .rd-modal button')].filter(e => e.id === 'rdShare' || e.dataset.rd === 'share' || /share image/i.test(e.textContent)).length);
+/* the race's detail's button and site, laid out. seen: the hit test at the button's middle lands on it and, as that lands on a see-through
+   button too, it is not hidden and neither it nor any box round it is see-through, filtered, clipped or masked (q104's seen; its colours
+   are not read) */
 const geo = p => p.evaluate(() => { const b = document.getElementById('rdShare'), w = document.getElementById('rdWin'), h = document.querySelector('.rd-modal:not([hidden]) .rd-hero'), R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(v => Math.round(v * 10) / 10); };
   if (b) b.scrollIntoView({ block: 'nearest' }); const r = b ? b.getBoundingClientRect() : null, top = r ? document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) : null, sh = document.querySelector('.rd-modal .rd-shell');
   const ic = b && b.querySelector('svg'), ir = ic ? ic.getBoundingClientRect() : null;
-  return { btn: R(b), site: R(w), hero: R(h), icon: ir ? [Math.round(ir.width * 10) / 10, Math.round(ir.height * 10) / 10] : null, fs: b ? parseFloat(getComputedStyle(b).fontSize) : null, seen: !!(top && b && (top === b || b.contains(top))), vw: innerWidth, vh: innerHeight, text: b ? b.textContent.trim() : null, type: b ? b.type : null, tag: b ? b.tagName : null,
+  let op = 1, plain = !!b && getComputedStyle(b).visibility === 'visible'; for (let e = b; e; e = e.parentElement) { const c = getComputedStyle(e); op *= +c.opacity; if (c.filter !== 'none' || c.clipPath !== 'none' || (c.maskImage || 'none') !== 'none') plain = false; }
+  return { btn: R(b), site: R(w), hero: R(h), icon: ir ? [Math.round(ir.width * 10) / 10, Math.round(ir.height * 10) / 10] : null, fs: b ? parseFloat(getComputedStyle(b).fontSize) : null, seen: !!(top && b && (top === b || b.contains(top))) && plain && op > .99, op, plain, vw: innerWidth, vh: innerHeight, text: b ? b.textContent.trim() : null, type: b ? b.type : null, tag: b ? b.tagName : null,
     after: !!(b && h && h.nextElementSibling === b.parentElement), beforeWins: !!(b && b.parentElement.nextElementSibling && /Wins/.test(b.parentElement.nextElementSibling.textContent || '')), siteInHero: !!(w && h && h.lastElementChild === w), shellRight: sh ? sh.getBoundingClientRect().right : innerWidth }; });
 /* images the page shows by a data: PNG, JPEG or WebP or a blob: URL, by any route: an element's or its ::before / ::after's background,
    border image, mask, list marker or content, or an img, image, source, video, object or embed's src, href, srcset or poster (a preview
@@ -271,9 +277,9 @@ section('button', async () => {
     /* more races, saved now: a win the spreadsheet importer brought in (source csv), a podium with no finish time */
     await p.evaluate(() => { const Q = window.__q105, k7 = Q.getRace('kitr7'); Q.upsertRace(Object.assign(JSON.parse(JSON.stringify(k7)), { id: 'csv1', date: '2026-09-20', name: 'Harvest 70.3', source: 'csv', wins: null, overall: Object.assign({}, k7.overall, { agPlace: 2, agFinishers: 90 }) }));
       Q.upsertRace({ id: 'nt1', date: '2026-09-27', name: 'No clock sprint', type: 'sprint', status: 'done', overall: { agPlace: 1, agFinishers: 30 } }); });
-    const R = {}; for (const id of ['kitr1', 'kitr2', 'kitr3', 'kitr4', 'kitr5', 'kitr6', 'kitr7', 'kitr8', 'csv1', 'nt1']) { await race(p, id); R[id] = await p.evaluate(() => ({ btn: !!document.getElementById('rdShare'), site: !!document.getElementById('rdWin'), rows: document.querySelectorAll('.rd-modal .sc-row').length })); await back(p); }
+    const R = {}; for (const id of ['kitr1', 'kitr2', 'kitr3', 'kitr4', 'kitr5', 'kitr6', 'kitr7', 'kitr8', 'csv1', 'nt1']) { await race(p, id); R[id] = Object.assign({ btn: await shares(p) }, await p.evaluate(() => ({ id: !!document.getElementById('rdShare'), site: !!document.getElementById('rdWin'), rows: document.querySelectorAll('.rd-modal .sc-row').length }))); await back(p); }
     const want = { kitr1: 0, kitr2: 0, kitr3: 1, kitr4: 0, kitr5: 1, kitr6: 1, kitr7: 1, kitr8: 0, csv1: 1, nt1: 0 };
-    ok(Object.keys(want).every(k => R[k].btn === !!want[k] && R[k].site === R[k].btn && R[k].rows === want[k]), 'button: on every race whose site shows (kitr3, kitr5, kitr7: a PR; kitr6: a place 1-3; an imported win, source csv) and on no other (a first race at a distance with no podium, a race to come, a podium with no finish time): always with the site, never without it', R);
+    ok(Object.keys(want).every(k => R[k].btn === want[k] && R[k].id === !!want[k] && R[k].site === !!want[k] && R[k].rows === want[k]), 'button: on every race whose site shows (kitr3, kitr5, kitr7: a PR; kitr6: a place 1-3; an imported win, source csv) and on no other (a first race at a distance with no podium, a race to come, a podium with no finish time): one, always with the site, never without it', R);
     await x.close(); }
   /* its place, size and look at each width and text size, the ride's and the run's side; the site laid out as on main's page */
   const LOOKS = [['390', 390, 844, 1], ['390-150', 390, 844, 1.5], ['320-200', 320, 568, 2], ['430-200', 430, 932, 2], ['run', 390, 844, 1, 'run'], ['1280', 1280, 800, 1]];
@@ -285,7 +291,7 @@ section('button', async () => {
       G.push(g); await x.close(); }
     const [g, m] = G;
     ok(!!g.btn && g.tag === 'BUTTON' && g.type === 'button' && g.text === 'Share image' && g.btn[2] >= 44 && g.btn[3] >= 44 && g.seen && g.btn[0] >= 0 && g.btn[0] + g.btn[2] <= Math.min(g.vw, g.shellRight) + .5 && g.btn[1] >= 0 && g.btn[1] + g.btn[3] <= g.vh,
-      `button: ${name}: “Share image”, a button, 44 px or more each way, inside the screen and seen (nothing over it)`, g);
+      `button: ${name}: “Share image”, a button, 44 px or more each way, inside the screen and seen (nothing over its middle, not see-through)`, g);
     ok(!!g.icon && g.icon.every(v => Math.abs(v - 1.25 * g.fs) <= 1) && Math.abs(g.icon[0] - 20 * scale) <= 1.5, `button: ${name}: its icon grows with the text: 1.25 x the button’s font size each way (${1.25 * g.fs} px; 20 px at 100%, 40 at 200%)`, { icon: g.icon, fs: g.fs, scale });
     ok(g.after && g.beforeWins && g.siteInHero && !overlaps(g.btn, g.site) && !overlaps(g.btn, g.hero), `button: ${name}: right after the hero (the site its last part), before the Wins card: never over the arch, the banner or the figures`, { after: g.after, beforeWins: g.beforeWins, siteInHero: g.siteInHero, btn: g.btn, site: g.site, hero: g.hero });
     ok(!m.btn && J(g.atTop) === J(m.atTop), `button: ${name}: item 104’s site keeps its place and size (the hero and #rdWin laid out exactly as on main’s page)`, { mine: g.atTop, main: m.atTop });
@@ -718,7 +724,7 @@ section('main', async () => {
     if (!pg || !fs.existsSync(pg)) { ok(false, 'main: ' + what + ': its page is not there (' + pg + ')'); continue; }
     const m = fs.readFileSync(pg, 'utf8'), build = (/const APP_BUILD='([^']+)'/.exec(m) || [])[1];
     const x = await open(pg, { athlete: 'A', browser, motion: false, now: NOW, settings: RSET, storage: Object.assign({}, SEED, FRESH), route: () => null }), p = x.p; await x.ctx.addInitScript(STUB, 'ok'); await reload(p); await sleep(400); ERRS.push(x.errors); p.on('console', m => { if (m.type() === 'warning') WARNS.push('main: ' + m.text()); });
-    const has = () => p.evaluate(() => ({ btn: document.querySelectorAll('.rd-modal #rdShare').length, row: document.querySelectorAll('.rd-modal .sc-row').length, site: !!document.getElementById('rdWin') }));
+    const has = async () => Object.assign({ btn: await shares(p) }, await p.evaluate(() => ({ id: document.querySelectorAll('.rd-modal #rdShare').length, row: document.querySelectorAll('.rd-modal .sc-row').length, site: !!document.getElementById('rdWin') })));
     await race(p, 'kitr7', 4); const r7 = await has();
     if (what !== 'main' || !has105(m)) {
       ok(r7.site && !r7.btn && !r7.row && !has105(m), 'main: ' + what + ' (' + build + '): no Share button on kitr7’s detail (a PR, its race site there), no share card in its code', r7);
@@ -727,8 +733,8 @@ section('main', async () => {
     const sw = path.join(path.dirname(pg), 'sw.js'), cache = fs.existsSync(sw) ? (/const CACHE = '([^']+)'/.exec(fs.readFileSync(sw, 'utf8')) || [])[1] : null;
     ok(cache === build && +((/v(\d+)$/.exec(build || '') || [])[1] || 0) >= 129, 'main: item 105 merged: the build v129 or later, sw.js CACHE = APP_BUILD (' + build + ')', { build, cache });
     const g = await geo(p); await back(p); await race(p, 'kitr1'); const r1 = await has(); await back(p);
-    ok(r7.site && r7.btn === 1 && g.tag === 'BUTTON' && g.text === 'Share image' && g.seen && !r1.site && !r1.btn && !r1.row, 'main: one Share button (“Share image”), seen, on a winning race’s detail (kitr7, a PR); none on a race with no win (kitr1)', { r7, g: { tag: g.tag, text: g.text, seen: g.seen, btn: g.btn }, r1 });
-    if (!r7.btn) { ok(false, 'main: no button on kitr7’s detail, so no tap to read'); await x.close(); continue; }
+    ok(r7.site && r7.btn === 1 && r7.id === 1 && g.tag === 'BUTTON' && g.text === 'Share image' && g.seen && !r1.site && !r1.btn && !r1.row, 'main: one Share button (“Share image”), seen, on a winning race’s detail (kitr7, a PR); none on a race with no win (kitr1)', { r7, g: { tag: g.tag, text: g.text, seen: g.seen, op: g.op, plain: g.plain, btn: g.btn }, r1 });
+    if (!r7.id) { ok(false, 'main: no button on kitr7’s detail, so no tap to read'); await x.close(); continue; }
     /* a tap shares the file alone; then, canShare false, a tap downloads it; nothing saved by either */
     await race(p, 'kitr7', 4); let dls = 0; p.on('download', () => dls++); const s0 = await stored(p);
     await deep(p, true); const t = await tap(p); await deep(p, false); const c = t && t.calls[0], u = await lastUrl(p), png = b64(u), rp = u ? await replay(p, u) : null, ft = (await drawn(p)).ft, nm = ft.filter(f => f.t === 'IRONMAN 70.3 Kit Lake');
