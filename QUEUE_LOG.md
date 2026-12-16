@@ -6225,3 +6225,201 @@ Source: the owner in chat.
 - **Answer sheet:** 1,820 pass, 0 fail (new `tests/engine/racewin.test.mjs`, 9 tests: 6 at the build, 7 after build check round 1, 9
   after round 2). Full kit: every step OK on the final page with the final kit in the clean run (run 1's one failure was budgets,
   every line host busy; budgets alone then OK). Cache v128.
+
+## 105 · Races: the share card (fred, Nov 5)
+- **Bundle:** built Dec 9-10 on q105-share (worktree wt-q105) from main 26db949 (items through 104 merged, v128); main has changed only
+  data/ since (the daily news and results), so its app files are 26db949's. App commits cf9fd47 to c54ee59 (review round 7), on origin;
+  build check round 2, review round 4 and the kit step changed no app file. fred world v9 as item 100 inlined it, unchanged (both blocks
+  byte for byte main's: q105 cache). Checked for 105 before the build (probe105/bundle, on main's page, Chromium and WebKit; 12
+  problems, none blocking): FW.plain leaves no var() in the rider (25-27 in the raw drawing) or fred (20), keeps the root's xmlns and
+  writes the light's opacities inline, and nothing in either drawing then needs the page's CSS; each loads in an <img> from a data: or a
+  blob: URL with the same pixels and draws to a canvas that stays readable; drawn at its box's own size it is 0.05-0.06% of pixels over
+  16 from the live drawing (without a width and height the two engines give it different natural sizes, up to 0.26%). Followed from it:
+  FW.plain called once on a fresh string (twice, it repeats an opacity and the image will not load); the figures only ever as <img>s,
+  never an inline copy (in Chromium the site's rider took the gradients of one with the same ids) and no preview (it would show fred
+  twice); each figure rastered in a task of its own (the first card at 6x had run a 53-60 ms task); share() stubbed in the tests
+  (Chromium's headless shell has none, WebKit's opens nothing); a tap's activation on 4.5 s after the click and gone at 5.5 s in both
+  engines. What scMake draws with: item 104's rwFig for the rider and for fred (one FW call each), FW.plain and FW.box. For the design
+  chat (nothing written to handoff but the contact sheet): (1) the medal's coral ribbon, lost on a coral kit, and (2) the Covered
+  rider's head covering drawn over the medal, both from item 104 and both on the card as on the site; (3, optional) FW.plain idempotent,
+  or a note to call it once; (4) the card has no design of its own: a designed one (a frame, the app's mark) would replace scMake's
+  drawing only.
+- **When it shows:** (105.1) scHTML(r): the button for every race whose site shows, by item 104's own rule (rwWin: finished, with a
+  finish time, and a PR or a place 1-3), whether or not the site played on this device: an old PR (kitr3) and an imported win (source
+  csv) have it, sharing being the rider's own act. None for a first race at a distance with no podium, a race to come or a podium with
+  no finish time (q105 button: always with the site, never without it). Nothing of it on the Races tab or on Ready, Freddy.
+- **The button:** #rdShare, a real button in a row of its own (.sc-row) straight after the hero, whose last part is the site, and before
+  the Wins card: outside the hero, so nothing can lie over the arch, the banner or the figures, and the hero and #rdWin are laid out
+  exactly as on main's page at all six looks q105 reads. Its words are "Share image": "Share" alone sat oddly by the Wins card's "Tick
+  the lines to share" (which copies text), and "image" says what the tap makes. Titles only: the detail says exactly what main's says,
+  the label aside. The app's quiet button with a share icon, at least 44 px tall and 132 wide: 164 x 44 at 390 px and on the computer
+  layout, 271 x 62 at 320 px / 200%. The icon is 1.25 x the text (20 px at 100%, 30 at 150%, 40 at 200%; fixed at 20 until cc776d7).
+- **The card:** (105.1) 1080 x 1080, the hero as a picture, drawn by the app's own code on a canvas (no html2canvas, no foreignObject,
+  no library). The hero's tint (#E6F1F6); the race's name in #0D0D0D at the top ("Untitled race" when it has none); item 104's arch, its
+  fred-blue posts with navy edges 4% in from the sides and its beam at twice the site's size (two rows of 10 px squares; build check
+  round 1, as the build drew one row of 20 px squares); the navy banner with the site's own words, what it won and the time on one line,
+  or its parts over the time where one line will not hold them; the rider (Your rider, else the default) with the medal, 92% of the
+  art's height, its middle 38% across, and fred with his champagne, 66% and 61%, in front, as the site stands them with no crew; a 76 px
+  navy band with the race's date and "fred", no web address. Contrast: the name 17:1, the banner and the band 15.3:1; q105 asks 4.5:1 of
+  every word, as the 34 px date is about 12 px on a 375 px screen. The words are canvas text in the app's --font (the system font, no
+  web font). Names: 76, 68, 60, 52, 46 and 40 px in up to three lines, then 36 px in four and 32 in five, the art giving way (84 letters
+  60 px, 138 at 40, 198 at 36 in four lines, 299 at 32 in five; 310 ends in "…"). The first size that holds every word whole is taken
+  (review round 5: "Schwarzwald-Halbmaratho" had stood over a lone "n"; now one line at 68 px); a word no size holds whole (a pasted
+  URL) breaks by characters. A Japanese or Chinese name breaks between any two characters, as the detail's h1 does (review round 6: 15
+  to 30 characters, 76 px in two or three lines, where round 5 had shrunk 30 onto one 32 px line); Thai keeps whole, as it never breaks
+  between any two letters. No crew (105.1): the friends are other people's likenesses, and their consent covers the app, not a picture
+  sent anywhere, so docs/LEGAL.md needs no line. No Coach Ashley, no holiday look (the same bytes on Dec 24 and on the race's own date),
+  no confetti, no red but the medal's coral. The QA's pixel test, the PNG's figures against their live SVG: 0.11% of pixels over 16 in
+  Chromium and 0% in WebKit (0.35% allowed), the default rider's and RIDER99's, nothing else differing.
+- **The file and sharing:** fred-race-YYYY-MM-DD.png, the race's date only (never its name, which can be anything, nor the rider's);
+  fred-race.png with no date; image/png, 175-227 KB in Chromium. navigator.share gets the file alone where canShare takes it: no title
+  and no text, which some targets send as a message of their own or put in the image's place. Closing the sheet (AbortError) shows
+  nothing. Any other refusal (NotAllowedError, a target that will not take it), canShare false or no navigator.share downloads the PNG
+  instead (an <a download> gone from the page at once, its blob: URL revoked 10 s after). A card that cannot be made shows one toast,
+  "The card could not be made", and leaves the button working. Review round 3: a tap on a race that a sync had just changed so it no
+  longer wins (the detail open, kitr6 placed 9th) had done nothing at all; now it says the same and draws the detail again from the
+  saved race, with no site and no button.
+- **When it is made:** on the tap, never before: nothing of it in the detail's first render or while the site plays, no preview (the
+  detail after a share or a download is the same pixel for pixel), and the tap changes neither the site's motion nor its once-mark. Kept
+  while the detail stays open for the same race, words and rider, so the next tap shares at once; a changed rider, name or time makes a
+  fresh one, and closing the detail lets it go. A tap while one is made or the sheet is open does nothing; the detail closed meanwhile
+  shares and downloads nothing. Every step has a task of its own: each figure's raster (the build), then the name's first measure at
+  each size, the layout and the drawing (review round 7: Chromium looks up a fallback font at each new size, and a long name walks
+  several, so the first tap on a Japanese, Korean, Chinese, emoji or very long name had run a 52-103 ms task at 6x; the PNG is byte for
+  byte the same). The clean run: the card at 6x a median of 126 ms (108-167) with no task over 50; the click to share() 70 ms at 1x and
+  179 at 6x in Chromium, 37 in WebKit; the first tap after a reload at 6x on six such names 179-261 ms, no task over 50 (all far inside
+  the tap's 5 s). A name with no spaces is broken by halving (review round 3: 2,000 letters had taken 605,902 measures and 2.3 s in
+  Chromium, 1,000 letters 5.9 s in WebKit, past the activation; then 518 measures and 1 ms, and 12 ms; the whole tap on the final page,
+  with round 7's first measures, 527 and 483).
+- **Offline:** (105.1, QA) the figures come from the bundle in the page, the font is the system's and nothing is fetched: the card made,
+  shared and downloaded with the app served by its service worker and the context offline (Chromium, WebKit) and with every request
+  aborted (WebKit), no request leaving the page. The figures are data: URLs because Playwright's WebKit fails every Blob read in its
+  offline emulation (a blob: URL's download still saves there); real offline WebKit is not known to.
+- **Nothing saved or synced:** no new key, setting or race field: localStorage, sessionStorage, every IndexedDB store's key count and
+  Cache Storage, a backup and the troubleshooting copy are the same before and after a share and a download (q105 copy). The card leaves
+  the device only by the rider's own share or download, like a screenshot, so the privacy note is main's word for word. q99's private
+  check, which names the functions that may read the rider, gains two: scMake (draws the race site's rider) and scTap (keeps the card
+  for the rider it drew); its scan now reads an async function as its own.
+- **Layout:** the button whole, seen and inside the screen under the whole site at 390 px (100% and 150%), 320 and 430 px with 200%
+  text, on the run's side and in the computer layout's 760 px dialog; at 320 px / 200% it is scrolled to, under the site. The card is
+  the race's, not the plan's or the screen's: byte for byte the same (Chromium) on the run's side, on the computer layout, at 320 px /
+  200%, at pixel ratios 1, 2 and 3, with Show the crew off, motion on and Animate the world off (the race detail has no graphite, so no
+  run version was made). The layout audit adds no failure: its two KNOWN_ON_MAIN race-detail entries (the Wins card's tick rows at 100%,
+  the top bar at 320 px / 200%) name the Share screens too, the same detail scrolled to the button.
+- **Print and forced colours:** print hides the row; forced colours keep it a button, with a 1 px ButtonText edge, under the banner that
+  stays there as text (q105 button).
+- **Review:** two build check rounds, then review rounds 3-7: 31 findings (12, 7, 6, 1, 2, 1, 2), each reproduced first, every one real
+  and all fixed. Round 1 (8aa6a8b): names cut from about 140 letters (now whole to about 300); the beam one row of squares; Chromium's
+  readback warning (a CPU canvas); words only, the offline fact put down to WebKit and not to Playwright's emulation of it; eight test
+  gaps (the contrast under each word, the figures' boxes taken from the logged choice and not from scMake, a name under the banner, dark
+  red, a card kept in IndexedDB, confetti or no arch, a web font put first, the failed make). Round 2 (no app change): two facts in the
+  notes (275 letters; the file's size) and six test gaps (the detail closed while the card is made, a place 1-3, an imported win and an
+  old PR each tapped, a preview by CSS, the kept card's key, the <a download> left in the page, the icon's size). Round 3 (564cb80): the
+  silent tap on a race that no longer wins; a name with no spaces froze the tap; four test gaps (every canvas call and state logged and
+  replayed against the PNG, pixel ratio 3, the card let go on close, the URL revoked at 10 s and not before). Round 4 (no app change):
+  the date and "fred" cut by the card's bottom edge passed (each word's ink now read unclamped, and the card's outer 4 px). Round 5
+  (aae97a1): a word wider than the line split mid-word at 76 px; q105's share stand-ins took a call made off navigator, which every
+  engine refuses. Round 6 (3b6c1d7): round 5's rule had shrunk a Japanese or Chinese name onto one small line. Round 7 (c54ee59): the
+  long first tap on those names; q105 never looked for a word in the PNG, so a card with no name or no time passed (each word now held
+  to the same word drawn plain). Each app fix has a check that fails on the page before it and a mut105 mutant putting the old behaviour
+  back; each test gap a check with a mutant of its own. Round 7 was the review's last (not dry): its fixes carry their own checks, then
+  the kit step and the whole mut105, no review round after it. Refuted (by all three skeptics each): round 3's perf "the first card
+  after a reload sometimes runs a task over 50 ms at 6x" (with real taps the click's task reads about 30-48 ms for a Latin name; the few
+  over 50 came with the host busy, most of them on the heaviest computer look, and the finder's own script run again gave 0 and 1 of 30,
+  not 7; round 7 has since taken the layout and the drawing out of the tap's own task; probe105/rv3-verify/: perf-cold, coldtap-spec,
+  longtask-tap); round 3's perf "if a card image never loads, the button does nothing until the detail is closed" (only a stub that
+  drops the image's src does it: every real figure and odd drawing tried loads or fails in both engines, and a failure shows the toast;
+  no frozen page was read, as Chromium's headless shell, told to freeze it mid-make, runs on, and WebKit was not tried; a 4 s limit
+  could toast for nothing after a phone wakes; settle.mjs, imgnever-spec, imgnever-cp); round 7's accessibility "a Japanese name with a
+  space after its number takes three lines, one character alone on the last" (it does, as round 6 wrote down: 76 px, every character in
+  order, a break Japanese allows and CSS itself makes in the same name without the number; a matter of look, with the design chat's
+  fourth ask; probe105/rv7-verify/: jp-space-r, jp-orphan, css.mjs).
+- **Kit step:** the whole kit on c54ee59 (fred105/null.html sha1 64d6d471, rebuilt with mknull.sh: review round 7's page byte for byte;
+  main's page 26db949, sha1 f7f4613b), KIT_ITEMS unset, probes and logs in kit105/. Four whole runs, the app and the page the same in
+  each. In the first three every step was OK but budgets, which a busy Mac kept from judging: run 1 (Dec 11) a timeout at 2700 s, 204 of
+  225 screens walked; run 2 (Dec 11, its limit 3600 s) `FAIL 25`; run 3 (Dec 15) `FAIL 117` in 6601 s, every line of both host busy
+  (Spotify's renderer at 100-240% CPU, Spotlight's indexer and a Time Machine backup in run 3); budgets alone right after it OK (70
+  checks, 2045 s). Budgets alone before that had not passed either (Dec 11 and 15: a timeout, then `FAIL 29`, `FAIL 8` and `FAIL 1`):
+  host busy, and twice one insert of item 103's World over 50 ms (Left). The step's one kit change, between runs 2 and 3 (d819649, no
+  app change): budgets now reads again, in the same run, only the screens and self-tests its walk left host busy, in up to 8 passes,
+  each reading started once the host reference is quiet, and its limit is 7200 s; no budget changed, a later reading runs every rule,
+  and any other failure stands. One self-test rule did change: a self-test not judged beside a reference that reads quiet right after
+  counts as host busy and is run again, where it had failed at once. 32 mutants of the change, every one fails. Run 4, the clean run
+  (Dec 15, 21:20 to Dec 16, 01:42; kit b22efd5, since then only DECISIONS, HANDOFF and RESUME text): `kit: OK: 24 steps passed, 0 item
+  tests skipped (15713 s)`, every line OK: answer 1829 pass, 0 fail; smoke 14 checks; contrast 225 screens (476 checks, 4 known on
+  main); layout 207 screens (591 opened) at 320/375/430 and 225 (645) at 390, no new failures; inventory nothing removed; motion 233
+  screens (56 checks); budgets OK (225 screens, all with fred world art, host reference 1-1.78 ms; 7 screens read again in one pass
+  after a Time Machine backup; at most 797 FW nodes and 30 running on journal-world-winter; costliest frame 3.69 ms on
+  journal-world-winter-320-200; slowest insert 47.7 ms at 6x on journal-world-fog of 4121 calls; 69 checks, 2047 s); q91 324, q92 285,
+  q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 347, q103 262, q104 278, q105 94 (309 s). The 5 Share
+  screens were shot again on the final page (kit105/shots/), each the button under the whole site in its still pose; on main's page all
+  5 print `skipped (needs css:.sc-btn)`. None added: a tap while a card is made shows nothing, the failed make's toast is main's, and
+  the card is never put in the page. mut105 whole on the final page: every patch applied (DRY=1), all 92 FAIL (1 to 16 checks each),
+  none on a timeout, 5425 s, no mutant or check changed; noxmlns fails q105 card by the replay's throw (its image cannot be decoded).
+  Nothing in the kit runs mut104 or an older set on a later page, so they are left as they are. Step times against KIT_TIMEOUT's 1500 s:
+  motion 1260 s and layout-390 1079 s in the clean run (1261 and 1095 in run 1), under about 1400: no new limit but budgets'. No app
+  change, no exemption. None of these runs had the data of main's nine news commits since (to 554ceaf: data/news.json and
+  data/ironman.json only).
+- **Sign-off:** Mark's standing sign-off (Dec 3, 2026: "you always have my sign off") covers the card's look and the button as the
+  contact sheet shows them and every choice logged for him (below), which ship as built; no one else's sign-off is asked for item 105
+  (no friend is drawn on the card). The contact sheet is in Dropbox `00_T/handoff/item105-share/` (index.html and 12 PNGs, 1.9 MB, by
+  probe105/looks/make.mjs): eight cards, each the PNG as the tap hands it over (a PR, IRONMAN 70.3 Kit Lake, 5:03:30; a place 1-3,
+  Spring Sprint, #3 of 30 in its age group; a long name in three lines with the longest banner; a 275-letter name in five lines at 32
+  px; Schwarzwald-Halbmarathon on one line at 68 px; a Japanese name in two lines at 76 px; the kit's built rider; the run's side, the
+  same bytes as the PR), and the button on the detail at 375 and 430 px, at 320 px with 200% text and on the computer layout. Last
+  rebuilt in review round 6 (the Japanese name added); round 7 changed no byte of the card.
+- **Choices for Mark:** logged for him in DECISIONS.md "Item 105" (the build's decisions, each round's For Mark, the kit step's list):
+  - The button stands under the site, above the Wins card, outside the hero, so the site keeps its place and size.
+  - Its words are "Share image", not "Share": the Wins card's "Tick the lines to share" copies text.
+  - Every race whose site shows has it, imported wins and old PRs too, played on this device or not.
+  - The card is the hero as a picture (tint, arch, banner, the rider and fred), decided here until the design chat draws one.
+  - It also says what the race won, the date and "fred", beside the name and time the item asks for; no web address.
+  - No crew, no Coach Ashley, no holiday look and no confetti on the card; no red but the medal's coral.
+  - Names shrink from 76 to 32 px over up to five lines, whole to about 300 letters, then end in "…".
+  - A long word keeps whole, the name shrinking; one no size holds (about 57 letters) breaks by characters, not at its hyphen.
+  - Japanese and Chinese names break between any two characters at 76 px; one with a space after its number can end on a lone character.
+  - The file is named by the race's date only, never the race's name or the rider's.
+  - The share carries the image alone: no title and no text.
+  - Made on the tap with no preview, then kept until the detail closes.
+  - Closing the sheet shows nothing; any other refusal, or no file sharing, downloads the PNG.
+  - A card that cannot be made, or a race a sync took the win from, says "The card could not be made".
+  - Nothing saved, synced or reported; the privacy note and docs/LEGAL.md have no new line.
+  - One card for the ride's side, the run's side and the computer layout; no run version.
+  - The medal's ribbon lost on a coral kit and the Covered rider's medal show on the card as on the site: the design chat's.
+  - Main's open race detail is not redrawn when a sync changes its race; only Share on a race that no longer wins was put right (Left).
+  - Item 103's World mount goes over 50 ms at 6x now and then; a lighter one is an item of its own (Left).
+- **Left:** the design chat's four asks (Bundle), nothing written to handoff but the contact sheet. Main's syncRender does not draw an
+  open race detail again when its race changes, so item 104's banner can stand stale under it until the detail is opened again; and for
+  a race a sync deleted, Edit, Delete and item 105's own Share image do nothing (no toast, the site and the button still there), so the
+  rider can only close the detail: a small item of its own. The insert margin, main's code and none of item 105's: item 103's
+  journal-world-sun went over the 50 ms at 6x in 2 of the 9 budgets walks of this page that read it (52.3 and 50.5 ms; the other seven
+  37-42.5; two of the nine were cut off later by the 2700 s limit), so a later item's kit run can fail on it whatever the item. A
+  hyphenated word no size holds whole breaks by characters and not at its hyphen. One name whose first measure at a single size passed
+  50 ms at 6x could not be split further (none tried comes near it). Step times: motion and layout-390 under about 1400 s of
+  KIT_TIMEOUT's 1500 (Kit step). mut104's cache patch (APP_BUILD v128) finds nothing on this page: re-aim it before any run on a later
+  one (DRY=1 names it). Item 104's, 103's and main's open items: HANDOFF.md.
+- **Not checked on a device:** (QA) the real share sheets: every test stubs them or calls WebKit's own, which opens none. Mark's phone
+  steps: on the iPhone, the installed app, a race with a PR, Share image: the sheet opens at once with one square image, and Save Image
+  puts a 1080 x 1080 card in Photos, its text in the iPhone's own font; close the sheet and nothing happens, tap again and it opens;
+  send it in Messages: one image, no text beside it; the same in airplane mode; a place 1-3 has the button and a race with no win none;
+  a very long name whole in smaller lines; Your rider on the card; the button whole at 200% text; tap and go straight back: nothing
+  shared or saved. Then Android's Chrome, through its share sheet; Safari on a Mac; a computer's browser with no file sharing, which
+  downloads the file. Also not run: Google Chrome and Firefox (the download is checked in Chromium's headless shell and in WebKit with
+  canShare false); VoiceOver (the button is a real button with its words as text, its icon aria-hidden); a Windows contrast theme and a
+  printed page (Chromium's emulation); real offline Safari.
+- **Kit:** new `kit2/q105/q105.test.mjs` (94 checks, about 5 min; 62 at the build, 69 and 81 after the build check rounds, then 87, 89,
+  91, 92 and 94 after review rounds 3 to 7; sections cache, button, card, pixels, share, offline, motion, budgets, copy and main, its
+  main section: main's detail with no button; Chromium, and WebKit in card, pixels, share and offline; navigator.share and canShare
+  stubbed, the stand-ins refusing any receiver but navigator, as every engine does) and `q105/mut105.mjs` (92 mutated pages, each fails:
+  47 at the build, 17 from build check round 1, 8 from round 2, 9 from review round 3, 1 from round 4, 3 from round 5, 1 from round 6, 6
+  from round 7); 5 screens in `lib/screens.mjs` (`needs: 'css:.sc-btn'`, over the races seed, kitr6 and kitr7 played already, so each
+  site is still; skipped on main's page): race-share-pr (kitr7), -place (kitr6), -run, -320-200 and desktop-race-share. q97's LATER
+  knows item 105 (scMake reads FW); q99 lets scMake and scTap read the rider; layout's two KNOWN_ON_MAIN race-detail entries name the
+  Share screens; budgets reads its busy screens again (Kit step). q104 is 278 checks (242 at item 104's clean run): its main section
+  reads main's own page since main took item 104. In the app, new `tests/engine/sharecard.test.mjs` (9 tests in npm test: which races
+  get the button, the file's name, the card's words, wrapping, a word kept whole, a Japanese or Chinese name, a name with no spaces, the
+  layout, the card's PNG and boxes), and the comment above item 104's rwCheer now says what the code does (no change to it).
+  `tools/runkit.sh` runs q105 after q104, with items 91–93 and 95–105's tests (Mac Studio): 24 steps, every one OK in the clean run.
+- **Answer sheet:** 1,829 pass, 0 fail (new `tests/engine/sharecard.test.mjs`, 9 tests: 6 at the build, 7 after review round 3, 8 after
+  round 5, 9 after round 6). Full kit: every step OK on the final page with the final kit in the clean run (the first three runs' one
+  failure each was budgets, on a busy Mac; budgets alone OK after the third). Cache v129.
