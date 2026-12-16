@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-15T08:20:38Z",
+  "updated_at": "2026-12-16T04:56:56Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-15T08:20:38Z",
+    "checked": "2026-12-16T04:56:56Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-15T08:20:38Z",
+    "checked": "2026-12-16T04:56:56Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-15T08:20:38Z",
+    "checked": "2026-12-16T04:56:56Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-15T08:20:38Z",
+    "checked": "2026-12-16T04:56:56Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-15T08:20:38Z",
+    "checked": "2026-12-16T04:56:56Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-15T08:20:38Z",
+    "checked": "2026-12-16T04:56:56Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-15T08:20:38Z",
+    "checked": "2026-12-16T04:56:56Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-15T08:20:38Z",
+    "checked": "2026-12-16T04:56:56Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 310,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-15T08:20:38Z",
+    "checked": "2026-12-16T04:56:56Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 363,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-15T08:20:38Z",
+    "checked": "2026-12-16T04:56:56Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 247,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-15T08:20:38Z",
+    "checked": "2026-12-16T04:56:56Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 130,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-15T08:20:38Z",
+   "daily": "2026-12-16T04:56:56Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,501 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-2e58254e73",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I'm going to show them that they made the wrong decision' – Blake Agnoletto chases path back to Europe after end of run with Groupama-FDJ United development team",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/im-going-to-show-them-that-they-made-the-wrong-decision-blake-agnoletto-chases-path-back-to-europe-after-end-of-run-with-groupama-fdj-united-development-team/",
+   "date": "2026-12-16",
+   "published": "2026-12-16T00:00:57Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-d687ed5633",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "How to Safely Increase Running Intensity So You Keep Progressing",
+   "url": "https://www.runnersworld.com/training/a74713552/how-to-increase-running-intensity/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T22:47:34Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "slowtwitch-c3b544d9bd",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Q36.5 Dottore Pro Kit: Really Nice Kit, With a Few Things You Should Know",
+   "url": "https://www.slowtwitch.com/cycling/q36-5-dottore-pro-kit-really-nice-kit-with-a-few-things-you-should-know/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T21:00:00Z",
+   "kind": "news",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-42e76c9b6b",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'Short but sweet' - No World Championships as Puck Pieterse limits cyclo-cross campaign",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/short-but-sweet-no-world-championships-as-puck-pieterse-limits-cyclo-cross-campaign/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T20:59:11Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-e68ffc047e",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Got a question for the GOAT? Ask Marianne Vos anything about her legendary career – AskCN",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/got-a-question-for-the-goat-ask-marianne-vos-anything-about-her-legendary-career-askcn/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T20:58:55Z",
+   "pro_ids": [
+    "kat-matthews"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-debabc4285",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I do understand people getting tired of us' – Local lad Juan Ayuso tries to find sympathy and solutions amid anti-cyclist anger on the Costa Blanca",
+   "url": "https://www.cyclingnews.com/pro-cycling/safety/i-do-understand-people-getting-tired-of-us-local-lad-juan-ayuso-tries-to-find-sympathy-and-solutions-amid-anti-cyclist-anger-on-the-costa-blanca/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T20:55:10Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-64c7695d6c",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Lidl-Trek find their 'missing piece' as Kasia Niewiadoma-Phinney sets out Classics ambitions and plans for assault on Tour de France Femmes",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/missing-piece-at-lidl-trek-found-for-classics-and-giro-start-to-prepare-for-assault-on-2027-tour-de-france-femmes/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T19:37:50Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-13e8f26dfc",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The Cushioned Shoes I Logged the Most Mileage in This Year",
+   "url": "https://www.runnersworld.com/gear/a74697524/best-cushioned-shoes-2026/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T19:32:48Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "slowtwitch-5d2a2d3b2b",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "2027 WADA Code Widens Discount for Admissions",
+   "url": "https://www.slowtwitch.com/triathlon/2027-wada-code-widens-discount-for-admissions/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T19:25:40Z",
+   "kind": "news",
+   "series": [
+    "IRONMAN",
+    "T100"
+   ],
+   "minutes": 6
+  },
+  {
+   "id": "runnersworld-dd18af8351",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Doctors Told Him He Would Never Walk Again. He Just Completed the Honolulu Marathon—in 25 Hours",
+   "url": "https://www.runnersworld.com/news/a74710801/honolulu-marathon-inspiring-finish/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T18:49:18Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "runnersworld-3c48611d5b",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "How to Run a Sub-5-Hour Marathon, According to Coaches",
+   "url": "https://www.runnersworld.com/training/a74700132/sub-5-hour-marathon-training/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T18:26:45Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-a42482ad42",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The 10 Best Sports Bras for Running, Tested for High-Impact Support",
+   "url": "https://www.runnersworld.com/gear/a21731269/best-sports-bras/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T17:16:37Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "slowtwitch-832bac049d",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Rosie Wild Is Willing to Lose the Race",
+   "url": "https://www.slowtwitch.com/triathlon/rosie-wild-is-willing-to-lose-the-race/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T17:00:00Z",
+   "kind": "news",
+   "pro_ids": [
+    "kat-matthews"
+   ],
+   "series": [
+    "IRONMAN"
+   ],
+   "minutes": 14
+  },
+  {
+   "id": "cyclingnews-f689f6c238",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I have proven for so many years that I’m the leader in the Classics' – Mads Pedersen reacts to Quinn Simmons' comments on team hierarchy and 'gifted' Tour de France stage",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/you-never-saw-me-not-sharing-leadership-if-its-needed-mads-pedersen-reacts-to-quinn-simmons-comments-on-team-hierarchy-and-gifted-tour-de-france-stage/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T16:27:39Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "cyclingnews-da315c2605",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Quinn Simmons left out of Lidl-Trek’s cobbled Classics plans as Tour of Flanders leadership request is denied",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/quinn-simmons-left-out-of-lidl-treks-cobbled-classics-plans-as-tour-of-flanders-leadership-request-is-denied/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T15:34:05Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "cyclingnews-ee5a778dd8",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'They showed a big interest in my future' – Giro d'Italia stage winner Igor Arrieta primed for Juan Ayuso reunion and next step up at Lidl-Trek",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/they-showed-a-big-interest-in-my-future-giro-d-italia-stage-winner-igor-arrieta-primed-for-juan-ayuso-reunion-and-next-step-up-at-lidl-trek/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T13:40:51Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "cyclingnews-a0ec1f67c0",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Lidl-Trek reveal Grand Tour leadership plans for 2027 in attempt to balance ambitions of Pedersen, Ayuso, Gall, and more",
+   "url": "https://www.cyclingnews.com/pro-cycling/racing/lidl-trek-reveal-grand-tour-leadership-plans-for-2027-in-attempt-to-balance-ambitions-of-pedersen-ayuso-gall-and-more/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T13:18:19Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "endurancebiz-14ccd8d867",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "IRONMAN expands 2027 race calendar across South America, Europe, and North America",
+   "url": "https://endurance.biz/2026/industry-news/ironman-expands-2027-race-calendar-across-south-america-europe-and-north-america/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T13:10:41Z",
+   "series": [
+    "70.3",
+    "IRONMAN"
+   ],
+   "category": "industry",
+   "sub": "Qualifying",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "endurancebiz-edb0ed309b",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "Endurance nutrition retailer XMiles launches conversational AI shopping assistant",
+   "url": "https://endurance.biz/2026/industry-news/endurance-nutrition-retailer-xmiles-launches-conversational-ai-shopping-assistant/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T12:59:50Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "cyclingnews-a110656d6b",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'A groovy take on an iconic design' – Lidl-Trek unveil updated new kits for 2027",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/a-groovy-take-on-an-iconic-design-lidl-trek-unveil-updated-new-kits-for-2027/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T12:41:53Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "cyclingnews-1b8c9d1131",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Évita Muzic joins Célia Gery on the sidelines for FDJ United-Suez after undergoing hip surgery",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/evita-muzic-joins-celia-gery-on-the-sidelines-for-fdj-united-suez-after-undergoing-hip-surgery/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T12:07:08Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "triathlete-7c4c4dacd9",
+   "section": "other",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "Ironman Run Courses That Play to Your Strengths and Deliver an Unforgettable Experience",
+   "url": "https://www.triathlete.com/culture/travel/5-ironman-races-for-your-best-run/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T12:00:12Z",
+   "series": [
+    "IRONMAN"
+   ],
+   "category": "industry",
+   "sub": "Brands",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "220-06050694b6",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "The gear everyone wanted in 2026 – Strava reveals the most popular running shoes and fitness tech",
+   "url": "https://www.220triathlon.com/news/most-popular-sports-gear-2026",
+   "date": "2026-12-15",
+   "published": "2026-12-15T11:33:25Z",
+   "category": "gear",
+   "sub": "Wearables",
+   "sports": [
+    "tri",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "endurancebiz-2e85dc3a1a",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "RCS Sport launches Giro d’Italia regional roadshow in Venice ahead of 2027 edition",
+   "url": "https://endurance.biz/2026/industry-news/rcs-sport-launches-giro-ditalia-regional-roadshow-in-venice-ahead-of-2027-edition/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T11:02:50Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "endurancebiz-8b78fa3d4d",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "Pushanova adds standalone Apple Watch press-up tracking for endurance athletes",
+   "url": "https://endurance.biz/2026/industry-news/pushanova-adds-standalone-apple-watch-press-up-tracking-for-endurance-athletes/",
+   "date": "2026-12-15",
+   "published": "2026-12-15T10:36:39Z",
+   "category": "industry",
+   "sub": "Pricing",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "220-25595d11b6",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "What are the best triathlon bikes? I’m a bike journalist – these are my top 7 bikes for training and racing",
+   "url": "https://www.220triathlon.com/gear/bike/bikes/time-trial-triathlon-bikes/best-triathlon-bikes-reviewed",
+   "date": "2026-12-15",
+   "published": "2026-12-15T09:46:58Z",
+   "kind": "news",
+   "pro_ids": [
+    "alex-yee",
+    "beth-potter",
+    "cassandre-beaugrand",
+    "georgia-taylor-brown",
+    "gustav-iden",
+    "kat-matthews",
+    "kristian-blummenfelt",
+    "marten-van-riel",
+    "sam-long",
+    "taylor-knibb",
+    "vincent-luis"
+   ],
+   "series": [
+    "IRONMAN",
+    "T100"
+   ],
+   "minutes": 17
+  },
   {
    "id": "cyclingnews-aabe50a9f0",
    "section": "other",
@@ -10410,7 +10905,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-15T08:20:38Z"
+   "links_checked": "2026-12-16T04:56:56Z"
   },
   "T100": {
    "F": {
@@ -10429,7 +10924,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-15T08:20:38Z"
+   "links_checked": "2026-12-16T04:56:56Z"
   },
   "Pro Series": {
    "F": {
