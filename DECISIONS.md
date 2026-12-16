@@ -7318,3 +7318,15 @@ node_modules link); fred106/null.html built again with mknull.sh, sha1 a09b99e0,
 - mut106 not run here: the review's last round ran all 82 on this page and head (82 of 82 FAIL), and no check changed since.
 - Open, for Mark or later, unchanged: the maskable icon's shadow tip (74% as the spec says; 72%, 66% or no shadow are the other choices), his phone steps
   (Build), sw.js's cache.addAll taking files up to ten minutes old (main's way too). Next: the log and the merge.
+
+### Kit step: clean run
+Dec 16, Mac Studio, on the final page and kit: app head 5a6758b (cache v130), fred106/null.html built again with mknull.sh, sha1 a09b99e0,
+kit dd2b666.
+- **Mutants, run now**: `mut106: 82 of 82 FAIL, as they must` (12:26-12:30; log kit106/mut/mut-1.txt, each mutant's own q106.log beside it).
+  Each fails on a q106 check, none on a crash or a patch that no longer applies. No patch and no check changed.
+- **The run: the kit step's own stands, none made again.** It ran 07:36-12:22 on the same app head and page with the kit at 29aff96. From there
+  to dd2b666 git has only DECISIONS.md, HANDOFF.md and RESUME.md, which no step reads; the only other files written since it began are ones the tests write
+  themselves (pages beside null.html, q91's two backups, the inventory's log). Main's page (fred/null.html, 832de64) was not rebuilt either. Its
+  last lines: `q105: OK: item 105: Races, the share card (100 checks) (312 s)`, `q106: OK: item 106: The new app icon (79 checks) (37 s)`,
+  `kit: OK: 25 steps passed, 0 item tests skipped (17127 s)` (kit106/runs/runkit-1.txt, logs kit2/logs/runkit-20261216-073655-31459).
+- Next: the log entry and the merge.
