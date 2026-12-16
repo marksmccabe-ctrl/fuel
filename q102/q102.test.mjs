@@ -353,7 +353,9 @@ section('icon', async () => {
   ok(diff === '', '102.3: no app-icon change: manifest.webmanifest and the icon files as at ' + BASE + ' (item 101)', diff);
   const links = s => (s.match(/<link\b[^>]*\brel="(?:[^"]*icon[^"]*|manifest)"[^>]*>/g) || []).join('\n');
   const prev = PREV && fs.existsSync(PREV) ? fs.readFileSync(PREV, 'utf8') : null;
-  ok(!!links(SRC) && (!prev || links(SRC) === links(prev)), '102.3: the page\'s icon and manifest links are item 101\'s', links(SRC).slice(0, 300));
+  /* (item 106, a later item, has icon links of its own, the same on every date: on a page with them, those; its own test holds their files) */
+  const L106 = ['<link rel="manifest" href="manifest.webmanifest">', '<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">', '<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">', '<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">'].join('\n'), later = links(SRC) === L106;
+  ok(!!links(SRC) && (!prev || links(SRC) === links(prev) || later), '102.3: the page\'s icon and manifest links are item 101\'s' + (later ? ' (here item 106\'s, a later item\'s)' : ''), links(SRC).slice(0, 300));
   const hrefs = p => p.evaluate(() => [...document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"],link[rel="manifest"],meta[name="theme-color"]')].map(l => (l.getAttribute('href') || l.getAttribute('content')) + ' ' + (l.getAttribute('media') || '')));
   const a = await openH(at('2026-10-29')), A = await hrefs(a.p); await a.close();
   for (const d of ['2027-01-03', '2027-02-02']) { const x = await openH(at(d)); await boxReady(x.p, phase(d)); const B = await hrefs(x.p);

@@ -7067,3 +7067,100 @@ For Mark: nothing new to decide. The card and the button look as before (the sam
     run again, each the same FAIL count as above. mut105 has two more for the button section (94 in all), run as the page with the new
     main: ghost `FAIL 6` (each of the six looks) and everynoid `FAIL 1`; five older ones on the two checks run again: alldone, nocsv and
     wide `FAIL 1`, small `FAIL 4`, label `FAIL 7`. The other 87 not run again here.
+
+## Item 106 · The new app icon (cache v130)
+
+### Build
+- Branch q106-icon (worktree wt-q106, from main 832de64, v129); app commit fef655b (the icons, scripts/icons/make-icons.mjs, the links,
+  the manifest, SHELL, cache v130, tests/engine/icons.test.mjs in npm test, two lines in README.md). Pushed to origin q106-icon. Bundle
+  v9 unchanged (both blocks byte for byte main's: q106 cache). Cache v130 (sw.js CACHE and APP_BUILD), once. fred106/null.html built
+  with mknull.sh. Contact sheet: handoff/item106-icon/ (index.html and PNGs, by probe106/looks/make.mjs).
+- Decisions given (followed): make-icons.mjs draws with the repo's Playwright from the bundle and the app tokens read out of index.html
+  (no second copy of the art), FW.bird() still and with nothing to wear, all six files, the same bytes twice on this Mac, `--check`;
+  icon-512, icon-192 and apple-touch-icon (180) opaque full-bleed #179BCC squares, no alpha, no corner radius, fred at 86% nudged down
+  6%; icon-maskable-512 at 74%, down 4%; favicon-32 and -16 the "fred" word tile; the links with their sizes; icon-192 and icon-512
+  "any", the maskable one its own entry; the four new files in SHELL; the workflow file not touched (its own file list does not name the new
+  ones), so npm test guards the deploy instead. Nothing else in the page changed: three link lines and APP_BUILD (q106 cache reads the
+  lines).
+
+#### My decisions (logged for Mark)
+1. **What 86% and 6% measure.** The width is the drawing's box (FW.bird()'s whole 200 x 200 viewBox), as a share of the tile, centred;
+   the nudge is a share of that box's own height. That is the brand guide's own rule (the hero's page, "In the app tile":
+   `width:86%; transform:translateY(6%)`), and icon-192 is that tile laid out by the browser, each side of fred to the pixel (q106
+   fred). Measured on the files: fred's ink (wing to tail) is 350 of 512 px, 68% of the tile; on the maskable one 301 px, 59%. Ink
+   at 86% would put his tail and his shadow on the tile's edge. His body is in the middle and his tail runs out to the right, as in the
+   guide.
+2. **His ground shadow stays.** The guide's page draws it (FW.bird()); the sources' review.html draws its tiles without it
+   (`cast:false`). The guide is the approved picture, so it is on all four. It is 13% ink on the blue: faint, and it gives him a
+   floor.
+3. **The word tile.** White on #179BCC in the app's own font (--font, weight 800), as today's icon and the app's header tile have it, but
+   28 of 32 px and 14 of 16 px wide (today's word is 70% of its tile: 11 px on the small one, a smudge), and with its letters at their normal
+   spacing (today's -0.05em runs r into e at these sizes). Its ink starts and ends on whole pixels and stands on one, so the stems
+   are sharp. Read at true size: "fred" at 32 px clearly, at 16 px just (its e is the weakest letter). Today's icon was drawn with
+   another machine's font; the letters fit its own at .98 to .99 (32 px) and .96 to .99 (16 px) (q106 word).
+4. **The PNGs are packed by the script**, not by Chromium: 8-bit RGB with only IHDR, IDAT and IEND, so no alpha channel can slip in
+   and no date or tool name is in the file. 512 px: 31 KB (16 before); all six 79 KB.
+5. **"any" written out on icon-192** (it had no purpose, which means the same).
+6. **--check compares pixels**, says "byte for byte" or "pixel for pixel (packed otherwise)", and exits 1 for a file that differs or is
+   missing. It is not in npm test: CI runs on Linux, whose font for the word and whose curve edges can differ from this Mac's. Make
+   the icons on a Mac (the script's head says so).
+
+#### For Mark: one thing to choose (the safe circle)
+- On the maskable icon at 74%, down 4%, all of fred is inside the safe circle (80% of the tile across): his furthest point is at 72.5%.
+  What lies outside is the left end of his ground shadow, nothing else: 817 of the 262,144 pixels (x 115-189, y 424-450), its tip at
+  89.2%. Nothing is cut by a circle, a squircle or a rounded square as wide as the tile. So it shows only where a launcher cuts as
+  close as the safe circle itself, and in DevTools' "Show only the minimum safe area" view.
+- Built to the spec's numbers. To have the shadow inside too: **66%** (the most that fits at 4% is 66.4%), or keep 74% and leave the
+  shadow out of this one file (all inside at once; fred alone would fit up to 81%). The picture of the three: safe-zone.png in the contact
+  sheet. A change is one number in make-icons.mjs, a run of it, and q106's two numbers.
+
+#### What to expect on phones (the spec's point 3, for the log)
+- A new install gets fred.
+- An iPhone that already has fred on its home screen keeps the word tile until it is removed and added again. Data: removing a
+  home-screen app on an iPhone can delete what it keeps on the phone, so be signed in and synced first, or Settings, Backup, Download a backup.
+- Android updates an installed app's icon on Chrome's own schedule; nothing here can hurry it.
+- A browser tab shows the word tile, where today it shows no icon of ours (the page names none).
+None of these four was checked on a device.
+
+#### Left (main's way too, not changed)
+- sw.js installs SHELL with cache.addAll, which takes a file the browser fetched in the last ten minutes from the browser's own cache
+  (the site says max-age=600, checked on the live one). Seen in Chromium on the kit's server: a phone that updates from v129 within ten
+  minutes of fetching its files has the new cache v130 with v129's index.html, manifest, icon-192 and icon-512 in it, until it asks
+  for each again (index.html at the next open). The four new files are always the new ones, and after ten minutes everything is. No
+  screen shows the icons, so nobody sees it; offline in that gap the app opens as v129. The way out is one word in sw.js's install
+  (each request with cache:'reload'), a change to how every update installs, so an item of its own.
+- settings/, strava/callback/ and __/auth/ are pages of their own and name no icon; as on main.
+
+#### Mark's phone steps (the QA)
+1. iPhone, Safari, a fresh add: open https://fuel.bluebirdmultisport.com, Share, Add to Home Screen. The preview shows fred on blue
+   (not the word); Add. On the home screen: fred whole, his cap's bill and tail clear of the corners, no black or white edge round the
+   tile. Look again on a dark wallpaper, and with the home screen's Dark and Tinted looks if you use them (not checked here).
+2. The iPhone that already has it: after the update it still shows the word. To change it: sync or download a backup (above), remove the app, add it as in 1.
+3. Android, Chrome, a fresh install: menu, Install app (or Add to Home screen). On the home screen and in the app list fred is whole in
+   the launcher's shape; if the launcher lets you change the shape, try circle and square.
+4. Chrome on the computer: the site open, DevTools, Application, Manifest: three icons, no warning about them. Tick "Show only the
+   minimum safe area for maskable icons": fred whole in the circle, the left end of his shadow cut (above).
+5. The browser tab shows the white "fred" on blue, in a light and a dark window.
+
+#### The kit (kit_base 2a44e11)
+- New q106/q106.test.mjs (65 checks, about 35 s): cache, files, fred (against FW.bird() drawn live from the page's own bundle: the box
+  and the nudge from his ink's four sides, whole, every pixel), mask, word, script, serve (Chromium and WebKit over http: links, CSP, the
+  manifest as Chromium reads it, the install, the site gone and every SHELL file still answering, v129 to v130, and a site with one
+  SHELL file missing, where nothing installs), screens (the Plan, the Journal, the Races list pixel for pixel main's), main (832de64 has
+  none of it; read from git). Q106_SITE gives it another folder of files. q106/mut106.mjs: 58 mutants, each a copy of the site with one
+  change, the icon ones drawn again by an edited make-icons.mjs.
+- No new kit screen: no screen changed.
+- q105 offline served a fixed list of files, so the new SHELL installed nothing there: it now serves whatever SHELL names. q102 icon
+  held the page's links to item 101's: it also takes item 106's four, as a later item's. tools/runkit.sh names q106 (it finds it by
+  itself).
+- tests/engine/icons.test.mjs proved on a throwaway clone: clean, 5 pass; a favicon out of git, SHELL naming a file that is not there,
+  the old icon-512, a wrong size in the manifest, a link gone, the build behind the cache, an export-ignore and a file name in another
+  case each `fail 1`.
+- Runs (Mac Studio, Dec 16, fred106/null.html sha1 a09b99e0 from fef655b, main fred/null.html 832de64; logs probe106/build/runs/): npm
+  test 1834 pass, 0 fail; q106 `OK: item 106: The new app icon (65 checks)`; mut106 `58 of 58 FAIL, as they must`; smoke `OK: kit2
+  smoke: every tab opens, no errors (14 checks)`; inventory `OK: inventory nothing removed (7 checks)`; q105 cache,offline `OK: item 105:
+  Races, the share card (10 checks)`; q97 whole `OK: item 97: fred world, the bundle, motion plumbing and switch (128 checks)`; q102
+  cache,icon `OK: item 102: KOM Kitty season (7 checks)`. The two changed sections on item 105's own page too: q105 offline `OK (8
+  checks)`, q102 icon `OK (5 checks)`.
+- Not run here: the whole kit (contrast, layout, motion, budgets and the other item tests): the kit step's. Every PNG looked at at full
+  size and at home-screen and tab size; no phone, and no DevTools window, was used.

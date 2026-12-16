@@ -386,6 +386,11 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   default fred/null-26db949-v128.html, still none. Since a skeptic (Dec 16) a see-through button is not seen, and a Share button is
   counted by its id, its data-rd=share or its words, on main and in the button section. q105's cache, button, budgets and copy
   sections match Q105_PREV, not main, once main has item 105 (DECISIONS.md Item 105, Merge).
+- Item 106 brings no screen (nothing on one changed). New test q106/q106.test.mjs (about 35 s; q106/mut106.mjs): the icon files, read
+  from the checkout (Q106_SITE another folder), fred in them against the page's own FW.bird(), the maskable circle, the favicons' word,
+  make-icons.mjs twice and --check (on a Mac), the site over http in Chromium and WebKit with its service worker and the v129 to v130
+  update, three screens against 832de64's page (built from git). q105's offline section serves every file SHELL names from its checkout
+  (give it Q105_REPO when the page is another branch's; runkit does).
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with

@@ -621,6 +621,8 @@ section('offline', async () => {
      the context offline, the app loaded again from the worker */
   const FILES = { '/': PAGE, '/index.html': PAGE, '/sw.js': path.join(path.dirname(PAGE), 'sw.js'), '/manifest.webmanifest': path.join(REPO, 'manifest.webmanifest'), '/icon-192.png': path.join(REPO, 'icon-192.png'), '/icon-512.png': path.join(REPO, 'icon-512.png'),
     '/assets/fonts/permanent-marker-latin-400-normal.woff2': path.join(REPO, 'assets/fonts/permanent-marker-latin-400-normal.woff2'), '/assets/fonts/caveat-brush-latin-400-normal.woff2': path.join(REPO, 'assets/fonts/caveat-brush-latin-400-normal.woff2') };
+  /* a later item's SHELL files too (item 106's icons): one missing and the worker installs nothing */
+  for (const f of ((/const SHELL = \[([\s\S]*?)\];/.exec(fs.readFileSync(FILES['/sw.js'], 'utf8')) || [])[1] || '').match(/'\.\/[^']+'/g) || []) FILES[f.slice(2, -1)] = FILES[f.slice(2, -1)] || path.join(REPO, f.slice(3, -1));
   const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', webmanifest: 'application/manifest+json', png: 'image/png', woff2: 'font/woff2' };
   const srv = http.createServer((q, s) => { const f = FILES[q.url.split('?')[0]]; if (!f || !fs.existsSync(f)) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream', 'cache-control': 'no-cache' }); s.end(fs.readFileSync(f)); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const O = 'http://127.0.0.1:' + srv.address().port;
