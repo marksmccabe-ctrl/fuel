@@ -1,23 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-17T03:03:15Z",
+  "updated_at": "2026-12-17T17:06:15Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-17T03:03:15Z",
-    "ok": false,
-    "error": "no feed answered (https://www.220triathlon.com/feed: robots.txt says no; https://www.220triathlon.com/feed/atom: robots.txt says no; https://www.220triathlon.com/: HTTP 0)"
+    "checked": "2026-12-17T17:06:15Z",
+    "feed": "https://www.220triathlon.com/feed",
+    "items": 42,
+    "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-17T03:03:15Z",
+    "checked": "2026-12-17T17:06:15Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-17T03:03:15Z",
+    "checked": "2026-12-17T17:06:15Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -28,56 +29,55 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-17T03:03:15Z",
+    "checked": "2026-12-17T17:06:15Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-17T03:03:15Z",
+    "checked": "2026-12-17T17:06:15Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-17T03:03:15Z",
+    "checked": "2026-12-17T17:06:15Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-17T03:03:15Z",
-    "feed": "https://endurance.biz/feed/",
-    "items": 20,
-    "ok": true
+    "checked": "2026-12-17T17:06:15Z",
+    "ok": false,
+    "error": "no feed answered (https://endurance.biz/feed/: HTTP 403; https://endurance.biz/comments/feed/: HTTP 403)"
    },
    "protrinews": {
-    "checked": "2026-12-17T03:03:15Z",
+    "checked": "2026-12-17T17:06:15Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 310,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-17T03:03:15Z",
+    "checked": "2026-12-17T17:06:15Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 363,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-17T03:03:15Z",
+    "checked": "2026-12-17T17:06:15Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
-    "items": 247,
+    "items": 248,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-17T03:03:15Z",
+    "checked": "2026-12-17T17:06:15Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 130,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-17T03:03:15Z",
+   "daily": "2026-12-17T17:06:15Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,396 @@
  "story": [],
  "items": [
   {
+   "id": "runnersworld-aaf8de8191",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "As a Run Coach and Physical Therapist, Here Are 3 Factors I Know Runners Miss When Self-Diagnosing Knee Pain",
+   "url": "https://www.runnersworld.com/training/a74721740/runner-knee-pain-mistakes/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T16:56:08Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-4e14a8d50f",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "‘This Is Not the Finish Line’: He Ran 292 Marathons Across South America Before a Crash Nearly Killed Him",
+   "url": "https://www.runnersworld.com/news/a74724170/mike-humphreys-south-america-run/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T16:55:30Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "cyclingnews-74ec8523e5",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Exposure Six Pack 15 review: The ultimate all-in-one light for off-road riding",
+   "url": "https://www.cyclingnews.com/cycling-tech-components/exposure-six-pack-15-review/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T16:26:49Z",
+   "category": "cycling",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-8203678304",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The 12 Best Running Sunglasses for Every Type of Runner",
+   "url": "https://www.runnersworld.com/gear/a22095874/best-new-running-sunglasses-reviewed/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T16:19:35Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-fcf7996b08",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "New and prototype Wolf Tooth pedals spotted as Lease a Bike to switch from Wahoo for 2027",
+   "url": "https://www.cyclingnews.com/bikes/pro-bikes/new-and-prototype-wolf-tooth-pedals-spotted-as-lease-a-bike-to-switch-from-wahoo-for-2027/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T15:39:26Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-e8f305be6d",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The 10 Best Men’s Running Pants to Usher in Cold Weather",
+   "url": "https://www.runnersworld.com/gear/a23120243/mens-workout-pants/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T15:10:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-cb7fc99781",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "What's at stake for Picnic PostNL as it continues to pursue 2027 WorldTour licenses? We dive into the group's most recent financial results to reveal more",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/whats-at-stake-for-picnic-postnl-as-it-continues-to-pursue-2027-worldtour-licenses-we-dive-into-the-groups-most-recent-financial-results-to-reveal-more/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T15:07:31Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-7bae1fea89",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Alexis Magner transitions without hesitation from Women's WorldTour to director role for sister's US road team",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/alexis-magner-transitions-without-hesitation-from-womens-worldtour-to-director-role-for-sisters-us-road-team/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T14:10:00Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-834f0b3a0a",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "The only Christmas gift I want is 27% off right now – grab the brilliant Lego Icons Road Bike set for just £79 at Amazon",
+   "url": "https://www.cyclingnews.com/cycling-culture/the-only-christmas-gift-i-want-is-27-percent-off-right-now-grab-the-brilliant-lego-icons-road-bike-set-for-just-gbp79-at-amazon/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T13:59:27Z",
+   "category": "cycling",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "cyclingnews-4afdf380ec",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "U23 World Champion Ashlin Barry bides his time as British youngster Elliot Rowe fills final spot on Lease a Bike WorldTour roster",
+   "url": "https://www.cyclingnews.com/pro-cycling/emerging-talents/u23-world-champ-ashlin-barry-bides-his-time-as-british-youngster-elliot-rowe-fills-final-spot-on-lease-a-bike-worldtour-roster/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T13:26:12Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "220-32adc71cd9",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Middle-distance racing returns to Lanzarote in 2027 with new distances in the Club La Santa Volcano triathlon",
+   "url": "https://www.220triathlon.com/news/middle-distance-racing-returns-to-lanzarote-in-2027",
+   "date": "2026-12-17",
+   "published": "2026-12-17T12:15:39Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "cyclingnews-9f08d85881",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Lease a Bike 2027 plans feature a mighty Tour de France trio, Grand Tour leadership for Jorgenson and a tilt at a home World Championships",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/lease-a-bike-2027-plans-feature-a-mighty-tour-de-france-trio-grand-tour-leadership-for-jorgenson-and-a-tilt-at-a-home-world-championships/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T12:01:17Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "triathlete-1a17e8d522",
+   "section": "other",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "5 Ways Weather Rewrote the 2026 Triathlon Calendar",
+   "url": "https://www.triathlete.com/culture/travel/extreme-weather-shaped-the-2026-triathlon-season/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T12:00:39Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-77884e002e",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Roubaix cobbles to feature in Tour de France Femmes as 2028 Grand Départ revealed",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/roubaix-cobbles-to-feature-in-tour-de-france-femmes-as-2028-grand-depart-revealed/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T10:38:58Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "cyclingnews-f6e81a2bc0",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "A 'new smell in the bakery', the ghost of Quinn Simmons, and not just Visma 2.0 – Taking the temperature at Lidl-Trek’s training camp",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/a-new-smell-in-the-bakery-the-ghost-of-quinn-simmons-and-not-just-visma-2-0-taking-the-temperature-at-lidl-treks-training-camp/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T10:27:18Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 10
+  },
+  {
+   "id": "cyclingnews-fbcbfe8c57",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "SD Worx preparing to lodge appeal at Court of Arbitration for Sport over Lorena Wiebes’ bike weight disqualification from the Giro d'Italia Women",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/sd-worx-preparing-to-lodge-appeal-at-court-of-arbitration-for-sport-over-lorena-wiebes-bike-weight-disqualification-from-the-giro-d-italia-women/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T09:48:00Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "cyclingnews-45fdb18616",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Héctor Álvarez knocked unconscious in tree root crash during Lidl-Trek photoshoot, as rising Spanish star provides injury update",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/hector-alvarez-was-knocked-unconscious-in-tree-root-crash-during-lidl-trek-photoshoot-as-rising-spanish-star-provides-injury-update/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T09:42:08Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "220-51834a85a5",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Ironman race cancellations: When is it right to pull the plug?",
+   "url": "https://www.220triathlon.com/blog/triathlon-race-cancellations-safety",
+   "date": "2026-12-17",
+   "published": "2026-12-17T08:37:00Z",
+   "kind": "news",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "series": [
+    "70.3",
+    "IRONMAN"
+   ],
+   "minutes": 3
+  },
+  {
+   "id": "220-bd74799ba9",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "We test the best budget road and trail running shoes in 2026",
+   "url": "https://www.220triathlon.com/gear/run/run-shoes/best-budget-running-shoes",
+   "date": "2026-12-17",
+   "published": "2026-12-17T08:34:19Z",
+   "category": "gear",
+   "sub": "Shoes",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "220-6fede7cf0d",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Swim coach shares how to swim safely in open water over winter",
+   "url": "https://www.220triathlon.com/gear/swim/how-to-swim-safely-in-open-water-this-winter",
+   "date": "2026-12-17",
+   "published": "2026-12-17T08:32:42Z",
+   "category": "industry",
+   "sub": "Qualifying",
+   "sports": [
+    "tri",
+    "swim"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "cyclingnews-e440860e30",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Jayco GreenEdge go even bolder with 'radical' new MAAP jersey design for 2027",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/jayco-greenedge-go-even-bolder-with-radical-new-maap-jersey-design-for-2027/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T08:01:22Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "ttl-e50f9b8335",
+   "section": "commentary",
+   "type": "episode",
+   "source": "That Triathlon Life",
+   "source_id": "ttl",
+   "title": "John Reed on the Road to the LA 2028 Olympic Games, the swim set of truth, Malibu Canyons, and more!",
+   "url": "https://thattriathlonlife.com/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T08:00:00Z",
+   "kind": "podcast",
+   "minutes": 68
+  },
+  {
    "id": "cyclingnews-7db9dc4c37",
    "section": "other",
    "type": "article",
@@ -1861,6 +2251,46 @@
    ],
    "tested": false,
    "minutes": 2
+  },
+  {
+   "id": "220-831803e6d5",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "What are the best bike helmets for aero cycling? I tested 9 in a wind tunnel to find out",
+   "url": "https://www.220triathlon.com/gear/bike/helmets/best-aero-road-helmets-reviewed",
+   "date": "2026-12-16",
+   "published": "2026-12-16T06:23:43Z",
+   "series": [
+    "IRONMAN"
+   ],
+   "category": "gear",
+   "sub": "Swim",
+   "sports": [
+    "tri"
+   ],
+   "tested": true,
+   "minutes": 17
+  },
+  {
+   "id": "220-49bfc359db",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "The best triathlon books to add to your 2027 reading list for a dose of inspiration",
+   "url": "https://www.220triathlon.com/gear/triathlon/books/triathlon-books",
+   "date": "2026-12-16",
+   "published": "2026-12-16T06:21:26Z",
+   "kind": "news",
+   "pro_ids": [
+    "tom-richard"
+   ],
+   "series": [
+    "IRONMAN"
+   ],
+   "minutes": 9
   },
   {
    "id": "cyclingnews-2e58254e73",
