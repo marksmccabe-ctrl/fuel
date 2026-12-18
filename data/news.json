@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-18T01:57:54Z",
+  "updated_at": "2026-12-18T16:37:52Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-18T01:57:54Z",
+    "checked": "2026-12-18T16:37:52Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-18T01:57:54Z",
+    "checked": "2026-12-18T16:37:52Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-18T01:57:54Z",
+    "checked": "2026-12-18T16:37:52Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,55 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-18T01:57:54Z",
+    "checked": "2026-12-18T16:37:52Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-18T01:57:54Z",
+    "checked": "2026-12-18T16:37:52Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-18T01:57:54Z",
+    "checked": "2026-12-18T16:37:52Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-18T01:57:54Z",
-    "feed": "https://endurance.biz/feed/",
-    "items": 20,
-    "ok": true
+    "checked": "2026-12-18T16:37:52Z",
+    "ok": false,
+    "error": "no feed answered (https://endurance.biz/feed/: robots.txt says no; https://endurance.biz/: HTTP 0)"
    },
    "protrinews": {
-    "checked": "2026-12-18T01:57:54Z",
+    "checked": "2026-12-18T16:37:52Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 310,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-18T01:57:54Z",
+    "checked": "2026-12-18T16:37:52Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 363,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-18T01:57:54Z",
+    "checked": "2026-12-18T16:37:52Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 248,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-18T01:57:54Z",
+    "checked": "2026-12-18T16:37:52Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-18T01:57:54Z",
+   "daily": "2026-12-18T16:37:52Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1281,323 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-8c9c8ad326",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Cyclingnews Book Club – The cycling books we're recommending this Christmas",
+   "url": "https://www.cyclingnews.com/cycling-culture/cyclingnews-book-club-the-cycling-books-were-recommending-this-christmas/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T16:07:23Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-35d06faa4d",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Picnic PostNL yet to file appeal with CAS as ProTeam registration deadline passes",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/picnic-postnl-yet-to-file-appeal-with-cas-as-proteam-registration-deadline-passes/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T15:54:44Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-4319440f1b",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Stop Waiting for Motivation: How to Keep Running All Winter",
+   "url": "https://www.runnersworld.com/training/a74743467/amazing-runners-world-show-episode-145/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T15:50:22Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "runnersworld-f715514f13",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Weak Hips Hurt Running Performance. Physical Therapists Explain the Signs to Watch For—and How to Build the Strength You Need",
+   "url": "https://www.runnersworld.com/health-injuries/a74725451/weak-hips-signs-solutions/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T15:23:49Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-d20760a3b6",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'The injury is behind me, my legs are there - I just need to do the thing now' -Neilson Powless aiming for 2027 comeback",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/the-injury-is-behind-me-my-legs-are-there-i-just-need-to-do-the-thing-now-neilson-powless-aiming-for-2027-comeback/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T14:56:20Z",
+   "pro_ids": [
+    "tom-richard"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-d980e8be55",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Tadej Pogačar aims for record sixth Tour de France title and Paris-Roubaix, Isaac del Toro takes on Giro d'Italia as UAE Team Emirates-XRG unveil main goals for 2027",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/tadej-pogacar-aims-for-record-sixth-tour-de-france-title-isaac-del-toro-takes-on-giro-d-italia-as-uae-team-emirates-xrg-unveil-2027-rider-programmes/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T13:34:07Z",
+   "pro_ids": [
+    "tom-richard"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-c5d5a42234",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The Standout Running Tech of 2026",
+   "url": "https://www.runnersworld.com/gear/a74721071/best-running-tech-2026/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T13:28:48Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "triathlete-a24f83afac",
+   "section": "other",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "I Learned to Swim at 47 to Finish My First Ironman 70.3",
+   "url": "https://www.triathlete.com/culture/people/learning-to-swim-for-first-half-ironman/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T13:00:09Z",
+   "series": [
+    "70.3"
+   ],
+   "category": "industry",
+   "sub": "Brands",
+   "sports": [
+    "tri",
+    "swim"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-ad916c8a64",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I wouldn't sacrifice so much if I didn't think winning was possible' – Matteo Jorgenson on his Giro d'Italia leadership 'gift' and how he plans to 'transform' himself into a Grand Tour contender",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/whether-i-can-do-it-or-not-remains-to-be-seen-but-thats-whats-special-about-it-matteo-jorgenson-steps-into-the-unknown-as-lease-a-bikes-giro-d-italia-leader/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T12:30:45Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 10
+  },
+  {
+   "id": "cyclingnews-aff9be09b3",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'This fire feels like it’s gone out' - Stefan Küng reveals he thought about leaving the sport after his devastating injury during the 2026 Classics",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/this-fire-feels-like-its-gone-out-stefan-kung-reveals-he-thought-about-leaving-the-sport-after-his-devastating-injury-during-the-2026-classics/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T11:44:51Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "cyclingnews-8b656a63dd",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'That’s going to be the future in cycling' – Jonas Vingegaard is strength training for the first time as a pro, but can the gym close the gap to Tadej Pogačar?",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/thats-going-to-be-the-future-in-cycling-jonas-vingegaard-is-strength-training-for-the-first-time-as-a-pro-but-can-the-gym-close-the-gap-to-tadej-pogacar/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T09:45:06Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "cyclingnews-54dd03c78d",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I want to do everything' – Introducing Oda Aune Gissinger, the powerful Norwegian teenager about to join the WorldTour",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/i-want-to-do-everything-introducing-oda-aune-gissinger-the-powerful-norwegian-teenager-about-to-join-the-worldtour/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T09:23:15Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "220-2db7f7e332",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Mix things up this winter with our free 8-week off-season training plan for every level of triathlete",
+   "url": "https://www.220triathlon.com/training/training-plans/free-8-week-off-season-training-plan-that-s-adaptable-for-every-level",
+   "date": "2026-12-18",
+   "published": "2026-12-18T06:10:15Z",
+   "category": "training",
+   "sub": "Science",
+   "sports": [
+    "tri",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "220-c94bc06646",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Are you eating right to fuel your training? Here’s how to avoid the 10 most common nutrition mistakes",
+   "url": "https://www.220triathlon.com/training/nutrition-training/triathlon-nutrition-10-common-mistakes-triathletes-make",
+   "date": "2026-12-18",
+   "published": "2026-12-18T06:09:28Z",
+   "category": "training",
+   "sub": "Science",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "220-77c9a5e387",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "How to train for triathlon at any age",
+   "url": "https://www.220triathlon.com/training/long-distance/how-to-train-as-you-age-what-triathletes-need-to-know-as-they-get-older",
+   "date": "2026-12-18",
+   "published": "2026-12-18T06:09:03Z",
+   "kind": "news",
+   "pro_ids": [
+    "gwen-jorgensen"
+   ],
+   "series": [
+    "70.3",
+    "IRONMAN"
+   ],
+   "minutes": 14
+  },
+  {
+   "id": "cyclingnews-0a058a52a2",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'Because I want to race' - Lotte Kopecky’s Tour Down Under debut set to break training camp monotony as Belgian superstar gets ready for a busy spring",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/because-i-want-to-race-lotte-kopeckys-tour-down-under-debut-set-to-break-training-camp-monotony-as-belgian-superstar-gets-ready-for-a-busy-spring/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T05:56:25Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "cyclingnews-cbf984ac64",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Giant set to resume sending products manufactured in Taiwan to United States after lifting of order that has blocked supply for over a year",
+   "url": "https://www.cyclingnews.com/cycling-tech-components/giant-set-to-resume-imports-from-taiwan-to-united-states-after-lifting-of-order-that-has-blocked-supply-for-over-a-year/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T04:14:27Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
   {
    "id": "wtpod-f23bdf771f",
    "section": "commentary",
