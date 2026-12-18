@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-17T17:06:15Z",
+  "updated_at": "2026-12-18T01:57:54Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-17T17:06:15Z",
+    "checked": "2026-12-18T01:57:54Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-17T17:06:15Z",
+    "checked": "2026-12-18T01:57:54Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-17T17:06:15Z",
+    "checked": "2026-12-18T01:57:54Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,55 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-17T17:06:15Z",
+    "checked": "2026-12-18T01:57:54Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-17T17:06:15Z",
+    "checked": "2026-12-18T01:57:54Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-17T17:06:15Z",
+    "checked": "2026-12-18T01:57:54Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-17T17:06:15Z",
-    "ok": false,
-    "error": "no feed answered (https://endurance.biz/feed/: HTTP 403; https://endurance.biz/comments/feed/: HTTP 403)"
+    "checked": "2026-12-18T01:57:54Z",
+    "feed": "https://endurance.biz/feed/",
+    "items": 20,
+    "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-17T17:06:15Z",
+    "checked": "2026-12-18T01:57:54Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 310,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-17T17:06:15Z",
+    "checked": "2026-12-18T01:57:54Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 363,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-17T17:06:15Z",
+    "checked": "2026-12-18T01:57:54Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 248,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-17T17:06:15Z",
+    "checked": "2026-12-18T01:57:54Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
-    "items": 130,
+    "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-17T17:06:15Z",
+   "daily": "2026-12-18T01:57:54Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1283,139 @@
  "story": [],
  "items": [
   {
+   "id": "wtpod-f23bdf771f",
+   "section": "commentary",
+   "type": "episode",
+   "source": "The World Triathlon Podcast",
+   "source_id": "wtpod",
+   "title": "#130 THE GREAT BIG END OF 2026 SEASON SHOW",
+   "url": "https://redcircle.com/shows/triathlonlive-podcast-ep1-georgia-taylor-brown",
+   "date": "2026-12-17",
+   "published": "2026-12-17T22:21:08Z",
+   "kind": "podcast",
+   "pro_ids": [
+    "cassandre-beaugrand"
+   ],
+   "series": [
+    "T100",
+    "WTCS"
+   ],
+   "minutes": 102
+  },
+  {
+   "id": "cyclingnews-1c5ad7284f",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Laurens Sweeck back on top in HG Cross in Mol",
+   "url": "https://www.cyclingnews.com/races/hg-cross-mol-zilvermeercross-2026/elite-men/results/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T18:47:26Z",
+   "pro_ids": [
+    "kat-matthews"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-d714c29fe8",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I would love to be fighting for the win' - Sepp Kuss hints at leadership roles as his contract situation remains unresolved",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/i-would-love-to-be-fighting-for-the-win-sepp-kuss-hints-at-leadership-roles-as-his-contract-situation-remains-unresolved/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T18:46:06Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-d4094afe6b",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I would love to race with him' – Jonas Vingegaard says Paul Seixas 'more than welcome' at Lease a Bike as he weighs up his own future in cycling",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/i-would-love-to-race-with-him-jonas-vingegaard-says-paul-seixas-more-than-welcome-at-lease-a-bike-as-he-weighs-up-his-own-future-in-cycling/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T18:31:24Z",
+   "pro_ids": [
+    "tom-richard"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-4fc34cb273",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The Top 7 Running Shoes That Made Beginners Fall in Love With Running",
+   "url": "https://www.runnersworld.com/beginner/g45653268/best-running-shoes-for-beginners/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T17:51:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "slowtwitch-cb56962b96",
+   "section": "other",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Don’t Let Your FSA Dollars Expire — Spend Them on Training Gear",
+   "url": "https://www.slowtwitch.com/training/dont-let-your-fsa-dollars-expire-spend-them-on-training-gear/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T17:39:51Z",
+   "category": "training",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-3d258559cb",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Cross Mol-Zilvermeercross: Inge van der Heijden defends title in technical nighttime race against home favourite Julie Brouwers",
+   "url": "https://www.cyclingnews.com/races/hg-cross-mol-zilvermeercross-2026/elite-women/results/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T17:13:51Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
    "id": "runnersworld-aaf8de8191",
    "section": "other",
    "type": "article",
@@ -1369,6 +1503,46 @@
    "minutes": 8
   },
   {
+   "id": "endurancebiz-08a7b94e37",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "RECCO named Official Safety Partner of Monte Rosa SkyMarathon events",
+   "url": "https://endurance.biz/2026/industry-news/recco-named-official-safety-partner-of-monte-rosa-skymarathon-events/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T15:35:35Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "endurancebiz-c4079f95fe",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "Sell-out 15,000 crowd marks UCI Cyclo-cross World Cup return to the UK in Glasgow",
+   "url": "https://endurance.biz/2026/industry-news/sell-out-15000-crowd-marks-uci-cyclo-cross-world-cup-return-to-the-uk-in-glasgow/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T15:28:57Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
    "id": "runnersworld-e8f305be6d",
    "section": "other",
    "type": "article",
@@ -1402,6 +1576,26 @@
    ],
    "tested": false,
    "minutes": 8
+  },
+  {
+   "id": "endurancebiz-3b24bf4b28",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "MAAP and GreenEDGE Cycling unveil white and neon 2027 WorldTour kit with four new race suits",
+   "url": "https://endurance.biz/2026/industry-news/maap-and-greenedge-cycling-unveil-white-and-neon-2027-worldtour-kit-with-four-new-race-suits/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T15:00:51Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
   },
   {
    "id": "cyclingnews-7bae1fea89",
@@ -1511,6 +1705,26 @@
    "minutes": 9
   },
   {
+   "id": "endurancebiz-4e8b9b680b",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "ROUVY 2026 Year in Review highlights uptick in structured indoor training and female participation",
+   "url": "https://endurance.biz/2026/industry-news/rouvy-2026-year-in-review-highlights-uptick-in-structured-indoor-training-and-female-participation/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T11:23:19Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
    "id": "cyclingnews-77884e002e",
    "section": "other",
    "type": "article",
@@ -1546,6 +1760,39 @@
    ],
    "tested": false,
    "minutes": 10
+  },
+  {
+   "id": "endurancebiz-7b729eefab",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "Bianchi Pro Triathlon Team confirms seven-athlete 2027 roster with four new signings",
+   "url": "https://endurance.biz/2026/industry-news/bianchi-pro-triathlon-team-confirms-seven-athlete-2027-roster-with-four-new-signings/",
+   "date": "2026-12-17",
+   "published": "2026-12-17T10:23:30Z",
+   "pro_ids": [
+    "audrey-merle",
+    "kacper-stepniak",
+    "miguel-hidalgo",
+    "nicole-van-der-kaay",
+    "sam-long"
+   ],
+   "series": [
+    "70.3",
+    "IRONMAN",
+    "T100",
+    "WTCS"
+   ],
+   "category": "industry",
+   "sub": "Qualifying",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 7
   },
   {
    "id": "cyclingnews-fbcbfe8c57",
@@ -11915,7 +12162,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-17T03:03:15Z"
+   "links_checked": "2026-12-18T01:57:54Z"
   },
   "T100": {
    "F": {
@@ -11934,7 +12181,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-17T03:03:15Z"
+   "links_checked": "2026-12-18T01:57:54Z"
   },
   "Pro Series": {
    "F": {
