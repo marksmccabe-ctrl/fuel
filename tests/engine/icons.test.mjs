@@ -1,4 +1,4 @@
-// Item 106 (fred, Nov 5): the app icon's files. The deploy publishes the repo's tracked files after this answer sheet passes, and sw.js
+// Item 106 (fred, Nov 5): the app icon's files. The deploy publishes the files in site-files.txt after this answer sheet passes, and sw.js
 // installs its whole SHELL at once (cache.addAll: one file missing and no phone can install or update), so this test is the guard: every file
 // SHELL, the manifest and the page's <link>s name is tracked by git, published and the right type and size. And what the files are: opaque
 // square PNGs to the corners of fred blue (#179BCC; no alpha, no rounded corner, nothing drawn on the outermost pixels, so nothing cut),
@@ -37,9 +37,9 @@ test('every file the service worker installs, the manifest and the page link is 
   assert.ok(SHELL.length >= 11 && new Set(SHELL).size === SHELL.length, 'SHELL read, nothing twice: ' + SHELL.join(' '));
   const named = [...SHELL.map(s => ['SHELL', s]), ...MANIFEST.icons.map(i => ['the manifest', i.src]), ...LINKS.map(l => ['<link rel="' + l.rel + '">', l.href])];
   for (const [who, f] of named) { assert.ok(!/^\w+:|^\/\/|\?/.test(f), who + ' names a file of the site: ' + f); assert.ok(tracked.has(plain(f)), who + ' names ' + f + ', which git does not track'); assert.ok(readFileSync(ROOT + plain(f)).length > 0, f + ' is not empty'); }
-  /* (the deploy is `git archive`, which leaves out a path marked export-ignore, and then .github, tests and package*.json) */
+  /* (the deploy is `git archive` of the files named in site-files.txt; it leaves out a path marked export-ignore) */
   const files = [...new Set(named.map(n => plain(n[1])))]; assert.equal(git('check-attr', 'export-ignore', '--', ...files).split('\n').filter(l => l && !/: unspecified$/.test(l)).join(), '', 'none left out of the published site');
-  assert.ok(!files.some(f => /^(\.github|tests)\/|^package/.test(f)), 'none in a folder the deploy removes');
+  const site = text('site-files.txt').split('\n'); assert.deepEqual(files.filter(f => !site.includes(f)), [], 'all on the list the deploy publishes');
   for (const f of [...Object.keys(FRED), ...Object.keys(WORD)]) assert.ok(SHELL.includes('./' + f), 'SHELL has ' + f);
 });
 

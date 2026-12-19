@@ -82,8 +82,7 @@ jobs:
             gh workflow run answer-sheet.yml --repo "$REPO" --ref main \
               || echo "::warning::Could not start the answer-sheet workflow; news.json is committed and goes out with the next deploy."
           else
-            # Branch mode (classic build): ask Pages to build, as before.
-            gh api -X POST "repos/$REPO/pages/builds" >/dev/null || echo "Pages build request not accepted (Pages may deploy on its own)"
+            echo "::warning::Pages source is '$BT', not 'GitHub Actions': news.json is committed and goes out with the next deploy."
           fi
       - name: A standings link stopped working → issue
         if: steps.when.outputs.run == 'true' && steps.build.outputs.links_broken != ''
