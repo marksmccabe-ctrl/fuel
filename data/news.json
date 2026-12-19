@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-18T16:37:52Z",
+  "updated_at": "2026-12-19T01:55:19Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-18T16:37:52Z",
+    "checked": "2026-12-19T01:55:19Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-18T16:37:52Z",
+    "checked": "2026-12-19T01:55:19Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-18T16:37:52Z",
+    "checked": "2026-12-19T01:55:19Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,55 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-18T16:37:52Z",
+    "checked": "2026-12-19T01:55:19Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-18T16:37:52Z",
+    "checked": "2026-12-19T01:55:19Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-18T16:37:52Z",
+    "checked": "2026-12-19T01:55:19Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-18T16:37:52Z",
-    "ok": false,
-    "error": "no feed answered (https://endurance.biz/feed/: robots.txt says no; https://endurance.biz/: HTTP 0)"
+    "checked": "2026-12-19T01:55:19Z",
+    "feed": "https://endurance.biz/feed/",
+    "items": 20,
+    "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-18T16:37:52Z",
+    "checked": "2026-12-19T01:55:19Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 310,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-18T16:37:52Z",
+    "checked": "2026-12-19T01:55:19Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 363,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-18T16:37:52Z",
+    "checked": "2026-12-19T01:55:19Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 248,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-18T16:37:52Z",
+    "checked": "2026-12-19T01:55:19Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-18T16:37:52Z",
+   "daily": "2026-12-19T01:55:19Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1283,146 @@
  "story": [],
  "items": [
   {
+   "id": "slowtwitch-c4b1e1b1ff",
+   "section": "other",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "The Diadora Nucleo 3 Doesn’t Need Supercritical Foam and Neither Do You",
+   "url": "https://www.slowtwitch.com/running/the-diadora-nucleo-3-doesnt-need-supercritical-foam-and-neither-do-you/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T20:00:00Z",
+   "category": "industry",
+   "sub": "Rules",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-8d3cdce3d0",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Run the 2027 United Airlines New York City Half Marathon With Runner’s World",
+   "url": "https://www.runnersworld.com/training/a74465234/2027-nyc-half-marathon-runners-world/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T17:57:35Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "runnersworld-264b3d9d24",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "We Love to Train and Race in These 8 Adidas Running Shoes",
+   "url": "https://www.runnersworld.com/gear/a22170339/best-adidas-shoes/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T17:46:00Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-b732670b97",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "A College Runner Was Banned 4 Years for an Anti-Doping Violation. Now, His Team Plans to Relinquish Its National Title",
+   "url": "https://www.runnersworld.com/news/a74744872/seth-clevenger-doping-ban/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T17:27:34Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "slowtwitch-4305196703",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "The Highest Paid Triathletes: Prize Money and More",
+   "url": "https://www.slowtwitch.com/triathlon/the-highest-paid-triathletes-prize-money-and-more/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T17:20:05Z",
+   "kind": "news",
+   "pro_ids": [
+    "alanis-siffert",
+    "cassandre-beaugrand",
+    "georgia-taylor-brown",
+    "gustav-iden",
+    "hayden-wilde",
+    "imogen-simmonds",
+    "jonas-schomburg",
+    "julie-derron",
+    "kristian-blummenfelt",
+    "kyle-smith",
+    "lasse-nygaard-priester",
+    "laura-philipp"
+   ],
+   "series": [
+    "70.3",
+    "IRONMAN",
+    "T100",
+    "WTCS"
+   ],
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-486cd888f6",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Paul Seixas welcome at UAE 'if he's going to be a good boy' says Tadej Pogačar",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/paul-seixas-welcome-at-uae-if-hes-going-to-be-a-good-boy-says-tadej-pogacar/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T17:08:45Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-c0af783990",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Mathieu van der Poel and Wout van Aert cyclo-cross return at the UCI Cyclo-cross World Cup on Saturday: How to watch on live streams or TV channels",
+   "url": "https://www.cyclingnews.com/cycling-culture/streaming/watch-mathieu-van-der-poel-and-wout-van-aerts-cyclo-cross-return-uci-cyclo-cross-world-cup-live-streams-tv-channels/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T17:00:00Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
    "id": "cyclingnews-8c9c8ad326",
    "section": "other",
    "type": "article",
@@ -1451,6 +1592,109 @@
    "minutes": 10
   },
   {
+   "id": "endurancebiz-8ee8565d5a",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "Strava x Runna pinpoint second Tuesday of January as Quitter’s Day",
+   "url": "https://endurance.biz/2026/industry-news/strava-x-runna-data-pinpoints-second-tuesday-of-january-as-quitters-day/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T12:28:46Z",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "endurancebiz-1b283fa2b7",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "Destination Manchester: haku extends Presenting Partnership of The Running Conference through 2029",
+   "url": "https://endurance.biz/2026/industry-news/destination-manchester-haku-extends-presenting-partnership-of-the-running-conference-through-2029/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T12:27:01Z",
+   "category": "industry",
+   "sub": "Pricing",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "endurancebiz-fe7994efda",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "World Trail Majors expands to 12 races across five continents for 2027 season",
+   "url": "https://endurance.biz/2026/industry-news/world-trail-majors-expands-to-12-races-across-five-continents-for-2027-season/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T12:14:20Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "endurancebiz-8aef961a36",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "Strava integrating sleep and recovery data insights",
+   "url": "https://endurance.biz/2026/industry-news/strava-integrating-sleep-and-recovery-data-insights/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T12:14:07Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "endurancebiz-1ae935d4b3",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "Browser-based free indoor cycling game Tour du Pain launches with built-in live voice chat",
+   "url": "https://endurance.biz/2026/industry-news/browser-based-free-indoor-cycling-game-tour-du-pain-launches-with-built-in-live-voice-chat/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T11:49:16Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
    "id": "cyclingnews-aff9be09b3",
    "section": "other",
    "type": "article",
@@ -1467,6 +1711,53 @@
    ],
    "tested": false,
    "minutes": 4
+  },
+  {
+   "id": "endurancebiz-7fee792068",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "Primed takes its AI endurance coach to Android with longitudinal training analysis",
+   "url": "https://endurance.biz/2026/industry-news/primed-takes-its-ai-endurance-coach-to-android-with-longitudinal-training-analysis/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T11:36:31Z",
+   "pro_ids": [
+    "tom-richard"
+   ],
+   "category": "industry",
+   "sub": "Brands",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "endurancebiz-256e0b9a6c",
+   "section": "other",
+   "type": "article",
+   "source": "endurance.biz",
+   "source_id": "endurancebiz",
+   "title": "ASSOS of Switzerland and EF Pro Cycling unveil pixelated 2027 WorldTour kit",
+   "url": "https://endurance.biz/2026/industry-news/assos-of-switzerland-and-ef-pro-cycling-unveil-pixelated-2027-worldtour-kit/",
+   "date": "2026-12-18",
+   "published": "2026-12-18T11:00:46Z",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "category": "industry",
+   "sub": "Rules",
+   "sports": [
+    "tri",
+    "bike",
+    "run",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 3
   },
   {
    "id": "cyclingnews-8b656a63dd",
@@ -12478,7 +12769,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-18T01:57:54Z"
+   "links_checked": "2026-12-19T01:55:19Z"
   },
   "T100": {
    "F": {
@@ -12497,7 +12788,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-18T01:57:54Z"
+   "links_checked": "2026-12-19T01:55:19Z"
   },
   "Pro Series": {
    "F": {
