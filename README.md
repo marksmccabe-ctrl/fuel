@@ -51,7 +51,7 @@ Do these in order. The app's domain is set in one place, `APP_DOMAIN` near the t
    and `/__/auth/handler?…` gets a 301 to `/__/auth/handler/?…` with the query kept). It writes `__/firebase/init.json`
    (apiKey, authDomain = APP_DOMAIN, projectId). Check: `curl -sI "https://fuel.bluebirdmultisport.com/__/auth/handler/"` shows
    `content-type: text/html`. If init.json can't be fetched, the script prints the one line to write by hand.
-   `.nojekyll` (already in the repo) makes GitHub Pages publish a folder that starts with `_`.
+   The website gets only the files in `site-files.txt`: a new file under `__/` must be added there too.
 6. **DNS.** Where bluebirdmultisport.com's DNS is managed, add a **CNAME** record: `fuel` → `marksmccabe-ctrl.github.io`.
 7. **GitHub Pages custom domain.** Repo Settings > Pages > Custom domain: `fuel.bluebirdmultisport.com` > Save (GitHub commits a
    `CNAME` file; that is expected now). When the certificate is ready, tick **Enforce HTTPS**. Do not add a CNAME file before the

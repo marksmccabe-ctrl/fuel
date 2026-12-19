@@ -1,0 +1,26 @@
+# The only files the website gets (answer-sheet.yml, "Assemble the site"). One file per line, no folders.
+# A new file the app loads must be added here; tests/engine/site-files.test.mjs checks it.
+index.html
+sw.js
+manifest.webmanifest
+favicon-16.png
+favicon-32.png
+apple-touch-icon.png
+icon-192.png
+icon-512.png
+icon-maskable-512.png
+assets/fonts/CaveatBrush-OFL.txt
+assets/fonts/PermanentMarker-LICENSE.txt
+assets/fonts/caveat-brush-latin-400-normal.woff2
+assets/fonts/permanent-marker-latin-400-normal.woff2
+assets/strava/connect-with-strava.svg
+assets/strava/powered-by-strava.svg
+data/news.json
+settings/index.html
+strava/callback/index.html
+__/auth/experiments.js
+__/auth/handler.js
+__/auth/handler/index.html
+__/auth/iframe.js
+__/auth/iframe/index.html
+__/firebase/init.json

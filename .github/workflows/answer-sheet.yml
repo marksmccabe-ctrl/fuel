@@ -1,8 +1,7 @@
 # answer-sheet: the fueling-engine answer sheet (golden rides + always-true rules, `npm test`) on every push and pull request, and the
-# GitHub Pages deploy from main, which runs only after the answer sheet passes. fred has no build step: the published site is the
-# repository's tracked files minus the test-only ones.
-# Until Settings → Pages → Build and deployment → Source is "GitHub Actions", the deploy job is skipped (grey, not red) and the classic
-# branch build keeps publishing main by itself, so the gate is armed but not yet in charge (see tests/README.md).
+# GitHub Pages deploy from main, which runs only after the answer sheet passes. fred has no build step: the published site is the files
+# named in site-files.txt, the ones the app loads.
+# Settings → Pages → Build and deployment → Source must stay "GitHub Actions": with any other source pages-mode fails and nothing is published.
 name: answer-sheet
 on:
   push:                 # every branch; "[skip ci]" commits (the news jobs) start nothing here: they dispatch this workflow instead
@@ -33,7 +32,7 @@ jobs:
         run: npm test   # each failure prints the ride, expected vs actual, and the rule broken
 
   pages-mode:
-    # Is Pages publishing from this workflow ("workflow") or still from the branch ("legacy")? Asked on main only.
+    # Is Pages set to publish from this workflow? If not, or if it cannot be read, this fails, so a skipped deploy is never green. Main only.
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -50,8 +49,8 @@ jobs:
           [ -n "$BT" ] || BT=unknown
           echo "build_type=$BT" >> "$GITHUB_OUTPUT"
           if [ "$BT" != "workflow" ]; then
-            echo "::notice title=Pages deploy skipped::Pages source is '$BT', not 'GitHub Actions'. The branch build publishes main by itself. Settings → Pages → Source: GitHub Actions turns the answer-sheet gate on."
-            echo "Pages source is **$BT**: deploy skipped. Settings → Pages → Source: GitHub Actions turns the gate on." >> "$GITHUB_STEP_SUMMARY"
+            echo "::error title=Nothing published::Pages source is '$BT', not 'GitHub Actions'. Settings → Pages → Source: GitHub Actions, then run this workflow again."
+            exit 1
           fi
 
   deploy:
@@ -71,17 +70,16 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v5
-      - name: Assemble the site (tracked files only, minus the test-only ones; no build step)
+      - name: Assemble the site (only the files listed in site-files.txt; no build step)
         run: |
+          set -o pipefail
           mkdir _site
-          git archive --format=tar HEAD | tar -x -C _site
-          rm -rf _site/.github _site/tests _site/package.json _site/package-lock.json
-          for f in index.html sw.js manifest.webmanifest icon-192.png icon-512.png \
-                   assets/fonts/permanent-marker-latin-400-normal.woff2 assets/fonts/caveat-brush-latin-400-normal.woff2 \
-                   assets/strava/connect-with-strava.svg assets/strava/powered-by-strava.svg data/news.json \
-                   settings/index.html strava/callback/index.html __/auth/handler/index.html __/firebase/init.json; do
+          grep -vE '^(#|$)' site-files.txt > "$RUNNER_TEMP/site-files"
+          git archive --format=tar HEAD -- $(cat "$RUNNER_TEMP/site-files") | tar -x -C _site
+          while read -r f; do
             [ -f "_site/$f" ] || { echo "::error::$f is missing from the site; not deploying"; exit 1; }
-          done
+          done < "$RUNNER_TEMP/site-files"
+          [ "$(find _site -type f | wc -l)" -eq "$(wc -l < "$RUNNER_TEMP/site-files")" ] || { echo "::error::the site holds a file that site-files.txt does not list; not deploying"; exit 1; }
           du -sh _site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
