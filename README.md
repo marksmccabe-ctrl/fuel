@@ -6,6 +6,8 @@ It also keeps a Journal of rides (planned vs actual) and your Races (results, PR
 fred (lowercase, always) is one static page (`index.html`, all the code in one script), a service worker (`sw.js`) for offline use, a web manifest
 and icons, published by GitHub Pages from `main`. There is no build step. The only server of our own is optional: a small
 Cloudflare Worker (`worker/fred-api.js`) that holds the Strava connection (see "Strava connection").
+The icons are drawn from the page's own fred by `node scripts/icons/make-icons.mjs` (run it only when fred's drawing changes; `--check`
+compares); a new file the app needs offline goes in `SHELL` in `sw.js` and into git, which `npm test` checks.
 The app was called Bluebird Fuel before; saved data keeps its `bluebird.*` storage keys and backups keep `app: "bluebird-fuel"`,
 so old devices and old backup files keep working.
 

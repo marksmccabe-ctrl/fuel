@@ -11,7 +11,9 @@
 <meta name="theme-color" content="#F2F2F7">
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style id="fwCss">
 /* fred world v9 start */
 /* fred world v9 (2026-11-20 17:38 EST): built by build-bundle.py. Reads three app motion tokens (--t-slow, --ease-out, --ease-spring); every colour is its own --fw-* art token. */
@@ -10586,7 +10588,7 @@ function copyText(text, okMsg){ // called straight from the tap: writeText first
    (settings.rider, and the Closet card's strip that draws it); item 101: Cultural and religious holidays (settings.holidayCare: says
    something of the rider's beliefs, and no plan reads it), and the weather card's day line and fred's art out of the screen text (with the
    copy's date they would give the birthday, a race today, or the care switch: the line there or not on a care holiday). */
-const APP_BUILD='fred-shell-v129'; // = sw.js CACHE (the kit checks)
+const APP_BUILD='fred-shell-v130'; // = sw.js CACHE (the kit checks)
 const DBG_ERRS=[];
 window.addEventListener('error', e=>{ DBG_ERRS.push({t:new Date().toISOString(), msg:String(e.message||e.error||'error'), at:(e.filename||'').split('/').pop()+':'+(e.lineno||'')}); if(DBG_ERRS.length>20) DBG_ERRS.shift(); });
 window.addEventListener('unhandledrejection', e=>{ DBG_ERRS.push({t:new Date().toISOString(), msg:'promise: '+String(e.reason && (e.reason.message||e.reason))}); if(DBG_ERRS.length>20) DBG_ERRS.shift(); });
