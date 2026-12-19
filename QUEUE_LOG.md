@@ -6423,3 +6423,124 @@ Source: the owner in chat.
 - **Answer sheet:** 1,829 pass, 0 fail (new `tests/engine/sharecard.test.mjs`, 9 tests: 6 at the build, 7 after review round 3, 8 after
   round 5, 9 after round 6). Full kit: every step OK on the final page with the final kit in the clean run (the first three runs' one
   failure each was budgets, on a busy Mac; budgets alone OK after the third). Cache v129.
+
+## 106 · The new app icon (fred, Nov 5)
+- **The script:** built Dec 16 on q106-icon (worktree wt-q106) from main 832de64 (items through 105 merged, v129); app commits fef655b
+  (the build) and 5a6758b (build check round 1: make-icons.mjs alone), on origin. New `scripts/icons/make-icons.mjs` draws the six files
+  with the repo's Playwright and holds no copy of the art: fred is FW.bird() from the fred world v9 bundle in index.html, still and with
+  nothing to wear (so no holiday, birthday or Kitty look on any date), and the blue, the white and the word's font are the app's own
+  tokens, read from index.html too. It packs the PNGs itself: 8-bit RGB with only the IHDR, IDAT and IEND chunks, so no alpha channel,
+  date or tool name gets in, and the same bytes twice on this Mac. `--check` writes nothing, compares pixels and exits 1 for a file that
+  differs, is missing, or is right on disk but not the one in git's last commit; `--out DIR` draws somewhere else. Run it on a Mac (the
+  word is set in the system's font), and only when fred's drawing or a size changes. The bundle is unchanged (both blocks byte for byte
+  main's: q106 cache).
+- **The icons:** icon-512.png, icon-192.png and the new apple-touch-icon.png (180 px): fred at 86% width, nudged down 6%; the new
+  icon-maskable-512.png: 74%, down 4%. The width is his drawing's box (FW.bird()'s whole 200 x 200 viewBox) as a share of the tile,
+  centred, and the nudge a share of that box's own height, the brand guide's own rule for the app tile. His ink (wing to tail) is then
+  350 of 512 px, 68% of the tile, and 301 px, 59%, on the maskable one; ink at 86% would put his tail and his shadow on the tile's edge.
+  All four are opaque #179BCC squares to the corners: no alpha, no corner radius, nothing drawn on the outermost pixels. His faint
+  ground shadow stays (13% ink on the blue), as on the guide's page. q106 measures his four sides to within a pixel and compares each
+  file with FW.bird() drawn live (at most 1 of 262,144 pixels off by more than 60); the 180 px one loses nothing under an iPhone's
+  corners (22.4% and 25% tried). icon-512 is 31 KB (16 before); all six are 79 KB.
+- **Favicons:** favicon-32.png and favicon-16.png, the "fred" word tile: white on #179BCC at weight 800, as on the old icon, now in the
+  app's own font as a Mac draws it (the old icon was drawn with another machine's font; its f and e are cut a little differently). The
+  word is 28 of 32 px and 14 of 16 px wide (the old one is 70% of its tile: 11 px on the small one, a smudge), with its letters at their
+  normal spacing. The ink starts and ends on whole pixels, so the word's two ends are sharp; not every stem is (at 16 px the f's falls
+  across two pixels). Read at true size: clear at 32 px, just readable at 16 (the e is the weakest letter). Sharp (2x) screens use the
+  32, ordinary ones the 16.
+- **Wiring:** index.html: two `<link rel="icon">` lines (32x32, 16x16) and the apple-touch-icon line, now `sizes="180x180"` and the new
+  file (it was icon-192.png); APP_BUILD; nothing else in the page. manifest.webmanifest: icon-192 and icon-512 "any", icon-maskable-512
+  "maskable" as an entry of its own, last. sw.js: the four new files in SHELL (11 files in all), cache v130 and one comment. Also two
+  lines in README.md, and icons.test.mjs in package.json's "test" line: 13 files in all. With item 106's lines put back, the page and
+  sw.js are 832de64's byte for byte (q106 cache), and the Plan, the Journal and the Races list are pixel for pixel main's. Offline, in
+  Chromium and WebKit: with the server gone every SHELL file answers, and a phone on v129 updates to v130 with the new links and files
+  there.
+- **What to expect on phones:** (the item's point 3) a new install gets fred. An iPhone that already has fred on its home screen keeps
+  the word tile until the app is removed and added again; removing a home-screen app on an iPhone can delete what it keeps on the phone,
+  so be signed in and synced first, or use Settings, Backup, Download a backup. Android updates an installed app's icon on Chrome's own
+  schedule; nothing here can hurry it. A browser tab shows the word tile, where the page named no icon before. None of these four was
+  checked on a device.
+- **Deploy guard:** sw.js installs its whole SHELL at once, so with one file missing from the site the new worker installs on no phone
+  (q106 serve: with favicon-16.png gone it does not install at all). The page still opens online, as sw.js asks the network first, but a
+  new phone gets no offline copy and one on v129 keeps v129's worker. The deploy's own list of files that must be there
+  (answer-sheet.yml) does not name the four new ones, and the workflow is not touched. npm test, which must pass before the deploy,
+  guards them instead: new `tests/engine/icons.test.mjs` (5 tests) wants every file that SHELL, the manifest and the page's links name
+  to be in git and published, the cache and the build to be one version, the manifest and the links as written, and the six PNGs their
+  sizes, opaque, and blue to every edge with fred or the word on them. Proved on a throwaway clone: clean, 5 pass; each of eight breaks
+  (a favicon out of git, a wrong size in the manifest, the old icon-512 and so on) fails it. `--check` is not in npm test: GitHub's
+  machine runs Linux, whose font and curve edges can differ from a Mac's.
+- **Review:** two build check rounds, then review rounds 3-5: 11 findings (6, 2, 1, 2, 0), each reproduced first, every one real and all
+  fixed. No icon, nor the page or sw.js, changed after the build. Round 1 (5a6758b): the contact sheet's Android shapes were cut from
+  the whole file, where Chrome shows its middle 87.3%; the ten-minute note (Left) was wrong about what opens offline; and four gaps in
+  the checks: nothing held npm test to running the new test, `--check` was never given a changed pixel, sw.js's other lines were not
+  held to main's, and a redrawn icon left out of a commit passed as committed (`--check` now asks git). Round 2 (q106 only): the page it
+  is given must be the one the last commit makes, and the item must change its own 13 files and no other. Round 3 (words only): phone
+  step 4 did not say what DevTools' tick box shows. Round 4 (words only): that step named the maskable icon by its side, which turns on
+  how wide DevTools is (now the last of the three), and HANDOFF.md still called the branch not reviewed. Round 5: nothing found, so the
+  review ended there.
+- **Kit step:** the whole kit on 5a6758b (fred106/null.html sha1 a09b99e0, built again with mknull.sh: the reviewed page byte for byte;
+  main's page 832de64), KIT_ITEMS unset, passed on its first run (Dec 16, 07:36 to 12:22; kit 29aff96, from there to af3e0d9 only
+  DECISIONS, HANDOFF and RESUME text): `kit: OK: 25 steps passed, 0 item tests skipped (17127 s)`, every line OK: answer 1834 pass, 0
+  fail; smoke 14 checks; contrast 225 screens (476 checks, 4 known on main); layout 207 screens (591 opened) at 320/375/430 and 225
+  (645) at 390, no new failures; inventory nothing removed; motion 233 screens (56 checks); budgets OK (225 screens, host reference
+  1.01-1.7 ms; 81 screens and 4 self-tests read again in one pass, Spotify busy through most of the walk; at most 797 FW nodes and 30
+  running on journal-world-winter; costliest frame 1.99 ms on journal-world-run; slowest insert 39.3 ms at 6x on journal-world-sun of
+  4121 calls; 73 checks, 3414 s); q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428, q102 347,
+  q103 262, q104 278, q105 100, q106 79 (37 s). It is the clean run too: nothing a step reads has changed since it began, and a
+  skeptic's check of the step found no problem. mut106 whole on the final page right after it (12:26 to 12:30): all 82 FAIL (1 to 9
+  checks each), none on a crash or a patch that no longer applies. No screen added (none changed), no app change, no exemption, no new
+  step limit (the longest but budgets: motion 1243 s and layout-390 1099 s of KIT_TIMEOUT's 1500). Probes and logs in kit106/. The run
+  did not have the data of main's news commits since 832de64 (five by Dec 18, to 9fa1ef0: data/news.json and data/ironman.json only).
+- **Sign-off:** Mark's standing sign-off (Dec 3, 2026: "you always have my sign off") covers the icons as the contact sheet shows them
+  and every choice logged for him (below), which ship as built; no one else's sign-off is asked for item 106 (only fred is drawn). The
+  contact sheet is in Dropbox `00_T/handoff/item106-icon/` (index.html and 14 PNGs, 1.5 MB, by probe106/looks/make.mjs): the six icons
+  and the two old ones, the home screen under an iPhone's corners, Android's three shapes, the four ways to treat the shadow, and the
+  browser tabs. The home screens, shapes and tabs are drawn by the sheet, not photographed. Its pictures were last made in build check
+  round 1; rounds 3 and 4 changed one line of its words.
+- **Choices for Mark:** logged for him in DECISIONS.md "Item 106":
+  - The tip of his ground shadow on the maskable icon. It ships at the item's 74%, down 4%. All of fred is inside the safe circle (80%
+    of the tile across; his furthest point is at 72.5%), and only the left end of the faint shadow is outside it (817 of 262,144 pixels,
+    its tip at 89.2%). A round Android launcher shows the file's middle 87.3% and trims the very tip (74 pixels); a squircle or a
+    rounded square cuts nothing. 72% keeps the whole shadow on a round launcher; 66% keeps it inside the safe circle too, as does 74%
+    with no shadow in this one file. 72% or 66% is one number in make-icons.mjs, a run of it, and q106's numbers; no shadow in one file
+    is a small change to the script's code, and to q106's check that the file is FW.bird() with his shadow. safe-zone.png shows the
+    four.
+  - The favicon's word fills the tile (28 of 32 px, 14 of 16) where the old icon's was 70% of it, so that it reads in a tab; at 16 px it
+    is only just readable.
+  - 86% and 74% are his drawing's box, not his ink, as in the brand guide.
+  - His ground shadow is on all four icons, as on the guide's page.
+  - The script packs the PNGs itself, not Chromium: no alpha channel, date or tool name can get in.
+  - icon-192's purpose "any" is written out in the manifest; it had none before, which means the same.
+  - `--check` compares pixels, asks git about its last commit, and is not in npm test (Deploy guard).
+- **Left:** a phone that updates within ten minutes of fetching the app's files can install v130 with some of v129's copies, as sw.js's
+  install takes a file that the browser fetched in the last ten minutes from the browser's own cache (the site says max-age=600). Main
+  does this too, at every update. The app still opens as v130, offline too, and the four new files are always the new ones. What can
+  stay old is the copy of /index.html by that name (which also answers, offline, for an address the worker does not know), the manifest,
+  icon-192 and icon-512, until the browser asks for each; no screen shows the icons. Seen in Chromium on the kit's server. The way out
+  is one word in sw.js's install (cache:'reload'), a change to how every update installs: a follow-up of its own, not queued. The pages
+  settings/, strava/callback/ and __/auth/ name no icon, as on main.
+- **Not checked on a device:** (QA) no phone was used. Mark's phone steps, once the icon is out. (1) iPhone, Safari, a fresh add: open
+  https://fuel.bluebirdmultisport.com, Share, Add to Home Screen: the preview shows fred on blue, not the word; Add. On the home screen
+  fred is whole, his cap's bill and tail clear of the corners, with no black or white edge round the tile; look again on a dark
+  wallpaper, and with the home screen's Dark and Tinted looks if you use them. (2) The iPhone that already has it still shows the word
+  after the update; to change it, sync or download a backup, remove the app and add it as in 1. (3) Android, Chrome, a fresh install:
+  menu, Install app (or Add to Home screen): on the home screen and in the app list fred is whole in the launcher's shape (a round one
+  may trim the faint left tip of his shadow); if the launcher lets you change the shape, try circle and square. (4) Chrome on the
+  computer: the site open, DevTools, Application, Manifest. Scroll down to Icons: 192, then two 512s, side by side in a wide DevTools,
+  one above the other in a narrow one (docked at the side, as it opens). Tick "Show only the minimum safe area for maskable icons":
+  Chrome cuts all three to the circle and does not say which is the maskable one. It is the last of the three, the one with the smaller
+  fred: the right-hand 512, or the bottom one. If you see only one 512, make DevTools wider. Look at that last one: fred whole in the
+  circle, feet and tail too, the left end of his shadow cut. The other two lose his feet and the tip of his tail there; that is
+  expected, they are not made for that circle. Under "Errors and warnings" two lines about missing screenshots ("Richer PWA install UI
+  won't be available"): main has the same two, and none is about the icons. (5) The browser tab shows the white "fred" on blue, in a
+  light and a dark window. Step 4 was read in review rounds 3 and 4 on the branch's files, in Chromium 141 and in this Mac's Chrome 159
+  (run headless); a later Chrome can lay the icons out otherwise. What Chrome on Android shows was read in Chromium's code
+  (WebappsIconUtils.java), not seen on a phone, and what Google's server does to the icon of an installed app was not seen.
+- **Kit:** new `kit2/q106/q106.test.mjs` (79 checks, about 37 s; 65 at the build, 75 and 77 after the build check rounds, 79 after
+  review round 3; sections cache, files, fred, mask, word, script, serve, screens and main; Chromium, and WebKit in serve) and
+  `q106/mut106.mjs` (82 mutants, each fails: 58 at the build, 13 from build check round 1, 8 from round 2, 3 from review round 3). q106
+  reads git's last commit, so commit first, then mknull.sh, then q106. No new screen. q105's offline section now serves whatever files
+  SHELL names, and q102's icon section takes item 106's links as a later item's. In the app, new `tests/engine/icons.test.mjs` (5 tests
+  in npm test). `tools/runkit.sh` runs q106 after q105, with items 91–93 and 95–106's tests (Mac Studio): 25 steps, every one OK.
+- **Answer sheet:** 1,834 pass, 0 fail (1,829 at item 105; new `tests/engine/icons.test.mjs`, 5 tests), and the same on GitHub's own run
+  of 5a6758b (Dec 16). Full kit: every step OK on the final page with the final kit, in one run. Cache v130.
