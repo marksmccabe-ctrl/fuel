@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-19T01:55:19Z",
+  "updated_at": "2026-12-19T15:42:34Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-19T01:55:19Z",
+    "checked": "2026-12-19T15:42:34Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-19T01:55:19Z",
+    "checked": "2026-12-19T15:42:34Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-19T01:55:19Z",
+    "checked": "2026-12-19T15:42:34Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-19T01:55:19Z",
+    "checked": "2026-12-19T15:42:34Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-19T01:55:19Z",
+    "checked": "2026-12-19T15:42:34Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-19T01:55:19Z",
+    "checked": "2026-12-19T15:42:34Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-19T01:55:19Z",
+    "checked": "2026-12-19T15:42:34Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-19T01:55:19Z",
+    "checked": "2026-12-19T15:42:34Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 310,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-19T01:55:19Z",
+    "checked": "2026-12-19T15:42:34Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 363,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-19T01:55:19Z",
+    "checked": "2026-12-19T15:42:34Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 248,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-19T01:55:19Z",
+    "checked": "2026-12-19T15:42:34Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-19T01:55:19Z",
+   "daily": "2026-12-19T15:42:34Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,228 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-cdbb6bee41",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "World Cup Antwerp: Matthieu van der Poel takes dominant solo win as Wout van Aert surges from fifth-row start to finish third",
+   "url": "https://www.cyclingnews.com/races/uci-cyclo-cross-world-cup-antwerpen-2026/elite-men/results/",
+   "date": "2026-12-19",
+   "published": "2026-12-19T15:27:58Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "cyclingnews-79fefe6ec3",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Zara launches new men’s-only winter cycling apparel collection for road and gravel",
+   "url": "https://www.cyclingnews.com/cycling-kit-accessories/clothing-shoes/zara-launches-new-mens-only-winter-cycling-apparel-collection-for-road-and-gravel/",
+   "date": "2026-12-19",
+   "published": "2026-12-19T13:41:51Z",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "category": "cycling",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "cyclingnews-4cdfaa94de",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "World Cup Antwerp: Sara Casasola wins epic duel with Lucinda Brand as elite women's race produces nail-biting finale",
+   "url": "https://www.cyclingnews.com/races/uci-cyclo-cross-world-cup-antwerpen-2026/elite-women/results/",
+   "date": "2026-12-19",
+   "published": "2026-12-19T13:37:05Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-b0b4a6e7fd",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Smoke, mirrors, and how to be a 'good boy' – Reading the room at a perplexing UAE Team Emirates-XRG media day",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/smoke-mirrors-and-how-to-be-a-good-boy-reading-the-room-at-a-bewildering-uae-team-emirates-xrg-media-day/",
+   "date": "2026-12-19",
+   "published": "2026-12-19T13:25:13Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-61729315b7",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The 5 Best Workouts for Maintaining Speed Over the Winter",
+   "url": "https://www.runnersworld.com/training/a74724671/speedwork-maintenance-workouts/",
+   "date": "2026-12-19",
+   "published": "2026-12-19T13:00:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-e98c18f289",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "TotalEnergies-FDJ United reveal fresh kit design for 2027 as white replaces traditional blue",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/totalenergies-fdj-united-reveal-fresh-kit-design-for-2027-as-white-replaces-traditional-blue/",
+   "date": "2026-12-19",
+   "published": "2026-12-19T11:36:54Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-6cf02592cd",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Some of Our Favorite New Balance Walking Shoes Are on Sale at Amazon This Weekend",
+   "url": "https://www.runnersworld.com/gear/a74734120/new-balance-amazon-deals-2026/",
+   "date": "2026-12-19",
+   "published": "2026-12-19T11:00:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "runnersworld-ec1a68d833",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Get a Walking Pad for Less During Amazon’s Big Saturday Sale",
+   "url": "https://www.runnersworld.com/gear/a74732077/walking-pad-deals-amazon-2026/",
+   "date": "2026-12-19",
+   "published": "2026-12-19T11:00:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "cyclingnews-b9d0e1afe5",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'Pogačar reminds me of myself, but 10 times better' – Sean Kelly answers your questions on his greatest victory, his current favourite riders, and more",
+   "url": "https://www.cyclingnews.com/pro-cycling/pogacar-reminds-me-of-myself-but-10-times-better-sean-kelly-answers-your-questions-on-his-greatest-victory-his-current-favourite-riders-and-more/",
+   "date": "2026-12-19",
+   "published": "2026-12-19T10:50:36Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-e85bffa6ec",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I felt at camp that we are really close to perfect' – Esra Tromp building around vibes, long-term potential, and different backgrounds at EF Education",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/i-felt-at-camp-that-we-are-really-close-to-perfect-esra-tromp-building-around-vibes-long-term-potential-and-different-backgrounds-at-ef-education/",
+   "date": "2026-12-19",
+   "published": "2026-12-19T10:08:46Z",
+   "pro_ids": [
+    "tom-richard"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "220-a1ed28389b",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Inov8 Trailfly Pro review: A new level of comfort without losing touch with the trail",
+   "url": "https://www.220triathlon.com/gear/run/run-shoes/inov8-trailfly-pro-review",
+   "date": "2026-12-19",
+   "published": "2026-12-19T08:19:00Z",
+   "category": "gear",
+   "sub": "Shoes",
+   "sports": [
+    "tri"
+   ],
+   "tested": true,
+   "minutes": 3
+  },
+  {
+   "id": "220-5916f799bd",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "How to train for a duathlon: everything you need to know",
+   "url": "https://www.220triathlon.com/training/beginners/how-to-train-for-a-duathlon",
+   "date": "2026-12-19",
+   "published": "2026-12-19T07:47:44Z",
+   "category": "industry",
+   "sub": "Qualifying",
+   "sports": [
+    "tri",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
   {
    "id": "slowtwitch-c4b1e1b1ff",
    "section": "other",
