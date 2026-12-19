@@ -387,7 +387,7 @@ export function prune(doc, now) {
   doc.results = doc.results.filter(r => pros.has(r.pro_id)); doc.standings = doc.standings.filter(s => pros.has(s.pro_id));
   for (const r of doc.races) if (r.pros_to_watch) { r.pros_to_watch = r.pros_to_watch.filter(w => pros.has(w.pro_id)); if (!r.pros_to_watch.length) delete r.pros_to_watch; }
   for (const i of doc.items) if (i.pro_ids) { i.pro_ids = i.pro_ids.filter(id => pros.has(id)); if (!i.pro_ids.length) delete i.pro_ids; }
-  while (Buffer.byteLength(JSON.stringify(doc)) > LIMITS.bytes && doc.items.length) doc.items.pop(); // the oldest items go first
+  while (Buffer.byteLength(JSON.stringify(doc, null, 1) + '\n') > LIMITS.bytes && doc.items.length) doc.items.pop(); // the oldest items go first
   return doc;
 }
 export function problems(doc, schema) { return [...validate(schema, doc), ...checkRefs(doc)]; }
