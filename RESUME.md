@@ -398,6 +398,11 @@ commands use `perl tools/timeout.pl <s> node ...`. 10 cores: two reviews or a re
   checks; 81 screens and 4 self-tests read again in 1 pass, Spotify busy through most of the walk; costliest frame 1.99 ms, slowest insert 39.3
   ms at 6x on journal-world-sun, 3414 s), q91 324, q92 285, q93 209, q95 43, q96 101, q97 128, q98 321, q99 8650, q100 388, q101 428,
   q102 347, q103 262, q104 278, q105 100, q106 79. No app or kit change and no exemption in the kit step (DECISIONS.md Item 106, Kit step).
+  Merged Dec 18 (main 5ebba49, v130): fred/null.html and its sw.js are now main with item 106 (sha1 a09b99e0, byte for byte fred106's; the
+  page before it kept as fred/null-832de64-v129.html, which has no sw.js of its own: the one in fred/ is main's). q106 is 80 checks on it:
+  its main section holds main's four links, and in the sw.js beside main's own null.html CACHE and SHELL; its header names what it does not
+  read on main. mut106 has 92 mutants. cloudPage (lib/screens.mjs) now writes kitcloud.html again whenever it is not the copy of the page
+  asked for, so a kept page's signed-in screen is its own (DECISIONS.md Item 106, Merge).
 - Reloads: on about 1 reload in 8-15, Chromium gives a file:// page a blank, throwaway localStorage (the next load sees the real
   store again; an http origin never does this). lib/open.mjs seeds once per open() with a token in localStorage and marks such a load
   `window.__kitFresh`; use `reload(p)` from lib/open.mjs in tests, which loads again when that happens. Measured with

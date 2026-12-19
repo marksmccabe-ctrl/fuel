@@ -39,8 +39,12 @@
 //            looks for them)
 //   screens  nothing else changes: the Plan, the Journal and the Races list pixel for pixel before's
 //   main     832de64 has none of it: one icon link (icon-192), no maskable entry, SHELL with the two old icons, those two RGBA word tiles with
-//            nothing of fred, no make-icons.mjs; and main's own page, the second argument: none of the new links before the merge; once it
-//            has them, the page's links, v130 or later
+//            nothing of fred, no make-icons.mjs; and main's own page, the second argument: none of the new links before the merge. (the
+//            merge, Dec 18 2026: main 5ebba49, v130) main with a part of item 106 (a new link or v130 or later in its page; in main's
+//            own null.html also a new icon in the SHELL of the sw.js beside it, which a kept null-<sha>-vNNN.html does not own) has the four
+//            links whole and no other, and in that sw.js CACHE = APP_BUILD and a SHELL with the six icons and all 832de64's had, none
+//            twice, each one a file of the checkout. Not read on main: the rest of sw.js, the manifest, the icon files, package.json,
+//            icons.test.mjs and make-icons.mjs (the other sections read them from the checkout)
 // Not here: a real iPhone, Android phone or DevTools window (the QA: DECISIONS.md; DevTools looked at by hand in review rounds 3 and 4), what a phone shows until it fetches the icon again.
 // Q106_ONLY=section,section runs some sections.
 import fs from 'node:fs';
@@ -66,8 +70,9 @@ const nofb = s => { const t = s.replace(/const FIREBASE_CONFIG = \{[\s\S]*?\n\};
 const SRC = fs.readFileSync(PAGE, 'utf8'), SW = fs.readFileSync(path.join(path.dirname(PAGE), 'sw.js'), 'utf8'), WAS = nofb(before('index.html').toString('utf8'));
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'q106-')); const WASPAGE = path.join(TMP, 'null.html'); fs.writeFileSync(WASPAGE, WAS);
 const build = s => (/const APP_BUILD='([^']+)'/.exec(s) || [])[1], cacheOf = s => (/const CACHE = '([^']+)'/.exec(s) || [])[1], vn = s => +((/v(\d+)$/.exec(s || '') || [])[1] || 0);
-const shellOf = s => [...((/const SHELL = \[([\s\S]*?)\];/.exec(s) || [])[1] || '').matchAll(/'([^']*)'/g)].map(m => m[1]);
-const linksOf = s => [...s.split('</head>')[0].matchAll(/<link\b[^>]*>/g)].map(m => Object.fromEntries([...m[0].matchAll(/([a-z-]+)="([^"]*)"/g)].map(a => [a[1], a[2]])));
+/* a link or a SHELL name inside a comment is not there */
+const shellOf = s => [...((/const SHELL = \[([\s\S]*?)\];/.exec(s) || [])[1] || '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s,])\/\/.*$/gm, '$1').matchAll(/'([^']*)'/g)].map(m => m[1]);
+const linksOf = s => [...s.split('</head>')[0].replace(/<!--[\s\S]*?-->/g, '').matchAll(/<link\b[^>]*>/g)].map(m => Object.fromEntries([...m[0].matchAll(/([a-z-]+)="([^"]*)"/g)].map(a => [a[1], a[2]])));
 const FRED = [['icon-512.png', 512, .86, .06], ['icon-192.png', 192, .86, .06], ['apple-touch-icon.png', 180, .86, .06], ['icon-maskable-512.png', 512, .74, .04]], WORD = [['favicon-32.png', 32], ['favicon-16.png', 16]];
 const LINKS = [{ rel: 'manifest', href: 'manifest.webmanifest' }, { rel: 'icon', type: 'image/png', sizes: '32x32', href: 'favicon-32.png' }, { rel: 'icon', type: 'image/png', sizes: '16x16', href: 'favicon-16.png' }, { rel: 'apple-touch-icon', sizes: '180x180', href: 'apple-touch-icon.png' }];
 const ICONS = [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }];
@@ -289,9 +294,16 @@ section('main', async () => {
   ok(J(linksOf(W)) === J(oldLinks) && m.icons.length === 2 && !/maskable/.test(J(m)) && J(shellOf(sw).filter(f => /\.png$/.test(f))) === J(['./icon-192.png', './icon-512.png']) && !neu.length && vn(build(W)) === 129, `main: ${PREV} (${build(W)}) has none of it: one icon link, to icon-192; no maskable entry; SHELL's two old icons; no new file, no make-icons.mjs`, { links: linksOf(W), icons: m.icons, neu });
   for (const f of ['icon-192.png', 'icon-512.png']) { const b = before(f), p = await pixels(b); let navy = 0; for (let i = 0; i < p.w * p.h; i++) if (far(p, i, [28, 36, 64]) < 12) navy++; ok(b[25] === 6 && navy === 0, `main: ${PREV}'s ${f} is the word tile: RGBA, nothing of fred's ink in it`, { kind: b[25], navy }); }
   if (!fs.existsSync(MAIN)) { ok(false, 'main: its page is not there (' + MAIN + ')'); return; }
-  const M = fs.readFileSync(MAIN, 'utf8'), has = /favicon|apple-touch-icon\.png|icon-maskable/.test(M.split('</head>')[0]);
-  if (!has) ok(J(linksOf(M)) === J(oldLinks), `main: main's page (${build(M)}) has none of the new links`, linksOf(M));
-  else ok(J(linksOf(M)) === J(LINKS) && vn(build(M)) >= 130, `main: item 106 merged: main's page (${build(M)}) has the four links`, linksOf(M));
+  const M = fs.readFileSync(MAIN, 'utf8'), msf = path.join(path.dirname(MAIN), 'sw.js'), msw = fs.existsSync(msf) ? fs.readFileSync(msf, 'utf8') : '';
+  const NEW = /favicon|apple-touch-icon\.png|icon-maskable/, own = path.basename(MAIN) === 'null.html', MS = shellOf(msw); /* own: main's page, whose sw.js stands beside it; a kept older page stands beside main's */
+  const has = NEW.test(J(linksOf(M))) || vn(build(M)) >= 130 || (own && NEW.test(J(MS)));
+  if (!has) { ok(J(linksOf(M)) === J(oldLinks), `main: main's page (${build(M)}) has none of the new links`, linksOf(M)); if (own) ok(cacheOf(msw) === build(M), `main: the sw.js beside it is ${build(M)}'s (CACHE), none of the new icons in its SHELL`, cacheOf(msw)); else console.log('  note: main: ' + path.basename(MAIN) + ' is a kept page: the sw.js beside it is main\'s, not read'); }
+  else {
+    ok(J(linksOf(M)) === J(LINKS) && vn(build(M)) >= 130, `main: item 106 merged: main's page (${build(M)}) has the four links`, linksOf(M));
+    const want = [...['icon-192', 'icon-512', 'icon-maskable-512', 'apple-touch-icon', 'favicon-32', 'favicon-16'].map(f => './' + f + '.png'), ...shellOf(sw)];
+    const gone = MS.filter(f => f !== './' && !fs.existsSync(site(f)));
+    ok(cacheOf(msw) === build(M) && want.every(f => MS.includes(f)) && new Set(MS).size === MS.length && !gone.length, `main: item 106 merged: in the sw.js beside main's page CACHE is its build (${cacheOf(msw)}), and SHELL has the six icons and all ${PREV} had, none twice, each a file of the checkout (${MS.length})`, { cache: cacheOf(msw), build: build(M), missing: want.filter(f => !MS.includes(f)), twice: MS.filter((f, i) => MS.indexOf(f) !== i), gone });
+  }
 });
 
 for (const [name, fn] of sections) {

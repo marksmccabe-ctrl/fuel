@@ -110,7 +110,17 @@ const M = [
   ['waits', 'serve', SW('.then(() => self.skipWaiting())', '')],
   // the screens and main
   ['screen', 'screens', H('<style id="fwCss">', '<style>nav.tabs{opacity:.9!important}</style>\n<style id="fwCss">')],
-  ['onmain', 'main', H('<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">\n', ''), 'main'] /* a main page with half of it */
+  ['onmain', 'main', H('<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">\n', ''), 'main'], /* a main page with half of it */
+  ['onmainnone', 'main', all(H('<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">\n', ''), H('<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">\n', ''), H('<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">', '<link rel="apple-touch-icon" href="icon-192.png">')), 'main'], /* main at v130 with none of the links */
+  ['onmainshell', 'main', SW("'./favicon-32.png', ", ''), 'main'], /* main's worker without one of the icons */
+  ['onmainlost', 'main', SW("'./icon-512.png',", ''), 'main'], /* main's worker without a file it had before */
+  ['onmainsw', 'main', SW("const CACHE = 'fred-shell-v130';", "const CACHE = 'fred-shell-v129';"), 'main'], /* main's page beside an older worker */
+  ['onmainold', 'main', H("const APP_BUILD='fred-shell-v130';", "const APP_BUILD='fred-shell-v129';"), 'main'], /* the links with the old version */
+  ['onmaincomment', 'main', all(H('<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">', '<!-- <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">'), H('<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">', '<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"> -->')), 'main'], /* main's links in a comment */
+  ['onmainshellc', 'main', SW("  './icon-maskable-512.png',", "  // './icon-maskable-512.png',"), 'main'], /* main's four new icons in a comment */
+  ['onmaindup', 'main', SW("'./favicon-32.png', ", "'./favicon-32.png', './icon-512.png', "), 'main'], /* a file twice in main's SHELL: nothing installs */
+  ['onmainnofile', 'main', SW("'./favicon-32.png', ", "'./favicon-32.png', './favicon-48.png', "), 'main'], /* a file in main's SHELL that is not there: nothing installs */
+  ['onmainhalf', 'main', all(H("const APP_BUILD='fred-shell-v130';", "const APP_BUILD='fred-shell-v129';"), H('<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">\n', ''), H('<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">\n', ''), H('<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">', '<link rel="apple-touch-icon" href="icon-192.png">')), 'main'] /* the page before the merge with item 106's worker */
 ].map(([n, o, ...f]) => [n, o, f.filter(x => typeof x === 'function'), f.includes('main'), f.includes('clone'), f.includes('oldpage')]);
 
 const pick = (process.argv[2] || '').split(',').filter(Boolean), out = path.join(BASE, 'w', 'mut106.log'); fs.mkdirSync(path.dirname(out), { recursive: true });

@@ -7330,3 +7330,42 @@ kit dd2b666.
   last lines: `q105: OK: item 105: Races, the share card (100 checks) (312 s)`, `q106: OK: item 106: The new app icon (79 checks) (37 s)`,
   `kit: OK: 25 steps passed, 0 item tests skipped (17127 s)` (kit106/runs/runkit-1.txt, logs kit2/logs/runkit-20261216-073655-31459).
 - Next: the log entry and the merge.
+
+### Merge (Dec 18)
+- Merged and live: Mark read the log, the publish findings and the release plan and said "Release it" (Dec 18, 2026); no one else's sign-off was
+  asked (only fred is drawn). The log on q106-icon is 60d8c04 (QUEUE.md and QUEUE_LOG.md only; written from the finished results, two
+  fact-checkers found 5 slips of wording, all real and put right, a fresh reader none in 190 claims). Main 5ebba49 (v130) is the merge of it onto 9fa1ef0
+  (832de64 and five news commits, data/ only): against its first parent the 13 files and the two queue files. On the merged tree: npm test 1834
+  pass, 0 fail; the page built from it sha1 a09b99e0, the kit step's byte for byte, so the long run was not made again; smoke OK (14 checks); q106
+  `OK (79 checks)`. The live sw.js read fred-shell-v129 until 20:17:44 EST and fred-shell-v130 at 20:17:59. Both CI runs of 5ebba49 (news-ci
+  50424087084, answer-sheet 50424087063) succeeded on the first try. Live, all 129 published files are main's byte for byte; fresh Chromium and WebKit install the
+  worker with its 11 files, no manifest or installability error, no page error; offline it opens as v130 (Chromium).
+- Release scripts, the plan and the findings: probe106/release/ (RELEASE-PLAN-106.md, 1-merge-locally.sh, 2-publish.sh, undo.sh), rehearsed on a
+  copy of the repo with a pretend GitHub. undo.sh compares item 106's own 13 files with 832de64, so later fixes elsewhere do not stop it; a later
+  change in one of the 13, or a later cache, does.
+- fred/null.html and fred/sw.js are now main with item 106 (a09b99e0, c8aa8f6e; fred106's byte for byte); the page before is fred/null-832de64-v129.html
+  (64d6d471), beside the older ones. No screen came with item 106, so none is newly run on main.
+- q106's main section taught: main with a part of item 106 (a new link or v130 in its page, or a new icon in the SHELL of the sw.js beside main's own
+  null.html) has the four links whole and no other, CACHE = APP_BUILD in that sw.js, and a SHELL with the six icons and all 832de64's had, none twice, each
+  a file of the checkout. Not read on main, and so not claimed: the rest of sw.js, the manifest, the icon files, package.json, icons.test.mjs and
+  make-icons.mjs. A kept page (null-<sha>-vNNN.html) has no sw.js of its own, so the one beside it is not read (a note says so).
+- A skeptic (Dec 18): five findings, all real, all fixed, none in the app: (1) links and SHELL names inside a comment were read as there (linksOf and
+  shellOf now leave comments out); (2) the page before the merge with item 106's worker passed as main before it; (3) the check's name said the sw.js
+  was "its own build's" where only CACHE and SHELL are read, and a file twice in SHELL, or one not there, passed (nothing would install);
+  (4) the header's list of what is not read on main was too short; (5) older than item 106: one kitcloud.html served every page in fred/ and was
+  rebuilt only by date, so a signed-in screen of a kept page would have shown main. It is now written again whenever it is not that page's copy
+  (v130, v129, v128 and v130 again asked in turn, each its own; the same page asked twice is not written twice; privacy, plan-avatar-rider,
+  desktop-avatar-rider and race-win-rider open on it with no error). No kit test opened one, so no earlier result changes.
+- Runs (Mac Studio, one at a time, every QNN_REPO wt-q106, page and main both the new fred/null.html; probe106/merge/): all of q106 `OK (80 checks)`,
+  its main section on the kept page `OK (5 checks)`; q105 cache,button,budgets,copy,offline,main `OK (55 checks)`; q104 main `OK (38 checks)` and
+  cache,trigger `OK (16 checks)`; q103 cache,sync,main `OK (19 checks)`; q102 icon,main `OK (9 checks)`; q101 main `OK (3 checks)`; q100 main,land `OK (7
+  checks)`; q99 main `OK (1 checks)`; q98 main,media `OK (7 checks)`; q97 main,still,restyle `OK (10 checks)`; q93 `OK (209 checks)`; q95 `OK (43
+  checks)`; q96 fields,late `OK (30 checks)`; smoke `OK (14 checks)`. These ran before fixes 1-5; after them all of q106 again `OK (80 checks)`.
+  The whole kit was not run again.
+- mut106: ten more main pages (92 in all): no links, an icon or an old file out of main's SHELL, an older worker, the old version, the links or the SHELL line in a
+  comment, a file twice, a file not there, the old page with the new worker. Whole set on the final test: `92 of 92 FAIL, as they must`.
+- Publishing: the deploy action sometimes finds "0 artifacts" half a second after storing one (actions/deploy-pages issue 451; Oct 13, Dec 4, 16 and
+  18). Start a new answer-sheet run, never "Re-run failed jobs". A retry is proposed (probe106/release/proposed/publish-retry.patch), not decided.
+- News jobs, found on the way, not item 106's: the 400 KB limit (the fix is on the local branch news-size-limit, 2f4cb2d, waiting for Mark); the World
+  Triathlon and Anthropic keys are refused (Mark's to renew, in the repository's secrets).
+- Open: Mark's phone steps (Build). Next: the app, its context, the to-do list and the priorities go to ChatGPT for an audit (Mark, Dec 18).
