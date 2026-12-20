@@ -1,7 +1,10 @@
 # answer-sheet: the fueling-engine answer sheet (golden rides + always-true rules, `npm test`) on every push and pull request, and the
 # GitHub Pages deploy from main, which runs only after the answer sheet passes. fred has no build step: the published site is the files
 # named in site-files.txt, the ones the app loads.
-# Settings → Pages → Build and deployment → Source must stay "GitHub Actions": with any other source pages-mode fails and nothing is published.
+# Settings → Pages → Build and deployment → Source must stay "GitHub Actions". With "Deploy from a branch" GitHub itself tries to publish
+# every file of that branch: pages-mode then fails with a warning, and _config.yml (broken on purpose) should make GitHub's try fail too. Branches
+# without that file have no such stop. Never go back to an older publish step: the website gets only the files in site-files.txt
+# (tests/engine/publish-guard.test.mjs).
 name: answer-sheet
 on:
   push:                 # every branch; "[skip ci]" commits (the news jobs) start nothing here: they dispatch this workflow instead
@@ -33,6 +36,7 @@ jobs:
 
   pages-mode:
     # Is Pages set to publish from this workflow? If not, or if it cannot be read, this fails, so a skipped deploy is never green. Main only.
+    # It can only warn: it cannot stop GitHub's own branch publishing, which does not run this file.
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -48,8 +52,11 @@ jobs:
           BT=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null) || BT=unknown
           [ -n "$BT" ] || BT=unknown
           echo "build_type=$BT" >> "$GITHUB_OUTPUT"
-          if [ "$BT" != "workflow" ]; then
-            echo "::error title=Nothing published::Pages source is '$BT', not 'GitHub Actions'. Settings → Pages → Source: GitHub Actions, then run this workflow again."
+          if [ "$BT" = "unknown" ]; then
+            echo "::error title=This run published nothing::The Pages source could not be read. Check Settings → Pages → Source: it must say GitHub Actions. Then run this workflow again."
+            exit 1
+          elif [ "$BT" != "workflow" ]; then
+            echo "::error title=Fix now - wrong Pages source::Pages source is '$BT', not 'GitHub Actions'. This run published nothing, but GitHub itself may be publishing the whole project. Settings → Pages → Source: GitHub Actions now, then run this workflow again and check that https://fuel.bluebirdmultisport.com/README.md is not found."
             exit 1
           fi
 
@@ -81,6 +88,8 @@ jobs:
           done < "$RUNNER_TEMP/site-files"
           [ "$(find _site -type f | wc -l)" -eq "$(wc -l < "$RUNNER_TEMP/site-files")" ] || { echo "::error::the site holds a file that site-files.txt does not list; not deploying"; exit 1; }
           du -sh _site
+      - name: Check the file list again in this job (so nothing is published even when the tests above were skipped or ignored)
+        run: node --test tests/engine/site-files.test.mjs tests/engine/publish-guard.test.mjs
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

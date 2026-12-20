@@ -9,6 +9,7 @@ import { openApp } from './harness.mjs';
 import { appCase } from './app-input.mjs';
 import { alwaysTrue, goldenChecks, screenChecks } from './rules.mjs';
 import { reportChecks } from './report.mjs';
+import './publish-guard.test.mjs'; // the website's file list: also run from here, so a lost line in package.json cannot switch it off
 
 const golden = JSON.parse(readFileSync(new URL('../golden/rides.json', import.meta.url), 'utf8'));
 const athletes = loadAthletes();

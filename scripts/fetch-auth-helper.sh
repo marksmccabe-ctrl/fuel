@@ -5,7 +5,7 @@
 # helper lives on <project>.firebaseapp.com. Firebase's fix ("Best practices for using signInWithRedirect on browsers
 # that block third-party storage", option 3) is to serve the helper from the app's own domain: this script downloads
 # it from your Firebase project into this repo, so GitHub Pages serves it at https://<APP_DOMAIN>/__/auth/...
-# (.nojekyll at the repo root makes GitHub Pages publish folders that start with "_").
+# (answer-sheet.yml publishes the files named in site-files.txt; a new helper file must be added there).
 #
 # Usage (from anywhere, needs curl):
 #   sh scripts/fetch-auth-helper.sh <firebase-project-id>

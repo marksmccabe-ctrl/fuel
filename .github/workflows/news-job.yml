@@ -76,13 +76,14 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           BT=$(gh api "repos/$REPO/pages" --jq .build_type 2>/dev/null) || BT=unknown
+          [ -n "$BT" ] || BT=unknown
           if [ "$BT" = "workflow" ]; then
             # Pages publishes from answer-sheet.yml: run it on main (answer sheet first, then the deploy). workflow_dispatch is the one
             # event a GITHUB_TOKEN may start; it needs "actions: write".
             gh workflow run answer-sheet.yml --repo "$REPO" --ref main \
               || echo "::warning::Could not start the answer-sheet workflow; news.json is committed and goes out with the next deploy."
           else
-            echo "::warning::Pages source is '$BT', not 'GitHub Actions': news.json is committed and goes out with the next deploy."
+            echo "::error title=Check the Pages source now::Pages source is '$BT', not 'GitHub Actions'. The news is saved but not published. If the source is a branch, GitHub itself may be publishing the whole project: Settings → Pages → Source: GitHub Actions, then run answer-sheet."
           fi
       - name: A standings link stopped working → issue
         if: steps.when.outputs.run == 'true' && steps.build.outputs.links_broken != ''
