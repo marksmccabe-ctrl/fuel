@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-20T02:25:45Z",
+  "updated_at": "2026-12-20T15:57:40Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-20T02:25:45Z",
+    "checked": "2026-12-20T15:57:40Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-20T02:25:45Z",
+    "checked": "2026-12-20T15:57:40Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-20T02:25:45Z",
+    "checked": "2026-12-20T15:57:40Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,55 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-20T02:25:45Z",
+    "checked": "2026-12-20T15:57:40Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-20T02:25:45Z",
+    "checked": "2026-12-20T15:57:40Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-20T02:25:45Z",
+    "checked": "2026-12-20T15:57:40Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-20T02:25:45Z",
-    "ok": false,
-    "error": "no feed answered (https://endurance.biz/feed/: HTTP 403; https://endurance.biz/comments/feed/: HTTP 403)"
+    "checked": "2026-12-20T15:57:40Z",
+    "feed": "https://endurance.biz/feed/",
+    "items": 20,
+    "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-20T02:25:45Z",
+    "checked": "2026-12-20T15:57:40Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 310,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-20T02:25:45Z",
+    "checked": "2026-12-20T15:57:40Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 363,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-20T02:25:45Z",
+    "checked": "2026-12-20T15:57:40Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 248,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-20T02:25:45Z",
+    "checked": "2026-12-20T15:57:40Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-20T02:25:45Z",
+   "daily": "2026-12-20T15:57:40Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1281,6 +1282,114 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-0ca26d955f",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "World Cup Koksijde: Unstoppable Mathieu van der Poel solos to second win in two days as Wout van Aert fights back to strong second",
+   "url": "https://www.cyclingnews.com/races/uci-cyclo-cross-world-cup-koksijde-2026/elite-men/results/",
+   "date": "2026-12-20",
+   "published": "2026-12-20T15:22:55Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-eca39e7860",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "World Cup Koksijde: Unmatched Sara Casasola powers through sand for fourth straight victory",
+   "url": "https://www.cyclingnews.com/races/uci-cyclo-cross-world-cup-koksijde-2026/elite-women/results/",
+   "date": "2026-12-20",
+   "published": "2026-12-20T13:39:39Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-a462a59453",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Tadej Pogačar stopped by police on Coll de Rates after setting new Strava record",
+   "url": "https://www.cyclingnews.com/pro-cycling/tadej-pogacar-stopped-by-police-on-coll-de-rates-after-setting-new-strava-record/",
+   "date": "2026-12-20",
+   "published": "2026-12-20T12:30:10Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "220-c8e4e11bb7",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "What are the best heart rate monitors for sport? I’ve tested the most popular HRM brands for athletes",
+   "url": "https://www.220triathlon.com/gear/run/heart-rate-monitors/best-heart-rate-monitors",
+   "date": "2026-12-20",
+   "published": "2026-12-20T11:40:54Z",
+   "category": "gear",
+   "sub": "Wearables",
+   "sports": [
+    "tri"
+   ],
+   "tested": true,
+   "minutes": 10
+  },
+  {
+   "id": "cyclingnews-ecb11f5d63",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "After 'rollercoaster of a season' in 2026, Noemi Rüegg aiming at 'biggest dream' of Milan-San Remo victory next year",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/after-rollercoaster-of-a-season-in-2026-noemi-ruegg-aiming-at-biggest-dream-of-milan-san-remo-victory-next-year/",
+   "date": "2026-12-20",
+   "published": "2026-12-20T10:13:16Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "220-7b1f715b29",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "I’ve found a triathlon wetsuit that makes me feel like a mermaid – but the Sumarpo Akula Eco has more to offer than good looks",
+   "url": "https://www.220triathlon.com/gear/swim/wetsuits/ive-found-a-triathlon-wetsuit-that-makes-me-feel-like-a-mermaid-but-the-sumarpo-akula-eco-has-more-to-offer-than-good-looks",
+   "date": "2026-12-20",
+   "published": "2026-12-20T07:35:00Z",
+   "category": "gear",
+   "sub": "Swim",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
   {
    "id": "cyclingnews-96fe3ec3c3",
    "section": "other",
