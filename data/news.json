@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-20T01:42:44Z",
+  "updated_at": "2026-12-20T02:25:45Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-20T01:42:44Z",
+    "checked": "2026-12-20T02:25:45Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-20T01:42:44Z",
+    "checked": "2026-12-20T02:25:45Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-20T01:42:44Z",
+    "checked": "2026-12-20T02:25:45Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,55 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-20T01:42:44Z",
+    "checked": "2026-12-20T02:25:45Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-20T01:42:44Z",
+    "checked": "2026-12-20T02:25:45Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-20T01:42:44Z",
+    "checked": "2026-12-20T02:25:45Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-20T01:42:44Z",
-    "feed": "https://endurance.biz/feed/",
-    "items": 20,
-    "ok": true
+    "checked": "2026-12-20T02:25:45Z",
+    "ok": false,
+    "error": "no feed answered (https://endurance.biz/feed/: HTTP 403; https://endurance.biz/comments/feed/: HTTP 403)"
    },
    "protrinews": {
-    "checked": "2026-12-20T01:42:44Z",
+    "checked": "2026-12-20T02:25:45Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 310,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-20T01:42:44Z",
+    "checked": "2026-12-20T02:25:45Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 363,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-20T01:42:44Z",
+    "checked": "2026-12-20T02:25:45Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 248,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-20T01:42:44Z",
+    "checked": "2026-12-20T02:25:45Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-20T01:42:44Z",
+   "daily": "2026-12-20T02:25:45Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
