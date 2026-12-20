@@ -1,0 +1,6 @@
+# This file is broken on purpose. Do not fix it, and do not delete it.
+# fred's website gets only the files named in site-files.txt, through .github/workflows/answer-sheet.yml. If Settings → Pages → Source is
+# ever switched to "Deploy from a branch", GitHub tries to publish every file of that branch instead. It reads this file first, cannot read
+# the line below, and should stop before it publishes anything. A branch without this file has no such stop. The normal website never reads it.
+# tests/engine/publish-guard.test.mjs checks that it stays broken, and that there is no .nojekyll file (which would skip it).
+do not publish: the whole project: [
