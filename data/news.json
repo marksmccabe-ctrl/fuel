@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-21T01:52:15Z",
+  "updated_at": "2026-12-21T20:05:05Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-21T01:52:15Z",
+    "checked": "2026-12-21T20:05:05Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-21T01:52:15Z",
+    "checked": "2026-12-21T20:05:05Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-21T01:52:15Z",
+    "checked": "2026-12-21T20:05:05Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,55 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-21T01:52:15Z",
+    "checked": "2026-12-21T20:05:05Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-21T01:52:15Z",
+    "checked": "2026-12-21T20:05:05Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-21T01:52:15Z",
+    "checked": "2026-12-21T20:05:05Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-21T01:52:15Z",
-    "ok": false,
-    "error": "no feed answered (https://endurance.biz/feed/: robots.txt says no; https://endurance.biz/: HTTP 0)"
+    "checked": "2026-12-21T20:05:05Z",
+    "feed": "https://endurance.biz/feed/",
+    "items": 20,
+    "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-21T01:52:15Z",
+    "checked": "2026-12-21T20:05:05Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-21T01:52:15Z",
+    "checked": "2026-12-21T20:05:05Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 363,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-21T01:52:15Z",
+    "checked": "2026-12-21T20:05:05Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 248,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-21T01:52:15Z",
+    "checked": "2026-12-21T20:05:05Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-21T01:52:15Z",
+   "daily": "2026-12-21T20:05:05Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1281,6 +1282,224 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "slowtwitch-c18553a6a5",
+   "section": "other",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Back to Basics: So You Want to Eat Healthier",
+   "url": "https://www.slowtwitch.com/training/back-to-basics-so-you-want-to-eat-healthier/",
+   "date": "2026-12-21",
+   "published": "2026-12-21T19:04:50Z",
+   "category": "industry",
+   "sub": "Pricing",
+   "sports": [
+    "tri",
+    "swim"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "runnersworld-94181ee85e",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "This 3-Week Workout Challenge Builds Your Lower-Body Strength-Training Habit—and Only Requires 10 Minutes a Day",
+   "url": "https://www.runnersworld.com/training/a74725391/10-minute-strength-challenge/",
+   "date": "2026-12-21",
+   "published": "2026-12-21T17:17:09Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "slowtwitch-852705619d",
+   "section": "other",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "We Tested: TurboRocks Realplate React",
+   "url": "https://www.slowtwitch.com/cycling/we-tested-turborocks-realplate-react/",
+   "date": "2026-12-21",
+   "published": "2026-12-21T16:53:38Z",
+   "category": "gear",
+   "sub": "Shoes",
+   "sports": [
+    "tri"
+   ],
+   "tested": true,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-59901bfd08",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Parcours Strade GT wheelset review: Testing the brand's VibraCORE anti vibration technology",
+   "url": "https://www.cyclingnews.com/cycling-tech-components/wheels-tyres/parcours-strade-gt-wheelset-review/",
+   "date": "2026-12-21",
+   "published": "2026-12-21T15:52:14Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 11
+  },
+  {
+   "id": "runnersworld-04da032b05",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Nike Running Shoes Are My Favorite, So I Tested Their Winter Gear",
+   "url": "https://www.runnersworld.com/gear/a74422704/nike-running-shoes-are-my-favorite-so-i-tested-their-winter-gear/",
+   "date": "2026-12-21",
+   "published": "2026-12-21T15:30:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-a724afd56c",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "How to Strike a Balance Between Quantity and Quality of Your Mileage When Training for Long Distances",
+   "url": "https://www.runnersworld.com/training/a74746524/quantity-vs-quality-miles-race-training/",
+   "date": "2026-12-21",
+   "published": "2026-12-21T14:42:01Z",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "triathlete-a2fddc0449",
+   "section": "commentary",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "The U.S. Multisport Pie Is Growing, Thanks Almost Entirely to Hyrox",
+   "url": "https://www.triathlete.com/culture/news/2026-us-triathlon-participation-report/",
+   "date": "2026-12-21",
+   "published": "2026-12-21T13:41:55Z",
+   "kind": "news",
+   "series": [
+    "IRONMAN",
+    "T100"
+   ],
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-38e2f6bf76",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Wout van Aert adds an extra Cyclo-cross World Cup to his calendar – and it's one that Mathieu van der Poel isn't racing",
+   "url": "https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-adds-an-extra-cyclo-cross-world-cup-to-his-calendar-and-its-one-that-mathieu-van-der-poel-isnt-racing/",
+   "date": "2026-12-21",
+   "published": "2026-12-21T13:22:07Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "220-baecbf234f",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "How tight should a wetsuit be and will a wetsuit stretch?",
+   "url": "https://www.220triathlon.com/gear/swim/wetsuits/how-tight-should-a-wetsuit-be-and-will-a-wetsuit-stretch",
+   "date": "2026-12-21",
+   "published": "2026-12-21T09:34:20Z",
+   "category": "gear",
+   "sub": "Swim",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "220-35f435a477",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Think you’re ready to tackle an Ironman? Follow these 10 steps to the finish line",
+   "url": "https://www.220triathlon.com/training/long-distance/how-to-conquer-any-ironman",
+   "date": "2026-12-21",
+   "published": "2026-12-21T09:33:56Z",
+   "kind": "news",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "series": [
+    "IRONMAN"
+   ],
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-c955ba9317",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'What we're doing is not simple' – Jonathan Vaughters says underdog EF Education-EasyPost are going 'back to the future' to beat the big-budget teams in 2027",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/what-were-doing-is-not-simple-jonathan-vaughters-says-underdog-ef-education-easypost-are-going-back-to-the-future-to-beat-the-big-budget-teams-in-2027/",
+   "date": "2026-12-21",
+   "published": "2026-12-21T09:15:34Z",
+   "pro_ids": [
+    "tom-richard"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "220-8eaff0dd50",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "These are the 5 all-time cheapest swimming goggles from the most popular swim brands",
+   "url": "https://www.220triathlon.com/gear/swim/goggles/cheapest-swimming-goggles",
+   "date": "2026-12-21",
+   "published": "2026-12-21T07:07:00Z",
+   "kind": "news",
+   "series": [
+    "IRONMAN"
+   ],
+   "minutes": 6
+  },
   {
    "id": "protrinews-13cc9dbd12",
    "section": "commentary",
