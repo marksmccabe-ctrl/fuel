@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-20T15:57:40Z",
+  "updated_at": "2026-12-21T01:52:15Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-20T15:57:40Z",
+    "checked": "2026-12-21T01:52:15Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-20T15:57:40Z",
+    "checked": "2026-12-21T01:52:15Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-20T15:57:40Z",
+    "checked": "2026-12-21T01:52:15Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,55 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-20T15:57:40Z",
+    "checked": "2026-12-21T01:52:15Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-20T15:57:40Z",
+    "checked": "2026-12-21T01:52:15Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-20T15:57:40Z",
+    "checked": "2026-12-21T01:52:15Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-20T15:57:40Z",
-    "feed": "https://endurance.biz/feed/",
-    "items": 20,
-    "ok": true
+    "checked": "2026-12-21T01:52:15Z",
+    "ok": false,
+    "error": "no feed answered (https://endurance.biz/feed/: robots.txt says no; https://endurance.biz/: HTTP 0)"
    },
    "protrinews": {
-    "checked": "2026-12-20T15:57:40Z",
+    "checked": "2026-12-21T01:52:15Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
-    "items": 310,
+    "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-20T15:57:40Z",
+    "checked": "2026-12-21T01:52:15Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 363,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-20T15:57:40Z",
+    "checked": "2026-12-21T01:52:15Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 248,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-20T15:57:40Z",
+    "checked": "2026-12-21T01:52:15Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-20T15:57:40Z",
+   "daily": "2026-12-21T01:52:15Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1281,107 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "protrinews-13cc9dbd12",
+   "section": "commentary",
+   "type": "episode",
+   "source": "Pro Tri News",
+   "source_id": "protrinews",
+   "title": "Episode 305- T100 Report Card for 2026",
+   "url": "https://protrinews.buzzsprout.com/",
+   "date": "2026-12-20",
+   "published": "2026-12-20T23:28:10Z",
+   "kind": "podcast",
+   "series": [
+    "IRONMAN",
+    "T100"
+   ],
+   "minutes": 75
+  },
+  {
+   "id": "slowtwitch-3e94faaff3",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Our Women’s Triathletes of the Year",
+   "url": "https://www.slowtwitch.com/triathlon/our-womens-triathletes-of-the-year/",
+   "date": "2026-12-20",
+   "published": "2026-12-20T18:42:09Z",
+   "kind": "news",
+   "pro_ids": [
+    "beth-potter",
+    "cassandre-beaugrand",
+    "georgia-taylor-brown",
+    "julie-derron",
+    "laura-philipp",
+    "sam-long",
+    "solveig-l-vseth",
+    "taylor-knibb",
+    "tilda-mansson"
+   ],
+   "series": [
+    "70.3",
+    "IRONMAN",
+    "T100",
+    "WTCS"
+   ],
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-7a2ac79a65",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Stan Dewulf sustained multiple fractures and ligament tear in training crash",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/stan-dewulf-sustained-multiple-fractures-and-ligament-tear-in-training-crash/",
+   "date": "2026-12-20",
+   "published": "2026-12-20T18:04:58Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-c016a16944",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "‘That's the next step’ - Wout van Aert targets better start position after battling from fifth row to two World Cup podiums",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/thats-the-next-step-wout-van-aert-targets-better-start-position-after-battling-from-fifth-row-to-two-world-cup-podiums/",
+   "date": "2026-12-20",
+   "published": "2026-12-20T16:58:21Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-8ea856d2f3",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "‘Once might be a fluke, but more than once cannot be’ - Sara Casasola emerges as World Cup force",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/once-might-be-a-fluke-but-more-than-once-cannot-be-sara-casasola-emerges-as-world-cup-force/",
+   "date": "2026-12-20",
+   "published": "2026-12-20T16:24:27Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
   {
    "id": "cyclingnews-0ca26d955f",
    "section": "other",
@@ -13153,7 +13253,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-20T01:42:44Z"
+   "links_checked": "2026-12-21T01:52:15Z"
   },
   "T100": {
    "F": {
@@ -13172,7 +13272,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-20T01:42:44Z"
+   "links_checked": "2026-12-21T01:52:15Z"
   },
   "Pro Series": {
    "F": {
