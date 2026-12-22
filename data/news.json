@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-22T03:42:16Z",
+  "updated_at": "2026-12-22T17:51:36Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-22T03:42:16Z",
+    "checked": "2026-12-22T17:51:36Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-22T03:42:16Z",
+    "checked": "2026-12-22T17:51:36Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-22T03:42:16Z",
+    "checked": "2026-12-22T17:51:36Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-22T03:42:16Z",
+    "checked": "2026-12-22T17:51:36Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-22T03:42:16Z",
+    "checked": "2026-12-22T17:51:36Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-22T03:42:16Z",
+    "checked": "2026-12-22T17:51:36Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-22T03:42:16Z",
+    "checked": "2026-12-22T17:51:36Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-22T03:42:16Z",
+    "checked": "2026-12-22T17:51:36Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-22T03:42:16Z",
+    "checked": "2026-12-22T17:51:36Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 363,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-22T03:42:16Z",
+    "checked": "2026-12-22T17:51:36Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 248,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-22T03:42:16Z",
+    "checked": "2026-12-22T17:51:36Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-22T03:42:16Z",
+   "daily": "2026-12-22T17:51:36Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,295 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "runnersworld-eb45166618",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The Best Winter Marathon Training Strategy to Help You Stay Consistent and Build Race-Day Confidence",
+   "url": "https://www.runnersworld.com/training/a74761446/winter-marathon-training-strategy/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T16:57:03Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "triathlete-28d1bab320",
+   "section": "other",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "How to Train Smarter This Winter—and Beyond—with YESOUL T5 Treadmills",
+   "url": "https://www.triathlete.com/training/indoor-training/how-to-train-smarter-this-winter-and-beyond-with-yesoul-t5-treadmills/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T16:37:42Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "slowtwitch-1744960d41",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Our Men’s Triathletes of the Year",
+   "url": "https://www.slowtwitch.com/triathlon/our-mens-triathletes-of-the-year/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T15:47:45Z",
+   "kind": "news",
+   "pro_ids": [
+    "gustav-iden",
+    "hayden-wilde",
+    "kristian-blummenfelt",
+    "magnus-ditlev",
+    "matthew-hauser",
+    "sam-long",
+    "vasco-vilaca",
+    "vincent-luis"
+   ],
+   "series": [
+    "70.3",
+    "IRONMAN",
+    "T100",
+    "WTCS"
+   ],
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-ba8d0f7d55",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "X2O Trofee Hofstade: Gerben Kuypers stuns with powerful late-race attack to secure solo victory in elite men's race",
+   "url": "https://www.cyclingnews.com/races/x2o-trofee-hofstade-plage-cross-2026/elite-men/results/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T15:25:51Z",
+   "pro_ids": [
+    "kat-matthews"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "triathlete-448573736d",
+   "section": "other",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "How to Find Running Shoes for Wide Feet, According to a Podiatrist",
+   "url": "https://www.triathlete.com/gear/run/best-running-shoes-for-wide-feet/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T15:16:02Z",
+   "category": "gear",
+   "sub": "Shoes",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-6f44b975db",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Van Rysel D500 smart trainer review: A unit that does the fundamentals exceptionally well",
+   "url": "https://www.cyclingnews.com/cycling-tech-components/smart-trainers/cycling-tech-components/smart-trainers/van-rysel-d500-smart-trainer-review/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T15:06:49Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "220-aefdc2c154",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Amazfit is one of Strava’s fastest-growing watch brands, but how good is the T-Rex Dual Solar for triathletes?",
+   "url": "https://www.220triathlon.com/gear/amazfit-t-rex-dual-solar-review",
+   "date": "2026-12-22",
+   "published": "2026-12-22T14:57:59Z",
+   "category": "gear",
+   "sub": "Wearables",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "cyclingnews-030d41b95b",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Magicshine Monteer 8000S Galaxy V2.0 review: Fantastic winter trail illumination",
+   "url": "https://www.cyclingnews.com/cycling-kit-accessories/magicshine-monteer-8000s-galaxy-v2-review/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T14:04:23Z",
+   "category": "cycling",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-4dfe5b030e",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "X2O Trofee Hofstade: Lucinda Brand grabs first win in over a month after tight battle in the sand with Alvarado and Bakker",
+   "url": "https://www.cyclingnews.com/races/x2o-trofee-hofstade-plage-cross-2026/elite-women/results/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T13:40:05Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "triathlete-61172d57f4",
+   "section": "other",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "An Expert Data Dive Into Average Age-Group Finish Times at the Fastest and Slowest 2026 Ironman Races",
+   "url": "https://www.triathlete.com/culture/news/fastest-and-slowest-ironman-races-of-2026/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T13:31:15Z",
+   "series": [
+    "IRONMAN"
+   ],
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-9632266b50",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Gravel cycling was handed a blank sheet of paper and copied road racing's homework – here's how I'd fix it before it's too late",
+   "url": "https://www.cyclingnews.com/pro-cycling/racing/gravel-cycling-was-handed-a-blank-sheet-of-paper-and-copied-road-racings-homework-heres-how-id-fix-it-before-its-too-late/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T12:43:13Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel",
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-0f027b1ea2",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Leaked police report sheds light on Tadej Pogačar's transgressions while setting Coll de Rates climbing record",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/leaked-police-report-sheds-light-on-tadej-pogacars-transgressions-while-setting-coll-de-rates-climbing-record/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T11:27:42Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "220-1ac7c4e7af",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Taking on your first 70.3? Here’s how to make it to the finish line",
+   "url": "https://www.220triathlon.com/training/how-to-train-for-your-first-70-3",
+   "date": "2026-12-22",
+   "published": "2026-12-22T09:23:59Z",
+   "kind": "news",
+   "series": [
+    "70.3",
+    "IRONMAN"
+   ],
+   "minutes": 4
+  },
+  {
+   "id": "220-c5de5b46cc",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Should runners and triathletes take creatine? Benefits, dosage and science explained",
+   "url": "https://www.220triathlon.com/training/nutrition-training/is-creatine-good-for-runners",
+   "date": "2026-12-22",
+   "published": "2026-12-22T05:59:54Z",
+   "category": "training",
+   "sub": "Science",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "slowtwitch-9e78db2050",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "The Saucony Endorphin Zenith Is the Fastest Shoe I’ve Ever Worn",
+   "url": "https://www.slowtwitch.com/running/the-saucony-endorphin-zenith-is-the-fastest-shoe-ive-ever-worn/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T03:59:27Z",
+   "kind": "news",
+   "pro_ids": [
+    "vincent-luis"
+   ],
+   "series": [
+    "IRONMAN"
+   ],
+   "minutes": 10
+  },
   {
    "id": "cyclingnews-ef8f690fe3",
    "section": "other",
