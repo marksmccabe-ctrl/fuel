@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-22T17:51:36Z",
+  "updated_at": "2026-12-23T03:07:45Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-22T17:51:36Z",
+    "checked": "2026-12-23T03:07:45Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-22T17:51:36Z",
+    "checked": "2026-12-23T03:07:45Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-22T17:51:36Z",
+    "checked": "2026-12-23T03:07:45Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-22T17:51:36Z",
+    "checked": "2026-12-23T03:07:45Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-22T17:51:36Z",
+    "checked": "2026-12-23T03:07:45Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-22T17:51:36Z",
+    "checked": "2026-12-23T03:07:45Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-22T17:51:36Z",
+    "checked": "2026-12-23T03:07:45Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-22T17:51:36Z",
+    "checked": "2026-12-23T03:07:45Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-22T17:51:36Z",
+    "checked": "2026-12-23T03:07:45Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 363,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-22T17:51:36Z",
+    "checked": "2026-12-23T03:07:45Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 248,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-22T17:51:36Z",
+    "checked": "2026-12-23T03:07:45Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-22T17:51:36Z",
+   "daily": "2026-12-23T03:07:45Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,97 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-ffd7c9a7a5",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'Try not to put myself in a box' – Jack Ward may have tongues wagging across both road and mountain biking but the young Australian is adamant that it's silly to choose",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/try-not-to-put-myself-in-a-box-jack-ward-may-have-tongues-wagging-across-both-road-and-mountain-biking-but-the-young-australian-is-adamant-that-its-silly-to-choose/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T00:31:16Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-3af104698d",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Without a Race Goal, Does Zone 2 Running Really Matter?",
+   "url": "https://www.runnersworld.com/training/a74775532/zone-2-training-benefits-offseason/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T23:10:50Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "slowtwitch-b0f9be4a80",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "How to Race a “Sold Out” IRONMAN Event",
+   "url": "https://www.slowtwitch.com/triathlon/how-to-race-a-sold-out-ironman-event/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T21:21:29Z",
+   "kind": "news",
+   "series": [
+    "70.3",
+    "IRONMAN"
+   ],
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-3085fb8eb4",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The Runner’s World 2027 Half Marathon and Marathon Calendar",
+   "url": "https://www.runnersworld.com/races-places/a74182621/2027-race-calendar/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T19:54:01Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-134787d5f1",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Ireland and Mongolia among nations hosting debut events on 2027 UCI Gravel World Series calendar",
+   "url": "https://www.cyclingnews.com/pro-cycling/racing/ireland-and-mongolia-among-nations-hosting-debut-events-on-2027-uci-gravel-world-series-calendar/",
+   "date": "2026-12-22",
+   "published": "2026-12-22T19:46:52Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
   {
    "id": "runnersworld-eb45166618",
    "section": "other",
@@ -13758,7 +13849,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-22T03:42:16Z"
+   "links_checked": "2026-12-23T03:07:45Z"
   },
   "T100": {
    "F": {
@@ -13777,7 +13868,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-22T03:42:16Z"
+   "links_checked": "2026-12-23T03:07:45Z"
   },
   "Pro Series": {
    "F": {
