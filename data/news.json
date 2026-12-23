@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-23T03:07:45Z",
+  "updated_at": "2026-12-23T17:45:35Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-23T03:07:45Z",
+    "checked": "2026-12-23T17:45:35Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-23T03:07:45Z",
+    "checked": "2026-12-23T17:45:35Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-23T03:07:45Z",
+    "checked": "2026-12-23T17:45:35Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-23T03:07:45Z",
+    "checked": "2026-12-23T17:45:35Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-23T03:07:45Z",
+    "checked": "2026-12-23T17:45:35Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-23T03:07:45Z",
+    "checked": "2026-12-23T17:45:35Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-23T03:07:45Z",
+    "checked": "2026-12-23T17:45:35Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-23T03:07:45Z",
+    "checked": "2026-12-23T17:45:35Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-23T03:07:45Z",
+    "checked": "2026-12-23T17:45:35Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
-    "items": 363,
+    "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-23T03:07:45Z",
+    "checked": "2026-12-23T17:45:35Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 248,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-23T03:07:45Z",
+    "checked": "2026-12-23T17:45:35Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-23T03:07:45Z",
+   "daily": "2026-12-23T17:45:35Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,276 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-4fd59c8af2",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Two new coaches join Modern Adventure Factor Racing for season start in Colombia after 'debut season that exceeded expectations'",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/two-new-coaches-join-modern-adventure-factor-racing-for-season-start-in-colombia-after-debut-season-that-exceeded-expectations/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T17:37:53Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "triathlete-1179ba9e24",
+   "section": "other",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "The Best Triathlon Gear of 2026 Across 9 Major Categories",
+   "url": "https://www.triathlete.com/gear/2026-triathlon-gear-of-the-year/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T17:37:21Z",
+   "category": "gear",
+   "sub": "Bikes",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-9fc9d1cd76",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Luxury, melodrama, and a WorldTour vision – Reflections from Tudor Pro Cycling'straining camp as Cancellara's team try to balance long-term ambition with short-term pragmatism",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/luxury-melodrama-and-a-worldtour-vision-reflections-from-tudor-pro-cyclings-training-camp-as-cancellaras-team-try-to-balance-long-term-ambition-with-short-term-pragmatism/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T15:59:23Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "slowtwitch-8ba7d8125d",
+   "section": "other",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "5 Quick and Dirty Swim Sessions for the Holiday Season",
+   "url": "https://www.slowtwitch.com/training/5-quick-and-dirty-swim-sessions-for-the-holiday-season/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T15:51:00Z",
+   "category": "industry",
+   "sub": "Brands",
+   "sports": [
+    "tri",
+    "swim"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-1fc46d8181",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Campagnolo tweak board of directors bringing in more talent from outside the family company's core",
+   "url": "https://www.cyclingnews.com/cycling-tech-components/campagnolo-tweak-board-of-directors-bringing-in-more-talent-from-outside-the-family-companys-core/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T15:42:56Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "220-55fb1b6341",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Why you’re using the treadmill wrong and how to get the most out of it",
+   "url": "https://www.220triathlon.com/training/treadmill-running-tips-wahoo",
+   "date": "2026-12-23",
+   "published": "2026-12-23T15:38:26Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-23c649c118",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "X2O Trofee Loenhout: Joris Nieuwenhuis flawless through mud to secure elite men's victory",
+   "url": "https://www.cyclingnews.com/races/x2o-trofee-loenhout-azencross-2026/elite-men/results/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T15:20:39Z",
+   "pro_ids": [
+    "kat-matthews"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-a8e3b19be3",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Brooks’s Adrenaline GTS 26 Is Our Best Overall Stability Trainer—and a Smart Start for New Runners",
+   "url": "https://www.runnersworld.com/gear/a74720632/brooks-adrenaline-gts-26-review/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T14:00:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "cyclingnews-bca8eb01ec",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "X2O Trofee Loenhout: Lucinda Brand powers her way to a second consecutive victory after brilliant fight at Azencross",
+   "url": "https://www.cyclingnews.com/races/x2o-trofee-loenhout-azencross-2026/elite-women/results/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T13:56:52Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-24a030731a",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Running the Same Splits in Winter Could Cost You. Here’s How to Adjust Your Paces to Get Faster in the Cold.",
+   "url": "https://www.runnersworld.com/training/a74747031/winter-running-pace-adjustments/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T13:00:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-82c338844c",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Bose Ultra Open Earbuds (Gen 2) Review: Comfy, Cute, and Built for the Long Run",
+   "url": "https://www.runnersworld.com/gear/a74722556/bose-ultra-open-earbuds-second-generation-review/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T13:00:00Z",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "trihour-b7423e5c9c",
+   "section": "commentary",
+   "type": "episode",
+   "source": "The Triathlon Hour",
+   "source_id": "trihour",
+   "title": "The First Ever Christmas Spectacular!",
+   "url": "https://howtheytrain.podbean.com/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T13:00:00Z",
+   "kind": "podcast",
+   "minutes": 423
+  },
+  {
+   "id": "cyclingnews-722c7193a4",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Netcompany Ineos complete their 2027 roster with late signings of German duo",
+   "url": "https://www.cyclingnews.com/pro-cycling/transfers/netcompany-ineos-complete-their-2027-roster-with-late-signings-of-german-duo/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T10:36:55Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "220-ca2614db8e",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "I’ve tested hundreds of triathlon wetsuits as an open-water swim coach, but these are my top 11 for 2026",
+   "url": "https://www.220triathlon.com/gear/swim/wetsuits/best-triathlon-wetsuits",
+   "date": "2026-12-23",
+   "published": "2026-12-23T08:35:23Z",
+   "category": "gear",
+   "sub": "Swim",
+   "sports": [
+    "tri"
+   ],
+   "tested": true,
+   "minutes": 21
+  },
+  {
+   "id": "220-c2dad305c9",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "The best strength exercises for triathletes – and why they’re important, according to a physio",
+   "url": "https://www.220triathlon.com/training/what-are-the-best-strength-training-exercises-for-triathletes",
+   "date": "2026-12-23",
+   "published": "2026-12-23T08:15:23Z",
+   "category": "training",
+   "sub": "Science",
+   "sports": [
+    "tri",
+    "swim"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
   {
    "id": "cyclingnews-ffd7c9a7a5",
    "section": "other",
@@ -13226,107 +13496,6 @@
     "T100"
    ],
    "minutes": 105
-  },
-  {
-   "id": "protrinews-ee47c40483",
-   "section": "commentary",
-   "type": "episode",
-   "source": "Pro Tri News",
-   "source_id": "protrinews",
-   "title": "Episode 302: THE IRONMAN WR WITH MAGNUS DITLEV",
-   "url": "https://protrinews.buzzsprout.com/",
-   "date": "2026-11-08",
-   "published": "2026-11-08T22:20:21Z",
-   "kind": "podcast",
-   "pro_ids": [
-    "alanis-siffert",
-    "magnus-ditlev",
-    "matt-hanson"
-   ],
-   "series": [
-    "IRONMAN",
-    "T100",
-    "WTCS"
-   ],
-   "minutes": 96
-  },
-  {
-   "id": "ttl-f2504e223d",
-   "section": "commentary",
-   "type": "episode",
-   "source": "That Triathlon Life",
-   "source_id": "ttl",
-   "title": "How Heather Jackson won the 2026 Javelina Jundred with Eric and Nick pacing and crewing",
-   "url": "https://thattriathlonlife.com/",
-   "date": "2026-11-05",
-   "published": "2026-11-05T08:00:00Z",
-   "kind": "podcast",
-   "minutes": 61
-  },
-  {
-   "id": "trihour-1b48d71481",
-   "section": "commentary",
-   "type": "episode",
-   "source": "The Triathlon Hour",
-   "source_id": "trihour",
-   "title": "We Are Back With Problems To Talk About!",
-   "url": "https://howtheytrain.podbean.com/",
-   "date": "2026-11-02",
-   "published": "2026-11-02T01:00:00Z",
-   "kind": "podcast",
-   "pro_ids": [
-    "kristian-blummenfelt"
-   ],
-   "series": [
-    "T100"
-   ],
-   "minutes": 117
-  },
-  {
-   "id": "protrinews-ba109b9bd8",
-   "section": "commentary",
-   "type": "episode",
-   "source": "Pro Tri News",
-   "source_id": "protrinews",
-   "title": "Episode 301: Hot Takes Heaven",
-   "url": "https://protrinews.buzzsprout.com/",
-   "date": "2026-11-01",
-   "published": "2026-11-01T21:48:26Z",
-   "kind": "podcast",
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 78
-  },
-  {
-   "id": "ttl-04d65ba489",
-   "section": "commentary",
-   "type": "episode",
-   "source": "That Triathlon Life",
-   "source_id": "ttl",
-   "title": "When to push through a triathlon niggle, longevity in endurance sport, and more!",
-   "url": "https://thattriathlonlife.com/",
-   "date": "2026-10-29",
-   "published": "2026-10-29T07:00:00Z",
-   "kind": "podcast",
-   "series": [
-    "70.3",
-    "IRONMAN"
-   ],
-   "minutes": 60
-  },
-  {
-   "id": "protrinews-3d369abee5",
-   "section": "commentary",
-   "type": "episode",
-   "source": "Pro Tri News",
-   "source_id": "protrinews",
-   "title": "Episode 300: IMWC Kona Recap",
-   "url": "https://protrinews.buzzsprout.com/",
-   "date": "2026-10-26",
-   "published": "2026-10-26T19:05:12Z",
-   "kind": "podcast",
-   "minutes": 68
   }
  ],
  "standings": [
