@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-24T03:01:25Z",
+  "updated_at": "2026-12-24T17:34:19Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-24T03:01:25Z",
+    "checked": "2026-12-24T17:34:19Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-24T03:01:25Z",
+    "checked": "2026-12-24T17:34:19Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-24T03:01:25Z",
+    "checked": "2026-12-24T17:34:19Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-24T03:01:25Z",
+    "checked": "2026-12-24T17:34:19Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-24T03:01:25Z",
+    "checked": "2026-12-24T17:34:19Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-24T03:01:25Z",
+    "checked": "2026-12-24T17:34:19Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-24T03:01:25Z",
+    "checked": "2026-12-24T17:34:19Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-24T03:01:25Z",
+    "checked": "2026-12-24T17:34:19Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-24T03:01:25Z",
+    "checked": "2026-12-24T17:34:19Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-24T03:01:25Z",
+    "checked": "2026-12-24T17:34:19Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
-    "items": 248,
+    "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-24T03:01:25Z",
+    "checked": "2026-12-24T17:34:19Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-24T03:01:25Z",
+   "daily": "2026-12-24T17:34:19Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,221 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "slowtwitch-5534bfea23",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "IRONMAN’s Record Year Fuelled By Younger Athletes",
+   "url": "https://www.slowtwitch.com/triathlon/ironmans-record-year-fuelled-by-younger-athletes/",
+   "date": "2026-12-24",
+   "published": "2026-12-24T17:21:33Z",
+   "kind": "news",
+   "series": [
+    "70.3",
+    "IRONMAN"
+   ],
+   "minutes": 5
+  },
+  {
+   "id": "cyclingnews-99f529e014",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'On their 100% top level it's almost impossible to beat them' - Thibau Nys realistic ahead of cyclo-cross World Cup battles against Mathieu van der Poel and Wout van Aert",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/on-their-100-percent-top-level-its-almost-impossible-to-beat-them-thibau-nys-realistic-ahead-of-cyclo-cross-world-cup-battles-against-mathieu-van-der-poel-and-wout-van-aert/",
+   "date": "2026-12-24",
+   "published": "2026-12-24T14:20:09Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-4f2805aad8",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Build Your Running Base With This 8-Week Training Plan",
+   "url": "https://www.runnersworld.com/training/a74784568/8-week-running-base-plan/",
+   "date": "2026-12-24",
+   "published": "2026-12-24T14:10:42Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-bc2b85aca1",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I want to consolidate my position at the top of the sport' – Cameron Mason extends contract with 777tv",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/i-want-to-consolidate-my-position-at-the-top-of-the-sport-cameron-mason-extends-contract-with-777tv/",
+   "date": "2026-12-24",
+   "published": "2026-12-24T13:25:17Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "220-4308f24a3b",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Is your festive swim safe? Here are the RLSS-approved tips you need to follow",
+   "url": "https://www.220triathlon.com/news/festive-swim-safety-advice",
+   "date": "2026-12-24",
+   "published": "2026-12-24T13:20:00Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri",
+    "swim"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "220-9f0b244de5",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "The best (last-minute!) festive races for 2026",
+   "url": "https://www.220triathlon.com/news/best-festive-races",
+   "date": "2026-12-24",
+   "published": "2026-12-24T12:53:23Z",
+   "category": "gear",
+   "sub": "Swim",
+   "sports": [
+    "swim",
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "cyclingnews-4b06ea07f0",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Can you name every Grand Tour stage winner from 2026?",
+   "url": "https://www.cyclingnews.com/cycling-culture/can-you-name-every-grand-tour-stage-winner-from-2026/",
+   "date": "2026-12-24",
+   "published": "2026-12-24T12:00:00Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "220-19e44a5f7c",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "I’m training for my first full-distance triathlon, and the Zwift Ride has made cycling throughout winter even easier",
+   "url": "https://www.220triathlon.com/gear/bike/accessories/turbo-trainers/zwift-ride-bike-review",
+   "date": "2026-12-24",
+   "published": "2026-12-24T11:50:43Z",
+   "category": "training",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "220-dbcbb8b431",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Qatar confirmed to host Triathlon World Tour Finals until 2029 with over $5 million up for grabs in prize money",
+   "url": "https://www.220triathlon.com/news/qatar-hosts-t100-until-2029",
+   "date": "2026-12-24",
+   "published": "2026-12-24T11:39:01Z",
+   "kind": "news",
+   "pro_ids": [
+    "julie-derron"
+   ],
+   "series": [
+    "T100"
+   ],
+   "minutes": 3
+  },
+  {
+   "id": "cyclingnews-b7098fc554",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "How on earth does anyone complete the Rapha Festive 500? Here’s why we aren’t even trying",
+   "url": "https://www.cyclingnews.com/cycling-culture/how-on-earth-does-anyone-complete-the-rapha-festive-500-heres-why-we-arent-even-trying/",
+   "date": "2026-12-24",
+   "published": "2026-12-24T09:00:00Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "ttl-ae43af1721",
+   "section": "commentary",
+   "type": "episode",
+   "source": "That Triathlon Life",
+   "source_id": "ttl",
+   "title": "Rollers, Heat Training, Altitude, and a Christmas Spelling Bee: Your Winter Training Questions, and more!",
+   "url": "https://thattriathlonlife.com/",
+   "date": "2026-12-24",
+   "published": "2026-12-24T08:00:00Z",
+   "kind": "podcast",
+   "series": [
+    "IRONMAN"
+   ],
+   "minutes": 62
+  },
+  {
+   "id": "220-8c4e34193c",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "We’ve been running all year, and these are the 12 best running sunglasses for all terrains and weather",
+   "url": "https://www.220triathlon.com/gear/run/best-running-sunglasses",
+   "date": "2026-12-24",
+   "published": "2026-12-24T06:13:47Z",
+   "category": "gear",
+   "sub": "Shoes",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 22
+  },
   {
    "id": "dcrainmaker-226590a2d6",
    "section": "other",
@@ -13243,242 +13458,6 @@
    "sports": [
     "tri",
     "swim"
-   ],
-   "tested": false
-  },
-  {
-   "id": "220-416688cd23",
-   "section": "other",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "Take to the pool this off-season with these 10 pool drills to improve technique",
-   "url": "https://www.220triathlon.com/training/swim-training/10-essential-pool-swim-drills-for-triathletes",
-   "date": "2026-11-19",
-   "published": "2026-11-19T16:29:41Z",
-   "category": "industry",
-   "sub": "Brands",
-   "sports": [
-    "tri",
-    "swim"
-   ],
-   "tested": false,
-   "minutes": 12
-  },
-  {
-   "id": "dcrainmaker-3ca93e9784",
-   "section": "other",
-   "type": "article",
-   "source": "DC Rainmaker",
-   "source_id": "dcrainmaker",
-   "title": "Tacx Nera Smart Trainer In-Depth Review: Consistently Inconsistent",
-   "url": "https://www.dcrainmaker.com/2026/11/tacx-nera-smart-trainer-in-depth-review.html",
-   "date": "2026-11-19",
-   "published": "2026-11-19T13:18:39Z",
-   "category": "gear",
-   "sub": "Wheels",
-   "sports": [
-    "bike",
-    "tri",
-    "gravel"
-   ],
-   "tested": true,
-   "minutes": 31
-  },
-  {
-   "id": "ttl-bff5c70ddf",
-   "section": "commentary",
-   "type": "episode",
-   "source": "That Triathlon Life",
-   "source_id": "ttl",
-   "title": "UTMB Pacific Trails 50K ultramarathon race recap with Nick and Eric, ultra fueling, gas station snacks, and more!",
-   "url": "https://thattriathlonlife.com/",
-   "date": "2026-11-19",
-   "published": "2026-11-19T08:00:00Z",
-   "kind": "podcast",
-   "minutes": 64
-  },
-  {
-   "id": "triathlete-fd803b002c",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "Triathlon as the New Run Club: Community Without “Bro Culture”",
-   "url": "https://www.triathlete.com/culture/news/triathlon-clubs-prioritizing-inclusion-and-social-connection/",
-   "date": "2026-11-18",
-   "published": "2026-11-18T13:16:41Z",
-   "category": "industry",
-   "sub": "Brands",
-   "sports": [
-    "tri"
-   ],
-   "tested": false
-  },
-  {
-   "id": "triathlete-c5b9b6e7cb",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "The Anti-Movement Core Routine Every Runner Needs",
-   "url": "https://www.triathlete.com/training/the-anti-movement-core-routine-every-runner-needs/",
-   "date": "2026-11-18",
-   "published": "2026-11-18T13:00:40Z",
-   "category": "industry",
-   "sub": "Brands",
-   "sports": [
-    "tri"
-   ],
-   "tested": false
-  },
-  {
-   "id": "triathlete-d6717dfc53",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "Is Your AI Strength Plan Wasting Your Time? A Coach Weighs In",
-   "url": "https://www.triathlete.com/training/a-triathlon-coach-outlines-key-strength-training-exercises/",
-   "date": "2026-11-17",
-   "published": "2026-11-17T13:10:08Z",
-   "category": "training",
-   "sports": [
-    "tri",
-    "swim"
-   ],
-   "tested": false
-  },
-  {
-   "id": "protrinews-efddd9849d",
-   "section": "commentary",
-   "type": "episode",
-   "source": "Pro Tri News",
-   "source_id": "protrinews",
-   "title": "Episode 303: Influencers vs Pro Athletes",
-   "url": "https://protrinews.buzzsprout.com/",
-   "date": "2026-11-16",
-   "published": "2026-11-16T22:47:20Z",
-   "kind": "podcast",
-   "race_ids": [
-    "wtcs-hudayriyat-island-abu-dhabi-2026"
-   ],
-   "series": [
-    "IRONMAN",
-    "T100",
-    "WTCS"
-   ],
-   "minutes": 70,
-   "timestamp": "07:00"
-  },
-  {
-   "id": "triathlete-4062464263",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "2026 Holiday Gift Guide: How Our Editors Played Santa For Our Contributors",
-   "url": "https://www.triathlete.com/gear/best-triathlon-gifts/",
-   "date": "2026-11-16",
-   "published": "2026-11-16T15:34:21Z",
-   "category": "industry",
-   "sub": "Brands",
-   "sports": [
-    "tri"
-   ],
-   "tested": false
-  },
-  {
-   "id": "trihour-06bb216c02",
-   "section": "commentary",
-   "type": "episode",
-   "source": "The Triathlon Hour",
-   "source_id": "trihour",
-   "title": "Triathlon Hills We Will Die On",
-   "url": "https://howtheytrain.podbean.com/",
-   "date": "2026-11-16",
-   "published": "2026-11-16T00:00:00Z",
-   "kind": "podcast",
-   "series": [
-    "T100"
-   ],
-   "minutes": 98
-  },
-  {
-   "id": "triathlete-0559396ad4",
-   "section": "commentary",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "Wilde Wins Second Race of Weekend as Taylor-Brown Takes Down Derron at T100 Dubai",
-   "url": "https://www.triathlete.com/culture/news/wilde-wins-second-race-of-weekend-as-taylor-brown-takes-down-derron-at-t100-dubai/",
-   "date": "2026-11-15",
-   "published": "2026-11-15T00:55:09Z",
-   "kind": "recap",
-   "race_ids": [
-    "wtcs-hudayriyat-island-abu-dhabi-2026"
-   ],
-   "pro_ids": [
-    "georgia-taylor-brown",
-    "hayden-wilde",
-    "julie-derron",
-    "nicole-van-der-kaay"
-   ],
-   "series": [
-    "T100",
-    "WTCS"
-   ],
-   "minutes": 1
-  },
-  {
-   "id": "triathlete-78e18f6b69",
-   "section": "commentary",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "Isakova and Hidalgo Win Final WTCS Races in Abu Dhabi, Jorgensen Podiums",
-   "url": "https://www.triathlete.com/culture/news/wtcs-abudhabi-2026-results/",
-   "date": "2026-11-13",
-   "published": "2026-11-13T19:08:31Z",
-   "kind": "recap",
-   "pro_ids": [
-    "diana-isakova",
-    "gwen-jorgensen",
-    "miguel-hidalgo"
-   ],
-   "series": [
-    "WTCS"
-   ]
-  },
-  {
-   "id": "triathlete-17984d7647",
-   "section": "commentary",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "Magnus Ditlev Tells Us How He Traded Calamity in Kona for Glory in Florida",
-   "url": "https://www.triathlete.com/culture/news/magnus-ditlev-talks-about-his-fastest-ever-ironman-time-in-florida/",
-   "date": "2026-11-13",
-   "published": "2026-11-13T13:50:35Z",
-   "kind": "news",
-   "pro_ids": [
-    "magnus-ditlev"
-   ]
-  },
-  {
-   "id": "triathlete-7f551e27bd",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "8 Sugar-Free Electrolyte Powders That Don’t Suck",
-   "url": "https://www.triathlete.com/nutrition/no-sugar-electrolyte-powders/",
-   "date": "2026-11-13",
-   "published": "2026-11-13T12:53:03Z",
-   "category": "industry",
-   "sub": "Brands",
-   "sports": [
-    "tri"
    ],
    "tested": false
   }
