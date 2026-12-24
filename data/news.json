@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-23T17:45:35Z",
+  "updated_at": "2026-12-24T03:01:25Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-23T17:45:35Z",
+    "checked": "2026-12-24T03:01:25Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-23T17:45:35Z",
+    "checked": "2026-12-24T03:01:25Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-23T17:45:35Z",
+    "checked": "2026-12-24T03:01:25Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-23T17:45:35Z",
+    "checked": "2026-12-24T03:01:25Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-23T17:45:35Z",
+    "checked": "2026-12-24T03:01:25Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-23T17:45:35Z",
+    "checked": "2026-12-24T03:01:25Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-23T17:45:35Z",
+    "checked": "2026-12-24T03:01:25Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-23T17:45:35Z",
+    "checked": "2026-12-24T03:01:25Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-23T17:45:35Z",
+    "checked": "2026-12-24T03:01:25Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-23T17:45:35Z",
+    "checked": "2026-12-24T03:01:25Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 248,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-23T17:45:35Z",
+    "checked": "2026-12-24T03:01:25Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-23T17:45:35Z",
+   "daily": "2026-12-24T03:01:25Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,120 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "dcrainmaker-226590a2d6",
+   "section": "other",
+   "type": "article",
+   "source": "DC Rainmaker",
+   "source_id": "dcrainmaker",
+   "title": "The Massive 2026 Sportswatch Year in Review with DesFit",
+   "url": "https://www.dcrainmaker.com/2026/12/massive-2026-sportswatch-year-review-desfit.html",
+   "date": "2026-12-23",
+   "published": "2026-12-23T23:44:24Z",
+   "category": "gear",
+   "sub": "Wearables",
+   "sports": [
+    "tri",
+    "bike",
+    "run"
+   ],
+   "tested": true,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-2e5eb9bca5",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'Crazy atmosphere gives you an extra shot of adrenaline' - Junior women's Pan-Am and US cyclo-cross champion mounts charge for world titles",
+   "url": "https://www.cyclingnews.com/pro-cycling/emerging-talents/crazy-atmosphere-gives-you-an-extra-shot-of-adrenaline-junior-womens-pan-am-and-us-cyclo-cross-champion-mounts-charge-for-world-titles/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T21:21:15Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "slowtwitch-129187065a",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Triathlon World Tour Moves to Single-Day T50 World Championship",
+   "url": "https://www.slowtwitch.com/triathlon/triathlon-world-tour-moves-to-single-day-t50-world-championship/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T21:06:57Z",
+   "kind": "news",
+   "series": [
+    "T100",
+    "WTCS"
+   ],
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-f7b52d8b9a",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Private Marathon Pacers Are Big Business. But What Are You Actually Paying For?",
+   "url": "https://www.runnersworld.com/news/a74784710/private-marathon-pacers-china/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T20:55:06Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "triathlete-e845ef08a8",
+   "section": "other",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "2026’s Most Inspiring Age-Group Triathletes",
+   "url": "https://www.triathlete.com/culture/people/most-inspiring-age-group-stories-of-2026/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T19:46:37Z",
+   "series": [
+    "70.3"
+   ],
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "slowtwitch-9ff8da02b4",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Garmin Edge 1060 Initial Review: Is It Time to Upgrade?",
+   "url": "https://www.slowtwitch.com/cycling/garmin-edge-1060-initial-review/",
+   "date": "2026-12-23",
+   "published": "2026-12-23T19:07:43Z",
+   "kind": "news",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "series": [
+    "IRONMAN"
+   ],
+   "minutes": 9
+  },
   {
    "id": "cyclingnews-4fd59c8af2",
    "section": "other",
@@ -13367,135 +13481,6 @@
     "tri"
    ],
    "tested": false
-  },
-  {
-   "id": "triathlete-3ca9bf4dc0",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "What Top Tri Coaches Fix Between November and March",
-   "url": "https://www.triathlete.com/training/what-top-tri-coaches-fix-between-november-and-march/",
-   "date": "2026-11-12",
-   "published": "2026-11-12T14:45:45Z",
-   "category": "industry",
-   "sub": "Brands",
-   "sports": [
-    "tri"
-   ],
-   "tested": false
-  },
-  {
-   "id": "triathlete-2f5bb9e1d7",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "Turn Your Pool Workout Into Playtime With These Game-Inspired Exercises",
-   "url": "https://www.triathlete.com/training/workouts/swim-workouts-for-triathletes-that-feel-like-games/",
-   "date": "2026-11-12",
-   "published": "2026-11-12T13:09:51Z",
-   "category": "training",
-   "sports": [
-    "tri",
-    "swim"
-   ],
-   "tested": false
-  },
-  {
-   "id": "ttl-2e3bf8bcfa",
-   "section": "commentary",
-   "type": "episode",
-   "source": "That Triathlon Life",
-   "source_id": "ttl",
-   "title": "How fast were we at our first triathlon? Would Paula pick Olympics or Kona? And more!",
-   "url": "https://thattriathlonlife.com/",
-   "date": "2026-11-12",
-   "published": "2026-11-12T08:00:00Z",
-   "kind": "podcast",
-   "pro_ids": [
-    "magnus-ditlev",
-    "taylor-knibb",
-    "vincent-luis"
-   ],
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 70
-  },
-  {
-   "id": "triathlete-f8aabf3f8e",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "Our 30 Unwritten Rules of Triathlon",
-   "url": "https://www.triathlete.com/culture/news/our-30-unwritten-rules-of-triathlon/",
-   "date": "2026-11-11",
-   "published": "2026-11-11T13:03:18Z",
-   "category": "industry",
-   "sub": "Rules",
-   "sports": [
-    "tri"
-   ],
-   "tested": false
-  },
-  {
-   "id": "triathlete-08ffa0d759",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "I Got Shingles Training for a Marathon. I’m Not the Only One.",
-   "url": "https://www.triathlete.com/training/shingles-and-running/",
-   "date": "2026-11-11",
-   "published": "2026-11-11T13:00:15Z",
-   "category": "training",
-   "sub": "Science",
-   "sports": [
-    "tri"
-   ],
-   "tested": false
-  },
-  {
-   "id": "triathlete-b5b78c6dec",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "Stocking-Ready Tri Gifts $20 and Under",
-   "url": "https://www.triathlete.com/gear/stocking-stuffers-for-triathletes/",
-   "date": "2026-11-10",
-   "published": "2026-11-10T16:15:04Z",
-   "category": "industry",
-   "sub": "Brands",
-   "sports": [
-    "tri",
-    "swim"
-   ],
-   "tested": false
-  },
-  {
-   "id": "trihour-4619521e96",
-   "section": "commentary",
-   "type": "episode",
-   "source": "The Triathlon Hour",
-   "source_id": "trihour",
-   "title": "The Ironman World Record No One Saw Coming!",
-   "url": "https://howtheytrain.podbean.com/",
-   "date": "2026-11-09",
-   "published": "2026-11-09T01:00:00Z",
-   "kind": "podcast",
-   "pro_ids": [
-    "alanis-siffert",
-    "kristian-blummenfelt",
-    "magnus-ditlev"
-   ],
-   "series": [
-    "IRONMAN",
-    "T100"
-   ],
-   "minutes": 105
   }
  ],
  "standings": [
@@ -14018,7 +14003,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-23T03:07:45Z"
+   "links_checked": "2026-12-24T03:01:25Z"
   },
   "T100": {
    "F": {
@@ -14037,7 +14022,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-23T03:07:45Z"
+   "links_checked": "2026-12-24T03:01:25Z"
   },
   "Pro Series": {
    "F": {
