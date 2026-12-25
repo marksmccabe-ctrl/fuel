@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-24T17:34:19Z",
+  "updated_at": "2026-12-25T02:54:29Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-24T17:34:19Z",
+    "checked": "2026-12-25T02:54:29Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-24T17:34:19Z",
+    "checked": "2026-12-25T02:54:29Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-24T17:34:19Z",
+    "checked": "2026-12-25T02:54:29Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-24T17:34:19Z",
+    "checked": "2026-12-25T02:54:29Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-24T17:34:19Z",
+    "checked": "2026-12-25T02:54:29Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-24T17:34:19Z",
+    "checked": "2026-12-25T02:54:29Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-24T17:34:19Z",
+    "checked": "2026-12-25T02:54:29Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-24T17:34:19Z",
+    "checked": "2026-12-25T02:54:29Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-24T17:34:19Z",
+    "checked": "2026-12-25T02:54:29Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-24T17:34:19Z",
+    "checked": "2026-12-25T02:54:29Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-24T17:34:19Z",
+    "checked": "2026-12-25T02:54:29Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-24T17:34:19Z",
+   "daily": "2026-12-25T02:54:29Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,42 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "slowtwitch-5cccaf0bf7",
+   "section": "other",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "My Favorite 5 Pieces of Gear in 2026",
+   "url": "https://www.slowtwitch.com/triathlon/my-favorite-5-pieces-of-gear-in-2026/",
+   "date": "2026-12-24",
+   "published": "2026-12-24T21:16:37Z",
+   "category": "industry",
+   "sub": "Rules",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 10
+  },
+  {
+   "id": "cyclingnews-25509cf705",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'Fin wasn’t just an incredibly talented cyclist; he was also a really good friend' - 19-year-old Rory Gravelle named first recipient of scholarship to honour Finlay Tarling",
+   "url": "https://www.cyclingnews.com/pro-cycling/emerging-talents/fin-wasnt-just-an-incredibly-talented-cyclist-he-was-also-a-really-good-friend-19-year-old-rory-gravelle-named-first-recipient-of-scholarship-to-honour-finlay-tarling/",
+   "date": "2026-12-24",
+   "published": "2026-12-24T18:22:43Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
   {
    "id": "slowtwitch-5534bfea23",
    "section": "commentary",
@@ -13425,41 +13461,6 @@
    ],
    "tested": false,
    "minutes": 3
-  },
-  {
-   "id": "220-12da4704ff",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "Free half-Ironman training plans: Structure your training with our 2-month, 3-month and 6-month plans",
-   "url": "https://www.220triathlon.com/training/training-plans/free-ironman-70-3-training-plans",
-   "date": "2026-11-20",
-   "published": "2026-11-20T08:33:10Z",
-   "kind": "news",
-   "series": [
-    "70.3",
-    "IRONMAN"
-   ],
-   "minutes": 5
-  },
-  {
-   "id": "triathlete-570806252c",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "Reviewed: The EZ Hydro-Glide Swim Cap",
-   "url": "https://www.triathlete.com/gear/swim/reviewed-the-ez-hydro-glide-swim-cap/",
-   "date": "2026-11-19",
-   "published": "2026-11-19T21:03:54Z",
-   "category": "industry",
-   "sub": "Pricing",
-   "sports": [
-    "tri",
-    "swim"
-   ],
-   "tested": false
   }
  ],
  "standings": [
@@ -13982,7 +13983,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-24T03:01:25Z"
+   "links_checked": "2026-12-25T02:54:29Z"
   },
   "T100": {
    "F": {
@@ -14001,7 +14002,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-24T03:01:25Z"
+   "links_checked": "2026-12-25T02:54:29Z"
   },
   "Pro Series": {
    "F": {
