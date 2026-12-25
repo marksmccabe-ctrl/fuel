@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-25T02:54:29Z",
+  "updated_at": "2026-12-25T17:30:12Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-25T02:54:29Z",
+    "checked": "2026-12-25T17:30:12Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-25T02:54:29Z",
+    "checked": "2026-12-25T17:30:12Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-25T02:54:29Z",
+    "checked": "2026-12-25T17:30:12Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-25T02:54:29Z",
+    "checked": "2026-12-25T17:30:12Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-25T02:54:29Z",
+    "checked": "2026-12-25T17:30:12Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-25T02:54:29Z",
+    "checked": "2026-12-25T17:30:12Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-25T02:54:29Z",
+    "checked": "2026-12-25T17:30:12Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-25T02:54:29Z",
+    "checked": "2026-12-25T17:30:12Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-25T02:54:29Z",
+    "checked": "2026-12-25T17:30:12Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-25T02:54:29Z",
+    "checked": "2026-12-25T17:30:12Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-25T02:54:29Z",
+    "checked": "2026-12-25T17:30:12Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-25T02:54:29Z",
+   "daily": "2026-12-25T17:30:12Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,129 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "runnersworld-da206c8460",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Is It Ever Too Late for a Run? An Exercise Scientist Explains When and How to Squeeze In Evening Miles Without Wrecking Your Sleep",
+   "url": "https://www.runnersworld.com/training/a74746978/late-evening-runs/",
+   "date": "2026-12-25",
+   "published": "2026-12-25T17:00:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-c713022202",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Superprestige Heusden-Zolder: Joran Wyseure extends overall series lead with Christmas Day victory in elite men's race",
+   "url": "https://www.cyclingnews.com/races/superprestige-heuseden-zolder-2026/elite-men/results/",
+   "date": "2026-12-25",
+   "published": "2026-12-25T15:29:21Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-77c8899c31",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The Running Rules You Don’t Need to Follow",
+   "url": "https://www.runnersworld.com/training/a74790270/amazing-runners-world-show-episode-146/",
+   "date": "2026-12-25",
+   "published": "2026-12-25T14:00:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "cyclingnews-9029c1064a",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Superprestige Heusden-Zolder: Aniek van Alphen secures solo victory and overall series lead as Puck Pieterse navigates unlucky flat tire on return to cyclo-cross on Christmas Day",
+   "url": "https://www.cyclingnews.com/races/superprestige-heuseden-zolder-2026/elite-women/results/",
+   "date": "2026-12-25",
+   "published": "2026-12-25T13:55:53Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "220-4b1c6ae7fd",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Training, turkey and temptation: The triathlete’s (humorous) guide to surviving Christmas",
+   "url": "https://www.220triathlon.com/blog/martyn-brunts-guide-to-the-festive-season",
+   "date": "2026-12-25",
+   "published": "2026-12-25T08:50:39Z",
+   "kind": "news",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "minutes": 4
+  },
+  {
+   "id": "220-83c12f286a",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Sleigh your festive training with these Christmas energy balls",
+   "url": "https://www.220triathlon.com/training/nutrition-training/recipes/christmas-energy-balls-recipe",
+   "date": "2026-12-25",
+   "published": "2026-12-25T08:50:25Z",
+   "category": "training",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "cyclingnews-ccc9586ca4",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "The best photos of 2026 – The Cyclingnews team select the images that defined this season",
+   "url": "https://www.cyclingnews.com/pro-cycling/the-best-photos-of-2026-the-cyclingnews-team-select-the-images-that-defined-this-season/",
+   "date": "2026-12-25",
+   "published": "2026-12-25T08:00:00Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 12
+  },
   {
    "id": "slowtwitch-5cccaf0bf7",
    "section": "other",
@@ -13320,147 +13443,6 @@
    ],
    "tested": false,
    "minutes": 6
-  },
-  {
-   "id": "trihour-ca95d8a962",
-   "section": "commentary",
-   "type": "episode",
-   "source": "The Triathlon Hour",
-   "source_id": "trihour",
-   "title": "Does Lionel Sanders Have An Ironman Problem?",
-   "url": "https://howtheytrain.podbean.com/",
-   "date": "2026-11-23",
-   "published": "2026-11-23T01:00:00Z",
-   "kind": "podcast",
-   "pro_ids": [
-    "lisa-perterer"
-   ],
-   "series": [
-    "IRONMAN",
-    "T100"
-   ],
-   "minutes": 116
-  },
-  {
-   "id": "220-32b74df092",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "What’s the best Shokz headphones deal? Browse our favourite discounts now live for Black Friday",
-   "url": "https://www.220triathlon.com/news/shokz-headphones-black-friday",
-   "date": "2026-11-22",
-   "published": "2026-11-22T10:17:00Z",
-   "kind": "news",
-   "pro_ids": [
-    "sam-long"
-   ],
-   "minutes": 3
-  },
-  {
-   "id": "220-ccf8b09cd0",
-   "section": "other",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "Should you go swimming with a cold? Listen up, here’s the doctor’s advice",
-   "url": "https://www.220triathlon.com/training/injuries/should-you-go-swimming-with-a-cold",
-   "date": "2026-11-21",
-   "published": "2026-11-21T10:14:47Z",
-   "category": "industry",
-   "sub": "Events",
-   "sports": [
-    "tri"
-   ],
-   "tested": false,
-   "minutes": 8
-  },
-  {
-   "id": "triathlete-713aef4d93",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "The Real Grand Theft",
-   "url": "https://www.triathlete.com/culture/the-real-grand-theft/",
-   "date": "2026-11-20",
-   "published": "2026-11-20T22:57:45Z",
-   "category": "industry",
-   "sub": "Brands",
-   "sports": [
-    "tri"
-   ],
-   "tested": false
-  },
-  {
-   "id": "endurancebiz-32ae39c007",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "Greg Van Avermaet backs triathlon training app Stamina in US$2m seed round",
-   "url": "https://endurance.biz/2026/industry-news/greg-van-avermaet-backs-triathlon-training-app-stamina-in-us2m-seed-round/",
-   "date": "2026-11-20",
-   "published": "2026-11-20T12:03:09Z",
-   "series": [
-    "70.3",
-    "IRONMAN"
-   ],
-   "category": "industry",
-   "sub": "Qualifying",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "endurancebiz-77a387d646",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "British Triathlon launches ‘Go Further Together’, its strategy for growth to 2030",
-   "url": "https://endurance.biz/2026/industry-news/british-triathlon-launches-go-further-together-its-strategy-to-open-up-sport-by-2030/",
-   "date": "2026-11-20",
-   "published": "2026-11-20T11:09:00Z",
-   "series": [
-    "WTCS"
-   ],
-   "category": "industry",
-   "sub": "Events",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "endurancebiz-047e5ae7f2",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "Fast & furious: Supertri Enduro format adds elimination-style short-course racing for age-group triathletes",
-   "url": "https://endurance.biz/2026/industry-news/fast-furious-supertri-enduro-format-adds-elimination-style-short-course-racing-for-age-group-triathletes/",
-   "date": "2026-11-20",
-   "published": "2026-11-20T11:00:24Z",
-   "pro_ids": [
-    "sam-long"
-   ],
-   "category": "industry",
-   "sub": "Qualifying",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 3
   }
  ],
  "standings": [
