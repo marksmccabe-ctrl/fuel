@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-26T02:47:03Z",
+  "updated_at": "2026-12-26T16:46:36Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-26T02:47:03Z",
+    "checked": "2026-12-26T16:46:36Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-26T02:47:03Z",
+    "checked": "2026-12-26T16:46:36Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-26T02:47:03Z",
+    "checked": "2026-12-26T16:46:36Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,55 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-26T02:47:03Z",
+    "checked": "2026-12-26T16:46:36Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-26T02:47:03Z",
+    "checked": "2026-12-26T16:46:36Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-26T02:47:03Z",
+    "checked": "2026-12-26T16:46:36Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-26T02:47:03Z",
-    "ok": false,
-    "error": "no feed answered (https://endurance.biz/feed/: robots.txt says no; https://endurance.biz/: HTTP 0)"
+    "checked": "2026-12-26T16:46:36Z",
+    "feed": "https://endurance.biz/feed/",
+    "items": 20,
+    "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-26T02:47:03Z",
+    "checked": "2026-12-26T16:46:36Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-26T02:47:03Z",
+    "checked": "2026-12-26T16:46:36Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-26T02:47:03Z",
+    "checked": "2026-12-26T16:46:36Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-26T02:47:03Z",
+    "checked": "2026-12-26T16:46:36Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-26T02:47:03Z",
+   "daily": "2026-12-26T16:46:36Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1281,6 +1282,99 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-2a59179241",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "World Cup Gavere: Mathieu van der Poel drops Thibau Nys in thrilling final lap battle to keep winning streak alive",
+   "url": "https://www.cyclingnews.com/races/uci-cyclo-cross-world-cup-gavere-2026/elite-men/results/",
+   "date": "2026-12-26",
+   "published": "2026-12-26T15:31:23Z",
+   "pro_ids": [
+    "alberto-gonzalez-garcia"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-4c04cfcccf",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "World Cup Gavere: Another cyclo-cross masterclass nets Sara Casasola fifth straight victory, increases series overall lead",
+   "url": "https://www.cyclingnews.com/races/uci-cyclo-cross-world-cup-gavere-2026/elite-women/results/",
+   "date": "2026-12-26",
+   "published": "2026-12-26T13:56:51Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-1ed335f6ac",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Should Your Easy Run Pace Get Faster as Your Race Times Improve? Here’s What Experts Say",
+   "url": "https://www.runnersworld.com/training/a74750719/easy-run-pace-improvement/",
+   "date": "2026-12-26",
+   "published": "2026-12-26T13:00:00Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "220-0e1acefd3f",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "I had a professional triathlon bike fit – here’s what I learnt",
+   "url": "https://www.220triathlon.com/training/injuries/triathlon-bike-fit",
+   "date": "2026-12-26",
+   "published": "2026-12-26T08:50:16Z",
+   "kind": "news",
+   "pro_ids": [
+    "patrick-lange"
+   ],
+   "series": [
+    "IRONMAN"
+   ],
+   "minutes": 12
+  },
+  {
+   "id": "220-8c46b05164",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Eight things we learnt from watching the 2026 New York Marathon – and how you can use them in your own training",
+   "url": "https://www.220triathlon.com/news/what-you-can-learn-from-the-new-york-marathon",
+   "date": "2026-12-26",
+   "published": "2026-12-26T07:35:00Z",
+   "category": "training",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
   {
    "id": "runnersworld-da206c8460",
    "section": "other",
@@ -13328,102 +13422,6 @@
    ],
    "tested": false,
    "minutes": 4
-  },
-  {
-   "id": "dcrainmaker-bc1c9bbae5",
-   "section": "other",
-   "type": "article",
-   "source": "DC Rainmaker",
-   "source_id": "dcrainmaker",
-   "title": "COROS Vertix 4 In-Depth Review: Flashlight & Satellite Maps!",
-   "url": "https://www.dcrainmaker.com/2026/11/coros-vertix-4-in-depth-review-flashlight-satellite.html",
-   "date": "2026-11-24",
-   "published": "2026-11-24T13:00:00Z",
-   "category": "gear",
-   "sub": "Wearables",
-   "sports": [
-    "tri",
-    "bike",
-    "run",
-    "swim"
-   ],
-   "tested": true,
-   "minutes": 28
-  },
-  {
-   "id": "dcrainmaker-18ca898360",
-   "section": "other",
-   "type": "article",
-   "source": "DC Rainmaker",
-   "source_id": "dcrainmaker",
-   "title": "Heads Up: All Garmin Fenix 9 Models $100 Off!",
-   "url": "https://www.dcrainmaker.com/2026/11/heads-up-all-garmin-fenix-9-models-100-off.html",
-   "date": "2026-11-23",
-   "published": "2026-11-23T19:06:16Z",
-   "category": "gear",
-   "sub": "Wearables",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 5
-  },
-  {
-   "id": "220-77ad89e04d",
-   "section": "other",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "Five Black Friday tech deals you can’t miss: bag £500 off Wattbike and 20% off Wahoo now",
-   "url": "https://www.220triathlon.com/gear/tri-tech/black-friday-tech-deals",
-   "date": "2026-11-23",
-   "published": "2026-11-23T17:23:55Z",
-   "category": "gear",
-   "sub": "Wearables",
-   "sports": [
-    "tri"
-   ],
-   "tested": false,
-   "minutes": 4
-  },
-  {
-   "id": "dcrainmaker-cde75b5cb3",
-   "section": "other",
-   "type": "article",
-   "source": "DC Rainmaker",
-   "source_id": "dcrainmaker",
-   "title": "Best Smart Trainers Recommendation Guide: Winter 2026-2027",
-   "url": "https://www.dcrainmaker.com/2026/11/best-cycling-smart-trainers-recommendation-guide.html",
-   "date": "2026-11-23",
-   "published": "2026-11-23T14:56:50Z",
-   "category": "gear",
-   "sub": "Wheels",
-   "sports": [
-    "bike",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 19
-  },
-  {
-   "id": "220-78c38095b6",
-   "section": "other",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "What are the best road cycling shoes for racking up the miles? I put seven to the test",
-   "url": "https://www.220triathlon.com/gear/bike/bike-shoes/best-road-bike-shoes-reviewed",
-   "date": "2026-11-23",
-   "published": "2026-11-23T13:56:50Z",
-   "category": "gear",
-   "sub": "Shoes",
-   "sports": [
-    "run"
-   ],
-   "tested": false,
-   "minutes": 14
   }
  ],
  "standings": [
