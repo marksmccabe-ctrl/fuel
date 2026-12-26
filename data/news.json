@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-25T17:30:12Z",
+  "updated_at": "2026-12-26T02:47:03Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-25T17:30:12Z",
+    "checked": "2026-12-26T02:47:03Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-25T17:30:12Z",
+    "checked": "2026-12-26T02:47:03Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-25T17:30:12Z",
+    "checked": "2026-12-26T02:47:03Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,55 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-25T17:30:12Z",
+    "checked": "2026-12-26T02:47:03Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-25T17:30:12Z",
+    "checked": "2026-12-26T02:47:03Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-25T17:30:12Z",
+    "checked": "2026-12-26T02:47:03Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-25T17:30:12Z",
-    "feed": "https://endurance.biz/feed/",
-    "items": 20,
-    "ok": true
+    "checked": "2026-12-26T02:47:03Z",
+    "ok": false,
+    "error": "no feed answered (https://endurance.biz/feed/: robots.txt says no; https://endurance.biz/: HTTP 0)"
    },
    "protrinews": {
-    "checked": "2026-12-25T17:30:12Z",
+    "checked": "2026-12-26T02:47:03Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-25T17:30:12Z",
+    "checked": "2026-12-26T02:47:03Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-25T17:30:12Z",
+    "checked": "2026-12-26T02:47:03Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-25T17:30:12Z",
+    "checked": "2026-12-26T02:47:03Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-25T17:30:12Z",
+   "daily": "2026-12-26T02:47:03Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -13425,24 +13424,6 @@
    ],
    "tested": false,
    "minutes": 14
-  },
-  {
-   "id": "triathlete-eb29bf6526",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "What Triathlete Editors Are Buying This Black Friday",
-   "url": "https://www.triathlete.com/gear/black-friday-deals-the-triathlete-editors-are-shopping/",
-   "date": "2026-11-23",
-   "published": "2026-11-23T13:36:59Z",
-   "category": "industry",
-   "sub": "Brands",
-   "sports": [
-    "tri"
-   ],
-   "tested": false,
-   "minutes": 6
   }
  ],
  "standings": [
@@ -13965,7 +13946,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-25T02:54:29Z"
+   "links_checked": "2026-12-26T02:47:03Z"
   },
   "T100": {
    "F": {
@@ -13984,7 +13965,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-25T02:54:29Z"
+   "links_checked": "2026-12-26T02:47:03Z"
   },
   "Pro Series": {
    "F": {
