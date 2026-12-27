@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-27T02:17:49Z",
+  "updated_at": "2026-12-27T17:16:37Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-27T02:17:49Z",
+    "checked": "2026-12-27T17:16:37Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-27T02:17:49Z",
+    "checked": "2026-12-27T17:16:37Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-27T02:17:49Z",
+    "checked": "2026-12-27T17:16:37Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-27T02:17:49Z",
+    "checked": "2026-12-27T17:16:37Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-27T02:17:49Z",
+    "checked": "2026-12-27T17:16:37Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-27T02:17:49Z",
+    "checked": "2026-12-27T17:16:37Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-27T02:17:49Z",
+    "checked": "2026-12-27T17:16:37Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-27T02:17:49Z",
+    "checked": "2026-12-27T17:16:37Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-27T02:17:49Z",
+    "checked": "2026-12-27T17:16:37Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-27T02:17:49Z",
+    "checked": "2026-12-27T17:16:37Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-27T02:17:49Z",
+    "checked": "2026-12-27T17:16:37Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-27T02:17:49Z",
+   "daily": "2026-12-27T17:16:37Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,225 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-d3d726f2be",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "‘It's even more fun if you can compete to win’ - Wout van Aert on ending nearly two-year cyclo-cross win drought at Namur World Cup",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/its-even-more-fun-if-you-can-compete-to-win-wout-van-aert-on-ending-nearly-two-year-cyclo-cross-win-drought-at-namur-world-cup/",
+   "date": "2026-12-27",
+   "published": "2026-12-27T16:54:33Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-0ec44d4e87",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "‘It was already a really long streak, so I can just be happy’ - Sara Carasola as five-race World Cup-winning run ends at Namur",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/it-was-already-a-really-long-streak-so-i-can-just-be-happy-sara-carasola-as-five-race-world-cup-winning-run-ends-at-namur/",
+   "date": "2026-12-27",
+   "published": "2026-12-27T16:31:42Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-cef412d011",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "World Cup Namur: Wout van Aert overcomes a crash and broken shoe to take solo victory",
+   "url": "https://www.cyclingnews.com/races/uci-cyclo-cross-world-cup-namur-2026/elite-men/results/",
+   "date": "2026-12-27",
+   "published": "2026-12-27T15:24:02Z",
+   "pro_ids": [
+    "alberto-gonzalez-garcia"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-d9a4f0326f",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'No one should have to fear for their safety just because they choose to ride a bike' - Groupama-FDJ United's Kevin Geniets injured following altercation with driver",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/no-one-should-have-to-fear-for-their-safety-just-because-they-choose-to-ride-a-bike-groupama-fdj-uniteds-kevin-geniets-injured-following-altercation-with-driver/",
+   "date": "2026-12-27",
+   "published": "2026-12-27T13:39:03Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-c75cf1d6d5",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "World Cup Namur: Lucinda Brand storms to first victory of the season as overall leader Sara Casasola falters",
+   "url": "https://www.cyclingnews.com/races/uci-cyclo-cross-world-cup-namur-2026/elite-women/results/",
+   "date": "2026-12-27",
+   "published": "2026-12-27T13:33:07Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-3db9612cff",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Now’s the Time to Plan Your 2027 Training Calendar. Here’s How to Structure the Year for Your Best Performances.",
+   "url": "https://www.runnersworld.com/training/a74733553/running-periodization-plan/",
+   "date": "2026-12-27",
+   "published": "2026-12-27T13:00:00Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-25c2deaf68",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Ernesto Colnago dies at 94",
+   "url": "https://www.cyclingnews.com/pro-cycling/ernesto-colnago-dies-at-94/",
+   "date": "2026-12-27",
+   "published": "2026-12-27T12:44:43Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
+  {
+   "id": "220-9fb314a3b8",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "So, you’ve signed up for your first triathlon. Now what? A coach shares five tips to get you started",
+   "url": "https://www.220triathlon.com/training/how-to-train-for-your-first-triathlon",
+   "date": "2026-12-27",
+   "published": "2026-12-27T09:05:39Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "220-25a59faa0e",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "How to beat the chill and warm up after open-water swimming",
+   "url": "https://www.220triathlon.com/gear/swim/how-to-warm-your-cold-body-up-after-open-water-swimming",
+   "date": "2026-12-27",
+   "published": "2026-12-27T09:05:17Z",
+   "category": "industry",
+   "sub": "Qualifying",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "cyclingnews-aeb01a38db",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "177.5mm cranks, Dura-Ace singlespeed, 23mm tyres and BMX brake levers - Building old bikes is so much cheaper and easier",
+   "url": "https://www.cyclingnews.com/cycling-tech-components/177-5mm-cranks-dura-ace-singlespeed-23mm-tyres-and-bmx-brake-levers-building-old-bikes-is-so-much-cheaper-and-easier/",
+   "date": "2026-12-27",
+   "published": "2026-12-27T09:00:00Z",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "220-86e229caab",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "A new race tour, a complete rebrand and the road to LA28 gathers pace: 2027 pro triathlon season preview",
+   "url": "https://www.220triathlon.com/news/2027-triathlon-season-preview",
+   "date": "2026-12-27",
+   "published": "2026-12-27T07:56:00Z",
+   "kind": "preview",
+   "pro_ids": [
+    "beth-potter",
+    "cassandre-beaugrand",
+    "eve-whitaker",
+    "georgia-taylor-brown",
+    "hayden-wilde",
+    "kristian-blummenfelt",
+    "matthew-hauser",
+    "solveig-l-vseth",
+    "taylor-knibb",
+    "vasco-vilaca",
+    "vincent-luis"
+   ],
+   "series": [
+    "70.3",
+    "IRONMAN",
+    "T100",
+    "WTCS"
+   ],
+   "minutes": 8
+  },
   {
    "id": "slowtwitch-f0158bfcaf",
    "section": "commentary",
@@ -13192,229 +13411,6 @@
     "IRONMAN"
    ],
    "minutes": 16
-  },
-  {
-   "id": "ttl-0369ba1364",
-   "section": "commentary",
-   "type": "episode",
-   "source": "That Triathlon Life",
-   "source_id": "ttl",
-   "title": "Triathlon holiday gift ideas, Jeff guest's on the podcast, going pro vs staying age group, and more!",
-   "url": "https://thattriathlonlife.com/",
-   "date": "2026-11-26",
-   "published": "2026-11-26T08:00:00Z",
-   "kind": "podcast",
-   "series": [
-    "IRONMAN",
-    "T100"
-   ],
-   "minutes": 79
-  },
-  {
-   "id": "220-ff548ef205",
-   "section": "other",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "What are the best wetsuits for open water swimming? Here are my favourite 7 I’d recommend as a swim coach",
-   "url": "https://www.220triathlon.com/gear/swim/wetsuits/best-wetsuits-for-open-water",
-   "date": "2026-11-26",
-   "published": "2026-11-26T07:18:52Z",
-   "category": "industry",
-   "sub": "Rules",
-   "sports": [
-    "tri"
-   ],
-   "tested": false,
-   "minutes": 13
-  },
-  {
-   "id": "220-0ddfdccdbe",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "How can you build your own triathlon training plan?",
-   "url": "https://www.220triathlon.com/training/training-plans/how-to-build-your-own-triathlon-training-plan",
-   "date": "2026-11-26",
-   "published": "2026-11-26T07:06:04Z",
-   "kind": "news",
-   "pro_ids": [
-    "julie-derron"
-   ],
-   "series": [
-    "IRONMAN",
-    "T100"
-   ],
-   "minutes": 8
-  },
-  {
-   "id": "slowtwitch-90f3c62912",
-   "section": "other",
-   "type": "article",
-   "source": "Slowtwitch",
-   "source_id": "slowtwitch",
-   "title": "Our Wheels Got Wider. Should Tire Testing Follow?",
-   "url": "https://www.slowtwitch.com/cycling/our-wheels-got-wider-should-tire-testing-follow/",
-   "date": "2026-11-25",
-   "published": "2026-11-25T21:04:23Z",
-   "category": "gear",
-   "sub": "Wheels",
-   "sports": [
-    "tri"
-   ],
-   "tested": false,
-   "minutes": 12
-  },
-  {
-   "id": "slowtwitch-bbe6644b80",
-   "section": "commentary",
-   "type": "article",
-   "source": "Slowtwitch",
-   "source_id": "slowtwitch",
-   "title": "Club La Santa’s Four-Day, Four-Race International Running Challenge is an Iconic Event – and We Have Photos to Prove It",
-   "url": "https://www.slowtwitch.com/running/club-la-santas-four-day-four-race-international-running-challenge-is-an-iconic-event-and-we-have-photos-to-prove-it/",
-   "date": "2026-11-25",
-   "published": "2026-11-25T20:26:36Z",
-   "kind": "news",
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 6
-  },
-  {
-   "id": "220-56cca9d9b9",
-   "section": "other",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "Want to get faster on your triathlon bike? Here’s what pro cyclist Ben Healy says you need to do",
-   "url": "https://www.220triathlon.com/training/bike-training/get-faster-triathlon-bike-ben-healy",
-   "date": "2026-11-25",
-   "published": "2026-11-25T14:08:00Z",
-   "category": "gear",
-   "sub": "Wearables",
-   "sports": [
-    "tri"
-   ],
-   "tested": false,
-   "minutes": 3
-  },
-  {
-   "id": "triathlete-0c0fe63cd5",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "A 5-Minute Stretch Routine to Relieve Tight Joints and a Stiff Back",
-   "url": "https://www.triathlete.com/training/stretches-tight-back-joints/",
-   "date": "2026-11-25",
-   "published": "2026-11-25T12:58:10Z",
-   "category": "industry",
-   "sub": "Brands",
-   "sports": [
-    "tri"
-   ],
-   "tested": false,
-   "minutes": 4
-  },
-  {
-   "id": "endurancebiz-6b937c4265",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "Strava launches Hybrid Racing sport type and enters expansive HYROX partnership",
-   "url": "https://endurance.biz/2026/industry-news/strava-launches-hybrid-racing-sport-type-and-enters-expansive-hyrox-partnership/",
-   "date": "2026-11-25",
-   "published": "2026-11-25T10:11:19Z",
-   "category": "industry",
-   "sub": "Events",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 3
-  },
-  {
-   "id": "endurancebiz-ce3f5257b2",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "Former HYROX world champ Imke Salander takes minority stake in saliva biomarker firm Biolyz",
-   "url": "https://endurance.biz/2026/industry-news/former-hyrox-world-champ-imke-salander-takes-minority-stake-in-saliva-biomarker-firm-biolyz/",
-   "date": "2026-11-25",
-   "published": "2026-11-25T09:52:38Z",
-   "category": "industry",
-   "sub": "Events",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 3
-  },
-  {
-   "id": "endurancebiz-04557bcf74",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "Training Tilt launches Strength Session Builder for endurance & fitness coaches",
-   "url": "https://endurance.biz/2026/industry-news/training-tilt-launches-strength-session-builder-for-endurance-fitness-coaches/",
-   "date": "2026-11-25",
-   "published": "2026-11-25T09:36:15Z",
-   "category": "industry",
-   "sub": "Qualifying",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "220-17b01c0e27",
-   "section": "other",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "What are the best swimsuits for women? I’m an open-water swim coach and these are my top 9",
-   "url": "https://www.220triathlon.com/gear/swim/swim-clothing/best-womens-swimsuits-reviewed",
-   "date": "2026-11-25",
-   "published": "2026-11-25T09:25:59Z",
-   "category": "industry",
-   "sub": "Qualifying",
-   "sports": [
-    "tri"
-   ],
-   "tested": false,
-   "minutes": 17
-  },
-  {
-   "id": "endurancebiz-7ddda5d455",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "Launch of Human Coaches matching platform to connect athletes & clubs with endurance coaches",
-   "url": "https://endurance.biz/2026/industry-news/launch-of-human-coaches-matching-platform-to-connect-athletes-clubs-with-endurance-coaches/",
-   "date": "2026-11-25",
-   "published": "2026-11-25T09:23:57Z",
-   "category": "industry",
-   "sub": "Qualifying",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 2
   }
  ],
  "standings": [
