@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-26T16:46:36Z",
+  "updated_at": "2026-12-27T02:17:49Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-26T16:46:36Z",
+    "checked": "2026-12-27T02:17:49Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-26T16:46:36Z",
+    "checked": "2026-12-27T02:17:49Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-26T16:46:36Z",
+    "checked": "2026-12-27T02:17:49Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-26T16:46:36Z",
+    "checked": "2026-12-27T02:17:49Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-26T16:46:36Z",
+    "checked": "2026-12-27T02:17:49Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-26T16:46:36Z",
+    "checked": "2026-12-27T02:17:49Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-26T16:46:36Z",
+    "checked": "2026-12-27T02:17:49Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-26T16:46:36Z",
+    "checked": "2026-12-27T02:17:49Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-26T16:46:36Z",
+    "checked": "2026-12-27T02:17:49Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-26T16:46:36Z",
+    "checked": "2026-12-27T02:17:49Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-26T16:46:36Z",
+    "checked": "2026-12-27T02:17:49Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-26T16:46:36Z",
+   "daily": "2026-12-27T02:17:49Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,76 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "slowtwitch-f0158bfcaf",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "9 Marathons I’m Looking Forward to in 2027",
+   "url": "https://www.slowtwitch.com/running/9-marathons-im-looking-forward-to-in-2027/",
+   "date": "2026-12-27",
+   "published": "2026-12-27T02:05:36Z",
+   "kind": "news",
+   "pro_ids": [
+    "alex-yee"
+   ],
+   "minutes": 10
+  },
+  {
+   "id": "runnersworld-3625ea3686",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The Absolute Best Workout to Train for a 10K",
+   "url": "https://www.runnersworld.com/advanced/a74794464/10k-workout-training-plan/",
+   "date": "2026-12-26",
+   "published": "2026-12-26T20:13:18Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "cyclingnews-7b010c29b4",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Live rider data, safety tracking, and on-bike footage available for the first time at 2027 Santos Tour Down Under",
+   "url": "https://www.cyclingnews.com/pro-cycling/live-rider-data-safety-tracking-and-on-bike-footage-available-for-the-first-time-at-2027-santos-tour-down-under/",
+   "date": "2026-12-26",
+   "published": "2026-12-26T18:17:35Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-4599e8471f",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "‘It was just about surviving’ - Wout van Aert on his fifth place at Gavere Cyclo-cross World Cup",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/it-was-just-about-surviving-wout-van-aert-on-his-fifth-place-at-gavere-cyclo-cross-world-cup/",
+   "date": "2026-12-26",
+   "published": "2026-12-26T17:12:42Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
   {
    "id": "cyclingnews-2a59179241",
    "section": "other",
@@ -13345,83 +13415,6 @@
    ],
    "tested": false,
    "minutes": 2
-  },
-  {
-   "id": "endurancebiz-6b1d240084",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "Doha Marathon earns World Athletics Platinum Label ahead of 15th edition",
-   "url": "https://endurance.biz/2026/industry-news/doha-marathon-earns-world-athletics-platinum-label-ahead-of-15th-edition/",
-   "date": "2026-11-25",
-   "published": "2026-11-25T09:13:50Z",
-   "category": "industry",
-   "sub": "Qualifying",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "endurancebiz-47174d4838",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "Split TRI 2027 introduces short course racing at Split’s renovated Žnjan waterfront",
-   "url": "https://endurance.biz/2026/industry-news/split-tri-2027-introduces-short-course-racing-at-splits-renovated-znjan-waterfront/",
-   "date": "2026-11-25",
-   "published": "2026-11-25T08:58:44Z",
-   "category": "industry",
-   "sub": "Events",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 3
-  },
-  {
-   "id": "slowtwitch-3e3ffbd4e1",
-   "section": "commentary",
-   "type": "article",
-   "source": "Slowtwitch",
-   "source_id": "slowtwitch",
-   "title": "Garmin Fenix 9 Pro Initial Review: NYC Marathon Tested",
-   "url": "https://www.slowtwitch.com/running/garmin-fenix-9-pro-initial-review/",
-   "date": "2026-11-24",
-   "published": "2026-11-24T23:35:53Z",
-   "kind": "news",
-   "pro_ids": [
-    "sam-long"
-   ],
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 8
-  },
-  {
-   "id": "triathlete-673483c461",
-   "section": "other",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "Fun Ways to Talk About Triathlon at the Holidays",
-   "url": "https://www.triathlete.com/culture/news/fun-ways-to-talk-about-triathlon-at-the-holidays/",
-   "date": "2026-11-24",
-   "published": "2026-11-24T14:17:27Z",
-   "category": "industry",
-   "sub": "Brands",
-   "sports": [
-    "tri"
-   ],
-   "tested": false,
-   "minutes": 4
   }
  ],
  "standings": [
@@ -13944,7 +13937,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-26T02:47:03Z"
+   "links_checked": "2026-12-27T02:17:49Z"
   },
   "T100": {
    "F": {
@@ -13963,7 +13956,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-26T02:47:03Z"
+   "links_checked": "2026-12-27T02:17:49Z"
   },
   "Pro Series": {
    "F": {
