@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-28T21:23:09Z",
+  "updated_at": "2026-12-29T04:34:38Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-28T21:23:09Z",
+    "checked": "2026-12-29T04:34:38Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-28T21:23:09Z",
+    "checked": "2026-12-29T04:34:38Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-28T21:23:09Z",
+    "checked": "2026-12-29T04:34:38Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-28T21:23:09Z",
+    "checked": "2026-12-29T04:34:38Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-28T21:23:09Z",
+    "checked": "2026-12-29T04:34:38Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-28T21:23:09Z",
+    "checked": "2026-12-29T04:34:38Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-28T21:23:09Z",
+    "checked": "2026-12-29T04:34:38Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-28T21:23:09Z",
+    "checked": "2026-12-29T04:34:38Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-28T21:23:09Z",
+    "checked": "2026-12-29T04:34:38Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-28T21:23:09Z",
+    "checked": "2026-12-29T04:34:38Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-28T21:23:09Z",
+    "checked": "2026-12-29T04:34:38Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-28T21:23:09Z",
+   "daily": "2026-12-29T04:34:38Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,57 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "slowtwitch-b2e902faee",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "8 Trail Races to Pay Attention to in 2027",
+   "url": "https://www.slowtwitch.com/news/8-trail-races-to-pay-attention-to-in-2027/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T02:39:29Z",
+   "kind": "news",
+   "series": [
+    "IRONMAN"
+   ],
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-dda2583c36",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "30-Day Treadmill Plans to Help You Start Running This Winter",
+   "url": "https://www.runnersworld.com/training/a74806238/30-day-treadmill-training-plans-beginners/",
+   "date": "2026-12-28",
+   "published": "2026-12-28T22:37:08Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-86a70d2b12",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "A Fitness Influencer Bragged Online About His Sub-3 Marathon. It Turns Out He Only Ran Half of It.",
+   "url": "https://www.runnersworld.com/news/a74805773/a-fitness-influencer-bragged-online-about-his-sub-3-marathon-it-turns-out-he-only-ran-half-of-it/",
+   "date": "2026-12-28",
+   "published": "2026-12-28T21:54:46Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
   {
    "id": "runnersworld-4e08b6dd7b",
    "section": "other",
@@ -13335,62 +13386,6 @@
     "run"
    ],
    "tested": false
-  },
-  {
-   "id": "220-627621e308",
-   "section": "other",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "Can you get a Garmin watch under £100? Only with this Black Friday deal",
-   "url": "https://www.220triathlon.com/news/garmin-forerunner-55-black-friday-deal-2",
-   "date": "2026-11-27",
-   "published": "2026-11-27T14:45:58Z",
-   "category": "gear",
-   "sub": "Wearables",
-   "sports": [
-    "tri"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "220-e5d48fad8e",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "What are the best swim headphones? Lock in to your favourite tunes with my top 6 pairs",
-   "url": "https://www.220triathlon.com/gear/swim/waterproof-headphones-for-swimming",
-   "date": "2026-11-27",
-   "published": "2026-11-27T13:21:32Z",
-   "kind": "news",
-   "pro_ids": [
-    "sam-long"
-   ],
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 13
-  },
-  {
-   "id": "runnersworld-b16fe676cc",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "An Olympian’s Incline Treadmill Workout That Tracks Your Fitness Gains All Winter Long",
-   "url": "https://www.runnersworld.com/training/a74494339/treadmill-incline-tempo-workout/",
-   "date": "2026-11-27",
-   "published": "2026-11-27T13:00:00Z",
-   "pro_ids": [
-    "sam-long"
-   ],
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
   }
  ],
  "standings": [
@@ -13913,7 +13908,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-28T02:41:50Z"
+   "links_checked": "2026-12-29T04:34:38Z"
   },
   "T100": {
    "F": {
@@ -13932,7 +13927,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-28T02:41:50Z"
+   "links_checked": "2026-12-29T04:34:38Z"
   },
   "Pro Series": {
    "F": {
