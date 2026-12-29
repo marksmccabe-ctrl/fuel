@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-29T04:34:38Z",
+  "updated_at": "2026-12-29T18:33:53Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-29T04:34:38Z",
+    "checked": "2026-12-29T18:33:53Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-29T04:34:38Z",
+    "checked": "2026-12-29T18:33:53Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-29T04:34:38Z",
+    "checked": "2026-12-29T18:33:53Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-29T04:34:38Z",
+    "checked": "2026-12-29T18:33:53Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-29T04:34:38Z",
+    "checked": "2026-12-29T18:33:53Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-29T04:34:38Z",
+    "checked": "2026-12-29T18:33:53Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-29T04:34:38Z",
+    "checked": "2026-12-29T18:33:53Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-29T04:34:38Z",
+    "checked": "2026-12-29T18:33:53Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-29T04:34:38Z",
+    "checked": "2026-12-29T18:33:53Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-29T04:34:38Z",
+    "checked": "2026-12-29T18:33:53Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-29T04:34:38Z",
+    "checked": "2026-12-29T18:33:53Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-29T04:34:38Z",
+   "daily": "2026-12-29T18:33:53Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,239 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-16ec607430",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Thibau Nys ends day early at World Cup Besançon with nagging back issues and lack of traction in mud 'never experienced before'",
+   "url": "https://www.cyclingnews.com/pro-cycling/racing/thibau-nys-ends-day-early-at-world-cup-besancon-with-nagging-back-issues-and-lack-of-traction-in-mud-never-experienced-before/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T17:25:49Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "slowtwitch-b84ea543e4",
+   "section": "other",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Cadomotus Chronos Bianco Shoe with Wahoo Speedplay Direct Mount",
+   "url": "https://www.slowtwitch.com/triathlon/cadomotus-chronos-bianco-shoe-with-wahoo-speedplay-direct-mount/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T16:40:57Z",
+   "category": "gear",
+   "sub": "Shoes",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-459075e5d5",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Simple Nutrition Habits to Set Now That Will Strengthen Your Race Training Season Later",
+   "url": "https://www.runnersworld.com/nutrition-weight-loss/a74807023/nutrition-habits-better-training/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T16:02:32Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "runnersworld-77b2fc8466",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The 12 Best 2027 Spring Half Marathons",
+   "url": "https://www.runnersworld.com/races-places/a71107347/best-half-marathons-in-spring/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T15:56:00Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-4cfdffce52",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "World Cup Besançon: Tibor Del Grosso pushes away from series leader Michael Vanthourenhout for first series victory and overall lead",
+   "url": "https://www.cyclingnews.com/races/uci-cyclo-cross-world-cup-besancon-2026/elite-men/results/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T15:49:43Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-84a6e2cccb",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'I didn't have a period for seven years' – Fem van Empel reveals battle with RED-S was behind her decision to step away from cycling",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/i-didnt-have-a-period-for-seven-years-fem-van-empel-reveals-battle-with-red-s-was-behind-her-decision-to-step-away-from-cycling/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T14:28:21Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-d81637bba4",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "World Cup Besançon: Zoe Bäckstedt sweeps to first-ever series victory with dominant solo ride",
+   "url": "https://www.cyclingnews.com/races/uci-cyclo-cross-world-cup-besancon-2026/elite-women/results/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T13:38:46Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "220-0f7a37dcf3",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "The 8 best triathlon products we’ve tested in 2026",
+   "url": "https://www.220triathlon.com/news/the-8-best-triathlon-products-weve-tested-in-2026",
+   "date": "2026-12-29",
+   "published": "2026-12-29T13:13:20Z",
+   "kind": "news",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "minutes": 3
+  },
+  {
+   "id": "triathlete-d369583180",
+   "section": "other",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "2026’s Tri Takeaways: Age-Groupers Love Gear, Drama, and Racing Down Water Slides",
+   "url": "https://www.triathlete.com/culture/news/2026s-tri-takeaways-age-groupers-love-gear-drama-and-racing-down-water-slides/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T13:00:54Z",
+   "category": "industry",
+   "sub": "Qualifying",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "triathlete-bb1494fe2c",
+   "section": "other",
+   "type": "article",
+   "source": "Triathlete",
+   "source_id": "triathlete",
+   "title": "Which Ironman 70.3 Is Right For You? 2026’s Fastest and Slowest Courses Offer Insights",
+   "url": "https://www.triathlete.com/culture/news/fastest-and-slowest-ironman-703-races-2026/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T12:51:50Z",
+   "series": [
+    "70.3"
+   ],
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "cyclingnews-a75b40da14",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Tadej Pogačar and Demi Vollering crowned L’Equipe’s Champions of Champions for 2026 after record-breaking seasons",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/tadej-pogacar-and-demi-vollering-crowned-lequipes-champions-of-champions-for-2026-after-record-breaking-seasons/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T11:36:33Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "220-093944eadd",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "How much does it cost to race an Ironman?",
+   "url": "https://www.220triathlon.com/training/long-distance/how-much-does-it-cost-to-enter-and-race-an-ironman",
+   "date": "2026-12-29",
+   "published": "2026-12-29T11:23:01Z",
+   "kind": "news",
+   "series": [
+    "IRONMAN"
+   ],
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-97b41cdd85",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Cyclingnews' big end of year quiz! How much do you remember from the 2026 season?",
+   "url": "https://www.cyclingnews.com/cycling-culture/cyclingnews-big-end-of-year-quiz-how-much-do-you-remember-from-the-2026-season/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T09:00:00Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 2
+  },
   {
    "id": "slowtwitch-b2e902faee",
    "section": "commentary",
@@ -13137,255 +13370,6 @@
    ],
    "tested": false,
    "minutes": 2
-  },
-  {
-   "id": "runnersworld-2a1e38ec07",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "For Years, I Made Excuses for Why I Couldn’t PR. Then a Sport Psychologist Helped Me Identify a Habit That Holds Many of Us Back: Self-Handicapping.",
-   "url": "https://www.runnersworld.com/runners-stories/a74554456/self-handicapping-running-performance/",
-   "date": "2026-11-28",
-   "published": "2026-11-28T17:09:51Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "slowtwitch-bc793b5f34",
-   "section": "commentary",
-   "type": "article",
-   "source": "Slowtwitch",
-   "source_id": "slowtwitch",
-   "title": "Aging Gracefully! This Couple Just Finished the International Running Challenge. Here’s What You Can Learn From Their Success.",
-   "url": "https://www.slowtwitch.com/running/aging-gracefully-this-couple-just-finished-the-international-running-challenge-heres-what-you-can-learn-from-their-success/",
-   "date": "2026-11-28",
-   "published": "2026-11-28T16:59:52Z",
-   "kind": "news",
-   "pro_ids": [
-    "sam-long"
-   ],
-   "minutes": 7
-  },
-  {
-   "id": "220-ad4eec30ed",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "What are the best tri-suits for triathlons? Our expert team shares their top-rated suits for racing",
-   "url": "https://www.220triathlon.com/gear/triathlon/tri-suits/best-tri-suits",
-   "date": "2026-11-28",
-   "published": "2026-11-28T08:40:43Z",
-   "kind": "news",
-   "pro_ids": [
-    "sam-long"
-   ],
-   "series": [
-    "70.3",
-    "IRONMAN"
-   ],
-   "minutes": 23
-  },
-  {
-   "id": "220-7490294985",
-   "section": "other",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "AirPods, iPads and Apple watches – three of the best Apple Black Friday deals for triathletes",
-   "url": "https://www.220triathlon.com/news/airpods-ipads-and-apple-watches-three-of-the-best-apple-black-friday-deals-for-triathletes",
-   "date": "2026-11-28",
-   "published": "2026-11-28T08:33:00Z",
-   "category": "gear",
-   "sub": "Wearables",
-   "sports": [
-    "tri"
-   ],
-   "tested": false,
-   "minutes": 3
-  },
-  {
-   "id": "220-bb01941324",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "What are the best swimming goggles? I’m a swim coach and these are my leak-proof favourites",
-   "url": "https://www.220triathlon.com/gear/swim/goggles/best-swimming-goggles-for-triathlon",
-   "date": "2026-11-27",
-   "published": "2026-11-27T18:00:17Z",
-   "kind": "news",
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 22
-  },
-  {
-   "id": "220-eb66e52181",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "Forget one-size-fits-all swimming goggles – TheMagic5’s custom-fit goggles are now half price!",
-   "url": "https://www.220triathlon.com/news/themagic5-black-friday-sale",
-   "date": "2026-11-27",
-   "published": "2026-11-27T17:26:14Z",
-   "kind": "news",
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 3
-  },
-  {
-   "id": "endurancebiz-8a066aac60",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "Arc Project stages suit-clad night-time AP5 PAY DAY street running race in central London",
-   "url": "https://endurance.biz/2026/industry-news/arc-project-stages-suit-clad-night-ap5-pay-day-street-running-race-in-central-london/",
-   "date": "2026-11-27",
-   "published": "2026-11-27T17:15:17Z",
-   "category": "industry",
-   "sub": "Rules",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "endurancebiz-7ad47bc251",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "LS Events to deliver inaugural Tour de France Femmes avec Zwift team time trial in London",
-   "url": "https://endurance.biz/2026/industry-news/ls-events-to-deliver-inaugural-tour-de-france-femmes-avec-zwift-team-time-trial-in-london/",
-   "date": "2026-11-27",
-   "published": "2026-11-27T16:44:52Z",
-   "category": "industry",
-   "sub": "Events",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 4
-  },
-  {
-   "id": "endurancebiz-f24d37e9d1",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "Tymewear adds live breathing metrics to Apple Watch via VitalPro integration",
-   "url": "https://endurance.biz/2026/industry-news/tymewear-adds-live-breathing-metrics-to-apple-watch-via-vitalpro-integration/",
-   "date": "2026-11-27",
-   "published": "2026-11-27T16:26:48Z",
-   "pro_ids": [
-    "vincent-luis"
-   ],
-   "series": [
-    "IRONMAN"
-   ],
-   "category": "industry",
-   "sub": "Pricing",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "endurancebiz-b3a634048c",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "Wild cards replaced with head-to-head Challenger Series for 2027 Life Time Grand Prix",
-   "url": "https://endurance.biz/2026/industry-news/wild-cards-replaced-with-head-to-head-challenger-series-for-2027-life-time-grand-prix/",
-   "date": "2026-11-27",
-   "published": "2026-11-27T16:12:58Z",
-   "category": "industry",
-   "sub": "Qualifying",
-   "sports": [
-    "tri",
-    "bike",
-    "run",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 3
-  },
-  {
-   "id": "endurancebiz-f974d25cf7",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "Anfi Challenge Mogán Gran Canaria sells out short-distance Challenge T50 race four months early",
-   "url": "https://endurance.biz/2026/industry-news/anfi-challenge-mogan-gran-canaria-sells-out-short-distance-challenge-t50-race-four-months-early/",
-   "date": "2026-11-27",
-   "published": "2026-11-27T15:47:29Z",
-   "series": [
-    "T100"
-   ],
-   "category": "industry",
-   "sub": "Rules",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "endurancebiz-0aa89ff253",
-   "section": "other",
-   "type": "article",
-   "source": "endurance.biz",
-   "source_id": "endurancebiz",
-   "title": "Cotswold Outdoor expands cycling footprint with Ribble concessions and accessory line-up",
-   "url": "https://endurance.biz/2026/industry-news/cotswold-outdoor-expands-cycling-footprint-with-ribble-concessions-and-accessory-line-up/",
-   "date": "2026-11-27",
-   "published": "2026-11-27T15:45:37Z",
-   "category": "industry",
-   "sub": "Events",
-   "sports": [
-    "tri",
-    "bike",
-    "run",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "runnersworld-7d92ab2494",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Your Favorite Running Kit for Less: Shop Bandit’s Rare Black Friday Sale Now",
-   "url": "https://www.runnersworld.com/gear/a74549702/bandit-black-friday-sale-2026/",
-   "date": "2026-11-27",
-   "published": "2026-11-27T15:40:59Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
   }
  ],
  "standings": [
