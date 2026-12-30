@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-29T18:33:53Z",
+  "updated_at": "2026-12-30T03:16:41Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-29T18:33:53Z",
+    "checked": "2026-12-30T03:16:41Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-29T18:33:53Z",
+    "checked": "2026-12-30T03:16:41Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-29T18:33:53Z",
+    "checked": "2026-12-30T03:16:41Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-29T18:33:53Z",
+    "checked": "2026-12-30T03:16:41Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-29T18:33:53Z",
+    "checked": "2026-12-30T03:16:41Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-29T18:33:53Z",
+    "checked": "2026-12-30T03:16:41Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-29T18:33:53Z",
+    "checked": "2026-12-30T03:16:41Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-29T18:33:53Z",
+    "checked": "2026-12-30T03:16:41Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 311,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-29T18:33:53Z",
+    "checked": "2026-12-30T03:16:41Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-29T18:33:53Z",
+    "checked": "2026-12-30T03:16:41Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-29T18:33:53Z",
+    "checked": "2026-12-30T03:16:41Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-29T18:33:53Z",
+   "daily": "2026-12-30T03:16:41Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1283,6 +1283,42 @@
  "story": [],
  "items": [
   {
+   "id": "runnersworld-899151ec1f",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "An Ultrarunner Won a 100K Race—Then Was DQ’d for Not Bringing a Charging Cable. Was the Punishment Too Harsh?",
+   "url": "https://www.runnersworld.com/news/a74812921/ultrarunner-disqualified-mandatory-gear/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T21:40:32Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "cyclingnews-a82ef956a6",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Ezra Caudell extends with Modern Adventure Factor Racing through 2029 as he focuses on healing process 'to regain the use of his body, limbs and brain'",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/ezra-caudell-extends-with-modern-adventure-factor-racing-through-2029-as-he-focuses-on-healing-process-to-regain-the-use-of-his-body-limbs-and-brain/",
+   "date": "2026-12-29",
+   "published": "2026-12-29T19:04:16Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
    "id": "cyclingnews-16ec607430",
    "section": "other",
    "type": "article",
@@ -1407,6 +1443,27 @@
    ],
    "tested": false,
    "minutes": 8
+  },
+  {
+   "id": "220-bb01941324",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "I’m a swim coach, and these are the 11 best swimming goggles I’ve tested in 2026",
+   "url": "https://www.220triathlon.com/gear/swim/goggles/best-swimming-goggles-for-triathlon",
+   "date": "2026-12-29",
+   "published": "2026-12-29T13:25:26Z",
+   "series": [
+    "IRONMAN"
+   ],
+   "category": "gear",
+   "sub": "Wearables",
+   "sports": [
+    "tri"
+   ],
+   "tested": true,
+   "minutes": 22
   },
   {
    "id": "220-0f7a37dcf3",
@@ -1689,6 +1746,26 @@
    ],
    "tested": false,
    "minutes": 3
+  },
+  {
+   "id": "220-ad4eec30ed",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Looking for a new tri-suit for your 2027 triathlon race season? We tried and tested 12 on the market for men and women",
+   "url": "https://www.220triathlon.com/gear/triathlon/tri-suits/best-tri-suits",
+   "date": "2026-12-28",
+   "published": "2026-12-28T09:07:59Z",
+   "kind": "news",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "series": [
+    "70.3",
+    "IRONMAN"
+   ],
+   "minutes": 23
   },
   {
    "id": "cyclingnews-5accabe36e",
@@ -13301,75 +13378,6 @@
    ],
    "tested": false,
    "minutes": 4
-  },
-  {
-   "id": "cyclingnews-a5b28d3a76",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "World Cup Tábor: Sara Casasola overcomes early crash in icy conditions to storm to elite women's race victory",
-   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/world-cup-tabor-sara-casasola-overcomes-early-crash-in-icy-conditions-to-storm-to-elite-womens-race-victory/",
-   "date": "2026-11-29",
-   "published": "2026-11-29T13:11:55Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 5
-  },
-  {
-   "id": "runnersworld-674396461e",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "No Weights? These Bodyweight Exercises Build Strength for Better Runs",
-   "url": "https://www.runnersworld.com/training/a74533322/best-bodyweight-exercises-runners/",
-   "date": "2026-11-28",
-   "published": "2026-11-28T19:11:12Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "cyclingnews-523a6734f4",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Remco Evenepoel reportedly considering Omloop Het Nieuwsblad debut to start 2027 season",
-   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/remco-evenepoel-reportedly-considering-omloop-het-nieuwsblad-debut-to-start-2027-season/",
-   "date": "2026-11-28",
-   "published": "2026-11-28T17:54:15Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "cyclingnews-9d477999ca",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "I'm a winter cycling kit expert and I absolutely love this Specialized Prime Alpha jacket: It's now got a crazy 63% off in the Black Friday sales",
-   "url": "https://www.cyclingnews.com/cycling-kit-accessories/clothing-shoes/im-a-winter-cycling-kit-expert-and-i-absolutely-love-this-specialized-prime-alpha-jacket-its-now-got-a-crazy-63-percent-off-in-the-black-friday-sales/",
-   "date": "2026-11-28",
-   "published": "2026-11-28T17:46:51Z",
-   "category": "cycling",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 2
   }
  ],
  "standings": [
@@ -13892,7 +13900,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-29T04:34:38Z"
+   "links_checked": "2026-12-30T03:16:41Z"
   },
   "T100": {
    "F": {
@@ -13911,7 +13919,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-29T04:34:38Z"
+   "links_checked": "2026-12-30T03:16:41Z"
   },
   "Pro Series": {
    "F": {
