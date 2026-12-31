@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-30T18:18:10Z",
+  "updated_at": "2026-12-31T03:27:23Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-30T18:18:10Z",
+    "checked": "2026-12-31T03:27:23Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-30T18:18:10Z",
+    "checked": "2026-12-31T03:27:23Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-30T18:18:10Z",
+    "checked": "2026-12-31T03:27:23Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-30T18:18:10Z",
+    "checked": "2026-12-31T03:27:23Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-30T18:18:10Z",
+    "checked": "2026-12-31T03:27:23Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-30T18:18:10Z",
+    "checked": "2026-12-31T03:27:23Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-30T18:18:10Z",
+    "checked": "2026-12-31T03:27:23Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-30T18:18:10Z",
+    "checked": "2026-12-31T03:27:23Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
-    "items": 311,
+    "items": 312,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-30T18:18:10Z",
+    "checked": "2026-12-31T03:27:23Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-30T18:18:10Z",
+    "checked": "2026-12-31T03:27:23Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-30T18:18:10Z",
+    "checked": "2026-12-31T03:27:23Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-30T18:18:10Z",
+   "daily": "2026-12-31T03:27:23Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1282,6 +1282,115 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "slowtwitch-a03c90a7f6",
+   "section": "other",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "The Saucony Peregrine 17 Is the Kinvara You Can Take Off-Road",
+   "url": "https://www.slowtwitch.com/running/the-saucony-peregrine-17-is-the-kinvara-you-can-take-off-road/",
+   "date": "2026-12-31",
+   "published": "2026-12-31T03:01:52Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "slowtwitch-07433d10ad",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Triathlon’s Controversies 2026: 6 That Had Everyone Talking",
+   "url": "https://www.slowtwitch.com/triathlon/triathlons-controversies-2026-6-that-had-everyone-talking/",
+   "date": "2026-12-31",
+   "published": "2026-12-31T00:32:01Z",
+   "kind": "news",
+   "pro_ids": [
+    "alex-yee",
+    "matthew-hauser",
+    "vasco-vilaca"
+   ],
+   "series": [
+    "70.3",
+    "IRONMAN",
+    "T100",
+    "WTCS"
+   ],
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-b9defa7c07",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Why Making a Film Is a Lot Like Running a Marathon",
+   "url": "https://www.runnersworld.com/news/a74818913/marathon-training-filmmaking-lessons/",
+   "date": "2026-12-30",
+   "published": "2026-12-30T20:37:33Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 4
+  },
+  {
+   "id": "protrinews-a2b9022f71",
+   "section": "commentary",
+   "type": "episode",
+   "source": "Pro Tri News",
+   "source_id": "protrinews",
+   "title": "Episode 306- PTN AWARDS",
+   "url": "https://protrinews.buzzsprout.com/",
+   "date": "2026-12-30",
+   "published": "2026-12-30T20:18:48Z",
+   "kind": "podcast",
+   "minutes": 73
+  },
+  {
+   "id": "cyclingnews-4c2ba4a5a1",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Wout van Aert takes second straight win in treacherous Superprestige Diegem",
+   "url": "https://www.cyclingnews.com/races/superprestige-diegem-2026/elite-men/results/",
+   "date": "2026-12-30",
+   "published": "2026-12-30T20:04:26Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-fe8d3e1ff8",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Lucinda Brand dominant in rainy, muddy Superprestige Diegem",
+   "url": "https://www.cyclingnews.com/races/superprestige-diegem-2026/elite-women/results/",
+   "date": "2026-12-30",
+   "published": "2026-12-30T18:29:54Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
   {
    "id": "runnersworld-43c41bbabd",
    "section": "other",
@@ -13301,119 +13410,6 @@
    ],
    "tested": false,
    "minutes": 39
-  },
-  {
-   "id": "220-6ff451d933",
-   "section": "commentary",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "What are the best triathlon bike shoes? I’m a bike tester and these are my favourite 7 options",
-   "url": "https://www.220triathlon.com/gear/bike/bike-shoes/best-triathlon-bike-shoes-reviewed",
-   "date": "2026-11-30",
-   "published": "2026-11-30T07:52:18Z",
-   "kind": "news",
-   "pro_ids": [
-    "casper-stornes",
-    "cassandre-beaugrand",
-    "kat-matthews",
-    "kristian-blummenfelt",
-    "taylor-knibb"
-   ],
-   "minutes": 12
-  },
-  {
-   "id": "trihour-1861557012",
-   "section": "commentary",
-   "type": "episode",
-   "source": "The Triathlon Hour",
-   "source_id": "trihour",
-   "title": "The People's World Champs Week Is Finally Here!",
-   "url": "https://howtheytrain.podbean.com/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T04:00:00Z",
-   "kind": "podcast",
-   "series": [
-    "IRONMAN"
-   ],
-   "minutes": 142
-  },
-  {
-   "id": "cyclingnews-a713c71a65",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Demi Vollering and Michael Matthews celebrate at BEKING Monaco criteriums as Tadej Pogačar pins on a number to take second",
-   "url": "https://www.cyclingnews.com/pro-cycling/racing/demi-vollering-and-michael-matthews-celebrate-at-beking-monaco-criteriums-as-tadej-pogacar-pins-on-a-number-to-take-second/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T01:35:57Z",
-   "pro_ids": [
-    "kat-matthews"
-   ],
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "slowtwitch-85fa8a9dd2",
-   "section": "other",
-   "type": "article",
-   "source": "Slowtwitch",
-   "source_id": "slowtwitch",
-   "title": "The Definitive Guide to Racing on TrainingPeaks Virtual",
-   "url": "https://www.slowtwitch.com/training/the-definitive-guide-to-racing-on-trainingpeaks-virtual/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T00:54:58Z",
-   "category": "industry",
-   "sub": "Rules",
-   "sports": [
-    "tri"
-   ],
-   "tested": false,
-   "minutes": 13
-  },
-  {
-   "id": "dcrainmaker-0a1eacb50c",
-   "section": "other",
-   "type": "article",
-   "source": "DC Rainmaker",
-   "source_id": "dcrainmaker",
-   "title": "FIT File Podcast: Time to Catch Up Part 2…Garmin, COROS, Suunto, and More!",
-   "url": "https://www.dcrainmaker.com/2026/11/podcast-garmin-suunto.html",
-   "date": "2026-11-29",
-   "published": "2026-11-29T19:46:47Z",
-   "category": "gear",
-   "sub": "Wearables",
-   "sports": [
-    "tri",
-    "bike",
-    "run"
-   ],
-   "tested": false,
-   "minutes": 9
-  },
-  {
-   "id": "cyclingnews-451f6033a5",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "'I know my chances of winning are slim' - Tadej Pogačar confirms that he will be at the start of Paris-Roubaix in 2027",
-   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/i-know-my-chances-of-winning-are-slim-tadej-pogacar-confirms-that-he-will-be-at-the-start-of-paris-roubaix-in-2027/",
-   "date": "2026-11-29",
-   "published": "2026-11-29T18:02:00Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 2
   }
  ],
  "standings": [
@@ -13936,7 +13932,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-30T03:16:41Z"
+   "links_checked": "2026-12-31T03:27:23Z"
   },
   "T100": {
    "F": {
@@ -13955,7 +13951,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-30T03:16:41Z"
+   "links_checked": "2026-12-31T03:27:23Z"
   },
   "Pro Series": {
    "F": {
