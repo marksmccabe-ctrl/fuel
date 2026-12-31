@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-31T03:27:23Z",
+  "updated_at": "2026-12-31T18:27:19Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-31T03:27:23Z",
+    "checked": "2026-12-31T18:27:19Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-31T03:27:23Z",
+    "checked": "2026-12-31T18:27:19Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-31T03:27:23Z",
+    "checked": "2026-12-31T18:27:19Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-31T03:27:23Z",
+    "checked": "2026-12-31T18:27:19Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-31T03:27:23Z",
+    "checked": "2026-12-31T18:27:19Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-31T03:27:23Z",
+    "checked": "2026-12-31T18:27:19Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-31T03:27:23Z",
+    "checked": "2026-12-31T18:27:19Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-31T03:27:23Z",
+    "checked": "2026-12-31T18:27:19Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 312,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-31T03:27:23Z",
+    "checked": "2026-12-31T18:27:19Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-31T03:27:23Z",
+    "checked": "2026-12-31T18:27:19Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-31T03:27:23Z",
+    "checked": "2026-12-31T18:27:19Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-31T03:27:23Z",
+   "daily": "2026-12-31T18:27:19Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -639,13 +639,6 @@
    "country": "USA",
    "sex": "M",
    "wt_athlete_id": 172101
-  },
-  {
-   "id": "casper-stornes",
-   "name": "Casper Stornes",
-   "links": {},
-   "links_checked": "2026-12-02",
-   "sex": "M"
   },
   {
    "id": "cassandre-beaugrand",
@@ -1282,6 +1275,113 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-9f67888423",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Omloop Het Nieuwsblad Women past winners",
+   "url": "https://www.cyclingnews.com/races/omloop-nieuwsblad-2027/race-history/",
+   "date": "2026-12-31",
+   "published": "2026-12-31T18:21:07Z",
+   "category": "cycling",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "runnersworld-5d35e270e7",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Should You Make Your First Marathon Your New Year’s Resolution? How a Sport Social Worker Helped Me Decide If I’m Ready.",
+   "url": "https://www.runnersworld.com/training/a74806707/first-marathon-new-years-resolution/",
+   "date": "2026-12-31",
+   "published": "2026-12-31T17:54:43Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-b7e7218fed",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Paralympian Dame Sarah Storey awarded highest British honour in New Year's Honours",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/paralympian-dame-sarah-storey-awarded-highest-british-honour-in-new-years-honours/",
+   "date": "2026-12-31",
+   "published": "2026-12-31T14:05:19Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "swim"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "220-0c1b3eb175",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Can you train for an Ironman in a year?",
+   "url": "https://www.220triathlon.com/training/long-distance/can-you-train-for-an-ironman-in-a-year",
+   "date": "2026-12-31",
+   "published": "2026-12-31T13:55:45Z",
+   "kind": "news",
+   "series": [
+    "70.3",
+    "IRONMAN"
+   ],
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-e089366808",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Mathieu van der Poel adds surprise New Year's Day cyclo-cross appearance to schedule",
+   "url": "https://www.cyclingnews.com/pro-cycling/racing/mathieu-van-der-poel-adds-surprise-new-years-day-cyclo-cross-appearance-to-schedule/",
+   "date": "2026-12-31",
+   "published": "2026-12-31T11:26:28Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "220-b8c89a2c8d",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "The North Face Offtrail Ultra review: Confidence-inspiring trail shoes with standout style",
+   "url": "https://www.220triathlon.com/gear/run/run-shoes/north-face-offtrail-ultra-review",
+   "date": "2026-12-31",
+   "published": "2026-12-31T07:57:00Z",
+   "category": "gear",
+   "sub": "Shoes",
+   "sports": [
+    "tri"
+   ],
+   "tested": true,
+   "minutes": 3
+  },
   {
    "id": "slowtwitch-a03c90a7f6",
    "section": "other",
@@ -13315,101 +13415,6 @@
    ],
    "tested": false,
    "minutes": 2
-  },
-  {
-   "id": "cyclingnews-7a0b5cb783",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "'Somewhere along the way I lost myself' – Harm Vanhoucke ends career at 29 amid depression",
-   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/somewhere-along-the-way-i-lost-myself-harm-vanhoucke-ends-career-at-29-amid-depression/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T10:39:45Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 3
-  },
-  {
-   "id": "220-6bedef8047",
-   "section": "other",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "I tested 10 of the best triathlon sunglasses – here’s what I’d wear on race day",
-   "url": "https://www.220triathlon.com/gear/triathlon/eyewear/best-triathlon-sunglasses",
-   "date": "2026-11-30",
-   "published": "2026-11-30T09:53:20Z",
-   "category": "gear",
-   "sub": "Wearables",
-   "sports": [
-    "tri"
-   ],
-   "tested": true,
-   "minutes": 16
-  },
-  {
-   "id": "cyclingnews-ad3cca07f2",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Cyber Monday Bike Deals 2026 LIVE: Fresh finds from the final day of the sale weekend",
-   "url": "https://www.cyclingnews.com/cycling-tech-components/live/cyber-monday-bike-deals-live/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T09:26:09Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike",
-    "gravel",
-    "swim"
-   ],
-   "tested": false,
-   "minutes": 16
-  },
-  {
-   "id": "cyclingnews-d3a86c9801",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Wout van Aert reveals nine-race cyclo-cross calendar leading up to bid for fourth World Championships title",
-   "url": "https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-reveals-nine-race-cyclo-cross-calendar-leading-up-to-bid-for-fourth-world-championships-title/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T09:24:59Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 3
-  },
-  {
-   "id": "dcrainmaker-e542c8b283",
-   "section": "other",
-   "type": "article",
-   "source": "DC Rainmaker",
-   "source_id": "dcrainmaker",
-   "title": "Every Cyber Monday Sports Tech Deal Still Live – The Big List!",
-   "url": "https://www.dcrainmaker.com/2026/11/black-friday-sports-tech-deals.html",
-   "date": "2026-11-30",
-   "published": "2026-11-30T08:06:40Z",
-   "category": "gear",
-   "sub": "Wearables",
-   "sports": [
-    "tri",
-    "bike",
-    "run",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 39
   }
  ],
  "standings": [
