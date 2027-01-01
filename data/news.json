@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2026-12-31T18:27:19Z",
+  "updated_at": "2027-01-01T03:33:33Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2026-12-31T18:27:19Z",
+    "checked": "2027-01-01T03:33:33Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2026-12-31T18:27:19Z",
+    "checked": "2027-01-01T03:33:33Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2026-12-31T18:27:19Z",
+    "checked": "2027-01-01T03:33:33Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2026-12-31T18:27:19Z",
+    "checked": "2027-01-01T03:33:33Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2026-12-31T18:27:19Z",
+    "checked": "2027-01-01T03:33:33Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2026-12-31T18:27:19Z",
+    "checked": "2027-01-01T03:33:33Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2026-12-31T18:27:19Z",
+    "checked": "2027-01-01T03:33:33Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2026-12-31T18:27:19Z",
+    "checked": "2027-01-01T03:33:33Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 312,
     "ok": true
    },
    "trihour": {
-    "checked": "2026-12-31T18:27:19Z",
+    "checked": "2027-01-01T03:33:33Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2026-12-31T18:27:19Z",
+    "checked": "2027-01-01T03:33:33Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2026-12-31T18:27:19Z",
+    "checked": "2027-01-01T03:33:33Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2026-12-31T18:27:19Z",
+   "daily": "2027-01-01T03:33:33Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1276,6 +1276,50 @@
  "story": [],
  "items": [
   {
+   "id": "slowtwitch-7b265669b0",
+   "section": "other",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Resolving to Have More Fun in 2027",
+   "url": "https://www.slowtwitch.com/training/resolving-to-have-more-fun-in-2027/",
+   "date": "2027-01-01",
+   "published": "2027-01-01T02:19:36Z",
+   "series": [
+    "IRONMAN"
+   ],
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "slowtwitch-a07486693b",
+   "section": "commentary",
+   "type": "article",
+   "source": "Slowtwitch",
+   "source_id": "slowtwitch",
+   "title": "Triathlon’s Retirement Class of 2026 Included an Olympic Champion and the Ultimate Kona Exit",
+   "url": "https://www.slowtwitch.com/triathlon/triathlons-retirement-class-of-2026-included-an-olympic-champion-and-the-ultimate-kona-exit/",
+   "date": "2026-12-31",
+   "published": "2026-12-31T23:05:17Z",
+   "kind": "news",
+   "pro_ids": [
+    "patrick-lange",
+    "tom-richard",
+    "vincent-luis"
+   ],
+   "series": [
+    "70.3",
+    "IRONMAN",
+    "WTCS"
+   ],
+   "minutes": 8
+  },
+  {
    "id": "cyclingnews-9f67888423",
    "section": "other",
    "type": "article",
@@ -1283,6 +1327,23 @@
    "source_id": "cyclingnews",
    "title": "Omloop Het Nieuwsblad Women past winners",
    "url": "https://www.cyclingnews.com/races/omloop-nieuwsblad-2027/race-history/",
+   "date": "2026-12-31",
+   "published": "2026-12-31T18:21:07Z",
+   "category": "cycling",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 5
+  },
+  {
+   "id": "cyclingnews-de773ca5a5",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Omloop Het Nieuwsblad Women past winners",
+   "url": "https://www.cyclingnews.com/races/omloop-nieuwsblad-women-2027/race-history/",
    "date": "2026-12-31",
    "published": "2026-12-31T18:21:07Z",
    "category": "cycling",
@@ -13362,59 +13423,6 @@
    ],
    "tested": false,
    "minutes": 2
-  },
-  {
-   "id": "cyclingnews-ef8cfd664a",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "'I don't train just to be part of the bunch' – Lotte Kopecky opens up about confidence, winning Monuments, and dealing with pressure",
-   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/i-dont-train-just-to-be-part-of-the-bunch-lotte-kopecky-opens-up-about-confidence-winning-monuments-and-dealing-with-pressure/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T11:53:11Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 7
-  },
-  {
-   "id": "220-b7075d7bd5",
-   "section": "other",
-   "type": "article",
-   "source": "220 Triathlon",
-   "source_id": "220",
-   "title": "Eight Cyber Monday deals for athletes that are still worth snapping up",
-   "url": "https://www.220triathlon.com/news/cyber-monday-deals-triathletes-2026",
-   "date": "2026-11-30",
-   "published": "2026-11-30T11:25:09Z",
-   "category": "gear",
-   "sub": "Shoes",
-   "sports": [
-    "run"
-   ],
-   "tested": false,
-   "minutes": 4
-  },
-  {
-   "id": "cyclingnews-58278709a3",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Cyber Monday Garmin deals: A recap of the best of the deals from the final day of the sale",
-   "url": "https://www.cyclingnews.com/cycling-tech-components/cyber-monday-garmin-2026/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T10:56:17Z",
-   "category": "cycling",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 2
   }
  ],
  "standings": [
@@ -13937,7 +13945,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2026-12-31T03:27:23Z"
+   "links_checked": "2027-01-01T03:33:33Z"
   },
   "T100": {
    "F": {
@@ -13956,7 +13964,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2026-12-31T03:27:23Z"
+   "links_checked": "2027-01-01T03:33:33Z"
   },
   "Pro Series": {
    "F": {
