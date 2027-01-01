@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2027-01-01T03:33:33Z",
+  "updated_at": "2027-01-01T18:44:51Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2027-01-01T03:33:33Z",
+    "checked": "2027-01-01T18:44:51Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2027-01-01T03:33:33Z",
+    "checked": "2027-01-01T18:44:51Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2027-01-01T03:33:33Z",
+    "checked": "2027-01-01T18:44:51Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2027-01-01T03:33:33Z",
+    "checked": "2027-01-01T18:44:51Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2027-01-01T03:33:33Z",
+    "checked": "2027-01-01T18:44:51Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2027-01-01T03:33:33Z",
+    "checked": "2027-01-01T18:44:51Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2027-01-01T03:33:33Z",
+    "checked": "2027-01-01T18:44:51Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2027-01-01T03:33:33Z",
+    "checked": "2027-01-01T18:44:51Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 312,
     "ok": true
    },
    "trihour": {
-    "checked": "2027-01-01T03:33:33Z",
+    "checked": "2027-01-01T18:44:51Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2027-01-01T03:33:33Z",
+    "checked": "2027-01-01T18:44:51Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2027-01-01T03:33:33Z",
+    "checked": "2027-01-01T18:44:51Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2027-01-01T03:33:33Z",
+   "daily": "2027-01-01T18:44:51Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1275,6 +1275,203 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-b4cecd2ac7",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "New Year's Day kits revealed as Primož Roglič shows off NSN Cycling jersey, Kasia Niewiadoma-Phinney in Lidl-Trek, Pfeiffer Georgi in UAE Team L'IMAD and Canyon-SRAM's fresh look",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/new-years-day-kits-revealed-as-primoz-roglic-shows-off-nsn-cycling-jersey-kasia-niewiadoma-phinney-in-lidl-trek-pfeiffer-georgi-in-uae-team-limad-and-canyon-srams-fresh-look/",
+   "date": "2027-01-01",
+   "published": "2027-01-01T17:07:18Z",
+   "pro_ids": [
+    "tom-richard"
+   ],
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-4f2750d6f0",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "These 6 Running Exercises Helped One Runner Overcome Injury to Qualify for Boston. Here’s How to Try Them for Yourself.",
+   "url": "https://www.runnersworld.com/training/a74722227/running-strength-exercises-boston/",
+   "date": "2027-01-01",
+   "published": "2027-01-01T17:00:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-c0d75ed385",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "X2O Trofee Baal-GP Sven Nys: Another dominant performance nets Mathieu van der Poel victory as Wout van Aert struggles through difficult racing conditions on New Year's Day",
+   "url": "https://www.cyclingnews.com/races/x2o-trophy-baal-gp-sven-nys-2027/elite-men/results/",
+   "date": "2027-01-01",
+   "published": "2027-01-01T15:18:30Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "220-c67eddd52a",
+   "section": "other",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "Are probiotics really worth taking? Here’s what a nutritionist says",
+   "url": "https://www.220triathlon.com/training/nutrition-training/probiotics-are-they-worth-taking",
+   "date": "2027-01-01",
+   "published": "2027-01-01T15:13:22Z",
+   "category": "industry",
+   "sub": "Events",
+   "sports": [
+    "tri"
+   ],
+   "tested": false,
+   "minutes": 3
+  },
+  {
+   "id": "220-f53b8b05c1",
+   "section": "commentary",
+   "type": "article",
+   "source": "220 Triathlon",
+   "source_id": "220",
+   "title": "15 reasons why triathlon should be on your New Year’s resolutions list for 2027",
+   "url": "https://www.220triathlon.com/training/beginners/what-are-the-benefits-of-triathlon",
+   "date": "2027-01-01",
+   "published": "2027-01-01T15:13:02Z",
+   "kind": "news",
+   "series": [
+    "IRONMAN"
+   ],
+   "minutes": 6
+  },
+  {
+   "id": "runnersworld-e0ecfa0037",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Want to Run More in 2027? This Simple Schedule Change Adds Miles Without Overloading Your Week",
+   "url": "https://www.runnersworld.com/training/a74812077/how-to-add-running-day/",
+   "date": "2027-01-01",
+   "published": "2027-01-01T14:00:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
+  {
+   "id": "cyclingnews-8496c67f07",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "X2O Trofee Baal-GP Sven Nys: Lucinda Brand triumphs with 100th career cyclo-cross victory on New Year's Day",
+   "url": "https://www.cyclingnews.com/races/x2o-trophy-baal-gp-sven-nys-2027/elite-women/results/",
+   "date": "2027-01-01",
+   "published": "2027-01-01T13:54:03Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-218cbacb14",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Running for Weight Loss: Unlock a Stronger, Healthier You",
+   "url": "https://www.runnersworld.com/training/a69643559/running-for-weight-loss-program/",
+   "date": "2027-01-01",
+   "published": "2027-01-01T13:08:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-03162b4b4a",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The Best Half Marathon Training Plans for Every Level of Runner",
+   "url": "https://www.runnersworld.com/training/a20843627/half-marathon-training-for-beginners/",
+   "date": "2027-01-01",
+   "published": "2027-01-01T11:35:00Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "runnersworld-4135073cfa",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "The Best Marathon Training Plans for Every Level of Runner",
+   "url": "https://www.runnersworld.com/training/a19492479/marathon-training-plans/",
+   "date": "2027-01-01",
+   "published": "2027-01-01T11:25:00Z",
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-7de0fbc2cc",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "What do cycling sponsors actually do? Test your knowledge!",
+   "url": "https://www.cyclingnews.com/cycling-culture/what-do-cycling-sponsors-actually-do-test-your-knowledge/",
+   "date": "2027-01-01",
+   "published": "2027-01-01T09:00:00Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 6
+  },
   {
    "id": "slowtwitch-7b265669b0",
    "section": "other",
@@ -13239,190 +13436,6 @@
    ],
    "tested": false,
    "minutes": 13
-  },
-  {
-   "id": "runnersworld-c940401c22",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "REI vs. Dick’s Sporting Goods Cyber Monday Deals: Which Is Better?",
-   "url": "https://www.runnersworld.com/gear/a74386618/rei-vs-dicks-black-friday-deals-2026/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T14:56:44Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "runnersworld-6b8008dcbb",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Garmin Cyber Monday 2026 Deals: Even the Forerunner 970 Is on Sale",
-   "url": "https://www.runnersworld.com/gear/a74386290/garmin-black-friday-deals-2026/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T14:53:44Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "runnersworld-391c84f638",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Shop Treadmill Sales to Save Up to 52% on Top Treadmills for Cyber Monday",
-   "url": "https://www.runnersworld.com/gear/a70676292/best-treadmill-deals-2026/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T14:51:38Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "runnersworld-dd6d08a329",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "This 12-Week Base-Building Plan Is Perfect for Beginner Runners With 2027 Race Goals",
-   "url": "https://www.runnersworld.com/training/a74534119/12-week-beginner-base-training-plan/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T14:51:14Z",
-   "category": "running",
-   "sub": "Racing",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "runnersworld-656138f2b9",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "A 15-Minute Mobility Workout to Help Prevent Running-Related Injuries",
-   "url": "https://www.runnersworld.com/training/a74564439/mobility-workout-runners-injury-prevention/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T14:36:15Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "runnersworld-e0744b9aa2",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Our Editors’ Favorite lululemon Running Gear Starts at Just $39 for Cyber Monday",
-   "url": "https://www.runnersworld.com/gear/a74377121/lululemon-black-friday-sale-2026/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T14:12:00Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "runnersworld-74a11b2b01",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Our Editors Found the Best Walking Shoes on Sale for Cyber Monday—Save Up to 50%",
-   "url": "https://www.runnersworld.com/gear/a74348928/walking-shoes-black-friday-deals-2026/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T14:06:00Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "cyclingnews-9e17b0ab53",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "This aero road helmet performs even better as a winter one with a solid shell to keep you warm and integrated rear light - Now with up to 45% off for Cyber Monday",
-   "url": "https://www.cyclingnews.com/cycling-kit-accessories/helmets/this-aero-road-helmet-performs-even-better-as-a-winter-one-with-a-solid-shell-to-keep-you-warm-and-integrated-rear-light-now-with-up-to-45-percent-off-for-cyber-monday/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T13:29:44Z",
-   "category": "cycling",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "triathlete-377723f0ff",
-   "section": "commentary",
-   "type": "article",
-   "source": "Triathlete",
-   "source_id": "triathlete",
-   "title": "November 2026 Triathlon News: T100 Updates, Abu Dhabi Results, and More",
-   "url": "https://www.triathlete.com/culture/news/november-2026-triathlon-news-notes/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T12:53:52Z",
-   "kind": "recap",
-   "pro_ids": [
-    "hayden-wilde"
-   ],
-   "series": [
-    "T100"
-   ],
-   "minutes": 9
-  },
-  {
-   "id": "cyclingnews-16635d6028",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Wahoo Cyber Monday 2026: Final chance to get Kickr Core 2 and Zwift Ride v2 at best-ever prices",
-   "url": "https://www.cyclingnews.com/cycling-tech-components/wahoo-cyber-monday-2026-final-chance-to-get-kickr-core-2-and-zwift-ride-v2-at-best-ever-prices/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T12:31:46Z",
-   "category": "cycling",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 7
-  },
-  {
-   "id": "cyclingnews-2f990207f1",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Erin Boothman nominated for BBC's Young Sports Personality of the Year after breakthrough year",
-   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/erin-boothman-nominated-for-bbcs-young-sports-personality-of-the-year-after-breakthrough-year/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T11:59:54Z",
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike"
-   ],
-   "tested": false,
-   "minutes": 2
   }
  ],
  "standings": [
