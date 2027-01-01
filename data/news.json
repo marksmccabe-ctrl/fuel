@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2027-01-01T18:44:51Z",
+  "updated_at": "2027-01-01T18:45:25Z",
   "ai": true,
   "wt": true,
   "sources": {
@@ -82,7 +82,7 @@
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
-   "pros": "2026-12-02T08:32:44Z"
+   "pros": "2027-01-01T18:45:25Z"
   }
  },
  "races": [
@@ -569,7 +569,7 @@
    "id": "andrea-salvisberg",
    "name": "Andrea Salvisberg",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "M"
   },
   {
@@ -744,7 +744,7 @@
    "id": "grace-thek",
    "name": "Grace Thek",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "F"
   },
   {
@@ -762,7 +762,7 @@
    "id": "gustav-iden",
    "name": "Gustav Iden",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "M"
   },
   {
@@ -780,7 +780,7 @@
    "id": "hannah-berry",
    "name": "Hannah Berry",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "F"
   },
   {
@@ -832,7 +832,7 @@
    "id": "jackie-hering",
    "name": "Jackie Hering",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "F"
   },
   {
@@ -862,7 +862,7 @@
    "id": "jonas-schomburg",
    "name": "Jonas Schomburg",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "M"
   },
   {
@@ -880,14 +880,14 @@
    "id": "kacper-stepniak",
    "name": "Kacper Stepniak",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "M"
   },
   {
    "id": "kat-matthews",
    "name": "Kat Matthews",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "F"
   },
   {
@@ -905,14 +905,14 @@
    "id": "kieran-lindars",
    "name": "Kieran Lindars",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "M"
   },
   {
    "id": "kristian-blummenfelt",
    "name": "Kristian Blummenfelt",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "M"
   },
   {
@@ -953,7 +953,7 @@
    "id": "laura-philipp",
    "name": "Laura Philipp",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "F"
   },
   {
@@ -971,7 +971,7 @@
    "id": "lisa-perterer",
    "name": "Lisa Perterer",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "F"
   },
   {
@@ -1011,7 +1011,7 @@
    "id": "magnus-ditlev",
    "name": "Magnus Ditlev",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "M"
   },
   {
@@ -1029,21 +1029,21 @@
    "id": "marta-sanchez",
    "name": "Marta Sanchez",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "F"
   },
   {
    "id": "marten-van-riel",
    "name": "Marten Van Riel",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "M"
   },
   {
    "id": "matt-hanson",
    "name": "Matt Hanson",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "M"
   },
   {
@@ -1061,7 +1061,7 @@
    "id": "matthew-marquardt",
    "name": "Matthew Marquardt",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "M",
    "country": "USA"
   },
@@ -1136,7 +1136,7 @@
    "id": "patrick-lange",
    "name": "Patrick Lange",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "M"
   },
   {
@@ -1165,7 +1165,7 @@
    "id": "sam-long",
    "name": "Sam Long",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "M"
   },
   {
@@ -1205,7 +1205,7 @@
    "id": "solveig-l-vseth",
    "name": "Solveig Løvseth",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "F"
   },
   {
@@ -1268,7 +1268,7 @@
    "id": "vincent-luis",
    "name": "Vincent Luis",
    "links": {},
-   "links_checked": "2026-12-02",
+   "links_checked": "2027-01-01",
    "sex": "M",
    "country": "FRA"
   }
