@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2027-01-01T18:45:25Z",
+  "updated_at": "2027-01-02T03:07:32Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2027-01-01T18:44:51Z",
+    "checked": "2027-01-02T03:07:32Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2027-01-01T18:44:51Z",
+    "checked": "2027-01-02T03:07:32Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2027-01-01T18:44:51Z",
+    "checked": "2027-01-02T03:07:32Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,56 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2027-01-01T18:44:51Z",
+    "checked": "2027-01-02T03:07:32Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2027-01-01T18:44:51Z",
+    "checked": "2027-01-02T03:07:32Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2027-01-01T18:44:51Z",
+    "checked": "2027-01-02T03:07:32Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2027-01-01T18:44:51Z",
+    "checked": "2027-01-02T03:07:32Z",
     "feed": "https://endurance.biz/feed/",
     "items": 20,
     "ok": true
    },
    "protrinews": {
-    "checked": "2027-01-01T18:44:51Z",
+    "checked": "2027-01-02T03:07:32Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 312,
     "ok": true
    },
    "trihour": {
-    "checked": "2027-01-01T18:44:51Z",
+    "checked": "2027-01-02T03:07:32Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2027-01-01T18:44:51Z",
+    "checked": "2027-01-02T03:07:32Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2027-01-01T18:44:51Z",
+    "checked": "2027-01-02T03:07:32Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2027-01-01T18:44:51Z",
+   "daily": "2027-01-02T03:07:32Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -13958,7 +13958,7 @@
     "backup_women": "https://triathlon.org/world-rankings/championship-series",
     "backup_men": "https://triathlon.org/world-rankings/championship-series"
    },
-   "links_checked": "2027-01-01T03:33:33Z"
+   "links_checked": "2027-01-02T03:07:32Z"
   },
   "T100": {
    "F": {
@@ -13977,7 +13977,7 @@
     "backup_women": "https://stats.protriathletes.org/t100/standings/women",
     "backup_men": "https://stats.protriathletes.org/t100/standings/men"
    },
-   "links_checked": "2027-01-01T03:33:33Z"
+   "links_checked": "2027-01-02T03:07:32Z"
   },
   "Pro Series": {
    "F": {
