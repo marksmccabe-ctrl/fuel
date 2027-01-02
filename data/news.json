@@ -1,24 +1,24 @@
 {
  "meta": {
   "version": 1,
-  "updated_at": "2027-01-02T03:07:32Z",
+  "updated_at": "2027-01-02T17:16:00Z",
   "ai": true,
   "wt": true,
   "sources": {
    "220": {
-    "checked": "2027-01-02T03:07:32Z",
+    "checked": "2027-01-02T17:16:00Z",
     "feed": "https://www.220triathlon.com/feed",
     "items": 42,
     "ok": true
    },
    "triathlete": {
-    "checked": "2027-01-02T03:07:32Z",
+    "checked": "2027-01-02T17:16:00Z",
     "feed": "https://www.triathlete.com/feed/",
     "items": 20,
     "ok": true
    },
    "slowtwitch": {
-    "checked": "2027-01-02T03:07:32Z",
+    "checked": "2027-01-02T17:16:00Z",
     "feed": "https://www.slowtwitch.com/rss/",
     "items": 10,
     "ok": true
@@ -29,56 +29,55 @@
     "error": "no feed answered (https://www.tri247.com/feed: robots.txt says no; https://www.tri247.com/: HTTP 0)"
    },
    "dcrainmaker": {
-    "checked": "2027-01-02T03:07:32Z",
+    "checked": "2027-01-02T17:16:00Z",
     "feed": "https://www.dcrainmaker.com/feed",
     "items": 8,
     "ok": true
    },
    "cyclingnews": {
-    "checked": "2027-01-02T03:07:32Z",
+    "checked": "2027-01-02T17:16:00Z",
     "feed": "https://www.cyclingnews.com/feeds.xml",
     "items": 50,
     "ok": true
    },
    "runnersworld": {
-    "checked": "2027-01-02T03:07:32Z",
+    "checked": "2027-01-02T17:16:00Z",
     "feed": "https://www.runnersworld.com/rss/all.xml/",
     "items": 50,
     "ok": true
    },
    "endurancebiz": {
-    "checked": "2027-01-02T03:07:32Z",
-    "feed": "https://endurance.biz/feed/",
-    "items": 20,
-    "ok": true
+    "checked": "2027-01-02T17:16:00Z",
+    "ok": false,
+    "error": "no feed answered (https://endurance.biz/feed/: robots.txt says no; https://endurance.biz/: HTTP 0)"
    },
    "protrinews": {
-    "checked": "2027-01-02T03:07:32Z",
+    "checked": "2027-01-02T17:16:00Z",
     "feed": "https://feeds.buzzsprout.com/1736374.rss",
     "items": 312,
     "ok": true
    },
    "trihour": {
-    "checked": "2027-01-02T03:07:32Z",
+    "checked": "2027-01-02T17:16:00Z",
     "feed": "https://rss.buzzsprout.com/2640942.rss",
     "items": 364,
     "ok": true
    },
    "ttl": {
-    "checked": "2027-01-02T03:07:32Z",
+    "checked": "2027-01-02T17:16:00Z",
     "feed": "https://rss.buzzsprout.com/1922707.rss",
     "items": 249,
     "ok": true
    },
    "wtpod": {
-    "checked": "2027-01-02T03:07:32Z",
+    "checked": "2027-01-02T17:16:00Z",
     "feed": "https://api.riverside.com/hosting/pBe5SEhg.rss",
     "items": 131,
     "ok": true
    }
   },
   "jobs": {
-   "daily": "2027-01-02T03:07:32Z",
+   "daily": "2027-01-02T17:16:00Z",
    "results": "2026-12-15T08:11:08Z",
    "calendar": "2026-10-06T10:33:21Z",
    "weekend": "2026-11-26T19:53:52Z",
@@ -1275,6 +1274,117 @@
  ],
  "story": [],
  "items": [
+  {
+   "id": "cyclingnews-73f631276c",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Tom Pidcock breaks 15-minute mark in New Year’s Eve 5km run",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/tom-pidcock-breaks-15-minute-mark-in-new-years-eve-5km/",
+   "date": "2027-01-02",
+   "published": "2027-01-02T16:50:48Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "cyclingnews-61c498b2a3",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Superprestige Gullegem: Joran Wyseure surges after crash to solo to victory, takes series win",
+   "url": "https://www.cyclingnews.com/races/superprestige-gullegem-2027/elite-men/results/",
+   "date": "2027-01-02",
+   "published": "2027-01-02T15:45:15Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "cyclingnews-823e3dff17",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "Superprestige Gullegem: Puck Pieterse produces flawless ride to take her first victory of the season",
+   "url": "https://www.cyclingnews.com/races/superprestige-gullegem-2027/elite-women/results/",
+   "date": "2027-01-02",
+   "published": "2027-01-02T13:45:21Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike",
+    "gravel"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
+  {
+   "id": "runnersworld-4407cd3cc5",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "I Used to Do My Long Runs Too Fast. Making These 3 Tweaks Helped Me Finish My First Marathon After a DNF.",
+   "url": "https://www.runnersworld.com/training/a74784161/marathon-training-long-runs-too-fast/",
+   "date": "2027-01-02",
+   "published": "2027-01-02T13:00:00Z",
+   "pro_ids": [
+    "sam-long"
+   ],
+   "category": "running",
+   "sub": "Racing",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 7
+  },
+  {
+   "id": "runnersworld-06d71a2f80",
+   "section": "other",
+   "type": "article",
+   "source": "Runner's World",
+   "source_id": "runnersworld",
+   "title": "Health Habits That Have More Influence on Performance Than Runners Realize",
+   "url": "https://www.runnersworld.com/health-injuries/a74813082/health-habits-improve-running-performance/",
+   "date": "2027-01-02",
+   "published": "2027-01-02T12:00:00Z",
+   "category": "running",
+   "sports": [
+    "run"
+   ],
+   "tested": false,
+   "minutes": 9
+  },
+  {
+   "id": "cyclingnews-c4a3b83be1",
+   "section": "other",
+   "type": "article",
+   "source": "Cyclingnews",
+   "source_id": "cyclingnews",
+   "title": "'It is no longer about winning as much as possible, but about winning the right races' - Lotte Kopecky appoints new coach to realise ambitions",
+   "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/it-is-no-longer-about-winning-as-much-as-possible-but-about-winning-the-right-races-lotte-kopecky-appoints-new-coach-to-realise-ambitions/",
+   "date": "2027-01-02",
+   "published": "2027-01-02T11:42:12Z",
+   "category": "cycling",
+   "sub": "Racing",
+   "sports": [
+    "bike"
+   ],
+   "tested": false,
+   "minutes": 8
+  },
   {
    "id": "cyclingnews-b4cecd2ac7",
    "section": "other",
@@ -13311,131 +13421,6 @@
    ],
    "tested": false,
    "minutes": 5
-  },
-  {
-   "id": "runnersworld-217168fa55",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Give a Gift They’ll Enjoy All Year",
-   "url": "https://www.runnersworld.com/about/a74566188/holiday-gift-subscription/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T16:45:55Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "runnersworld-314a2ce744",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Give a Gift They’ll Enjoy All Year",
-   "url": "https://www.runnersworld.com/promotions/a74566188/holiday-gift-subscription/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T16:45:55Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "runnersworld-bfe678a8e3",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Score Gear of the Year Winner Adidas Adizero Evo SL on Sale for Cyber Monday, Plus Tons More Shoe Deals",
-   "url": "https://www.runnersworld.com/gear/g70222395/best-running-shoe-deals-2026/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T15:31:00Z",
-   "category": "running",
-   "sub": "Racing",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "cyclingnews-86b8dddacc",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Save an extra 20% on loads of already discounted bikes and cycle gear at Sigma Sports this Cyber Week",
-   "url": "https://www.cyclingnews.com/cycling-kit-accessories/save-an-extra-20-percent-on-loads-of-already-discounted-bikes-and-cycle-gear-at-sigma-sports-this-cyber-monday/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T15:25:19Z",
-   "pro_ids": [
-    "sam-long"
-   ],
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 2
-  },
-  {
-   "id": "runnersworld-038a954c98",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "Get Better Rest and Recovery With Saatva’s Cyber Monday Sale Happening Now",
-   "url": "https://www.runnersworld.com/health-injuries/a74348941/saatva-black-friday-sale-2026/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T15:24:00Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "runnersworld-bfab292e43",
-   "section": "other",
-   "type": "article",
-   "source": "Runner's World",
-   "source_id": "runnersworld",
-   "title": "All the Brooks Running Shoes and Apparel on Sale Now for Cyber Monday",
-   "url": "https://www.runnersworld.com/gear/a74377667/brooks-black-friday-sale-2026/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T15:14:00Z",
-   "category": "running",
-   "sports": [
-    "run"
-   ],
-   "tested": false
-  },
-  {
-   "id": "cyclingnews-ce7c99d883",
-   "section": "other",
-   "type": "article",
-   "source": "Cyclingnews",
-   "source_id": "cyclingnews",
-   "title": "Cyber Monday Rapha 2026: An extra 20% off sale items now available",
-   "url": "https://www.cyclingnews.com/cycling-kit-accessories/clothing-shoes/cyber-monday-rapha-2026-an-extra-20-percent-off-sale-items-now-available/",
-   "date": "2026-11-30",
-   "published": "2026-11-30T14:58:11Z",
-   "pro_ids": [
-    "sam-long"
-   ],
-   "category": "cycling",
-   "sub": "Racing",
-   "sports": [
-    "bike",
-    "gravel"
-   ],
-   "tested": false,
-   "minutes": 13
   }
  ],
  "standings": [
